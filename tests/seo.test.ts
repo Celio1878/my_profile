@@ -233,4 +233,12 @@ describe("GEO discovery, robots.txt & IndexNow tooling", () => {
     expect(robots).toContain("User-agent: ClaudeBot");
     expect(robots).toContain("Sitemap: https://celiovieira.com/sitemap.xml");
   });
+
+  it("avoids conflicting host redirects in vercel.json so Vercel Domains never 308-loops", () => {
+    const vercel = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), "vercel.json"), "utf-8"),
+    ) as { redirects?: unknown[]; headers?: Array<{ source: string }> };
+    expect(vercel.redirects ?? []).toEqual([]);
+    expect(vercel.headers?.length).toBeGreaterThanOrEqual(2);
+  });
 });

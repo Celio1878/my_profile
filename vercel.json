@@ -1,18 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.celiovieira.com"
-        }
-      ],
-      "destination": "https://celiovieira.com/:path*",
-      "permanent": true
-    }
-  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -24,7 +11,12 @@
         {
           "key": "Referrer-Policy",
           "value": "strict-origin-when-cross-origin"
-        },
+        }
+      ]
+    },
+    {
+      "source": "/((?!.*\\.(?:xml|txt|png|jpe?g|ico|svg|css|js|json|woff2?)$).*)",
+      "headers": [
         {
           "key": "Link",
           "value": "<https://celiovieira.com/llms.txt>; rel=\"alternate\"; type=\"text/plain\""
