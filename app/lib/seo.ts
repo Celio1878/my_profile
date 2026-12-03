@@ -387,7 +387,8 @@ export function buildVenturesItemListNode(locale: SupportedLocale) {
   };
 }
 
-export function buildHomeGraph(locale: SupportedLocale) {
+export function buildHomeGraph(locale: SupportedLocale, latestModified?: string) {
+  const isPt = locale === "pt-BR";
   const pageUrl = toAbsoluteUrl(localizePath("/", locale));
   return {
     "@context": "https://schema.org",
@@ -399,12 +400,20 @@ export function buildHomeGraph(locale: SupportedLocale) {
         "@type": "ProfilePage",
         "@id": `${pageUrl}#profilepage`,
         url: pageUrl,
+        name: isPt
+          ? "Célio Vieira (celiovieira) — Founder, Engenheiro de IA & Dados"
+          : "Célio Vieira (celiovieira) — Founder, AI & Data Engineer",
+        description: isPt
+          ? "Portal oficial de Célio Vieira (celiovieira · @celio_vieira), criador do ecossistema Aldeon (aldeon.app)."
+          : "Official hub of Célio Vieira (celiovieira · @celio_vieira), founder of the Aldeon ecosystem (aldeon.app).",
+        ...(latestModified ? { dateModified: latestModified } : {}),
         inLanguage: locale,
         mainEntity: { "@id": PERSON_ID },
+        about: { "@id": ALDEON_ID },
         isPartOf: { "@id": WEBSITE_ID },
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: ["header p", "header h1"],
+          cssSelector: ["header h1", "#hero-summary"],
         },
       },
       buildVenturesItemListNode(locale),
@@ -417,7 +426,11 @@ export interface FaqItem {
   answer: string;
 }
 
-export function buildAboutGraph(locale: SupportedLocale, faqItems: FaqItem[]) {
+export function buildAboutGraph(
+  locale: SupportedLocale,
+  faqItems: FaqItem[],
+  latestModified?: string,
+) {
   const isPt = locale === "pt-BR";
   const pageUrl = toAbsoluteUrl(localizePath("/about", locale));
   return {
@@ -430,8 +443,16 @@ export function buildAboutGraph(locale: SupportedLocale, faqItems: FaqItem[]) {
         "@type": "ProfilePage",
         "@id": `${pageUrl}#profilepage`,
         url: pageUrl,
+        name: isPt
+          ? "Sobre Célio Vieira (celiovieira) — IA & Dados"
+          : "About Célio Vieira (celiovieira) — AI & Data Engineer",
+        description: isPt
+          ? "Perfil fundador e referência oficial de Célio Vieira (celiovieira · @celio_vieira · aldeon.app)."
+          : "Founder profile and canonical entity reference for Célio Vieira (celiovieira · @celio_vieira · aldeon.app).",
+        ...(latestModified ? { dateModified: latestModified } : {}),
         inLanguage: locale,
         mainEntity: { "@id": PERSON_ID },
+        about: { "@id": ALDEON_ID },
         isPartOf: { "@id": WEBSITE_ID },
         speakable: {
           "@type": "SpeakableSpecification",

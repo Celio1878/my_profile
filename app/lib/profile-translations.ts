@@ -306,7 +306,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       role: "Founder, AI & Data Engineer",
       identityHandles: "celiovieira.com · @celio_vieira · @celio1878 · in/celio-vieira",
       tagline: "Architecting AI Systems, Lakehouses & Distributed Cloud Engines",
-      bio: "Engineering applied AI pipelines, agents project architecture, and lakehouse architectures — powered by deep foundations in Distributed System Architecture and FullStack Product Engineering.",
+      bio: "Célio Vieira (celiovieira) is a Founder, AI & Data Engineer building the Aldeon venture ecosystem (aldeon.app) — applied AI pipelines, air-gapped RAG (RagOn), agent memory governance (MemOn), Spark/Iceberg & dbt/BigQuery lakehouses, and 8 production software products.",
       chips: ["Applied AI & RAG", "Lakehouses & Spark", "System Architecture", "FullStack Systems"],
       ctaEcosystem: "Explore Aldeon Ecosystem",
       ctaBlog: "Read Discoveries",
@@ -791,7 +791,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       role: "Founder, Engenheiro de IA & Dados",
       identityHandles: "celiovieira.com · @celio_vieira · @celio1878 · in/celio-vieira",
       tagline: "Arquitetando Sistemas de IA, Lakehouses & Plataformas em Nuvem",
-      bio: "Engenharia de pipelines de IA aplicada, arquitetura de projetos de agentes e arquiteturas de lakehouse — impulsionadas por bases sólidas em Arquitetura de Sistemas Distribuídos e Engenharia de Produtos FullStack.",
+      bio: "Célio Vieira (celiovieira) é Founder e Engenheiro de IA & Dados à frente do ecossistema Aldeon (aldeon.app) — pipelines de IA aplicada, RAG air-gapped (RagOn), governança de memória para agentes (MemOn), lakehouses Spark/Iceberg e dbt/BigQuery, e 8 produtos digitais no ar.",
       chips: [
         "IA Aplicada & RAG",
         "Lakehouses & Spark",

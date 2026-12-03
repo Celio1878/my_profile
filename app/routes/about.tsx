@@ -24,6 +24,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/com
 import { useI18n } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { trackOutbound } from "~/lib/analytics";
+import { getAllPosts } from "~/lib/blog";
 import {
   buildHreflangLinks,
   getLocaleFromPathname,
@@ -85,6 +86,7 @@ interface SocialChannel {
 
 export default function AboutRoute() {
   const { dict, locale } = useI18n();
+  const latestModified = getAllPosts()[0]?.date;
   useLocalizedMeta(dict.meta.aboutTitle, dict.meta.aboutDescription);
 
   const socials: SocialChannel[] = [
@@ -161,7 +163,7 @@ export default function AboutRoute() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: safeJsonLd(buildAboutGraph(locale, dict.about.faqItems)),
+          __html: safeJsonLd(buildAboutGraph(locale, dict.about.faqItems, latestModified)),
         }}
       />
       <Nav />

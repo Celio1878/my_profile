@@ -177,8 +177,11 @@ async function main() {
           if (node.speakable && typeof node.speakable === "object") {
             const selectors = (node.speakable as { cssSelector?: string[] }).cssSelector ?? [];
             for (const selector of selectors) {
-              if (selector === "h1" && !html.includes("<h1")) {
-                errors.push(`${loc}: speakable selector "h1" missing`);
+              if (
+                (selector === "h1" || selector === "header h1") &&
+                (!html.includes("<h1") || (selector === "header h1" && !html.includes("<header")))
+              ) {
+                errors.push(`${loc}: speakable selector "${selector}" missing`);
               } else if (
                 selector.startsWith("#") &&
                 !html.includes(`id="${selector.slice(1).split(" ")[0]}"`)

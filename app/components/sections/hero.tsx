@@ -20,7 +20,7 @@ export function Hero() {
       <div className="relative mx-auto text-center">
         {/* Identity eyebrow */}
         <p className="animate-fade-in-up font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
-          {dict.hero.title} — {dict.hero.role}
+          {dict.hero.role}
         </p>
 
         {/* Official Handle & Domain Strip */}
@@ -30,16 +30,21 @@ export function Hero() {
           </Link>
         </p>
 
-        {/* Tagline */}
-        <div className="animate-fade-in-up delay-200 mt-3 max-w-3xl mx-auto">
-          <h1 className="text-base sm:text-4xl font-semibold text-slate-800 dark:text-slate-200 leading-snug text-balance">
+        {/* Entity Headline */}
+        <div className="animate-fade-in-up delay-200 mt-3 max-w-4xl mx-auto">
+          <h1 className="text-xl sm:text-4xl font-semibold text-slate-800 dark:text-slate-200 leading-snug text-balance">
+            <span className="font-extrabold text-slate-900 dark:text-white">{dict.hero.title}</span>
+            {" — "}
             {dict.hero.tagline}
           </h1>
         </div>
 
         {/* Bio */}
         <div className="animate-fade-in-up delay-300 mt-3 max-w-2xl mx-auto">
-          <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+          <p
+            id="hero-summary"
+            className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed text-pretty"
+          >
             {dict.hero.bio}
           </p>
         </div>

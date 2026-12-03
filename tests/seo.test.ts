@@ -116,6 +116,10 @@ describe("Schema.org Entity Graph & GEO JSON-LD", () => {
     expect(typeof org?.disambiguatingDescription).toBe("string");
     expect(profilePage?.mainEntity).toEqual({ "@id": PERSON_ID });
     expect(profilePage?.speakable).toBeDefined();
+    expect((profilePage?.speakable as { cssSelector?: string[] }).cssSelector).toEqual([
+      "header h1",
+      "#hero-summary",
+    ]);
     expect((itemList?.itemListElement as unknown[]).length).toBe(10);
   });
 

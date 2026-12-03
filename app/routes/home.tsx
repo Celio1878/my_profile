@@ -8,6 +8,7 @@ import { LatestInsights } from "~/components/sections/latest-insights";
 import { Ventures } from "~/components/sections/ventures";
 import { useI18n } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
+import { getAllPosts } from "~/lib/blog";
 import {
   buildHreflangLinks,
   getLocaleFromPathname,
@@ -56,6 +57,7 @@ export function meta({ location }: Route.MetaArgs) {
 
 export default function Home() {
   const { dict, locale } = useI18n();
+  const latestModified = getAllPosts()[0]?.date;
   useLocalizedMeta(dict.meta.homeTitle, dict.meta.homeDescription);
 
   return (
@@ -63,7 +65,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: safeJsonLd(buildHomeGraph(locale)),
+          __html: safeJsonLd(buildHomeGraph(locale, latestModified)),
         }}
       />
       <Nav />
