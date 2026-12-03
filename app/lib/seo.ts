@@ -30,6 +30,16 @@ export const OFFICIAL_SAME_AS = [
   "https://aldeon.app",
 ] as const;
 
+export const ALDEON_SAME_AS = [
+  "https://aldeon.app",
+  "https://celiovieira.com/#ecosystem",
+  "https://github.com/BeYourStories",
+  "https://apps.apple.com/app/bys-be-your-stories/id6812739940",
+  "https://apps.apple.com/app/pack/id6797659977",
+  "https://apps.apple.com/app/tatu-design/id6812737660",
+  "https://apps.apple.com/us/app/postshub/id6813979346",
+] as const;
+
 export const ROBOTS_INDEX =
   "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 export const ROBOTS_NOINDEX_FOLLOW = "noindex, follow";
@@ -84,6 +94,25 @@ const KNOWS_ABOUT_ENTITIES = [
 ] as const;
 
 /**
+ * Clamps SERP metadata strings on word boundaries so Google/Bing snippets
+ * never cut handles or value propositions mid-word.
+ */
+export function clampMetaText(text: string, maxLength = 158): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const slice = normalized.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace >= Math.floor(maxLength * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[,.;:–—-]+$/, "").trim()}…`;
+}
+
+export function getPostOgImageUrl(post: Pick<BlogPost, "slug" | "source" | "coverImage">): string {
+  if (post.coverImage) return toAbsoluteUrl(post.coverImage);
+  if (post.source === "native") return `${SITE_URL}/og/blog/${post.slug}.png`;
+  return `${SITE_URL}/og.png`;
+}
+
+/**
  * Escapes HTML-significant characters in JSON-LD so serialized scripts cannot
  * break out of `<script type="application/ld+json">` tags.
  */
@@ -111,6 +140,16 @@ export function buildBreadcrumbNode(items: BreadcrumbItem[]) {
   };
 }
 
+export function buildWebSiteReferenceNode() {
+  return {
+    "@type": "WebSite",
+    "@id": WEBSITE_ID,
+    name: PERSON_NAME,
+    alternateName: [...PERSON_ALTERNATE_NAMES],
+    url: `${SITE_URL}/`,
+  };
+}
+
 export function buildPersonNode(locale: SupportedLocale) {
   const isPt = locale === "pt-BR";
   return {
@@ -133,6 +172,9 @@ export function buildPersonNode(locale: SupportedLocale) {
     description: isPt
       ? "Célio Vieira (celiovieira, @celio_vieira, @celio1878) é Founder e Engenheiro de IA & Dados criando sistemas de IA aplicada, arquiteturas lakehouse em escala e o ecossistema Aldeon (aldeon.app)."
       : "Célio Vieira (celiovieira, @celio_vieira, @celio1878) is a Founder and AI & Data Engineer architecting applied AI systems, petabyte lakehouses, and the Aldeon venture ecosystem (aldeon.app).",
+    disambiguatingDescription: isPt
+      ? "Engenheiro de software, arquiteto de dados e fundador do ecossistema Aldeon (aldeon.app), acessível em celiovieira.com, @celio_vieira (YouTube) e @celio1878 (GitHub/X/Substack) — distinto de escritórios de advocacia, gestores corporativos ou homônimos."
+      : "Software architect, AI & Data Engineer, and founder of the Aldeon software ecosystem (aldeon.app), reachable at celiovieira.com, @celio_vieira (YouTube), and @celio1878 (GitHub/X/Substack) — distinct from homonymous law firms, educators, or corporate managers.",
     identifier: [
       { "@type": "PropertyValue", propertyID: "domain", value: "celiovieira.com" },
       { "@type": "PropertyValue", propertyID: "alias", value: "celiovieira" },
@@ -167,12 +209,16 @@ export function buildAldeonNode(locale: SupportedLocale) {
     "@type": "Organization",
     "@id": ALDEON_ID,
     name: "Aldeon",
-    alternateName: ["aldeon.app", "Aldeon Venture Studio"],
+    alternateName: ["aldeon.app", "Aldeon app", "Aldeon Venture Studio", "Aldeon Ecosystem"],
     url: "https://aldeon.app",
     founder: { "@id": PERSON_ID },
+    sameAs: [...ALDEON_SAME_AS],
     description: isPt
-      ? "Estúdio autônomo de produtos e IA aplicada fundado por Célio Vieira, operando SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub."
-      : "Autonomous multi-product venture studio and applied AI ecosystem founded by Célio Vieira, operating SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub.",
+      ? "Estúdio autônomo de produtos e IA aplicada fundado por Célio Vieira (aldeon.app), operando SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub."
+      : "Autonomous multi-product venture studio and applied AI ecosystem founded by Célio Vieira (aldeon.app), operating SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub.",
+    disambiguatingDescription: isPt
+      ? "Plataforma web e ecossistema de 8 produtos digitais em aldeon.app fundada por Célio Vieira (celiovieira.com) — distinta do app AldeOn de associações (aldeon-app.com) e do assistente pessoal aldeon.ai."
+      : "Multi-product web/mobile software studio at https://aldeon.app founded by Célio Vieira (celiovieira.com) — distinct from the AldeOn club/HOA app (aldeon-app.com) and the personal assistant app at aldeon.ai.",
   };
 }
 
@@ -186,8 +232,8 @@ export function buildWebSiteNode(locale: SupportedLocale) {
     url: `${SITE_URL}/`,
     inLanguage: ["en", "pt-BR"],
     description: isPt
-      ? "Portal oficial de Célio Vieira (@celio_vieira, @celio1878) — Founder, Engenheiro de IA & Dados e criador da Aldeon."
-      : "Official hub of Célio Vieira (celiovieira, @celio_vieira, @celio1878) — Founder, AI & Data Engineer and creator of Aldeon.",
+      ? "Portal oficial de Célio Vieira (celiovieira, @celio_vieira, @celio1878) — Founder, Engenheiro de IA & Dados e criador da Aldeon (aldeon.app)."
+      : "Official hub of Célio Vieira (celiovieira, @celio_vieira, @celio1878) — Founder, AI & Data Engineer and creator of Aldeon (aldeon.app).",
     publisher: { "@id": PERSON_ID },
     author: { "@id": PERSON_ID },
     potentialAction: {
@@ -356,6 +402,10 @@ export function buildHomeGraph(locale: SupportedLocale) {
         inLanguage: locale,
         mainEntity: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["header p", "header h1"],
+        },
       },
       buildVenturesItemListNode(locale),
     ],
@@ -373,6 +423,7 @@ export function buildAboutGraph(locale: SupportedLocale, faqItems: FaqItem[]) {
   return {
     "@context": "https://schema.org",
     "@graph": [
+      buildWebSiteReferenceNode(),
       buildPersonNode(locale),
       buildAldeonNode(locale),
       {
@@ -382,6 +433,10 @@ export function buildAboutGraph(locale: SupportedLocale, faqItems: FaqItem[]) {
         inLanguage: locale,
         mainEntity: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", "#entity-faq-heading", "dt", "dd"],
+        },
       },
       buildBreadcrumbNode([
         { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
@@ -429,6 +484,7 @@ export function buildBlogIndexGraph(locale: SupportedLocale, posts: BlogPost[]) 
   return {
     "@context": "https://schema.org",
     "@graph": [
+      buildWebSiteReferenceNode(),
       buildPersonReferenceNode(),
       {
         "@type": ["CollectionPage", "Blog"],
@@ -436,8 +492,8 @@ export function buildBlogIndexGraph(locale: SupportedLocale, posts: BlogPost[]) 
         url: pageUrl,
         inLanguage: locale,
         name: isPt
-          ? "Hub de Conhecimento & Descobertas — Célio Vieira"
-          : "Knowledge Hub & Discoveries — Célio Vieira",
+          ? "Hub de Conhecimento — Célio Vieira (celiovieira)"
+          : "Knowledge Hub — Célio Vieira (celiovieira)",
         author: { "@id": PERSON_ID },
         publisher: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
@@ -465,12 +521,13 @@ export function buildBlogPostGraph(
   return {
     "@context": "https://schema.org",
     "@graph": [
+      buildWebSiteReferenceNode(),
       buildPersonReferenceNode(),
       {
         "@type": post.source === "native" ? ["TechArticle", "BlogPosting"] : "BlogPosting",
         "@id": `${canonicalUrl}#article`,
         headline: resolved.title,
-        description: resolved.description,
+        description: clampMetaText(resolved.description, 158),
         datePublished: post.date,
         dateModified: post.date,
         inLanguage: resolved.resolvedLocale,
@@ -480,7 +537,7 @@ export function buildBlogPostGraph(
         author: { "@id": PERSON_ID },
         publisher: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
-        image: post.coverImage ? toAbsoluteUrl(post.coverImage) : `${SITE_URL}/og.png`,
+        image: getPostOgImageUrl(post),
         mainEntityOfPage: {
           "@type": "WebPage",
           "@id": canonicalUrl,
@@ -511,6 +568,7 @@ export function buildAcademyIndexGraph(
   return {
     "@context": "https://schema.org",
     "@graph": [
+      buildWebSiteReferenceNode(),
       buildPersonReferenceNode(),
       {
         "@type": "CollectionPage",
@@ -518,8 +576,8 @@ export function buildAcademyIndexGraph(
         url: pageUrl,
         inLanguage: locale,
         name: isPt
-          ? "Academy de Engenharia & Laboratórios — Célio Vieira"
-          : "Engineering Academy & Video Labs — Célio Vieira",
+          ? "Academy — Célio Vieira (celiovieira)"
+          : "Academy — Célio Vieira (celiovieira)",
         author: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
       },
@@ -580,6 +638,7 @@ export function buildAcademyLessonGraph(
           duration: `PT${lesson.estimatedMinutes}M`,
           author: { "@id": PERSON_ID },
           publisher: { "@id": PERSON_ID },
+          isPartOf: { "@id": WEBSITE_ID },
         }
       : {
           "@type": "LearningResource",
@@ -591,12 +650,14 @@ export function buildAcademyLessonGraph(
           timeRequired: `PT${lesson.estimatedMinutes}M`,
           url: lessonUrl,
           author: { "@id": PERSON_ID },
-          ...(track ? { isPartOf: { "@type": "Course", name: track.title[locale] } } : {}),
+          isPartOf: { "@id": WEBSITE_ID },
+          ...(track ? { hasPart: { "@type": "Course", name: track.title[locale] } } : {}),
         };
 
   return {
     "@context": "https://schema.org",
     "@graph": [
+      buildWebSiteReferenceNode(),
       buildPersonReferenceNode(),
       primaryResource,
       buildBreadcrumbNode([

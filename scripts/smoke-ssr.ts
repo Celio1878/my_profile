@@ -28,7 +28,7 @@ const checks: Check[] = [
     includes: [
       "<h1",
       "skip-link",
-      "Célio Vieira",
+      "Célio Vieira (celiovieira)",
       "twitch.tv/celio1878",
       "medium.com/@celio.vieira1878",
       "/academy",
@@ -41,6 +41,7 @@ const checks: Check[] = [
       "celio_vieira",
       "ProfilePage",
       "WebSite",
+      "disambiguatingDescription",
       'rel="me noreferrer"',
       'hrefLang="pt-BR"',
     ],
@@ -72,6 +73,12 @@ const checks: Check[] = [
     excludes: ["opacity:0"],
   },
   { name: "blog index renders", path: "/blog", status: 200, includes: ["Knowledge Hub"] },
+  {
+    name: "filtered blog search emits noindex, follow with base canonical",
+    path: "/blog?q=ragon",
+    status: 200,
+    includes: ['content="noindex, follow"', 'rel="canonical" href="https://celiovieira.com/blog"'],
+  },
   {
     name: "academy hub renders with YouTube link and no Twitch CTA",
     path: "/academy",
@@ -268,9 +275,11 @@ const checks: Check[] = [
     includes: [
       "<urlset",
       "xmlns:xhtml=",
+      "xmlns:image=",
       'hreflang="pt-BR"',
       "https://celiovieira.com/pt",
       "https://celiovieira.com/pt/about",
+      "/og/blog/mastering-gemini-models-in-antigravity-agy.png",
       "/pt/blog/mastering-gemini-models-in-antigravity-agy",
       "/blog/local-ai-coding-stack-ollama-opencode-qwen3",
     ],

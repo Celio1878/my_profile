@@ -326,3 +326,11 @@
 - [x] Created `app/lib/seo.ts` implementing an interconnected `@graph` (`WebSite` + `SearchAction`, `Person` with `alternateName`/`identifier`/Wikidata `knowsAbout`, `Aldeon` `Organization`, `ProfilePage`, 8 `SoftwareApplication` + 2 `SoftwareSourceCode` items, `TechArticle`/`BlogPosting` + `SpeakableSpecification`, `Course`/`VideoObject`, `BreadcrumbList`, and `FAQPage`).
 - [x] Switched all 82 `/blog/:slug` routes to self-canonical on `celiovieira.com` (keeping Substack `isBasedOn`/`sameAs` attribution), added `noindex, follow` + EN canonical protection on untranslated `/pt/blog/<substack>` pages, surfaced visible handle labels + `rel="me noreferrer"` + Entity Reference Q&As on `/about`, and fixed `not-found.tsx` + `root.tsx` error `<head>` metadata (`<title>` + `noindex, nofollow`).
 - [x] Added `/llms.txt`, `/llms-full.txt`, bilingual `xmlns:xhtml` `/sitemap.xml`, AI crawler allowlist in `public/robots.txt`, `GOOGLE_SITE_VERIFICATION` SSR hook, IndexNow key (`public/a8f4c2e91b7d40369c5e2a18f3b7d904.txt`) + `scripts/submit-indexnow.ts` (`bun run seo:indexnow`), `vercel.json`, `tests/seo.test.ts`, and expanded `scripts/smoke-ssr.ts`.
+
+---
+
+### Session 26 (Current) — AI Mode Disambiguation, SERP Snippet Tuning, Blueprint OG Cards & Automated `audit:seo` Gate
+
+- [x] Audited all `120` `/sitemap.xml` URLs, `@graph` references, `FAQPage` parity, `Speakable` selectors, and live AI search framing (`"Aldeon app"`, `"Célio Vieira" "celiovieira"`).
+- [x] Resolved all sub-page `#website` `@id` references (`buildWebSiteReferenceNode()`), added Schema.org `disambiguatingDescription` on `Person` and `Aldeon` (`aldeon.app`), added `Speakable` on `/` and `/about`, unified `Célio Vieira (celiovieira)` in `<title>`, clamped SERP descriptions (`<= 158` chars), and enforced `noindex, follow` on filtered `/blog` and `/academy` query URLs.
+- [x] Updated `scripts/build-assets.ts` (`8 live products` on `public/og.png` + 14 per-blueprint OG cards in `public/og/blog/`), added `xmlns:image` to `app/routes/sitemap.tsx`, added `Entity Disambiguation` to `/llms.txt` and `/llms-full.txt`, and created `scripts/audit-seo.ts` (`bun run audit:seo`) wired into CI alongside **39/39** passing Vitest tests.

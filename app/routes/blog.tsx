@@ -34,6 +34,7 @@ import {
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
+  ROBOTS_NOINDEX_FOLLOW,
   safeJsonLd,
 } from "~/lib/seo";
 import { translateTag } from "~/lib/tags";
@@ -44,11 +45,13 @@ export function meta({ location }: Route.MetaArgs) {
   const locale = getLocaleFromPathname(location.pathname);
   const d = dictionaries[locale];
   const pageUrl = toAbsoluteUrl(localizePath("/blog", locale));
+  const params = new URLSearchParams(location.search);
+  const hasFilters = Boolean(params.get("q") || params.get("tag") || params.get("source"));
 
   return [
     { title: d.meta.blogTitle },
     { name: "description", content: d.meta.blogDescription },
-    { name: "robots", content: ROBOTS_INDEX },
+    { name: "robots", content: hasFilters ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX },
     { property: "og:title", content: d.meta.blogTitle },
     { property: "og:description", content: d.meta.blogDescription },
     { property: "og:type", content: "website" },

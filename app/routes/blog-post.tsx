@@ -31,14 +31,15 @@ import {
   buildHreflangLinks,
   getLocaleFromPathname,
   localizePath,
-  SITE_URL,
   toAbsoluteUrl,
 } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildBlogPostGraph,
+  clampMetaText,
   getOgAlternateLocale,
   getOgLocale,
+  getPostOgImageUrl,
   ROBOTS_INDEX,
   ROBOTS_NOINDEX,
   ROBOTS_NOINDEX_FOLLOW,
@@ -79,16 +80,18 @@ export function meta({ params, location }: Route.MetaArgs) {
   const enPath = `/blog/${post.slug}`;
   const ptPath = `/pt/blog/${post.slug}`;
   const canonicalUrl = toAbsoluteUrl(hasPt ? localizePath(enPath, routeLocale) : enPath);
-  const ogImage = post.coverImage ? toAbsoluteUrl(post.coverImage) : `${SITE_URL}/og.png`;
+  const ogImage = getPostOgImageUrl(post);
+  const metaDescription = clampMetaText(resolved.description, 158);
+  const pageTitle = `${clampMetaText(resolved.title, 60)} — Célio Vieira`;
 
   return [
-    { title: `${resolved.title} — Célio Vieira` },
-    { name: "description", content: resolved.description },
+    { title: pageTitle },
+    { name: "description", content: metaDescription },
     { name: "keywords", content: post.tags.join(", ") },
     { name: "author", content: post.author },
     { name: "robots", content: isPtFallbackOnPtRoute ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX },
     { property: "og:title", content: resolved.title },
-    { property: "og:description", content: resolved.description },
+    { property: "og:description", content: metaDescription },
     { property: "og:type", content: "article" },
     { property: "article:published_time", content: post.date },
     { property: "article:author", content: post.author },
@@ -109,7 +112,7 @@ export function meta({ params, location }: Route.MetaArgs) {
     { name: "twitter:site", content: "@celio1878" },
     { name: "twitter:creator", content: "@celio1878" },
     { name: "twitter:title", content: resolved.title },
-    { name: "twitter:description", content: resolved.description },
+    { name: "twitter:description", content: metaDescription },
     { name: "twitter:image", content: ogImage },
     ...buildHreflangLinks({
       enPath,
@@ -127,7 +130,10 @@ export default function BlogPostRoute() {
   const allPosts = useMemo(() => getAllPosts(), []);
   const resolved = useMemo(() => resolvePostForLocale(post, locale), [post, locale]);
 
-  useLocalizedMeta(`${resolved.title} — Célio Vieira`, resolved.description);
+  useLocalizedMeta(
+    `${clampMetaText(resolved.title, 60)} — Célio Vieira`,
+    clampMetaText(resolved.description, 158),
+  );
 
   const [localizedHtml, setLocalizedHtml] = useState<{
     slug: string;

@@ -19,6 +19,8 @@ import {
   buildBlogIndexGraph,
   buildBlogPostGraph,
   buildHomeGraph,
+  clampMetaText,
+  getPostOgImageUrl,
   PERSON_ALTERNATE_NAMES,
   PERSON_ID,
   safeJsonLd,
@@ -109,9 +111,32 @@ describe("Schema.org Entity Graph & GEO JSON-LD", () => {
     expect(person?.alternateName).toContain("celio1878");
     expect(person?.sameAs).toContain("https://www.youtube.com/@celio_vieira");
     expect(person?.sameAs).toContain("https://aldeon.app");
+    expect(typeof person?.disambiguatingDescription).toBe("string");
     expect(org?.url).toBe("https://aldeon.app");
+    expect(typeof org?.disambiguatingDescription).toBe("string");
     expect(profilePage?.mainEntity).toEqual({ "@id": PERSON_ID });
+    expect(profilePage?.speakable).toBeDefined();
     expect((itemList?.itemListElement as unknown[]).length).toBe(10);
+  });
+
+  it("clamps SERP metadata cleanly on word boundaries and resolves per-blueprint OG images", () => {
+    expect(clampMetaText("Short summary", 158)).toBe("Short summary");
+    const clamped = clampMetaText(
+      "Word one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty",
+      60,
+    );
+    expect(clamped.length).toBeLessThanOrEqual(60);
+    expect(clamped.endsWith("…")).toBe(true);
+
+    const posts = getAllPosts();
+    const natives = posts.filter((p) => p.source === "native");
+    for (const post of natives) {
+      const ogUrl = getPostOgImageUrl(post);
+      expect(ogUrl).toBe(`${SITE_URL}/og/blog/${post.slug}.png`);
+      expect(fs.existsSync(path.resolve(process.cwd(), "public/og/blog", `${post.slug}.png`))).toBe(
+        true,
+      );
+    }
   });
 
   it("builds about @graph with ProfilePage, BreadcrumbList, and bilingual FAQPage", () => {
@@ -171,7 +196,7 @@ describe("Schema.org Entity Graph & GEO JSON-LD", () => {
     expect(
       buildAcademyIndexGraph("pt-BR", tracks, lessons)["@graph"].length,
     ).toBeGreaterThanOrEqual(3);
-    expect(buildAcademyLessonGraph("en", lessons[0], tracks[0])["@graph"].length).toBe(3);
+    expect(buildAcademyLessonGraph("en", lessons[0], tracks[0])["@graph"].length).toBe(4);
   });
 
   it("escapes HTML-breaking characters in serialized JSON-LD", () => {

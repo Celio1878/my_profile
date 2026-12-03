@@ -47,6 +47,7 @@ import {
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildAcademyLessonGraph,
+  clampMetaText,
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
@@ -83,18 +84,20 @@ export function meta({ params, location }: Route.MetaArgs) {
   const pageUrl = toAbsoluteUrl(localizePath(enPath, locale));
   const title = lesson.title[locale];
   const summary = lesson.summary[locale];
+  const metaDescription = clampMetaText(summary, 158);
+  const pageTitle = `${clampMetaText(title, 54)} — Célio Vieira`;
   const image =
     lesson.status === "published" && lesson.youtubeId
       ? getYouTubeThumbnailUrl(lesson.youtubeId)
       : `${SITE_URL}/og.png`;
 
   return [
-    { title: `${title} — Academy | Célio Vieira` },
-    { name: "description", content: summary },
+    { title: pageTitle },
+    { name: "description", content: metaDescription },
     { name: "keywords", content: lesson.tags.join(", ") },
     { name: "robots", content: ROBOTS_INDEX },
     { property: "og:title", content: `${title} — Academy` },
-    { property: "og:description", content: summary },
+    { property: "og:description", content: metaDescription },
     { property: "og:type", content: "article" },
     { property: "og:url", content: pageUrl },
     { property: "og:locale", content: getOgLocale(locale) },
@@ -105,7 +108,7 @@ export function meta({ params, location }: Route.MetaArgs) {
     { name: "twitter:site", content: "@celio1878" },
     { name: "twitter:creator", content: "@celio1878" },
     { name: "twitter:title", content: `${title} — Academy` },
-    { name: "twitter:description", content: summary },
+    { name: "twitter:description", content: metaDescription },
     { name: "twitter:image", content: image },
     ...buildHreflangLinks({ enPath, ptPath, activeLocale: locale }),
   ];
@@ -150,7 +153,7 @@ export default function AcademyLessonRoute() {
   const trackTitle = track ? track.title[locale] : lesson.trackId;
   const isPublished = lesson.status === "published" && Boolean(lesson.youtubeId);
 
-  useLocalizedMeta(`${title} — ${dict.nav.academy} | Célio Vieira`, summary);
+  useLocalizedMeta(`${clampMetaText(title, 54)} — Célio Vieira`, clampMetaText(summary, 158));
 
   const resolvedRelatedPosts = useMemo(
     () => relatedPosts.map((p) => resolvePostForLocale(p, locale)),

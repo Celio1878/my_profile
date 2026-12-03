@@ -47,6 +47,7 @@ import {
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
+  ROBOTS_NOINDEX_FOLLOW,
   safeJsonLd,
 } from "~/lib/seo";
 import type { Route } from "./+types/academy";
@@ -55,11 +56,13 @@ export function meta({ location }: Route.MetaArgs) {
   const locale = getLocaleFromPathname(location.pathname);
   const d = dictionaries[locale];
   const pageUrl = toAbsoluteUrl(localizePath("/academy", locale));
+  const params = new URLSearchParams(location.search);
+  const hasFilters = Boolean(params.get("q") || params.get("track") || params.get("level"));
 
   return [
     { title: d.meta.academyTitle },
     { name: "description", content: d.meta.academyDescription },
-    { name: "robots", content: ROBOTS_INDEX },
+    { name: "robots", content: hasFilters ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX },
     { property: "og:title", content: d.meta.academyTitle },
     { property: "og:description", content: d.meta.academyDescription },
     { property: "og:type", content: "website" },

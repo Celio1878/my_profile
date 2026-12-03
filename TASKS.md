@@ -205,6 +205,14 @@
 - [x] Fixed `not-found.tsx` default export + `root.tsx` `useRouteError()` `<head>` fallback (`<title>` + `noindex, nofollow` on 404s).
 - [x] Added `tests/seo.test.ts` (9 tests → 38 total Vitest tests) and expanded `scripts/smoke-ssr.ts`.
 
+### Phase 21: AI Mode Disambiguation, SERP Snippet Tuning, Blueprint OG Cards & CI SEO Gate
+- [x] Added `WebSite` `@id` reference stubs (`buildWebSiteReferenceNode()`) across all sub-page JSON-LD `@graph`s (`0` unresolved `@id` refs across all 120 sitemap URLs) and added `SpeakableSpecification` to `ProfilePage` on `/` and `/about`.
+- [x] Added Schema.org `disambiguatingDescription` on both `Person` (`#person`) and `Aldeon` (`#organization`, `https://aldeon.app`) plus `Entity Disambiguation` sections in `/llms.txt`, `/llms-full.txt`, and `/about` FAQ items separating `Célio Vieira` / `celiovieira` and `aldeon.app` from homonyms and unrelated apps.
+- [x] Unified `Célio Vieira (celiovieira)` inside `<title>` under 60 chars and clamped core/article `<meta name="description">` strings to `<= 158` chars via `clampMetaText()`.
+- [x] Added `noindex, follow` on filtered `/blog?...` and `/academy?...` URLs while preserving clean canonicals.
+- [x] Updated `scripts/build-assets.ts` (`8 live products` on `public/og.png` + 14 per-blueprint 1200×630 PNG cards in `public/og/blog/*.png`), wired `getPostOgImageUrl(post)`, and added `xmlns:image` `<image:image>` tags in `app/routes/sitemap.tsx`.
+- [x] Created `scripts/audit-seo.ts` (`bun run audit:seo`), expanded `tests/seo.test.ts` (10 tests → 39 total Vitest tests) and `scripts/smoke-ssr.ts`, and added `audit:seo` to `.github/workflows/ci.yml`.
+
 ---
 
 ## Future Roadmap & Backlog
