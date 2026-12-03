@@ -36,19 +36,13 @@ import {
   resolvePostForLocale,
 } from "~/lib/blog";
 import { copyText } from "~/lib/clipboard";
-import {
-  buildHreflangLinks,
-  getLocaleFromPathname,
-  localizePath,
-  toAbsoluteUrl,
-} from "~/lib/locale-routing";
+import { getLocaleFromPathname, localizePath, toAbsoluteUrl } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildBlogPostGraph,
+  buildRouteMeta,
   clampMetaText,
   getBlogPostBreadcrumbs,
-  getOgAlternateLocale,
-  getOgLocale,
   getPostOgImageUrl,
   ROBOTS_INDEX,
   ROBOTS_NOINDEX,
@@ -96,46 +90,27 @@ export function meta({ params, location }: Route.MetaArgs) {
   const pageTitle = `${clampMetaText(resolved.title, 60)} — Célio Vieira`;
   const indexable = isPostIndexable(post);
 
-  return [
-    { title: pageTitle },
-    { name: "description", content: metaDescription },
-    { name: "keywords", content: post.tags.join(", ") },
-    { name: "author", content: post.author },
-    {
-      name: "robots",
-      content: isPtFallbackOnPtRoute || !indexable ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX,
-    },
-    { property: "og:title", content: resolved.title },
-    { property: "og:description", content: metaDescription },
-    { property: "og:type", content: "article" },
-    { property: "article:published_time", content: post.date },
-    { property: "article:author", content: post.author },
-    ...post.tags.map((tag) => ({ property: "article:tag", content: tag })),
-    { property: "og:url", content: canonicalUrl },
-    { property: "og:locale", content: getOgLocale(resolved.resolvedLocale) },
-    ...(hasPt
-      ? [
-          {
-            property: "og:locale:alternate",
-            content: getOgAlternateLocale(resolved.resolvedLocale),
-          },
-        ]
-      : []),
-    { property: "og:image", content: ogImage },
-    { property: "og:site_name", content: "Célio Vieira" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@celio1878" },
-    { name: "twitter:creator", content: "@celio1878" },
-    { name: "twitter:title", content: resolved.title },
-    { name: "twitter:description", content: metaDescription },
-    { name: "twitter:image", content: ogImage },
-    ...buildHreflangLinks({
-      enPath,
-      ptPath,
-      activeLocale: routeLocale,
-      includePtAlternate: hasPt,
-    }),
-  ];
+  return buildRouteMeta({
+    title: pageTitle,
+    ogTitle: resolved.title,
+    description: metaDescription,
+    keywords: post.tags.join(", "),
+    author: post.author,
+    robots: isPtFallbackOnPtRoute || !indexable ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX,
+    type: "article",
+    canonicalUrl,
+    enPath,
+    ptPath,
+    locale: routeLocale,
+    alternateLocale: resolved.resolvedLocale,
+    includePtAlternate: hasPt,
+    image: ogImage,
+    extra: [
+      { property: "article:published_time", content: post.date },
+      { property: "article:author", content: post.author },
+      ...post.tags.map((tag) => ({ property: "article:tag", content: tag })),
+    ],
+  });
 }
 
 export default function BlogPostRoute() {

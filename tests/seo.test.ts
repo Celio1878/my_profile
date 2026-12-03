@@ -11,6 +11,7 @@ import {
   stripLocalePrefix,
 } from "../app/lib/locale-routing";
 import { dictionaries } from "../app/lib/profile-translations";
+import { loader as redirectHandleLoader } from "../app/routes/redirect-handle";
 import {
   ALDEON_ID,
   buildAboutGraph,
@@ -19,6 +20,7 @@ import {
   buildBlogIndexGraph,
   buildBlogPostGraph,
   buildHomeGraph,
+  buildRouteMeta,
   buildTopicHubGraph,
   buildTopicsIndexGraph,
   buildVentureDetailGraph,
@@ -119,9 +121,17 @@ describe("Schema.org Entity Graph & GEO JSON-LD", () => {
     expect(person?.alternateName).toContain("celio_vieira");
     expect(person?.alternateName).toContain("celio1878");
     expect(person?.sameAs).toContain("https://www.youtube.com/@celio_vieira");
+    expect(person?.sameAs).toContain("https://aldeon.app/celio-vieira");
     expect(person?.sameAs).toContain("https://aldeon.app");
+    expect(person?.worksFor).toEqual({ "@id": ALDEON_ID });
+    expect(person?.affiliation).toEqual({ "@id": ALDEON_ID });
+    expect(person?.owns).toEqual({ "@id": ALDEON_ID });
+    expect("founder" in (person ?? {})).toBe(false);
+    expect((person?.subjectOf as { url?: string })?.url).toBe("https://aldeon.app/celio-vieira");
     expect(typeof person?.disambiguatingDescription).toBe("string");
     expect(org?.url).toBe("https://aldeon.app");
+    expect(org?.founder).toEqual({ "@id": PERSON_ID });
+    expect(org?.logo).toBe("https://aldeon.app/og-aldeon.jpg");
     expect(typeof org?.disambiguatingDescription).toBe("string");
     expect(profilePage?.mainEntity).toEqual({ "@id": PERSON_ID });
     expect(profilePage?.speakable).toBeDefined();
@@ -250,15 +260,53 @@ describe("GEO discovery, robots.txt & IndexNow tooling", () => {
     expect(robots).toContain("User-agent: OAI-SearchBot");
     expect(robots).toContain("User-agent: PerplexityBot");
     expect(robots).toContain("User-agent: ClaudeBot");
+    expect(robots).toContain("User-agent: Claude-SearchBot");
+    expect(robots).toContain("User-agent: DuckAssistBot");
     expect(robots).toContain("Sitemap: https://celiovieira.com/sitemap.xml");
   });
 
-  it("avoids conflicting host redirects in vercel.json so Vercel Domains never 308-loops", () => {
+  it("enforces trailingSlash=false without conflicting host redirects in vercel.json", () => {
     const vercel = JSON.parse(
       fs.readFileSync(path.resolve(process.cwd(), "vercel.json"), "utf-8"),
-    ) as { redirects?: unknown[]; headers?: Array<{ source: string }> };
+    ) as {
+      cleanUrls?: boolean;
+      trailingSlash?: boolean;
+      redirects?: unknown[];
+      headers?: Array<{ source: string }>;
+    };
+    expect(vercel.cleanUrls).toBe(true);
+    expect(vercel.trailingSlash).toBe(false);
     expect(vercel.redirects ?? []).toEqual([]);
     expect(vercel.headers?.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it("builds complete OG image dimensions via buildRouteMeta and 308 handle redirects", () => {
+    const descriptors = buildRouteMeta({
+      title: "Célio Vieira (celiovieira) — Founder, AI & Data Engineer",
+      description: "Test description",
+      canonicalUrl: `${SITE_URL}/pt/about`,
+      enPath: "/about",
+      ptPath: "/pt/about",
+      locale: "pt-BR",
+    });
+    expect(descriptors).toContainEqual({ property: "og:image:width", content: "1200" });
+    expect(descriptors).toContainEqual({ property: "og:image:height", content: "630" });
+    expect(descriptors).toContainEqual({
+      property: "og:image:alt",
+      content: "Célio Vieira (celiovieira) — Founder, AI & Data Engineer",
+    });
+
+    const enRes = redirectHandleLoader({
+      request: new Request(`${SITE_URL}/celiovieira`),
+    } as never);
+    expect(enRes.status).toBe(308);
+    expect(enRes.headers.get("Location")).toBe("/about");
+
+    const ptRes = redirectHandleLoader({
+      request: new Request(`${SITE_URL}/pt/celio_vieira`),
+    } as never);
+    expect(ptRes.status).toBe(308);
+    expect(ptRes.headers.get("Location")).toBe("/pt/about");
   });
 });
 

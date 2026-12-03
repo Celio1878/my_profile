@@ -173,6 +173,15 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between font-mono text-xs text-muted-foreground gap-2">
           <p>{copyright}</p>
+          <a
+            href="https://aldeon.app/celio-vieira"
+            target="_blank"
+            rel="me noreferrer"
+            onClick={() => trackOutbound("aldeon_founder_profile", "footer")}
+            className="hover:text-emerald-500 transition-colors"
+          >
+            {dict.footer.aldeonProfile}
+          </a>
         </div>
       </div>
     </footer>

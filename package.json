@@ -16,6 +16,7 @@
     "audit:seo": "bun run scripts/audit-seo.ts",
     "smoke": "bun run scripts/smoke-ssr.ts",
     "seo:indexnow": "bun run scripts/submit-indexnow.ts",
+    "seo:gsc": "python3 scripts/verify-gsc.py",
     "sync-substack": "bun run scripts/sync-substack.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

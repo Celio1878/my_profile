@@ -35,19 +35,12 @@ import {
   type AcademyTrackId,
 } from "~/lib/academy";
 import { trackOutbound } from "~/lib/analytics";
-import {
-  buildHreflangLinks,
-  getLocaleFromPathname,
-  localizePath,
-  SITE_URL,
-  toAbsoluteUrl,
-} from "~/lib/locale-routing";
+import { getLocaleFromPathname, localizePath, toAbsoluteUrl } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildAcademyIndexGraph,
+  buildRouteMeta,
   getAcademyIndexBreadcrumbs,
-  getOgAlternateLocale,
-  getOgLocale,
   ROBOTS_INDEX,
   ROBOTS_NOINDEX_FOLLOW,
   safeJsonLd,
@@ -57,30 +50,20 @@ import type { Route } from "./+types/academy";
 export function meta({ location }: Route.MetaArgs) {
   const locale = getLocaleFromPathname(location.pathname);
   const d = dictionaries[locale];
-  const pageUrl = toAbsoluteUrl(localizePath("/academy", locale));
+  const canonicalUrl = toAbsoluteUrl(localizePath("/academy", locale));
   const params = new URLSearchParams(location.search);
   const hasFilters = Boolean(params.get("q") || params.get("track") || params.get("level"));
 
-  return [
-    { title: d.meta.academyTitle },
-    { name: "description", content: d.meta.academyDescription },
-    { name: "robots", content: hasFilters ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX },
-    { property: "og:title", content: d.meta.academyTitle },
-    { property: "og:description", content: d.meta.academyDescription },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: pageUrl },
-    { property: "og:locale", content: getOgLocale(locale) },
-    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
-    { property: "og:image", content: `${SITE_URL}/og.png` },
-    { property: "og:site_name", content: "Célio Vieira" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@celio1878" },
-    { name: "twitter:creator", content: "@celio1878" },
-    { name: "twitter:title", content: d.meta.academyTitle },
-    { name: "twitter:description", content: d.meta.academyDescription },
-    { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    ...buildHreflangLinks({ enPath: "/academy", ptPath: "/pt/academy", activeLocale: locale }),
-  ];
+  return buildRouteMeta({
+    title: d.meta.academyTitle,
+    description: d.meta.academyDescription,
+    author: "Célio Vieira",
+    robots: hasFilters ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX,
+    canonicalUrl,
+    enPath: "/academy",
+    ptPath: "/pt/academy",
+    locale,
+  });
 }
 
 const VALID_TRACKS: AcademyTrackId[] = [

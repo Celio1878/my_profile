@@ -19,6 +19,8 @@ export function loader({}: Route.LoaderArgs) {
     "# Célio Vieira — Complete Technical & Entity Corpus (llms-full.txt)",
     "",
     "Canonical Source: https://celiovieira.com/",
+    "Aldeon Founder Profile: https://aldeon.app/celio-vieira",
+    "Aldeon LLMs Corpus: https://aldeon.app/llms.txt | https://aldeon.app/llms-full.txt",
     "Aliases: Célio Vieira | Celio Vieira | celiovieira | celio_vieira | celio1878 | celio-vieira",
     "Role: Founder, AI & Data Engineer",
     "Venture Ecosystem: Aldeon (https://aldeon.app)",

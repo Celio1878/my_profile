@@ -26,7 +26,19 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
 User-agent: anthropic-ai
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: Applebot
@@ -36,5 +48,5 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://celiovieira.com/sitemap.xml
-# LLM Discovery: https://celiovieira.com/llms.txt
+# LLM Discovery: https://celiovieira.com/llms.txt (and /.well-known/llms.txt)
 # Full Corpus Index: https://celiovieira.com/llms-full.txt

@@ -22,20 +22,12 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/com
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { useI18n, useLocalizedPath } from "~/i18n";
 import { trackOutbound } from "~/lib/analytics";
-import {
-  buildHreflangLinks,
-  getLocaleFromPathname,
-  localizePath,
-  SITE_URL,
-  toAbsoluteUrl,
-} from "~/lib/locale-routing";
+import { getLocaleFromPathname, localizePath, toAbsoluteUrl } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
 import {
+  buildRouteMeta,
   buildVenturesIndexGraph,
-  getOgAlternateLocale,
-  getOgLocale,
   getVenturesIndexBreadcrumbs,
-  ROBOTS_INDEX,
   safeJsonLd,
 } from "~/lib/seo";
 import { getAllVentures, type VentureSpec } from "~/lib/ventures";
@@ -44,30 +36,18 @@ import type { Route } from "./+types/ventures-index";
 export function meta({ location }: Route.MetaArgs) {
   const locale = getLocaleFromPathname(location.pathname);
   const d = dictionaries[locale];
-  const pageUrl = toAbsoluteUrl(localizePath("/ventures", locale));
+  const canonicalUrl = toAbsoluteUrl(localizePath("/ventures", locale));
 
-  return [
-    { title: d.meta.venturesTitle },
-    { name: "description", content: d.meta.venturesDescription },
-    { name: "keywords", content: d.meta.homeKeywords },
-    { name: "author", content: "Célio Vieira" },
-    { name: "robots", content: ROBOTS_INDEX },
-    { property: "og:title", content: d.meta.venturesTitle },
-    { property: "og:description", content: d.meta.venturesDescription },
-    { property: "og:type", content: "website" },
-    { property: "og:url", content: pageUrl },
-    { property: "og:locale", content: getOgLocale(locale) },
-    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
-    { property: "og:image", content: `${SITE_URL}/og.png` },
-    { property: "og:site_name", content: "Célio Vieira" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@celio1878" },
-    { name: "twitter:creator", content: "@celio1878" },
-    { name: "twitter:title", content: d.meta.venturesTitle },
-    { name: "twitter:description", content: d.meta.venturesDescription },
-    { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    ...buildHreflangLinks({ enPath: "/ventures", ptPath: "/pt/ventures", activeLocale: locale }),
-  ];
+  return buildRouteMeta({
+    title: d.meta.venturesTitle,
+    description: d.meta.venturesDescription,
+    keywords: d.meta.homeKeywords,
+    author: "Célio Vieira",
+    canonicalUrl,
+    enPath: "/ventures",
+    ptPath: "/pt/ventures",
+    locale,
+  });
 }
 
 const VentureIcon: FC<{ slug: VentureSpec["slug"] }> = ({ slug }) => {

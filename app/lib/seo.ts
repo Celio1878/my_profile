@@ -1,7 +1,8 @@
+import type { MetaDescriptor } from "react-router";
 import type { AcademyLesson, AcademyTrack } from "./academy";
 import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl, getYouTubeWatchUrl } from "./academy";
 import { isPostIndexable, type BlogPost, type ResolvedBlogPost } from "./blog";
-import { localizePath, SITE_URL, toAbsoluteUrl } from "./locale-routing";
+import { buildHreflangLinks, localizePath, SITE_URL, toAbsoluteUrl } from "./locale-routing";
 import type { SupportedLocale } from "./profile-translations";
 import { getAllTopics, type TopicHub } from "./topics";
 import { getAllVentures, type VentureSpec } from "./ventures";
@@ -16,12 +17,17 @@ export const PERSON_ALTERNATE_NAMES = [
   "celiovieira",
   "celio_vieira",
   "celio1878",
+  "Celio1878",
+  "celio-vieira",
   "Célio Vieira",
 ] as const;
 
 export const OFFICIAL_SAME_AS = [
+  "https://aldeon.app/celio-vieira",
+  "https://aldeon.app",
   "https://x.com/celio1878",
   "https://substack.com/@celio1878",
+  "https://celio1878.substack.com",
   "https://medium.com/@celio.vieira1878",
   "https://www.linkedin.com/in/celio-vieira",
   "https://github.com/Celio1878",
@@ -29,11 +35,12 @@ export const OFFICIAL_SAME_AS = [
   "https://www.youtube.com/@celio_vieira",
   "https://www.twitch.tv/celio1878",
   "https://www.npmjs.com/~celio1878",
-  "https://aldeon.app",
 ] as const;
 
 export const ALDEON_SAME_AS = [
   "https://aldeon.app",
+  "https://aldeon.app/apps",
+  "https://aldeon.app/celio-vieira",
   "https://celiovieira.com/#ecosystem",
   "https://github.com/BeYourStories",
   "https://apps.apple.com/app/bys-be-your-stories/id6812739940",
@@ -385,15 +392,23 @@ export function buildPersonNode(locale: SupportedLocale) {
     identifier: [
       { "@type": "PropertyValue", propertyID: "domain", value: "celiovieira.com" },
       { "@type": "PropertyValue", propertyID: "alias", value: "celiovieira" },
+      { "@type": "PropertyValue", propertyID: "alias", value: "celio_vieira" },
       { "@type": "PropertyValue", propertyID: "youtube", value: "@celio_vieira" },
       { "@type": "PropertyValue", propertyID: "handle", value: "@celio1878" },
       { "@type": "PropertyValue", propertyID: "linkedin", value: "celio-vieira" },
     ],
     knowsAbout: [...KNOWS_ABOUT_ENTITIES],
     knowsLanguage: ["en", "pt-BR"],
-    founder: { "@id": ALDEON_ID },
+    worksFor: { "@id": ALDEON_ID },
+    affiliation: { "@id": ALDEON_ID },
     owns: { "@id": ALDEON_ID },
-    brand: { "@id": ALDEON_ID },
+    subjectOf: {
+      "@type": "WebPage",
+      url: "https://aldeon.app/celio-vieira",
+      name: isPt
+        ? "Célio Vieira — Perfil Fundador na Aldeon"
+        : "Célio Vieira — Founder Profile on Aldeon",
+    },
     sameAs: [...OFFICIAL_SAME_AS],
   };
 }
@@ -418,6 +433,7 @@ export function buildAldeonNode(locale: SupportedLocale) {
     name: "Aldeon",
     alternateName: ["aldeon.app", "Aldeon app", "Aldeon Venture Studio", "Aldeon Ecosystem"],
     url: "https://aldeon.app",
+    logo: "https://aldeon.app/og-aldeon.jpg",
     founder: { "@id": PERSON_ID },
     sameAs: [...ALDEON_SAME_AS],
     description: isPt
@@ -973,4 +989,82 @@ export function getOgLocale(locale: SupportedLocale): string {
 
 export function getOgAlternateLocale(locale: SupportedLocale): string {
   return locale === "pt-BR" ? "en_US" : "pt_BR";
+}
+
+export interface RouteMetaOptions {
+  title: string;
+  ogTitle?: string;
+  description: string;
+  keywords?: string;
+  author?: string;
+  robots?: string;
+  type?: "website" | "article" | "profile";
+  canonicalUrl: string;
+  enPath: string;
+  ptPath?: string;
+  locale: SupportedLocale;
+  alternateLocale?: SupportedLocale;
+  includePtAlternate?: boolean;
+  image?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+  imageAlt?: string;
+  extra?: MetaDescriptor[];
+}
+
+export function buildRouteMeta({
+  title,
+  ogTitle,
+  description,
+  keywords,
+  author,
+  robots = ROBOTS_INDEX,
+  type = "website",
+  canonicalUrl,
+  enPath,
+  ptPath,
+  locale,
+  alternateLocale,
+  includePtAlternate = true,
+  image = `${SITE_URL}/og.png`,
+  imageWidth = 1200,
+  imageHeight = 630,
+  imageAlt,
+  extra = [],
+}: RouteMetaOptions): MetaDescriptor[] {
+  const effectiveOgTitle = ogTitle ?? title;
+  const effectiveOgLocale = alternateLocale ?? locale;
+  const effectiveImageAlt = imageAlt ?? effectiveOgTitle;
+
+  const entries: MetaDescriptor[] = [
+    { title },
+    { name: "description", content: description },
+    ...(keywords ? [{ name: "keywords", content: keywords }] : []),
+    ...(author ? [{ name: "author", content: author }] : []),
+    { name: "robots", content: robots },
+    { property: "og:title", content: effectiveOgTitle },
+    { property: "og:description", content: description },
+    { property: "og:type", content: type },
+    ...extra,
+    { property: "og:url", content: canonicalUrl },
+    { property: "og:locale", content: getOgLocale(effectiveOgLocale) },
+    ...(includePtAlternate
+      ? [{ property: "og:locale:alternate", content: getOgAlternateLocale(effectiveOgLocale) }]
+      : []),
+    { property: "og:image", content: image },
+    { property: "og:image:width", content: String(imageWidth) },
+    { property: "og:image:height", content: String(imageHeight) },
+    { property: "og:image:alt", content: effectiveImageAlt },
+    { property: "og:site_name", content: PERSON_NAME },
+    { name: "twitter:card", content: "summary_large_image" },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: effectiveOgTitle },
+    { name: "twitter:description", content: description },
+    { name: "twitter:image", content: image },
+    { name: "twitter:image:alt", content: effectiveImageAlt },
+    ...buildHreflangLinks({ enPath, ptPath, activeLocale: locale, includePtAlternate }),
+  ];
+
+  return entries;
 }

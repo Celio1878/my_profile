@@ -302,6 +302,7 @@ export type Dictionary = {
     }>;
     socialsTitle: string;
     socialsText: string;
+    aldeonProfileLabel: string;
   };
   contact: {
     heading: string;
@@ -318,6 +319,7 @@ export type Dictionary = {
   };
   footer: {
     rights: string;
+    aldeonProfile: string;
   };
   errors: {
     notFoundTitle: string;
@@ -349,7 +351,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     hero: {
       title: "Célio Vieira",
       role: "Founder, AI & Data Engineer",
-      identityHandles: "celiovieira.com · @celio_vieira · @celio1878 · in/celio-vieira",
+      identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       tagline: "Architecting AI Systems, Lakehouses & Distributed Cloud Engines",
       bio: "Célio Vieira (celiovieira) is a Founder, AI & Data Engineer building the Aldeon venture ecosystem (aldeon.app) — applied AI pipelines, air-gapped RAG (RagOn), agent memory governance (MemOn), Spark/Iceberg & dbt/BigQuery lakehouses, and 8 production software products.",
       chips: ["Applied AI & RAG", "Lakehouses & Spark", "System Architecture", "FullStack Systems"],
@@ -769,7 +771,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     },
     about: {
       heading: "About Célio Vieira",
-      identityHandles: "celiovieira.com · @celio_vieira · @celio1878 · in/celio-vieira",
+      identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       missionParagraphs: [
         "I build at the intersection of applied artificial intelligence, petabyte-scale data engineering, and commercial venture creation. As a Founder, AI & Data Engineer, my focus is turning deep technical systems into resilient, high-impact digital products. Rather than treating emerging technology as speculative demos, I approach engineering from first principles—crafting architectures that scale seamlessly under production workloads while driving real business momentum.",
         "My engineering foundation is rooted in formal computer engineering and a postgraduate specialization in Cloud Computing Process & Architecture. Over years of hands-on architecture, I have engineered mission-critical distributed systems—from event-driven hexagonal microservices running on AWS serverless backends (Lambda, SQS, EventBridge, DynamoDB) to petabyte-scale lakehouse platforms leveraging Apache Spark, Apache Iceberg, Glue, EMR, and Airflow. I specialize in designing streaming and batch data engines that guarantee ACID transactions, partition evolution, and FinOps cost efficiency without compromising throughput.",
@@ -835,6 +837,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       socialsTitle: "Connect & Inquire",
       socialsText:
         "Open for venture collaborations, technical exchanges, and building innovative software.",
+      aldeonProfileLabel: "Aldeon Profile (aldeon.app)",
     },
     contact: {
       heading: "Let's Build Something Exceptional",
@@ -852,6 +855,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     },
     footer: {
       rights: "All rights reserved.",
+      aldeonProfile: "Aldeon Founder Profile",
     },
     errors: {
       notFoundTitle: "Page Not Found",
@@ -881,7 +885,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     hero: {
       title: "Célio Vieira",
       role: "Founder, Engenheiro de IA & Dados",
-      identityHandles: "celiovieira.com · @celio_vieira · @celio1878 · in/celio-vieira",
+      identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       tagline: "Arquitetando Sistemas de IA, Lakehouses & Plataformas em Nuvem",
       bio: "Célio Vieira (celiovieira) é Founder e Engenheiro de IA & Dados à frente do ecossistema Aldeon (aldeon.app) — pipelines de IA aplicada, RAG air-gapped (RagOn), governança de memória para agentes (MemOn), lakehouses Spark/Iceberg e dbt/BigQuery, e 8 produtos digitais no ar.",
       chips: [
@@ -1306,7 +1310,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     },
     about: {
       heading: "Sobre Célio Vieira",
-      identityHandles: "celiovieira.com · @celio_vieira · @celio1878 · in/celio-vieira",
+      identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       missionParagraphs: [
         "Atuo na convergência entre inteligência artificial aplicada, engenharia de dados em larga escala e criação de novos negócios. Como Founder e Engenheiro de IA & Dados, meu foco é transformar sistemas técnicos complexos em produtos digitais resilientes e de alto impacto. Em vez de tratar tecnologias emergentes como demonstrações conceituais, abordo a engenharia a partir de princípios fundamentais — projetando arquiteturas que escalam sob altas cargas de produção enquanto impulsionam valor de negócio tangível.",
         "Minha base técnica é fundamentada em engenharia de computação e pós-graduação lato sensu em Processos e Arquitetura de Nuvem (Cloud Computing). Ao longo de anos de atuação arquitetural, desenvolvi sistemas distribuídos de missão crítica — desde microsserviços orientados a eventos com arquitetura hexagonal sobre infraestruturas serverless AWS (Lambda, SQS, EventBridge, DynamoDB) até plataformas de lakehouse em escala de petabytes utilizando Apache Spark, Apache Iceberg, Glue, EMR e Airflow. Especializo-me no desenho de motores de dados streaming e batch que asseguram transações ACID, evolução de partições e eficiência FinOps sem abrir mão de alta vazão.",
@@ -1372,6 +1376,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       socialsTitle: "Conexão & Contato",
       socialsText:
         "Aberto para colaborações em ventures, trocas técnicas e desenvolvimento de software inovador.",
+      aldeonProfileLabel: "Perfil Aldeon (aldeon.app)",
     },
     contact: {
       heading: "Vamos Construir Algo Excepcional",
@@ -1389,6 +1394,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     },
     footer: {
       rights: "Todos os direitos reservados.",
+      aldeonProfile: "Perfil Fundador na Aldeon",
     },
     errors: {
       notFoundTitle: "Página Não Encontrada",

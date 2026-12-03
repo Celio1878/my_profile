@@ -67,3 +67,10 @@ temp/
 
 # Private documents (never served or committed)
 private/
+
+# Python & Search Console credentials
+__pycache__/
+*.py[cod]
+.gsc-*.json
+*service-account*.json
+*client_secret*.json

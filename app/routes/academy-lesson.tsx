@@ -38,21 +38,13 @@ import {
 import { trackOutbound } from "~/lib/analytics";
 import { getPostBySlug, resolvePostForLocale, type BlogPost } from "~/lib/blog";
 import { copyText } from "~/lib/clipboard";
-import {
-  buildHreflangLinks,
-  getLocaleFromPathname,
-  localizePath,
-  SITE_URL,
-  toAbsoluteUrl,
-} from "~/lib/locale-routing";
+import { getLocaleFromPathname, localizePath, SITE_URL, toAbsoluteUrl } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildAcademyLessonGraph,
+  buildRouteMeta,
   clampMetaText,
   getAcademyLessonBreadcrumbs,
-  getOgAlternateLocale,
-  getOgLocale,
-  ROBOTS_INDEX,
   ROBOTS_NOINDEX,
   safeJsonLd,
 } from "~/lib/seo";
@@ -83,37 +75,32 @@ export function meta({ params, location }: Route.MetaArgs) {
 
   const enPath = `/academy/${lesson.slug}`;
   const ptPath = `/pt/academy/${lesson.slug}`;
-  const pageUrl = toAbsoluteUrl(localizePath(enPath, locale));
+  const canonicalUrl = toAbsoluteUrl(localizePath(enPath, locale));
   const title = lesson.title[locale];
   const summary = lesson.summary[locale];
   const metaDescription = clampMetaText(summary, 158);
   const pageTitle = `${clampMetaText(title, 54)} — Célio Vieira`;
+  const hasPublishedVideo = lesson.status === "published" && Boolean(lesson.youtubeId);
   const image =
-    lesson.status === "published" && lesson.youtubeId
+    hasPublishedVideo && lesson.youtubeId
       ? getYouTubeThumbnailUrl(lesson.youtubeId)
       : `${SITE_URL}/og.png`;
 
-  return [
-    { title: pageTitle },
-    { name: "description", content: metaDescription },
-    { name: "keywords", content: lesson.tags.join(", ") },
-    { name: "robots", content: ROBOTS_INDEX },
-    { property: "og:title", content: `${title} — Academy` },
-    { property: "og:description", content: metaDescription },
-    { property: "og:type", content: "article" },
-    { property: "og:url", content: pageUrl },
-    { property: "og:locale", content: getOgLocale(locale) },
-    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
-    { property: "og:image", content: image },
-    { property: "og:site_name", content: "Célio Vieira" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@celio1878" },
-    { name: "twitter:creator", content: "@celio1878" },
-    { name: "twitter:title", content: `${title} — Academy` },
-    { name: "twitter:description", content: metaDescription },
-    { name: "twitter:image", content: image },
-    ...buildHreflangLinks({ enPath, ptPath, activeLocale: locale }),
-  ];
+  return buildRouteMeta({
+    title: pageTitle,
+    ogTitle: `${title} — Academy`,
+    description: metaDescription,
+    keywords: lesson.tags.join(", "),
+    author: "Célio Vieira",
+    type: "article",
+    canonicalUrl,
+    enPath,
+    ptPath,
+    locale,
+    image,
+    imageWidth: hasPublishedVideo ? 480 : 1200,
+    imageHeight: hasPublishedVideo ? 360 : 630,
+  });
 }
 
 export default function AcademyLessonRoute() {

@@ -1,5 +1,6 @@
 import {
   CheckCircle2,
+  Compass,
   HelpCircle,
   Mail,
   Rocket,
@@ -26,55 +27,37 @@ import { useI18n } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { trackOutbound } from "~/lib/analytics";
 import { getAllPosts } from "~/lib/blog";
-import {
-  buildHreflangLinks,
-  getLocaleFromPathname,
-  localizePath,
-  SITE_URL,
-  toAbsoluteUrl,
-} from "~/lib/locale-routing";
+import { getLocaleFromPathname, localizePath, toAbsoluteUrl } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
-import {
-  buildAboutGraph,
-  getAboutBreadcrumbs,
-  getOgAlternateLocale,
-  getOgLocale,
-  ROBOTS_INDEX,
-  safeJsonLd,
-} from "~/lib/seo";
+import { buildAboutGraph, buildRouteMeta, getAboutBreadcrumbs, safeJsonLd } from "~/lib/seo";
 import type { Route } from "./+types/about";
 
 export function meta({ location }: Route.MetaArgs) {
   const locale = getLocaleFromPathname(location.pathname);
   const d = dictionaries[locale];
-  const pageUrl = toAbsoluteUrl(localizePath("/about", locale));
+  const canonicalUrl = toAbsoluteUrl(localizePath("/about", locale));
 
-  return [
-    { title: d.meta.aboutTitle },
-    { name: "description", content: d.meta.aboutDescription },
-    { name: "keywords", content: d.meta.homeKeywords },
-    { name: "author", content: "Célio Vieira" },
-    { name: "robots", content: ROBOTS_INDEX },
-    { property: "og:title", content: d.meta.aboutTitle },
-    { property: "og:description", content: d.meta.aboutDescription },
-    { property: "og:type", content: "profile" },
-    { property: "profile:first_name", content: "Célio" },
-    { property: "profile:last_name", content: "Vieira" },
-    { property: "profile:username", content: "celiovieira" },
-    { property: "og:url", content: pageUrl },
-    { property: "og:locale", content: getOgLocale(locale) },
-    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
-    { property: "og:image", content: `${SITE_URL}/og.png` },
-    { property: "og:site_name", content: "Célio Vieira" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@celio1878" },
-    { name: "twitter:creator", content: "@celio1878" },
-    { name: "twitter:title", content: d.meta.aboutTitle },
-    { name: "twitter:description", content: d.meta.aboutDescription },
-    { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    ...buildHreflangLinks({ enPath: "/about", ptPath: "/pt/about", activeLocale: locale }),
-  ];
+  return buildRouteMeta({
+    title: d.meta.aboutTitle,
+    description: d.meta.aboutDescription,
+    keywords: d.meta.homeKeywords,
+    author: "Célio Vieira",
+    type: "profile",
+    canonicalUrl,
+    enPath: "/about",
+    ptPath: "/pt/about",
+    locale,
+    extra: [
+      { property: "profile:first_name", content: "Célio" },
+      { property: "profile:last_name", content: "Vieira" },
+      { property: "profile:username", content: "celiovieira" },
+    ],
+  });
 }
+
+const AldeonCompassIcon: FC<BrandIconProps> = ({ size = 16, className }) => (
+  <Compass size={size} className={className} aria-hidden="true" />
+);
 
 interface SocialChannel {
   key: string;
@@ -154,6 +137,15 @@ export default function AboutRoute() {
       iconClass: "text-slate-800 dark:text-slate-200 group-hover:text-primary",
       hoverClass: "hover:border-primary hover:text-primary",
       trackTarget: "medium_profile",
+    },
+    {
+      key: "aldeon",
+      href: "https://aldeon.app/celio-vieira",
+      label: dict.about.aldeonProfileLabel,
+      icon: AldeonCompassIcon,
+      iconClass: "text-emerald-500",
+      hoverClass: "hover:border-emerald-500 hover:text-emerald-500",
+      trackTarget: "aldeon_founder_profile",
     },
   ];
 

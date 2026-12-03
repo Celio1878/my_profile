@@ -220,6 +220,12 @@
 - [x] Expanded `scripts/build-assets.ts` to generate bespoke 1200×630 OG cards for all **81 indexable articles** (`public/og/blog/*.png`) plus **8 venture** and **4 topic** OG cards (`public/og/ventures/*.png`, `public/og/topics/*.png`).
 - [x] Added bilingual `/pt/rss.xml` and JSON Feed 1.1 (`/feed.json` & `/pt/feed.json` in `app/routes/feed-json.tsx`), updated `root.tsx` `<link rel="alternate">` tags and `public/manifest.json`, added explicit `width`/`height` + lazy/async image attributes, configured CDN `Cache-Control` headers in `vercel.json`, and extended `tests/content-pipeline.test.ts` (24), `tests/seo.test.ts` (14), `scripts/audit-seo.ts`, and `scripts/smoke-ssr.ts`.
 
+### Phase 23: Reciprocal `aldeon.app` SEO/GEO Parity, Handle `308`s, `trailingSlash: false` & GSC CLI
+- [x] Fixed Schema.org `Person` properties (`worksFor`, `affiliation`, `owns -> ALDEON_ID` instead of `founder` on `Person`), added `subjectOf` (`https://aldeon.app/celio-vieira`), `"celio_vieira"` identifier, `"Celio1878"`/`"celio-vieira"` alternate names, `ALDEON_SAME_AS`, and bilingual `aldeon.app/celio-vieira` links in `/about`, `<Footer />`, `/llms.txt`, and `/llms-full.txt`.
+- [x] Added shared `buildRouteMeta(...)` helper in `app/lib/seo.ts` (emitting `1200×630` `og:image:width`/`height`/`alt`, `twitter:image:alt`, `author`, `keywords`, `og:locale`, and `hreflang`) and migrated all 10 routes to it.
+- [x] Added permanent `308` handle redirects (`/celiovieira`, `/celio_vieira`, `/celio-vieira`, `/founder`, and `/pt/*` variants) in `app/routes/redirect-handle.ts` + `app/routes.ts`, enabled `cleanUrls: true`, `trailingSlash: false`, and baseline security headers in `vercel.json`, mounted `/.well-known/llms.txt`, and expanded `public/robots.txt` AI crawler allowlist.
+- [x] Added Google Search Console verification CLI (`scripts/verify-gsc.py`, `bun run seo:gsc`, `scripts/test_verify_gsc.py`) and extended `scripts/audit-seo.ts`, `scripts/smoke-ssr.ts` (`34` checks), and `tests/seo.test.ts` (`47` Vitest tests total).
+
 ---
 
 ## Future Roadmap & Backlog

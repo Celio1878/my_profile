@@ -21,21 +21,14 @@ import { useI18n, useLocalizedPath } from "~/i18n";
 import { getTrackById } from "~/lib/academy";
 import { trackOutbound } from "~/lib/analytics";
 import { getPostBySlug, resolvePostForLocale, type BlogPost } from "~/lib/blog";
-import {
-  buildHreflangLinks,
-  getLocaleFromPathname,
-  localizePath,
-  toAbsoluteUrl,
-} from "~/lib/locale-routing";
+import { getLocaleFromPathname, localizePath, toAbsoluteUrl } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
 import {
+  buildRouteMeta,
   buildVentureDetailGraph,
   clampMetaText,
-  getOgAlternateLocale,
-  getOgLocale,
   getVentureDetailBreadcrumbs,
   getVentureOgImageUrl,
-  ROBOTS_INDEX,
   ROBOTS_NOINDEX,
   safeJsonLd,
 } from "~/lib/seo";
@@ -71,31 +64,18 @@ export function meta({ params, location }: Route.MetaArgs) {
   const description = clampMetaText(`${venture.name}: ${venture.tagline[locale]}`, 158);
   const ogImage = getVentureOgImageUrl(venture.slug);
 
-  return [
-    { title },
-    { name: "description", content: description },
-    {
-      name: "keywords",
-      content: `${venture.name}, Aldeon, Célio Vieira, ${venture.chips[locale].join(", ")}`,
-    },
-    { name: "author", content: "Célio Vieira" },
-    { name: "robots", content: ROBOTS_INDEX },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:type", content: "article" },
-    { property: "og:url", content: canonicalUrl },
-    { property: "og:locale", content: getOgLocale(locale) },
-    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
-    { property: "og:image", content: ogImage },
-    { property: "og:site_name", content: "Célio Vieira" },
-    { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:site", content: "@celio1878" },
-    { name: "twitter:creator", content: "@celio1878" },
-    { name: "twitter:title", content: title },
-    { name: "twitter:description", content: description },
-    { name: "twitter:image", content: ogImage },
-    ...buildHreflangLinks({ enPath, ptPath, activeLocale: locale }),
-  ];
+  return buildRouteMeta({
+    title,
+    description,
+    keywords: `${venture.name}, Aldeon, Célio Vieira, ${venture.chips[locale].join(", ")}`,
+    author: "Célio Vieira",
+    type: "article",
+    canonicalUrl,
+    enPath,
+    ptPath,
+    locale,
+    image: ogImage,
+  });
 }
 
 export default function VentureDetailRoute() {

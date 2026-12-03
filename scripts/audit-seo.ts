@@ -85,6 +85,13 @@ async function auditLiveCanonicalHost(errors: string[]) {
         `LIVE host check: https://www.celiovieira.com/ returned ${wwwRes.status} (location: "${loc}"), expected 301/308 → ${SITE_URL}/`,
       );
     }
+    const trailingRes = await fetch(`${SITE_URL}/about/`, { redirect: "manual" });
+    const trailingLoc = trailingRes.headers.get("location") ?? "";
+    if (trailingRes.status !== 308 || trailingLoc !== "/about") {
+      errors.push(
+        `LIVE trailing slash check: ${SITE_URL}/about/ returned ${trailingRes.status} ("${trailingLoc}"), expected 308 -> /about`,
+      );
+    }
   } catch (err) {
     errors.push(`LIVE host check failed: ${String(err)}`);
   }
@@ -202,6 +209,16 @@ async function main() {
     );
     if (canonicals.length !== 1 || canonicals[0] !== loc) {
       errors.push(`${loc}: canonical mismatch (${canonicals.join(", ")})`);
+    }
+
+    if (
+      !/<meta[^>]*property="og:image:width"[^>]*content="\d+"/.test(html) ||
+      !/<meta[^>]*property="og:image:height"[^>]*content="\d+"/.test(html)
+    ) {
+      errors.push(`${loc}: missing og:image:width or og:image:height meta tags`);
+    }
+    if (!/<meta[^>]*property="og:image:alt"/.test(html)) {
+      errors.push(`${loc}: missing og:image:alt meta tag`);
     }
 
     const htmlAlts = [
@@ -369,7 +386,7 @@ async function main() {
     }
   }
 
-  for (const endpoint of ["/llms.txt", "/llms-full.txt"]) {
+  for (const endpoint of ["/llms.txt", "/.well-known/llms.txt", "/llms-full.txt"]) {
     const res = await handler(new Request(`${SITE_URL}${endpoint}`));
     const body = await res.text();
     if (res.status !== 200) errors.push(`${endpoint}: expected 200, got ${res.status}`);
@@ -377,11 +394,31 @@ async function main() {
       "celiovieira",
       "celio_vieira",
       "aldeon.app",
+      "https://aldeon.app/celio-vieira",
+      "https://aldeon.app/llms.txt",
       "Entity Disambiguation",
       "/ventures",
       "/topics",
     ]) {
       if (!body.includes(token)) errors.push(`${endpoint}: missing "${token}"`);
+    }
+  }
+
+  for (const redirectCheck of [
+    { path: "/celiovieira", target: "/about" },
+    { path: "/celio_vieira", target: "/about" },
+    { path: "/celio-vieira", target: "/about" },
+    { path: "/founder", target: "/about" },
+    { path: "/pt/celiovieira", target: "/pt/about" },
+  ]) {
+    const res = await handler(
+      new Request(`${SITE_URL}${redirectCheck.path}`, { redirect: "manual" }),
+    );
+    const loc = res.headers.get("location") ?? "";
+    if (res.status !== 308 || loc !== redirectCheck.target) {
+      errors.push(
+        `Handle redirect ${redirectCheck.path}: expected 308 -> ${redirectCheck.target}, got ${res.status} ("${loc}")`,
+      );
     }
   }
 

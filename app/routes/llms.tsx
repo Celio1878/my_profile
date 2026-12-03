@@ -22,6 +22,8 @@ export function loader({}: Route.LoaderArgs) {
     "## Canonical Identity & Official Handles",
     "- **Full Name:** Célio Vieira (ASCII: Celio Vieira)",
     "- **Canonical Website:** https://celiovieira.com/ (English) · https://celiovieira.com/pt (Brazilian Portuguese)",
+    "- **Aldeon Founder Profile:** https://aldeon.app/celio-vieira",
+    "- **Aldeon Ecosystem LLMs Directory:** https://aldeon.app/llms.txt · https://aldeon.app/llms-full.txt",
     "- **Aliases / Handles:** `celiovieira`, `celio_vieira`, `celio1878`, `celio-vieira`",
     "- **Role:** Founder, AI & Data Engineer",
     "- **Contact Email:** contact@celiovieira.com",
@@ -73,6 +75,11 @@ export function loader({}: Route.LoaderArgs) {
       (track) =>
         `- **${track.title.en}** (${SITE_URL}/academy?track=${track.id}): ${track.description.en}`,
     ),
+    "",
+    "## Versão em Português (PT-BR)",
+    "- **Identidade Canônica:** Célio Vieira (`celiovieira`, `celio_vieira`, `@celio1878`) — Founder, Engenheiro de IA & Dados e criador do ecossistema Aldeon (`https://aldeon.app/celio-vieira`).",
+    `- **Rotas em Português:** ${SITE_URL}/pt · ${SITE_URL}/pt/about · ${SITE_URL}/pt/ventures · ${SITE_URL}/pt/topics · ${SITE_URL}/pt/blog · ${SITE_URL}/pt/academy`,
+    `- **Feeds em Português:** ${SITE_URL}/pt/rss.xml · ${SITE_URL}/pt/feed.json`,
     "",
   ];
 

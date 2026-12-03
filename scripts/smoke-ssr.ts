@@ -15,9 +15,10 @@ interface Check {
   name: string;
   path: string;
   status: number;
+  redirect?: RequestRedirect;
   includes?: string[];
   excludes?: string[];
-  custom?: (body: string) => string | null;
+  custom?: (body: string, headers: Headers) => string | null;
 }
 
 const checks: Check[] = [
@@ -321,6 +322,22 @@ const checks: Check[] = [
     includes: ['content="noindex, follow"', 'id="tldr"'],
     excludes: ['content="# Deep Dive:'],
   },
+  {
+    name: "/.well-known/llms.txt mirrors /llms.txt with reciprocal Aldeon entity links",
+    path: "/.well-known/llms.txt",
+    status: 200,
+    includes: ["https://aldeon.app/celio-vieira", "https://aldeon.app/llms.txt"],
+  },
+  {
+    name: "/celiovieira issues permanent 308 redirect to /about",
+    path: "/celiovieira",
+    status: 308,
+    redirect: "manual",
+    custom: (_body, headers) =>
+      headers.get("location") === "/about"
+        ? null
+        : `expected Location: /about, got ${headers.get("location")}`,
+  },
 ];
 
 async function waitForServer(timeoutMs = 20000): Promise<boolean> {
@@ -351,7 +368,7 @@ async function main() {
     }
 
     for (const check of checks) {
-      const res = await fetch(`${BASE}${check.path}`);
+      const res = await fetch(`${BASE}${check.path}`, { redirect: check.redirect ?? "follow" });
       const body = await res.text();
       const problems: string[] = [];
 
@@ -365,7 +382,7 @@ async function main() {
         if (body.includes(needle)) problems.push(`unexpected "${needle}"`);
       }
       if (check.custom) {
-        const problem = check.custom(body);
+        const problem = check.custom(body, res.headers);
         if (problem) problems.push(problem);
       }
 

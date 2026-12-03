@@ -11,6 +11,10 @@ export default [
   route("academy", "routes/academy.tsx"),
   route("academy/:slug", "routes/academy-lesson.tsx"),
   route("about", "routes/about.tsx"),
+  route("celiovieira", "routes/redirect-handle.ts", { id: "redirect-celiovieira" }),
+  route("celio_vieira", "routes/redirect-handle.ts", { id: "redirect-celio-underscore" }),
+  route("celio-vieira", "routes/redirect-handle.ts", { id: "redirect-celio-hyphen" }),
+  route("founder", "routes/redirect-handle.ts", { id: "redirect-founder" }),
 
   ...prefix("pt", [
     index("routes/home.tsx", { id: "pt-home" }),
@@ -23,6 +27,10 @@ export default [
     route("academy", "routes/academy.tsx", { id: "pt-academy" }),
     route("academy/:slug", "routes/academy-lesson.tsx", { id: "pt-academy-lesson" }),
     route("about", "routes/about.tsx", { id: "pt-about" }),
+    route("celiovieira", "routes/redirect-handle.ts", { id: "pt-redirect-celiovieira" }),
+    route("celio_vieira", "routes/redirect-handle.ts", { id: "pt-redirect-celio-underscore" }),
+    route("celio-vieira", "routes/redirect-handle.ts", { id: "pt-redirect-celio-hyphen" }),
+    route("founder", "routes/redirect-handle.ts", { id: "pt-redirect-founder" }),
     route("rss.xml", "routes/rss.tsx", { id: "pt-rss" }),
     route("feed.json", "routes/feed-json.tsx", { id: "pt-feed-json" }),
   ]),
@@ -31,6 +39,7 @@ export default [
   route("rss.xml", "routes/rss.tsx"),
   route("feed.json", "routes/feed-json.tsx"),
   route("llms.txt", "routes/llms.tsx"),
+  route(".well-known/llms.txt", "routes/llms.tsx", { id: "well-known-llms" }),
   route("llms-full.txt", "routes/llms-full.tsx"),
   route("*", "routes/not-found.tsx"),
 ] satisfies RouteConfig;
