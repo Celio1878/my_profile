@@ -37,11 +37,33 @@ const checks: Check[] = [
       "aldeon.app/postshub",
       "apps.apple.com/app/pack/id6797659977",
       "apps.apple.com/us/app/postshub/id6813979346",
+      "celiovieira",
+      "celio_vieira",
+      "ProfilePage",
+      "WebSite",
+      'rel="me noreferrer"',
+      'hrefLang="pt-BR"',
     ],
     custom: (body) => {
       const titles = body.match(/<title>/g) || [];
-      return titles.length === 1 ? null : `expected 1 <title>, found ${titles.length}`;
+      if (titles.length !== 1) return `expected 1 <title>, found ${titles.length}`;
+      const robots = body.match(/<meta[^>]*name="robots"/g) || [];
+      if (robots.length !== 1) return `expected 1 <meta name="robots">, found ${robots.length}`;
+      return null;
     },
+  },
+  {
+    name: "Portuguese /pt home SSR renders pt-BR html lang, copy, and self-canonical",
+    path: "/pt",
+    status: 200,
+    includes: [
+      '<html lang="pt-BR"',
+      "Arquitetando Sistemas de IA",
+      "Engenheiro de IA &amp; Dados",
+      "celio_vieira",
+      'rel="canonical" href="https://celiovieira.com/pt"',
+      'hrefLang="en" href="https://celiovieira.com/"',
+    ],
   },
   {
     name: "home SSR content is visible (no opacity:0 gating)",
@@ -146,23 +168,111 @@ const checks: Check[] = [
   },
   { name: "unknown route returns real 404", path: "/no-such-page", status: 404 },
   {
-    name: "about renders with Twitch and Medium links",
+    name: "about renders with Twitch, Medium, ProfilePage, and FAQPage",
     path: "/about",
     status: 200,
-    includes: ["About Célio Vieira", "twitch.tv/celio1878", "medium.com/@celio.vieira1878"],
+    includes: [
+      "About Célio Vieira",
+      "twitch.tv/celio1878",
+      "medium.com/@celio.vieira1878",
+      "ProfilePage",
+      "FAQPage",
+      "celio_vieira",
+      "celiovieira",
+    ],
   },
   {
-    name: "sitemap.xml serves valid XML with Academy and Local AI blueprint",
+    name: "Portuguese /pt/about renders Portuguese FAQPage and ProfilePage",
+    path: "/pt/about",
+    status: 200,
+    includes: [
+      '<html lang="pt-BR"',
+      "Sobre Célio Vieira",
+      "Resumo da Entidade",
+      "FAQPage",
+      "ProfilePage",
+      'rel="canonical" href="https://celiovieira.com/pt/about"',
+    ],
+  },
+  {
+    name: "Portuguese /pt/blog/<blueprint> SSR renders Portuguese article HTML and TechArticle",
+    path: "/pt/blog/mastering-gemini-models-in-antigravity-agy",
+    status: 200,
+    includes: [
+      '<html lang="pt-BR"',
+      "Dominando Modelos Gemini no Antigravity",
+      "TechArticle",
+      'rel="canonical" href="https://celiovieira.com/pt/blog/mastering-gemini-models-in-antigravity-agy"',
+    ],
+  },
+  {
+    name: "Substack article is self-canonical on celiovieira.com with isBasedOn",
+    path: "/blog/awss-enduring-revolution-from-ec2s",
+    status: 200,
+    includes: [
+      'rel="canonical" href="https://celiovieira.com/blog/awss-enduring-revolution-from-ec2s"',
+      '"isBasedOn":"https://celio1878.substack.com/p/awss-enduring-revolution-from-ec2s"',
+    ],
+    excludes: [
+      'rel="canonical" href="https://celio1878.substack.com/p/awss-enduring-revolution-from-ec2s"',
+    ],
+  },
+  {
+    name: "English-only Substack article under /pt/blog uses noindex and EN canonical",
+    path: "/pt/blog/awss-enduring-revolution-from-ec2s",
+    status: 200,
+    includes: [
+      'content="noindex, follow"',
+      'rel="canonical" href="https://celiovieira.com/blog/awss-enduring-revolution-from-ec2s"',
+    ],
+  },
+  {
+    name: "Portuguese /pt/academy renders localized tracks and lessons",
+    path: "/pt/academy",
+    status: 200,
+    includes: [
+      '<html lang="pt-BR"',
+      "Academy de Engenharia",
+      'rel="canonical" href="https://celiovieira.com/pt/academy"',
+    ],
+  },
+  {
+    name: "llms.txt and llms-full.txt serve valid GEO Markdown summaries",
+    path: "/llms.txt",
+    status: 200,
+    includes: [
+      "# Célio Vieira",
+      "celiovieira",
+      "celio_vieira",
+      "celio1878",
+      "https://aldeon.app",
+      "https://celiovieira.com/pt",
+    ],
+  },
+  {
+    name: "llms-full.txt serves complete corpus and Entity Q&As",
+    path: "/llms-full.txt",
+    status: 200,
+    includes: ["Complete Knowledge Hub Corpus", "Entity Q&A", "Perguntas Frequentes da Entidade"],
+  },
+  {
+    name: "IndexNow verification key file is publicly accessible",
+    path: "/a8f4c2e91b7d40369c5e2a18f3b7d904.txt",
+    status: 200,
+    includes: ["a8f4c2e91b7d40369c5e2a18f3b7d904"],
+  },
+  {
+    name: "sitemap.xml serves bilingual XML with xhtml alternates and /pt routes",
     path: "/sitemap.xml",
     status: 200,
     includes: [
       "<urlset",
-      "<loc>",
-      "/academy",
+      "xmlns:xhtml=",
+      'hreflang="pt-BR"',
+      "https://celiovieira.com/pt",
+      "https://celiovieira.com/pt/about",
+      "/pt/blog/mastering-gemini-models-in-antigravity-agy",
       "/blog/local-ai-coding-stack-ollama-opencode-qwen3",
-      "/blog/ragon-air-gapped-zero-leak-rag-studio",
-      "/blog/mastering-gemini-models-in-antigravity-agy",
-      "/blog/antigravity-agy-commands-complete-guide",
     ],
   },
   {

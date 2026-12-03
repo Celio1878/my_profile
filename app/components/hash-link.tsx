@@ -1,5 +1,7 @@
 import type { FC, ReactNode } from "react";
 import { Link, useLocation } from "react-router";
+import { useLocalizedPath } from "~/i18n";
+import { stripLocalePrefix } from "~/lib/locale-routing";
 
 interface HashLinkProps {
   /** Target element id on the home page (without '#'). */
@@ -11,11 +13,12 @@ interface HashLinkProps {
 
 /**
  * Navigates to a home-page section without a full page reload:
- * plain anchor when already on '/', client-side Link otherwise.
+ * plain anchor when already on '/' or '/pt', client-side Link otherwise.
  */
 export const HashLink: FC<HashLinkProps> = ({ hash, className, children, onClick }) => {
   const { pathname } = useLocation();
-  if (pathname === "/") {
+  const localizedPath = useLocalizedPath();
+  if (stripLocalePrefix(pathname) === "/") {
     return (
       <a href={`#${hash}`} className={className} onClick={onClick}>
         {children}
@@ -23,7 +26,7 @@ export const HashLink: FC<HashLinkProps> = ({ hash, className, children, onClick
     );
   }
   return (
-    <Link to={`/#${hash}`} className={className} onClick={onClick}>
+    <Link to={`${localizedPath("/")}#${hash}`} className={className} onClick={onClick}>
       {children}
     </Link>
   );

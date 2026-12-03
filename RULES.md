@@ -20,7 +20,7 @@ This file establishes the non-negotiable coding, architectural, and design rules
    - Do not display personal location metadata ("Minas Gerais, Brazil...").
 3. **Substack Articles Ingestion:**
    - Articles from Substack are synchronized via `scripts/sync-substack.ts` into `app/content/blog/*.md` (paginated fetch, word-boundary tag derivation, stale-file pruning).
-   - All Substack articles maintain canonical SEO links to Substack and are tagged with `Substack`.
+   - All `/blog/:slug` pages are **self-canonical** on `celiovieira.com`, while Substack dispatches maintain `isBasedOn` / `sameAs` JSON-LD links and visible Substack attribution badges and are tagged with `Substack`.
 4. **Build-Time Content Pipeline (no runtime markdown):**
    - `scripts/build-blog.ts` compiles `app/content/blog/*.md` into `app/content/generated/index.json` (metadata only) + per-slug sanitized HTML JSON (lazy-loaded). It runs automatically before `dev` and `build`.
    - Markdown is rendered with marked v18 using `this.parser.parseInline(tokens)` (never raw `token.text`), highlighted with Shiki dual themes, and sanitized with `sanitize-html`. **Never** render unsanitized HTML or parse markdown at runtime.
@@ -63,9 +63,10 @@ This file establishes the non-negotiable coding, architectural, and design rules
    - Every key added to `en` **must** also be added to `pt-BR`.
    - **Zero hardcoded user-facing strings** in components — including aria-labels, titles, badges, and code-copy buttons. Article counts are interpolated (`{count}`), never baked into translations.
    - Dates and numbers render through `formatDate`/`formatNumber` (`app/utils/dates.ts`) using the app locale (deterministic between SSR and hydration). Read time renders as `readTimeMinutes` + `dict.blog.readTime`.
-3. **Safe Hydration:**
-   - Server rendering defaults to `"en"`.
-   - Client detection runs post-mount with user override stored in `preferred-locale` in `localStorage`.
+3. **Safe Hydration & Bilingual SSR:**
+   - English (`en`) serves at `/*`, and Brazilian Portuguese (`pt-BR`) serves natively via SSR at `/pt/*` (`/pt`, `/pt/about`, `/pt/blog`, `/pt/blog/:slug`, `/pt/academy`, `/pt/academy/:slug`) with `<html lang="pt-BR">` and `hreflang` alternates (`en`, `pt-BR`, `x-default`).
+   - English-only Substack dispatches accessed under `/pt/blog/:slug` emit `noindex, follow` and point `rel="canonical"` back to `/blog/:slug` to prevent duplicate English content under `/pt/`.
+   - On English routes (`/*`), SSR defaults to `"en"`; client browser-locale auto-detection runs post-mount with user override stored in `preferred-locale` in `localStorage`.
    - Client-only capabilities (e.g. `navigator.share`) are revealed post-mount, never during the first render.
 
 ---
@@ -87,7 +88,7 @@ This file establishes the non-negotiable coding, architectural, and design rules
    - `bun run audit:content` must exit code 0 (corpus + compiled index integrity).
    - `bun run build` must build client and server bundles with exit code 0.
    - `bun run smoke` must pass all SSR smoke checks after a build.
-5. **SEO & Errors:**
-   - Every page route defines a unique `<title>` via `meta` (no static title in `root.tsx`), canonical link, and Twitter card.
-   - Missing articles/routes must return real HTTP 404 (`throw data(..., { status: 404 })`), never soft-200.
+5. **SEO, GEO & Errors:**
+   - Every page route owns its unique `<title>`, `robots` meta (`ROBOTS_INDEX` / `ROBOTS_NOINDEX_FOLLOW` / `ROBOTS_NOINDEX`), `canonical` link, `hreflang` alternates, and interconnected `@graph` JSON-LD (`app/lib/seo.ts`). Never duplicate `<title>` or `<meta name="robots">` in `app/root.tsx` (except `routeError` boundaries).
+   - Missing articles/routes must return real HTTP 404 (`throw data(..., { status: 404 })`) rendered as branded HTML by `root.tsx` ErrorBoundary (with `not-found.tsx` exporting a default UI component), never soft-200 or raw JSON.
    - Production error pages never expose stack traces (`import.meta.env.DEV` only).

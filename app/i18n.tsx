@@ -1,4 +1,6 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
+import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { useLocation } from "react-router";
+import { getLocaleFromPathname, localizePath } from "./lib/locale-routing";
 import { dictionaries, type Dictionary, type SupportedLocale } from "./lib/profile-translations";
 
 export { type SupportedLocale, type Dictionary };
@@ -64,48 +66,62 @@ export function detectLocale(): SupportedLocale {
 
 const LocaleContext = createContext<{
   locale: SupportedLocale;
+  routeLocale: SupportedLocale;
   setLocale: (l: SupportedLocale) => void;
   dict: Dictionary;
 } | null>(null);
 
 export function I18nProvider({ children }: { children: React.ReactNode }) {
-  // Initialize with "en" on both server and first client render to avoid
-  // hydration mismatches; the real browser-based locale is applied right after
-  // mount in the effect below.
-  const [locale, setLocaleState] = useState<SupportedLocale>("en");
+  const { pathname } = useLocation();
+  const routeLocale = getLocaleFromPathname(pathname);
 
-  // Detect & apply the browser/stored locale once on the client
+  // Initialize from route prefix on both server and first client render to avoid
+  // hydration mismatches; browser-based detection only runs post-mount on `/` routes.
+  const [locale, setLocaleState] = useState<SupportedLocale>(routeLocale);
+
+  // Keep state aligned when navigating between `/` and `/pt/*` routes.
   useEffect(() => {
+    if (routeLocale === "pt-BR") {
+      if (locale !== "pt-BR") {
+        queueMicrotask(() => {
+          setLocaleState("pt-BR");
+        });
+      }
+      return;
+    }
+
     const detected = detectLocale();
     if (detected !== locale) {
       queueMicrotask(() => {
         setLocaleState(detected);
       });
     }
-    // Intentionally run only on mount
+    // Sync only on route prefix transitions; manual toggles update via setLocale.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [routeLocale]);
 
-  // Reflect the active language on <html lang> for accessibility & SEO,
-  // and persist explicit user choices.
+  // Reflect the active language on <html lang> for accessibility & SEO.
   useEffect(() => {
     try {
       document.documentElement.setAttribute("lang", locale.startsWith("pt") ? "pt-BR" : locale);
     } catch {}
   }, [locale]);
 
-  const setLocale = (l: SupportedLocale) => {
+  const setLocale = useCallback((l: SupportedLocale) => {
     setLocaleState(l);
     try {
       localStorage.setItem(LOCALE_STORAGE_KEY, l);
     } catch {
-      /* storage unavailable — silently keep in-memory value */
+      /* storage unavailable — private window or disabled storage */
     }
-  };
+  }, []);
 
   const dict = useMemo(() => dictionaries[locale] ?? dictionaries.en, [locale]);
 
-  const value = useMemo(() => ({ locale, setLocale, dict }), [locale, dict]);
+  const value = useMemo(
+    () => ({ locale, routeLocale, setLocale, dict }),
+    [locale, routeLocale, setLocale, dict],
+  );
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
 
@@ -116,7 +132,17 @@ export function useI18n() {
   const locale: SupportedLocale = "en";
   return {
     locale,
+    routeLocale: locale,
     setLocale: () => {},
     dict: dictionaries[locale] ?? dictionaries.en,
   };
+}
+
+/**
+ * Returns a path localized to the current route prefix (`/pt` vs `/`),
+ * keeping SSR HTML hrefs deterministic and preserving language paths for crawlers.
+ */
+export function useLocalizedPath() {
+  const { routeLocale } = useI18n();
+  return useCallback((path: string) => localizePath(path, routeLocale), [routeLocale]);
 }

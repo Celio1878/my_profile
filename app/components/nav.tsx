@@ -1,22 +1,26 @@
 import { ArrowUpRight, X as CloseIcon, Menu as MenuIcon } from "lucide-react";
 import type { FC } from "react";
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { HashLink } from "~/components/hash-link";
-import { useI18n, type SupportedLocale } from "~/i18n";
+import { useI18n, useLocalizedPath, type SupportedLocale } from "~/i18n";
+import { localizePath, stripLocalePrefix } from "~/lib/locale-routing";
 
 export const Nav: FC = () => {
   const { dict, locale, setLocale } = useI18n();
+  const localizedPath = useLocalizedPath();
   const location = useLocation();
+  const navigate = useNavigate();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const drawerRef = useRef<HTMLDivElement | null>(null);
 
   const pathname = location.pathname;
-  const isHome = pathname === "/";
-  const isBlog = pathname.startsWith("/blog");
-  const isAcademy = pathname.startsWith("/academy");
-  const isAbout = pathname === "/about";
+  const cleanPathname = stripLocalePrefix(pathname);
+  const isHome = cleanPathname === "/";
+  const isBlog = cleanPathname.startsWith("/blog");
+  const isAcademy = cleanPathname.startsWith("/academy");
+  const isAbout = cleanPathname === "/about";
 
   // rAF-throttled scrolled shadow state.
   useEffect(() => {
@@ -88,9 +92,12 @@ export const Nav: FC = () => {
     };
   }, [menuOpen]);
 
-  const toggleLanguage = () => {
-    const nextLocale: SupportedLocale = locale === "en" ? "pt-BR" : "en";
+  const switchLocale = (nextLocale: SupportedLocale) => {
     setLocale(nextLocale);
+    const targetPath = localizePath(pathname, nextLocale);
+    if (targetPath !== pathname) {
+      void navigate(`${targetPath}${location.search}${location.hash}`);
+    }
   };
 
   const navLinkClass = (isActive: boolean) =>
@@ -104,19 +111,36 @@ export const Nav: FC = () => {
     (isActive ? "after:scale-x-100" : "after:scale-x-0 hover:after:scale-x-100");
 
   const languageToggle = (extraClass: string) => (
-    <button
-      type="button"
-      onClick={toggleLanguage}
-      className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#212836] bg-slate-100/60 dark:bg-[#111620] text-xs font-mono font-bold text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-colors ${extraClass}`}
-      title={dict.nav.switchLanguage}
+    <div
+      role="group"
       aria-label={dict.nav.toggleLanguage}
+      title={dict.nav.switchLanguage}
+      className={`flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-[#212836] bg-slate-100/60 dark:bg-[#111620] text-xs font-mono font-bold text-slate-700 dark:text-slate-300 hover:border-emerald-500/50 transition-colors ${extraClass}`}
     >
-      <span className={locale === "en" ? "text-emerald-500" : "text-muted-foreground"}>EN</span>
+      <button
+        type="button"
+        onClick={() => switchLocale("en")}
+        aria-pressed={locale === "en"}
+        className={`cursor-pointer transition-colors ${
+          locale === "en" ? "text-emerald-500" : "text-muted-foreground hover:text-primary"
+        }`}
+      >
+        EN
+      </button>
       <span className="text-muted-foreground font-normal" aria-hidden="true">
         /
       </span>
-      <span className={locale === "pt-BR" ? "text-emerald-500" : "text-muted-foreground"}>PT</span>
-    </button>
+      <button
+        type="button"
+        onClick={() => switchLocale("pt-BR")}
+        aria-pressed={locale === "pt-BR"}
+        className={`cursor-pointer transition-colors ${
+          locale === "pt-BR" ? "text-emerald-500" : "text-muted-foreground hover:text-primary"
+        }`}
+      >
+        PT
+      </button>
+    </div>
   );
 
   return (
@@ -134,7 +158,7 @@ export const Nav: FC = () => {
         <div className="flex items-center justify-between">
           {/* Desktop Nav Items */}
           <div className="hidden md:flex items-center gap-6">
-            <Link to="/" className={navLinkClass(isHome)}>
+            <Link to={localizedPath("/")} className={navLinkClass(isHome)}>
               {dict.nav.home}
             </Link>
 
@@ -146,15 +170,15 @@ export const Nav: FC = () => {
               {dict.nav.capabilities}
             </HashLink>
 
-            <Link to="/blog" className={navLinkClass(isBlog)}>
+            <Link to={localizedPath("/blog")} className={navLinkClass(isBlog)}>
               {dict.nav.blog}
             </Link>
 
-            <Link to="/academy" className={navLinkClass(isAcademy)}>
+            <Link to={localizedPath("/academy")} className={navLinkClass(isAcademy)}>
               {dict.nav.academy}
             </Link>
 
-            <Link to="/about" className={navLinkClass(isAbout)}>
+            <Link to={localizedPath("/about")} className={navLinkClass(isAbout)}>
               {dict.nav.about}
             </Link>
           </div>
@@ -202,7 +226,7 @@ export const Nav: FC = () => {
           >
             <div className="flex flex-col gap-2.5 text-sm font-semibold">
               <Link
-                to="/"
+                to={localizedPath("/")}
                 onClick={() => setMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl transition-colors ${
                   isHome
@@ -227,7 +251,7 @@ export const Nav: FC = () => {
                 {dict.nav.capabilities}
               </HashLink>
               <Link
-                to="/blog"
+                to={localizedPath("/blog")}
                 onClick={() => setMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl transition-colors ${
                   isBlog
@@ -238,7 +262,7 @@ export const Nav: FC = () => {
                 {dict.nav.blog}
               </Link>
               <Link
-                to="/academy"
+                to={localizedPath("/academy")}
                 onClick={() => setMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl transition-colors ${
                   isAcademy
@@ -249,7 +273,7 @@ export const Nav: FC = () => {
                 {dict.nav.academy}
               </Link>
               <Link
-                to="/about"
+                to={localizedPath("/about")}
                 onClick={() => setMenuOpen(false)}
                 className={`px-3 py-2 rounded-xl transition-colors ${
                   isAbout

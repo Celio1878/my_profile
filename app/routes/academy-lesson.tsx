@@ -23,13 +23,12 @@ import { Footer } from "~/components/sections/footer";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { YouTubePlayer } from "~/components/youtube-player";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import {
   getAllLessons,
   getLessonBySlug,
   getTrackById,
-  getYouTubeEmbedUrl,
   getYouTubeThumbnailUrl,
   getYouTubeWatchUrl,
   YOUTUBE_CHANNEL_URL,
@@ -38,10 +37,24 @@ import {
 import { trackOutbound } from "~/lib/analytics";
 import { getPostBySlug, resolvePostForLocale, type BlogPost } from "~/lib/blog";
 import { copyText } from "~/lib/clipboard";
+import {
+  buildHreflangLinks,
+  getLocaleFromPathname,
+  localizePath,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "~/lib/locale-routing";
+import { dictionaries } from "~/lib/profile-translations";
+import {
+  buildAcademyLessonGraph,
+  getOgAlternateLocale,
+  getOgLocale,
+  ROBOTS_INDEX,
+  ROBOTS_NOINDEX,
+  safeJsonLd,
+} from "~/lib/seo";
 import { translateTag } from "~/lib/tags";
 import type { Route } from "./+types/academy-lesson";
-
-const SITE_URL = "https://celiovieira.com";
 
 export async function loader({ params }: Route.LoaderArgs) {
   const lesson = params.slug ? getLessonBySlug(params.slug) : undefined;
@@ -55,37 +68,53 @@ export async function loader({ params }: Route.LoaderArgs) {
   return { lesson, track, relatedPosts };
 }
 
-export function meta({ params }: Route.MetaArgs) {
+export function meta({ params, location }: Route.MetaArgs) {
+  const locale = getLocaleFromPathname(location.pathname);
   const lesson = params.slug ? getLessonBySlug(params.slug) : undefined;
   if (!lesson) {
-    return [{ title: "Lesson Not Found — Célio Vieira" }];
+    return [
+      { title: dictionaries[locale].meta.notFoundTitle },
+      { name: "robots", content: ROBOTS_NOINDEX },
+    ];
   }
 
+  const enPath = `/academy/${lesson.slug}`;
+  const ptPath = `/pt/academy/${lesson.slug}`;
+  const pageUrl = toAbsoluteUrl(localizePath(enPath, locale));
+  const title = lesson.title[locale];
+  const summary = lesson.summary[locale];
+  const image =
+    lesson.status === "published" && lesson.youtubeId
+      ? getYouTubeThumbnailUrl(lesson.youtubeId)
+      : `${SITE_URL}/og.png`;
+
   return [
-    { title: `${lesson.title.en} — Academy | Célio Vieira` },
-    { name: "description", content: lesson.summary.en },
-    { property: "og:title", content: `${lesson.title.en} — Academy` },
-    { property: "og:description", content: lesson.summary.en },
+    { title: `${title} — Academy | Célio Vieira` },
+    { name: "description", content: summary },
+    { name: "keywords", content: lesson.tags.join(", ") },
+    { name: "robots", content: ROBOTS_INDEX },
+    { property: "og:title", content: `${title} — Academy` },
+    { property: "og:description", content: summary },
     { property: "og:type", content: "article" },
-    { property: "og:url", content: `${SITE_URL}/academy/${lesson.slug}` },
-    {
-      property: "og:image",
-      content:
-        lesson.status === "published" && lesson.youtubeId
-          ? getYouTubeThumbnailUrl(lesson.youtubeId)
-          : `${SITE_URL}/og.png`,
-    },
+    { property: "og:url", content: pageUrl },
+    { property: "og:locale", content: getOgLocale(locale) },
+    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
+    { property: "og:image", content: image },
+    { property: "og:site_name", content: "Célio Vieira" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: `${lesson.title.en} — Academy` },
-    { name: "twitter:description", content: lesson.summary.en },
-    { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    { tagName: "link", rel: "canonical", href: `${SITE_URL}/academy/${lesson.slug}` },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: `${title} — Academy` },
+    { name: "twitter:description", content: summary },
+    { name: "twitter:image", content: image },
+    ...buildHreflangLinks({ enPath, ptPath, activeLocale: locale }),
   ];
 }
 
 export default function AcademyLessonRoute() {
   const { lesson, track, relatedPosts } = useLoaderData<typeof loader>();
   const { dict, locale } = useI18n();
+  const localizedPath = useLocalizedPath();
   const allLessons = useMemo(() => getAllLessons(), []);
 
   const relatedLessons = useMemo(() => {
@@ -115,7 +144,7 @@ export default function AcademyLessonRoute() {
     [],
   );
 
-  const shareUrl = `${SITE_URL}/academy/${lesson.slug}`;
+  const shareUrl = toAbsoluteUrl(localizedPath(`/academy/${lesson.slug}`));
   const title = lesson.title[locale];
   const summary = lesson.summary[locale];
   const trackTitle = track ? track.title[locale] : lesson.trackId;
@@ -151,41 +180,7 @@ export default function AcademyLessonRoute() {
     advanced: dict.academy.levels.advanced,
   };
 
-  const jsonLd = JSON.stringify(
-    isPublished && lesson.youtubeId
-      ? {
-          "@context": "https://schema.org",
-          "@type": "VideoObject",
-          name: title,
-          description: summary,
-          inLanguage: locale,
-          thumbnailUrl: getYouTubeThumbnailUrl(lesson.youtubeId),
-          embedUrl: getYouTubeEmbedUrl(lesson.youtubeId),
-          contentUrl: getYouTubeWatchUrl(lesson.youtubeId),
-          uploadDate: lesson.publishedAt,
-          duration: `PT${lesson.estimatedMinutes}M`,
-          author: {
-            "@type": "Person",
-            name: "Célio Vieira",
-            url: `${SITE_URL}/about`,
-          },
-        }
-      : {
-          "@context": "https://schema.org",
-          "@type": "LearningResource",
-          name: title,
-          description: summary,
-          inLanguage: locale,
-          educationalLevel: lesson.level,
-          timeRequired: `PT${lesson.estimatedMinutes}M`,
-          url: `${SITE_URL}/academy/${lesson.slug}`,
-          author: {
-            "@type": "Person",
-            name: "Célio Vieira",
-            url: `${SITE_URL}/about`,
-          },
-        },
-  );
+  const jsonLd = safeJsonLd(buildAcademyLessonGraph(locale, lesson, track));
 
   return (
     <div className="min-h-screen flex flex-col pt-20">
@@ -197,7 +192,7 @@ export default function AcademyLessonRoute() {
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
             <Link
-              to="/academy"
+              to={localizedPath("/academy")}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
             >
               <ArrowLeft size={16} aria-hidden="true" />
@@ -375,7 +370,7 @@ export default function AcademyLessonRoute() {
                     {resolvedRelatedPosts.map((post) => (
                       <Link
                         key={post.slug}
-                        to={`/blog/${post.slug}`}
+                        to={localizedPath(`/blog/${post.slug}`)}
                         className="group block focus:outline-none focus:ring-2 focus:ring-primary rounded-xl"
                       >
                         <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md group-hover:border-primary/40 p-5">
@@ -484,7 +479,7 @@ export default function AcademyLessonRoute() {
                 {dict.academy.relatedLessonsTitle}
               </h2>
               <Link
-                to="/academy"
+                to={localizedPath("/academy")}
                 className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
               >
                 <span>{dict.academy.homeViewAll}</span>
@@ -498,7 +493,7 @@ export default function AcademyLessonRoute() {
                 return (
                   <Link
                     key={item.slug}
-                    to={`/academy/${item.slug}`}
+                    to={localizedPath(`/academy/${item.slug}`)}
                     className="group block focus:outline-none focus:ring-2 focus:ring-primary rounded-xl"
                   >
                     <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md group-hover:border-primary/40 p-5">

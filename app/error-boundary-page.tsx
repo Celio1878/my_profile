@@ -2,7 +2,7 @@ import { ArrowLeft, Compass, Home } from "lucide-react";
 import { isRouteErrorResponse, Link } from "react-router";
 import { Nav } from "~/components/nav";
 import { Footer } from "~/components/sections/footer";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import type { Route } from "./+types/root";
 
@@ -12,6 +12,7 @@ interface ErrorBoundaryPageProps {
 
 export function ErrorBoundaryPage({ props: { error } }: ErrorBoundaryPageProps) {
   const { dict } = useI18n();
+  const localizedPath = useLocalizedPath();
 
   const isNotFound = isRouteErrorResponse(error) && error.status === 404;
   useLocalizedMeta(isNotFound ? dict.meta.notFoundTitle : dict.meta.errorTitle);
@@ -43,14 +44,14 @@ export function ErrorBoundaryPage({ props: { error } }: ErrorBoundaryPageProps) 
 
         <div className="flex flex-wrap items-center justify-center gap-3 mt-2">
           <Link
-            to="/"
+            to={localizedPath("/")}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-primary text-white text-sm font-semibold hover:bg-primary/90 transition-colors"
           >
             <Home size={15} aria-hidden="true" />
             {dict.errors.backHome}
           </Link>
           <Link
-            to="/blog"
+            to={localizedPath("/blog")}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl border border-gray-200 dark:border-gray-800 text-sm font-semibold hover:border-primary hover:text-primary transition-colors"
           >
             <Compass size={15} aria-hidden="true" />
@@ -68,7 +69,7 @@ export function ErrorBoundaryPage({ props: { error } }: ErrorBoundaryPageProps) 
         )}
 
         <Link
-          to="/blog"
+          to={localizedPath("/blog")}
           className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-primary transition-colors"
         >
           <ArrowLeft size={12} aria-hidden="true" />

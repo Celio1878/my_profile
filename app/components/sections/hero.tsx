@@ -1,10 +1,11 @@
 import { ArrowRight, Brain, Cloud, Cpu, Layers, Mail } from "lucide-react";
 import { Link } from "react-router";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { HighlightChip } from "../highlight-chip";
 
 export function Hero() {
   const { dict } = useI18n();
+  const localizedPath = useLocalizedPath();
 
   return (
     <header className="relative overflow-hidden pt-28 pb-16 container mx-auto px-4 max-w-5xl">
@@ -20,6 +21,13 @@ export function Hero() {
         {/* Identity eyebrow */}
         <p className="animate-fade-in-up font-mono text-xs sm:text-sm font-semibold uppercase tracking-widest text-emerald-600 dark:text-emerald-400">
           {dict.hero.title} — {dict.hero.role}
+        </p>
+
+        {/* Official Handle & Domain Strip */}
+        <p className="animate-fade-in-up delay-100 mt-1.5 font-mono text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+          <Link to={localizedPath("/about")} className="hover:text-primary transition-colors">
+            {dict.hero.identityHandles}
+          </Link>
         </p>
 
         {/* Tagline */}
@@ -64,7 +72,7 @@ export function Hero() {
           </a>
 
           <Link
-            to="/blog"
+            to={localizedPath("/blog")}
             className="inline-flex items-center gap-2 rounded-xl border border-slate-200 dark:border-[#212836] bg-white/70 dark:bg-[#111620]/70 hover:border-emerald-500/50 text-slate-800 dark:text-slate-200 px-5 py-2.5 text-xs font-semibold font-mono transition-all hover:scale-105"
           >
             <span>{dict.hero.ctaBlog}</span>

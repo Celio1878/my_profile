@@ -134,7 +134,7 @@ export function ContactSection() {
                   key={channel.key}
                   href={channel.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="me noreferrer"
                   onClick={() => trackOutbound(channel.trackTarget, "contact_section")}
                   className={cardClass}
                 >

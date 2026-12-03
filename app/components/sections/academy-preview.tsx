@@ -5,7 +5,7 @@ import { YouTubeIcon } from "~/components/brand-icons";
 import { Reveal } from "~/components/reveal";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import {
   getFeaturedLessons,
   getTrackById,
@@ -17,6 +17,7 @@ import { translateTag } from "~/lib/tags";
 
 export function AcademyPreview() {
   const { dict, locale } = useI18n();
+  const localizedPath = useLocalizedPath();
   const featured = useMemo(() => getFeaturedLessons(3), []);
 
   return (
@@ -50,7 +51,7 @@ export function AcademyPreview() {
             </a>
 
             <Link
-              to="/academy"
+              to={localizedPath("/academy")}
               className="inline-flex items-center gap-1.5 text-sm font-bold text-primary hover:underline group"
             >
               <span>{dict.academy.homeViewAll}</span>
@@ -72,7 +73,7 @@ export function AcademyPreview() {
           return (
             <Reveal key={lesson.slug} delay={idx * 80 + 100}>
               <Link
-                to={`/academy/${lesson.slug}`}
+                to={localizedPath(`/academy/${lesson.slug}`)}
                 className="group block h-full focus:outline-none focus:ring-2 focus:ring-primary rounded-2xl"
               >
                 <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md group-hover:border-primary/40 shadow-sm transition-all">

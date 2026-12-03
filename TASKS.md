@@ -196,6 +196,15 @@
 - [x] Wired `resolvePostForLocale`, translated tags, bilingual search, dynamic `document.title`/`<meta>`, and lazy `pt-BR` article hydration cleanly across `home`, `about`, `blog`, `blog-post`, `academy`, `academy-lesson`, `latest-insights`, `academy-preview`, `youtube-player`, `hero`, `ventures`, `contact-section`, `footer`, and `error-boundary-page`.
 - [x] Expanded Vitest coverage to **29 tests** (`tests/content-pipeline.test.ts` 21, `tests/academy.test.ts` 8), passed all quality gates, and updated governance documentation.
 
+### Phase 20: Technical SEO, Bilingual SSR (`/pt`), Cold-Search Entity Disambiguation & GEO
+- [x] Implemented `app/lib/locale-routing.ts` and registered SSR `/pt` prefix routes (`/pt`, `/pt/about`, `/pt/blog`, `/pt/blog/:slug`, `/pt/academy`, `/pt/academy/:slug`) in `app/routes.ts` with synchronized `app/i18n.tsx`, `useLocalizedPath`, `Nav` EN/PT route switching, and SSR `<html lang>` + `hreflang` alternates.
+- [x] Built interconnected Schema.org `@graph` builders in `app/lib/seo.ts` (`WebSite` + `SearchAction`, canonical `Person` with `alternateName`, `identifier` handles, Wikidata `knowsAbout`, `Aldeon` `Organization`, `ProfilePage`, `ItemList` of 8 `SoftwareApplication` products + 2 `SoftwareSourceCode` npm tools, `TechArticle`/`BlogPosting` + `SpeakableSpecification`, `Course`/`VideoObject`, `BreadcrumbList`, and `FAQPage`).
+- [x] Exposed exact handle & name tokens (`celiovieira`, `@celio_vieira`, `@celio1878`, `celio-vieira`) visibly across Hero, About, and Contact social cards, marked official links with `rel="me noreferrer"`, and added the bilingual Entity Summary & Quick Answers section (`FAQPage`) on `/about`.
+- [x] Switched all `/blog/:slug` posts to self-canonical on `celiovieira.com` (preserving Substack `isBasedOn`/`sameAs` attribution) with `noindex, follow` + EN canonical protection on untranslated `/pt/blog/<substack>` routes.
+- [x] Created `/llms.txt`, `/llms-full.txt`, bilingual `xmlns:xhtml` `/sitemap.xml`, AI-crawler-welcoming `public/robots.txt`, `GOOGLE_SITE_VERIFICATION` env hook in `app/root.tsx`, IndexNow verification key + `scripts/submit-indexnow.ts` (`bun run seo:indexnow`), and `vercel.json` (`www` → apex redirect + `Link` header).
+- [x] Fixed `not-found.tsx` default export + `root.tsx` `useRouteError()` `<head>` fallback (`<title>` + `noindex, nofollow` on 404s).
+- [x] Added `tests/seo.test.ts` (9 tests → 38 total Vitest tests) and expanded `scripts/smoke-ssr.ts`.
+
 ---
 
 ## Future Roadmap & Backlog
@@ -207,4 +216,4 @@
 - [ ] **Blueprint series grouping** UI for the 10 native Engineering Blueprints.
 - [ ] **PWA offline shell** (service worker) — icons/manifest now installability-ready.
 - [ ] **Error tracking** (e.g. Sentry) and **Lighthouse CI performance budgets**.
-- [ ] **Locale-prefixed routes** (`/pt/…`) for bilingual SEO (larger routing change).
+- [x] **Locale-prefixed routes** (`/pt/…`) for bilingual SEO (completed in Phase 20).

@@ -13,6 +13,7 @@
     "content:build": "bun run scripts/build-blog.ts",
     "audit:content": "bun run scripts/audit-content.ts",
     "smoke": "bun run scripts/smoke-ssr.ts",
+    "seo:indexnow": "bun run scripts/submit-indexnow.ts",
     "sync-substack": "bun run scripts/sync-substack.ts",
     "format": "prettier --write .",
     "format:check": "prettier --check ."

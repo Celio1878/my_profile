@@ -17,42 +17,53 @@ import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { trackOutbound } from "~/lib/analytics";
 import { getAllPosts, getAllTags, resolvePostForLocale, type ResolvedBlogPost } from "~/lib/blog";
+import {
+  buildHreflangLinks,
+  getLocaleFromPathname,
+  localizePath,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "~/lib/locale-routing";
+import { dictionaries } from "~/lib/profile-translations";
+import {
+  buildBlogIndexGraph,
+  getOgAlternateLocale,
+  getOgLocale,
+  ROBOTS_INDEX,
+  safeJsonLd,
+} from "~/lib/seo";
 import { translateTag } from "~/lib/tags";
 import { formatDate } from "~/utils/dates";
 import type { Route } from "./+types/blog";
 
-const SITE_URL = "https://celiovieira.com";
+export function meta({ location }: Route.MetaArgs) {
+  const locale = getLocaleFromPathname(location.pathname);
+  const d = dictionaries[locale];
+  const pageUrl = toAbsoluteUrl(localizePath("/blog", locale));
 
-export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Knowledge Hub & Discoveries — Célio Vieira" },
-    {
-      name: "description",
-      content:
-        "Practical engineering blueprints, architectural decisions, and product experiments on AI, Cloud, Lakehouses, and Mobile Systems.",
-    },
-    { property: "og:title", content: "Knowledge Hub & Discoveries — Célio Vieira" },
-    {
-      property: "og:description",
-      content:
-        "Practical engineering blueprints, architectural decisions, and product experiments on AI, Cloud, Lakehouses, and Mobile Systems.",
-    },
+    { title: d.meta.blogTitle },
+    { name: "description", content: d.meta.blogDescription },
+    { name: "robots", content: ROBOTS_INDEX },
+    { property: "og:title", content: d.meta.blogTitle },
+    { property: "og:description", content: d.meta.blogDescription },
     { property: "og:type", content: "website" },
-    { property: "og:url", content: `${SITE_URL}/blog` },
+    { property: "og:url", content: pageUrl },
+    { property: "og:locale", content: getOgLocale(locale) },
+    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
     { property: "og:image", content: `${SITE_URL}/og.png` },
+    { property: "og:site_name", content: "Célio Vieira" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: "Knowledge Hub & Discoveries — Célio Vieira" },
-    {
-      name: "twitter:description",
-      content:
-        "Practical engineering blueprints, architectural decisions, and product experiments on AI, Cloud, Lakehouses, and Mobile Systems.",
-    },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: d.meta.blogTitle },
+    { name: "twitter:description", content: d.meta.blogDescription },
     { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    { tagName: "link", rel: "canonical", href: `${SITE_URL}/blog` },
+    ...buildHreflangLinks({ enPath: "/blog", ptPath: "/pt/blog", activeLocale: locale }),
   ];
 }
 
@@ -61,6 +72,7 @@ const SOURCE_FILTERS: SourceFilter[] = ["all", "native", "substack"];
 
 export default function BlogRoute() {
   const { dict, locale } = useI18n();
+  const localizedPath = useLocalizedPath();
   useLocalizedMeta(dict.meta.blogTitle, dict.meta.blogDescription);
   const allPosts = useMemo(() => getAllPosts(), []);
   const allTags = useMemo(() => getAllTags(), []);
@@ -135,6 +147,12 @@ export default function BlogRoute() {
 
   return (
     <div className="min-h-screen flex flex-col pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(buildBlogIndexGraph(locale, allPosts)),
+        }}
+      />
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-6xl py-10" id="main">
@@ -335,119 +353,124 @@ export default function BlogRoute() {
           </Reveal>
         ) : (
           <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {filteredPosts.map((post: ResolvedBlogPost, idx: number) => (
-              <Reveal as="li" key={post.slug} delay={Math.min(idx * 30, 300)}>
-                <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-lg relative group">
-                  {post.coverImage && (
-                    <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-gray-100 dark:border-gray-800">
-                      <img
-                        src={post.coverImage}
-                        alt={post.title}
-                        className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        loading="lazy"
-                      />
-                    </div>
-                  )}
-                  <CardHeader className="pb-3 flex-1 space-y-2">
-                    <div className="flex items-center justify-between text-xs text-muted-foreground gap-2 font-mono">
-                      <span className="flex items-center gap-1 shrink-0">
-                        <Calendar size={12} aria-hidden="true" />
-                        <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
-                      </span>
-
-                      <div className="flex items-center gap-1.5 shrink-0">
-                        {post.source === "native" ? (
-                          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-1.5 py-0.5 rounded">
-                            <Sparkles size={10} aria-hidden="true" />
-                            {dict.blog.sourceBlueprint}
-                          </span>
-                        ) : (
-                          <>
-                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.5 rounded">
-                              {dict.blog.sourceSubstack}
-                            </span>
-                            {locale === "pt-BR" && post.isFallback && (
-                              <span className="inline-flex items-center text-[10px] font-mono font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 border border-sky-500/25 px-1.5 py-0.5 rounded">
-                                {dict.blog.englishOnlyBadge}
-                              </span>
-                            )}
-                          </>
-                        )}
-                      </div>
-                    </div>
-
-                    <Link to={`/blog/${post.slug}`} className="block focus:outline-none">
-                      <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors leading-snug text-balance">
-                        {post.title}
-                      </CardTitle>
-                    </Link>
-
-                    <CardDescription className="text-xs line-clamp-2 text-gray-600 dark:text-gray-300 text-pretty">
-                      {post.description}
-                    </CardDescription>
-
-                    {post.headings.length > 0 && (
-                      <div className="pt-1.5 pb-0.5">
-                        <div className="p-2 rounded-lg bg-slate-50/80 dark:bg-slate-950/60 border border-gray-100 dark:border-gray-800/80 space-y-1">
-                          <div className="flex items-center gap-1 text-[10px] font-mono uppercase font-bold tracking-wider text-muted-foreground">
-                            <Compass size={10} aria-hidden="true" />
-                            <span>{dict.blog.keySections}</span>
-                          </div>
-                          <div className="flex flex-wrap gap-1">
-                            {post.headings.slice(0, 3).map((heading) => (
-                              <span
-                                key={heading.id}
-                                className="text-[10px] font-mono text-gray-600 dark:text-gray-300 bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-gray-200/60 dark:border-gray-800/80 truncate max-w-[210px]"
-                                title={heading.text}
-                              >
-                                § {heading.text}
-                              </span>
-                            ))}
-                          </div>
-                        </div>
+            {filteredPosts.map((post: ResolvedBlogPost, idx: number) => {
+              const postHref = post.availableLocales?.includes("pt-BR")
+                ? localizedPath(`/blog/${post.slug}`)
+                : `/blog/${post.slug}`;
+              return (
+                <Reveal as="li" key={post.slug} delay={Math.min(idx * 30, 300)}>
+                  <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-lg relative group">
+                    {post.coverImage && (
+                      <div className="relative h-44 w-full overflow-hidden bg-slate-100 dark:bg-slate-950 border-b border-gray-100 dark:border-gray-800">
+                        <img
+                          src={post.coverImage}
+                          alt={post.title}
+                          className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          loading="lazy"
+                        />
                       </div>
                     )}
-                  </CardHeader>
+                    <CardHeader className="pb-3 flex-1 space-y-2">
+                      <div className="flex items-center justify-between text-xs text-muted-foreground gap-2 font-mono">
+                        <span className="flex items-center gap-1 shrink-0">
+                          <Calendar size={12} aria-hidden="true" />
+                          <time dateTime={post.date}>{formatDate(post.date, locale)}</time>
+                        </span>
 
-                  <CardContent className="pt-0 mt-auto">
-                    <div className="flex flex-wrap gap-1.5 mb-3.5">
-                      {post.tags.slice(0, 3).map((tag) => (
-                        <Badge
-                          key={tag}
-                          variant="outline"
-                          className="text-[10px] font-normal py-0 px-2 bg-slate-100/50 dark:bg-slate-800/50"
-                        >
-                          {translateTag(tag, locale)}
-                        </Badge>
-                      ))}
-                    </div>
+                        <div className="flex items-center gap-1.5 shrink-0">
+                          {post.source === "native" ? (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-1.5 py-0.5 rounded">
+                              <Sparkles size={10} aria-hidden="true" />
+                              {dict.blog.sourceBlueprint}
+                            </span>
+                          ) : (
+                            <>
+                              <span className="inline-flex items-center gap-1 text-[10px] font-mono font-semibold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/25 px-1.5 py-0.5 rounded">
+                                {dict.blog.sourceSubstack}
+                              </span>
+                              {locale === "pt-BR" && post.isFallback && (
+                                <span className="inline-flex items-center text-[10px] font-mono font-semibold text-sky-600 dark:text-sky-400 bg-sky-500/10 border border-sky-500/25 px-1.5 py-0.5 rounded">
+                                  {dict.blog.englishOnlyBadge}
+                                </span>
+                              )}
+                            </>
+                          )}
+                        </div>
+                      </div>
 
-                    <div className="flex items-center justify-between text-xs font-semibold pt-2.5 border-t border-gray-100/80 dark:border-gray-800/80">
-                      <Link
-                        to={`/blog/${post.slug}`}
-                        className="flex items-center gap-1 text-primary group-hover:translate-x-1 transition-transform"
-                      >
-                        <span>{dict.latestInsights.readArticle}</span>
-                        <ArrowRight size={13} aria-hidden="true" />
+                      <Link to={postHref} className="block focus:outline-none">
+                        <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors leading-snug text-balance">
+                          {post.title}
+                        </CardTitle>
                       </Link>
-                      {post.canonicalUrl && (
-                        <a
-                          href={post.canonicalUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          onClick={() => trackOutbound("substack_article", "blog_card")}
-                          className="flex items-center gap-1 font-mono text-[11px] text-amber-500 hover:text-amber-400 transition-colors"
-                          title={dict.blog.openOnSubstack}
-                        >
-                          <span>Substack</span>
-                          <SquareArrowOutUpRight size={11} aria-hidden="true" />
-                        </a>
+
+                      <CardDescription className="text-xs line-clamp-2 text-gray-600 dark:text-gray-300 text-pretty">
+                        {post.description}
+                      </CardDescription>
+
+                      {post.headings.length > 0 && (
+                        <div className="pt-1.5 pb-0.5">
+                          <div className="p-2 rounded-lg bg-slate-50/80 dark:bg-slate-950/60 border border-gray-100 dark:border-gray-800/80 space-y-1">
+                            <div className="flex items-center gap-1 text-[10px] font-mono uppercase font-bold tracking-wider text-muted-foreground">
+                              <Compass size={10} aria-hidden="true" />
+                              <span>{dict.blog.keySections}</span>
+                            </div>
+                            <div className="flex flex-wrap gap-1">
+                              {post.headings.slice(0, 3).map((heading) => (
+                                <span
+                                  key={heading.id}
+                                  className="text-[10px] font-mono text-gray-600 dark:text-gray-300 bg-white dark:bg-slate-900 px-1.5 py-0.5 rounded border border-gray-200/60 dark:border-gray-800/80 truncate max-w-[210px]"
+                                  title={heading.text}
+                                >
+                                  § {heading.text}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
                       )}
-                    </div>
-                  </CardContent>
-                </Card>
-              </Reveal>
-            ))}
+                    </CardHeader>
+
+                    <CardContent className="pt-0 mt-auto">
+                      <div className="flex flex-wrap gap-1.5 mb-3.5">
+                        {post.tags.slice(0, 3).map((tag) => (
+                          <Badge
+                            key={tag}
+                            variant="outline"
+                            className="text-[10px] font-normal py-0 px-2 bg-slate-100/50 dark:bg-slate-800/50"
+                          >
+                            {translateTag(tag, locale)}
+                          </Badge>
+                        ))}
+                      </div>
+
+                      <div className="flex items-center justify-between text-xs font-semibold pt-2.5 border-t border-gray-100/80 dark:border-gray-800/80">
+                        <Link
+                          to={postHref}
+                          className="flex items-center gap-1 text-primary group-hover:translate-x-1 transition-transform"
+                        >
+                          <span>{dict.latestInsights.readArticle}</span>
+                          <ArrowRight size={13} aria-hidden="true" />
+                        </Link>
+                        {post.canonicalUrl && (
+                          <a
+                            href={post.canonicalUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => trackOutbound("substack_article", "blog_card")}
+                            className="flex items-center gap-1 font-mono text-[11px] text-amber-500 hover:text-amber-400 transition-colors"
+                            title={dict.blog.openOnSubstack}
+                          >
+                            <span>Substack</span>
+                            <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                          </a>
+                        )}
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Reveal>
+              );
+            })}
           </ul>
         )}
       </main>

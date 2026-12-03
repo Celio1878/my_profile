@@ -20,7 +20,7 @@ import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { translateTag } from "~/lib/tags";
 import {
@@ -34,36 +34,47 @@ import {
   type AcademyTrackId,
 } from "~/lib/academy";
 import { trackOutbound } from "~/lib/analytics";
+import {
+  buildHreflangLinks,
+  getLocaleFromPathname,
+  localizePath,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "~/lib/locale-routing";
+import { dictionaries } from "~/lib/profile-translations";
+import {
+  buildAcademyIndexGraph,
+  getOgAlternateLocale,
+  getOgLocale,
+  ROBOTS_INDEX,
+  safeJsonLd,
+} from "~/lib/seo";
 import type { Route } from "./+types/academy";
 
-const SITE_URL = "https://celiovieira.com";
+export function meta({ location }: Route.MetaArgs) {
+  const locale = getLocaleFromPathname(location.pathname);
+  const d = dictionaries[locale];
+  const pageUrl = toAbsoluteUrl(localizePath("/academy", locale));
 
-export function meta({}: Route.MetaArgs) {
   return [
-    { title: "Academy — Engineering Video Courses | Célio Vieira" },
-    {
-      name: "description",
-      content:
-        "Structured YouTube engineering courses covering local AI stacks, Medallion lakehouses, distributed AWS/GCP cloud, and Aldeon builds.",
-    },
-    { property: "og:title", content: "Academy — Engineering Video Courses | Célio Vieira" },
-    {
-      property: "og:description",
-      content:
-        "Structured YouTube engineering courses on Local AI, Lakehouses, Cloud, and Full-Stack systems.",
-    },
+    { title: d.meta.academyTitle },
+    { name: "description", content: d.meta.academyDescription },
+    { name: "robots", content: ROBOTS_INDEX },
+    { property: "og:title", content: d.meta.academyTitle },
+    { property: "og:description", content: d.meta.academyDescription },
     { property: "og:type", content: "website" },
-    { property: "og:url", content: `${SITE_URL}/academy` },
+    { property: "og:url", content: pageUrl },
+    { property: "og:locale", content: getOgLocale(locale) },
+    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
     { property: "og:image", content: `${SITE_URL}/og.png` },
+    { property: "og:site_name", content: "Célio Vieira" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: "Academy — Engineering Video Courses | Célio Vieira" },
-    {
-      name: "twitter:description",
-      content:
-        "Structured YouTube engineering courses on Local AI, Lakehouses, Cloud, and Full-Stack systems.",
-    },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: d.meta.academyTitle },
+    { name: "twitter:description", content: d.meta.academyDescription },
     { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    { tagName: "link", rel: "canonical", href: `${SITE_URL}/academy` },
+    ...buildHreflangLinks({ enPath: "/academy", ptPath: "/pt/academy", activeLocale: locale }),
   ];
 }
 
@@ -95,6 +106,7 @@ const TrackIcon: FC<{ trackId: AcademyTrackId; size?: number; className?: string
 
 export default function AcademyRoute() {
   const { dict, locale } = useI18n();
+  const localizedPath = useLocalizedPath();
   useLocalizedMeta(dict.meta.academyTitle, dict.meta.academyDescription);
   const tracks = useMemo(() => getAcademyTracks(), []);
   const allLessons = useMemo(() => getAllLessons(), []);
@@ -152,6 +164,12 @@ export default function AcademyRoute() {
 
   return (
     <div className="min-h-screen flex flex-col pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(buildAcademyIndexGraph(locale, tracks, allLessons)),
+        }}
+      />
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-6xl py-10" id="main">
@@ -400,7 +418,7 @@ export default function AcademyRoute() {
                   <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md overflow-hidden transition-all duration-300 hover:border-primary/40 hover:shadow-lg group">
                     {/* 16:9 Stage Thumbnail / Vector Terminal Preview */}
                     <Link
-                      to={`/academy/${lesson.slug}`}
+                      to={localizedPath(`/academy/${lesson.slug}`)}
                       className="relative aspect-video w-full overflow-hidden bg-[#090b10] border-b border-gray-200/80 dark:border-[#212836] block focus:outline-none"
                     >
                       {isPublished && lesson.youtubeId ? (
@@ -465,7 +483,10 @@ export default function AcademyRoute() {
                         </span>
                       </div>
 
-                      <Link to={`/academy/${lesson.slug}`} className="block focus:outline-none">
+                      <Link
+                        to={localizedPath(`/academy/${lesson.slug}`)}
+                        className="block focus:outline-none"
+                      >
                         <CardTitle className="text-lg font-bold group-hover:text-primary transition-colors leading-snug text-balance">
                           {lesson.title[locale]}
                         </CardTitle>
@@ -491,7 +512,7 @@ export default function AcademyRoute() {
 
                       <div className="flex items-center justify-between text-xs font-semibold pt-2.5 border-t border-gray-100/80 dark:border-gray-800/80">
                         <Link
-                          to={`/academy/${lesson.slug}`}
+                          to={localizedPath(`/academy/${lesson.slug}`)}
                           className="flex items-center gap-1 text-primary group-hover:translate-x-1 transition-transform"
                         >
                           <span>

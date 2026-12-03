@@ -1,8 +1,7 @@
 import { getAllLessons } from "~/lib/academy";
 import { getAllPosts } from "~/lib/blog";
+import { localizePath, SITE_URL } from "~/lib/locale-routing";
 import type { Route } from "./+types/sitemap";
-
-const SITE_URL = "https://celiovieira.com";
 
 function escapeXml(value: string): string {
   return value
@@ -13,32 +12,111 @@ function escapeXml(value: string): string {
     .replace(/'/g, "&apos;");
 }
 
+interface UrlEntry {
+  loc: string;
+  lastmod?: string;
+  priority: string;
+  alternates?: Array<{ hreflang: string; href: string }>;
+}
+
+function renderUrlEntry(entry: UrlEntry): string {
+  const lines = ["  <url>", `    <loc>${escapeXml(entry.loc)}</loc>`];
+  if (entry.lastmod) {
+    lines.push(`    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`);
+  }
+  lines.push(`    <priority>${entry.priority}</priority>`);
+  for (const alt of entry.alternates ?? []) {
+    lines.push(
+      `    <xhtml:link rel="alternate" hreflang="${escapeXml(alt.hreflang)}" href="${escapeXml(alt.href)}" />`,
+    );
+  }
+  lines.push("  </url>");
+  return lines.join("\n");
+}
+
+function bilingualAlternates(enPath: string, ptPath: string) {
+  const enHref = `${SITE_URL}${enPath}`;
+  const ptHref = `${SITE_URL}${ptPath}`;
+  return [
+    { hreflang: "en", href: enHref },
+    { hreflang: "pt-BR", href: ptHref },
+    { hreflang: "x-default", href: enHref },
+  ];
+}
+
 export function loader({}: Route.LoaderArgs) {
   const posts = getAllPosts();
   const lessons = getAllLessons();
-  const staticUrls = [
-    { loc: `${SITE_URL}/`, priority: "1.0" },
-    { loc: `${SITE_URL}/blog`, priority: "0.9" },
-    { loc: `${SITE_URL}/academy`, priority: "0.9" },
-    { loc: `${SITE_URL}/about`, priority: "0.7" },
+  const latestDate = posts[0]?.date ?? "2026-11-26";
+
+  const staticRoutes = [
+    { enPath: "/", ptPath: "/pt", priority: "1.0" },
+    { enPath: "/blog", ptPath: "/pt/blog", priority: "0.9" },
+    { enPath: "/academy", ptPath: "/pt/academy", priority: "0.9" },
+    { enPath: "/about", ptPath: "/pt/about", priority: "0.8" },
   ];
 
-  const urls = [
-    ...staticUrls.map(
-      (entry) =>
-        `  <url>\n    <loc>${escapeXml(entry.loc)}</loc>\n    <priority>${entry.priority}</priority>\n  </url>`,
-    ),
-    ...lessons.map(
-      (lesson) =>
-        `  <url>\n    <loc>${escapeXml(`${SITE_URL}/academy/${lesson.slug}`)}</loc>\n    <priority>0.7</priority>\n  </url>`,
-    ),
-    ...posts.map(
-      (post) =>
-        `  <url>\n    <loc>${escapeXml(`${SITE_URL}/blog/${post.slug}`)}</loc>\n    <lastmod>${escapeXml(post.date)}</lastmod>\n    <priority>0.6</priority>\n  </url>`,
-    ),
-  ];
+  const entries: UrlEntry[] = [];
 
-  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;
+  for (const route of staticRoutes) {
+    const alternates = bilingualAlternates(route.enPath, route.ptPath);
+    entries.push({
+      loc: `${SITE_URL}${route.enPath}`,
+      lastmod: latestDate,
+      priority: route.priority,
+      alternates,
+    });
+    entries.push({
+      loc: `${SITE_URL}${route.ptPath}`,
+      lastmod: latestDate,
+      priority: route.priority,
+      alternates,
+    });
+  }
+
+  for (const lesson of lessons) {
+    const enPath = `/academy/${lesson.slug}`;
+    const ptPath = localizePath(enPath, "pt-BR");
+    const alternates = bilingualAlternates(enPath, ptPath);
+    const lastmod = lesson.publishedAt ?? latestDate;
+    entries.push({ loc: `${SITE_URL}${enPath}`, lastmod, priority: "0.7", alternates });
+    entries.push({ loc: `${SITE_URL}${ptPath}`, lastmod, priority: "0.7", alternates });
+  }
+
+  for (const post of posts) {
+    const enPath = `/blog/${post.slug}`;
+    const hasPt = Boolean(post.availableLocales?.includes("pt-BR"));
+    if (hasPt) {
+      const ptPath = localizePath(enPath, "pt-BR");
+      const alternates = bilingualAlternates(enPath, ptPath);
+      entries.push({
+        loc: `${SITE_URL}${enPath}`,
+        lastmod: post.date,
+        priority: "0.8",
+        alternates,
+      });
+      entries.push({
+        loc: `${SITE_URL}${ptPath}`,
+        lastmod: post.date,
+        priority: "0.8",
+        alternates,
+      });
+    } else {
+      entries.push({
+        loc: `${SITE_URL}${enPath}`,
+        lastmod: post.date,
+        priority: "0.6",
+      });
+    }
+  }
+
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',
+    ...entries.map(renderUrlEntry),
+    "</urlset>",
+    "",
+  ].join("\n");
 
   return new Response(xml, {
     headers: {

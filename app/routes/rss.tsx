@@ -27,6 +27,7 @@ export function loader({}: Route.LoaderArgs) {
         `      <title>${escapeXml(post.title)}</title>`,
         `      <link>${escapeXml(link)}</link>`,
         `      <guid isPermaLink="true">${escapeXml(link)}</guid>`,
+        `      <author>contact@celiovieira.com (${escapeXml(post.author)})</author>`,
         `      <pubDate>${pubDate}</pubDate>`,
         `      <description>${escapeXml(post.excerpt || post.description)}</description>`,
         categories,

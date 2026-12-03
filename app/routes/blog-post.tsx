@@ -22,60 +22,108 @@ import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { useI18n, type SupportedLocale } from "~/i18n";
+import { useI18n, useLocalizedPath, type SupportedLocale } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { trackOutbound } from "~/lib/analytics";
 import { getAllPosts, getPostBySlug, loadPostHtml, resolvePostForLocale } from "~/lib/blog";
 import { copyText } from "~/lib/clipboard";
+import {
+  buildHreflangLinks,
+  getLocaleFromPathname,
+  localizePath,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "~/lib/locale-routing";
+import { dictionaries } from "~/lib/profile-translations";
+import {
+  buildBlogPostGraph,
+  getOgAlternateLocale,
+  getOgLocale,
+  ROBOTS_INDEX,
+  ROBOTS_NOINDEX,
+  ROBOTS_NOINDEX_FOLLOW,
+  safeJsonLd,
+} from "~/lib/seo";
 import { translateTag } from "~/lib/tags";
 import { formatDate, formatNumber } from "~/utils/dates";
 import type { Route } from "./+types/blog-post";
 
-const SITE_URL = "https://celiovieira.com";
-
-export async function loader({ params }: Route.LoaderArgs) {
+export async function loader({ params, request }: Route.LoaderArgs) {
+  const routeLocale = getLocaleFromPathname(new URL(request.url).pathname);
   const post = params.slug ? getPostBySlug(params.slug) : undefined;
   if (!post) {
     throw data("Article not found", { status: 404 });
   }
-  const html = await loadPostHtml(post.slug);
+  const hasPt = Boolean(post.availableLocales?.includes("pt-BR"));
+  const contentLocale: SupportedLocale = routeLocale === "pt-BR" && hasPt ? "pt-BR" : "en";
+  const html = await loadPostHtml(post.slug, contentLocale);
   if (!html) {
     throw data("Article content unavailable", { status: 404 });
   }
-  return { post, html };
+  return { post, html, initialLocale: contentLocale };
 }
 
-export function meta({ params }: Route.MetaArgs) {
+export function meta({ params, location }: Route.MetaArgs) {
+  const routeLocale = getLocaleFromPathname(location.pathname);
   const post = params.slug ? getPostBySlug(params.slug) : undefined;
   if (!post) {
-    return [{ title: "Article Not Found — Célio Vieira" }];
+    return [
+      { title: dictionaries[routeLocale].meta.notFoundTitle },
+      { name: "robots", content: ROBOTS_NOINDEX },
+    ];
   }
 
+  const hasPt = Boolean(post.availableLocales?.includes("pt-BR"));
+  const isPtFallbackOnPtRoute = routeLocale === "pt-BR" && !hasPt;
+  const resolved = resolvePostForLocale(post, hasPt ? routeLocale : "en");
+  const enPath = `/blog/${post.slug}`;
+  const ptPath = `/pt/blog/${post.slug}`;
+  const canonicalUrl = toAbsoluteUrl(hasPt ? localizePath(enPath, routeLocale) : enPath);
+  const ogImage = post.coverImage ? toAbsoluteUrl(post.coverImage) : `${SITE_URL}/og.png`;
+
   return [
-    { title: `${post.title} — Célio Vieira` },
-    { name: "description", content: post.description },
-    { property: "og:title", content: post.title },
-    { property: "og:description", content: post.description },
+    { title: `${resolved.title} — Célio Vieira` },
+    { name: "description", content: resolved.description },
+    { name: "keywords", content: post.tags.join(", ") },
+    { name: "author", content: post.author },
+    { name: "robots", content: isPtFallbackOnPtRoute ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX },
+    { property: "og:title", content: resolved.title },
+    { property: "og:description", content: resolved.description },
     { property: "og:type", content: "article" },
     { property: "article:published_time", content: post.date },
     { property: "article:author", content: post.author },
-    { property: "og:url", content: `${SITE_URL}/blog/${post.slug}` },
-    { property: "og:image", content: `${SITE_URL}/og.png` },
+    ...post.tags.map((tag) => ({ property: "article:tag", content: tag })),
+    { property: "og:url", content: canonicalUrl },
+    { property: "og:locale", content: getOgLocale(resolved.resolvedLocale) },
+    ...(hasPt
+      ? [
+          {
+            property: "og:locale:alternate",
+            content: getOgAlternateLocale(resolved.resolvedLocale),
+          },
+        ]
+      : []),
+    { property: "og:image", content: ogImage },
+    { property: "og:site_name", content: "Célio Vieira" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: post.title },
-    { name: "twitter:description", content: post.description },
-    { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    {
-      tagName: "link",
-      rel: "canonical",
-      href: post.canonicalUrl || `${SITE_URL}/blog/${post.slug}`,
-    },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: resolved.title },
+    { name: "twitter:description", content: resolved.description },
+    { name: "twitter:image", content: ogImage },
+    ...buildHreflangLinks({
+      enPath,
+      ptPath,
+      activeLocale: routeLocale,
+      includePtAlternate: hasPt,
+    }),
   ];
 }
 
 export default function BlogPostRoute() {
-  const { post, html } = useLoaderData<typeof loader>();
+  const { post, html, initialLocale } = useLoaderData<typeof loader>();
   const { dict, locale } = useI18n();
+  const localizedPath = useLocalizedPath();
   const allPosts = useMemo(() => getAllPosts(), []);
   const resolved = useMemo(() => resolvePostForLocale(post, locale), [post, locale]);
 
@@ -88,20 +136,21 @@ export default function BlogPostRoute() {
   } | null>(null);
 
   useEffect(() => {
-    if (locale !== "pt-BR" || !post.availableLocales?.includes("pt-BR")) return;
+    if (locale === initialLocale) return;
+    if (locale === "pt-BR" && !post.availableLocales?.includes("pt-BR")) return;
     let active = true;
-    void loadPostHtml(post.slug, "pt-BR").then((nextHtml) => {
+    void loadPostHtml(post.slug, locale).then((nextHtml) => {
       if (active && nextHtml) {
-        setLocalizedHtml({ slug: post.slug, locale: "pt-BR", html: nextHtml });
+        setLocalizedHtml({ slug: post.slug, locale, html: nextHtml });
       }
     });
     return () => {
       active = false;
     };
-  }, [post.slug, post.availableLocales, locale]);
+  }, [post.slug, post.availableLocales, locale, initialLocale]);
 
   const activeHtml =
-    locale === "pt-BR" && localizedHtml?.slug === post.slug && localizedHtml.locale === "pt-BR"
+    locale !== initialLocale && localizedHtml?.slug === post.slug && localizedHtml.locale === locale
       ? localizedHtml.html
       : html;
 
@@ -126,7 +175,11 @@ export default function BlogPostRoute() {
   const [canNativeShare, setCanNativeShare] = useState(false);
   const copyTimer = useRef<number | null>(null);
 
-  const shareUrl = `${SITE_URL}/blog/${post.slug}`;
+  const hasPt = Boolean(post.availableLocales?.includes("pt-BR"));
+  const canonicalUrl = toAbsoluteUrl(
+    hasPt ? localizePath(`/blog/${post.slug}`, resolved.resolvedLocale) : `/blog/${post.slug}`,
+  );
+  const shareUrl = canonicalUrl;
   const shareTitle = resolved.title;
 
   // rAF-throttled reading progress (also correct on load/resize).
@@ -206,22 +259,7 @@ export default function BlogPostRoute() {
     }
   };
 
-  const articleJsonLd = JSON.stringify({
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: resolved.title,
-    description: resolved.description,
-    datePublished: post.date,
-    inLanguage: resolved.resolvedLocale,
-    author: {
-      "@type": "Person",
-      name: post.author,
-      url: `${SITE_URL}/about`,
-    },
-    image: `${SITE_URL}/og.png`,
-    mainEntityOfPage: `${SITE_URL}/blog/${post.slug}`,
-    ...(post.canonicalUrl ? { isBasedOn: post.canonicalUrl } : {}),
-  });
+  const articleJsonLd = safeJsonLd(buildBlogPostGraph(locale, post, resolved, canonicalUrl));
 
   return (
     <div className="min-h-screen flex flex-col pt-20">
@@ -248,7 +286,7 @@ export default function BlogPostRoute() {
         <Reveal>
           <div className="flex items-center justify-between gap-4 mb-8">
             <Link
-              to="/blog"
+              to={localizedPath("/blog")}
               className="inline-flex items-center gap-1.5 text-sm font-medium text-gray-600 dark:text-gray-400 hover:text-primary transition-colors"
             >
               <ArrowLeft size={16} aria-hidden="true" />
@@ -345,7 +383,10 @@ export default function BlogPostRoute() {
               {resolved.title}
             </h1>
 
-            <p className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed text-pretty">
+            <p
+              id="article-summary"
+              className="text-lg text-gray-600 dark:text-gray-300 mb-6 leading-relaxed text-pretty"
+            >
               {resolved.description}
             </p>
 
@@ -514,7 +555,7 @@ export default function BlogPostRoute() {
                 <span>{dict.blog.mediumLabel}</span>
               </a>
               <Link
-                to="/about"
+                to={localizedPath("/about")}
                 className="px-3.5 py-2 rounded-xl border border-gray-200 dark:border-gray-800 text-xs font-semibold hover:border-primary hover:text-primary transition-colors"
               >
                 {dict.blog.aboutLink}
@@ -531,7 +572,7 @@ export default function BlogPostRoute() {
                 {dict.blog.relatedTitle}
               </h2>
               <Link
-                to="/blog"
+                to={localizedPath("/blog")}
                 className="text-xs font-semibold text-primary hover:underline flex items-center gap-1"
               >
                 <span>{dict.blog.viewAllCount.replace("{count}", String(allPosts.length))}</span>
@@ -539,42 +580,47 @@ export default function BlogPostRoute() {
               </Link>
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
-              {relatedPosts.map((related) => (
-                <Link
-                  key={related.slug}
-                  to={`/blog/${related.slug}`}
-                  className="group block focus:outline-none focus:ring-2 focus:ring-primary rounded-xl"
-                >
-                  <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md group-hover:border-primary/40 transition-all p-5">
-                    <CardHeader className="p-0 pb-2 space-y-1.5">
-                      <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
-                        <span className="text-[10px]">{formatDate(related.date, locale)}</span>
-                        <span className="text-primary font-medium text-[10px]">
-                          {related.readTimeMinutes} {dict.blog.readTime}
+              {relatedPosts.map((related) => {
+                const relatedHref = related.availableLocales?.includes("pt-BR")
+                  ? localizedPath(`/blog/${related.slug}`)
+                  : `/blog/${related.slug}`;
+                return (
+                  <Link
+                    key={related.slug}
+                    to={relatedHref}
+                    className="group block focus:outline-none focus:ring-2 focus:ring-primary rounded-xl"
+                  >
+                    <Card className="card-hover h-full flex flex-col border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md group-hover:border-primary/40 transition-all p-5">
+                      <CardHeader className="p-0 pb-2 space-y-1.5">
+                        <div className="flex items-center justify-between text-xs text-muted-foreground font-mono">
+                          <span className="text-[10px]">{formatDate(related.date, locale)}</span>
+                          <span className="text-primary font-medium text-[10px]">
+                            {related.readTimeMinutes} {dict.blog.readTime}
+                          </span>
+                        </div>
+                        <CardTitle className="text-base font-bold group-hover:text-primary transition-colors leading-snug line-clamp-2 text-balance">
+                          {related.title}
+                        </CardTitle>
+                        <CardDescription className="text-xs line-clamp-2 text-gray-600 dark:text-gray-300 text-pretty">
+                          {related.description}
+                        </CardDescription>
+                      </CardHeader>
+                      <CardContent className="p-0 pt-2 mt-auto flex items-center justify-between text-xs font-semibold text-primary">
+                        <div className="flex gap-1">
+                          {related.tags.slice(0, 2).map((tag) => (
+                            <Badge key={tag} variant="outline" className="text-[10px] py-0 px-1.5">
+                              {translateTag(tag, locale)}
+                            </Badge>
+                          ))}
+                        </div>
+                        <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                          {dict.blog.read} <ArrowRight size={11} aria-hidden="true" />
                         </span>
-                      </div>
-                      <CardTitle className="text-base font-bold group-hover:text-primary transition-colors leading-snug line-clamp-2 text-balance">
-                        {related.title}
-                      </CardTitle>
-                      <CardDescription className="text-xs line-clamp-2 text-gray-600 dark:text-gray-300 text-pretty">
-                        {related.description}
-                      </CardDescription>
-                    </CardHeader>
-                    <CardContent className="p-0 pt-2 mt-auto flex items-center justify-between text-xs font-semibold text-primary">
-                      <div className="flex gap-1">
-                        {related.tags.slice(0, 2).map((tag) => (
-                          <Badge key={tag} variant="outline" className="text-[10px] py-0 px-1.5">
-                            {translateTag(tag, locale)}
-                          </Badge>
-                        ))}
-                      </div>
-                      <span className="flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                        {dict.blog.read} <ArrowRight size={11} aria-hidden="true" />
-                      </span>
-                    </CardContent>
-                  </Card>
-                </Link>
-              ))}
+                      </CardContent>
+                    </Card>
+                  </Link>
+                );
+              })}
             </div>
           </section>
         )}

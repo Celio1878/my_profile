@@ -1,4 +1,15 @@
-import { Links, Meta, Outlet, Scripts, ScrollRestoration, useNavigation } from "react-router";
+import {
+  isRouteErrorResponse,
+  Links,
+  Meta,
+  Outlet,
+  Scripts,
+  ScrollRestoration,
+  useLocation,
+  useNavigation,
+  useRouteError,
+  useRouteLoaderData,
+} from "react-router";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import type { Route } from "./+types/root";
@@ -7,6 +18,15 @@ import { type ReactNode } from "react";
 import { ErrorBoundaryPage } from "./error-boundary-page";
 import { InteractiveBackground } from "./components/interactive-background";
 import { I18nProvider, useI18n } from "./i18n";
+import { getLocaleFromPathname } from "./lib/locale-routing";
+import { dictionaries } from "./lib/profile-translations";
+import { ROBOTS_NOINDEX } from "./lib/seo";
+
+export function loader() {
+  return {
+    googleSiteVerification: process.env.GOOGLE_SITE_VERIFICATION ?? "",
+  };
+}
 
 export const links: Route.LinksFunction = () => [
   { rel: "icon", type: "image/jpeg", href: "/me.jpeg" },
@@ -17,6 +37,12 @@ export const links: Route.LinksFunction = () => [
     type: "application/rss+xml",
     title: "Célio Vieira — Knowledge Hub",
     href: "/rss.xml",
+  },
+  {
+    rel: "alternate",
+    type: "text/plain",
+    title: "LLM Context Summary",
+    href: "/llms.txt",
   },
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
   {
@@ -44,17 +70,35 @@ interface LayoutProps {
 }
 
 export function Layout({ children }: LayoutProps) {
-  const { location } = useNavigation();
-  const isNavigating = Boolean(location);
+  const { location: navLocation } = useNavigation();
+  const { pathname } = useLocation();
+  const rootData = useRouteLoaderData<typeof loader>("root");
+  const routeError = useRouteError();
+  const isNavigating = Boolean(navLocation);
+  const routeLocale = getLocaleFromPathname(pathname);
+  const googleSiteVerification = rootData?.googleSiteVerification ?? "";
+  const isNotFound = isRouteErrorResponse(routeError) && routeError.status === 404;
+  const errorTitle = isNotFound
+    ? dictionaries[routeLocale].meta.notFoundTitle
+    : dictionaries[routeLocale].meta.errorTitle;
 
   return (
-    <html lang="en">
+    <html lang={routeLocale}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#090b10" />
-        <meta name="robots" content="index, follow" />
-        <Meta />
+        {googleSiteVerification && (
+          <meta name="google-site-verification" content={googleSiteVerification} />
+        )}
+        {routeError ? (
+          <>
+            <title>{errorTitle}</title>
+            <meta name="robots" content={ROBOTS_NOINDEX} />
+          </>
+        ) : (
+          <Meta />
+        )}
         <Links />
       </head>
       <body>

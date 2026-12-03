@@ -10,7 +10,7 @@ import {
   YouTubeIcon,
 } from "~/components/brand-icons";
 import { HashLink } from "~/components/hash-link";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { trackOutbound } from "~/lib/analytics";
 import { currentYear } from "~/utils/dates";
 
@@ -19,6 +19,7 @@ const socialLinkClass =
 
 export function Footer() {
   const { dict } = useI18n();
+  const localizedPath = useLocalizedPath();
   const copyright = `© ${currentYear} Célio Vieira. ${dict.footer.rights}`;
 
   return (
@@ -40,7 +41,7 @@ export function Footer() {
             />
             <div>
               <Link
-                to="/"
+                to={localizedPath("/")}
                 className="font-extrabold text-base tracking-tight text-slate-900 dark:text-white hover:text-primary transition-colors"
               >
                 Célio Vieira
@@ -51,7 +52,7 @@ export function Footer() {
 
           {/* Quick Route Links */}
           <div className="flex flex-wrap items-center justify-center gap-6 font-mono text-xs font-semibold text-slate-600 dark:text-slate-300">
-            <Link to="/" className="hover:text-primary transition-colors">
+            <Link to={localizedPath("/")} className="hover:text-primary transition-colors">
               {dict.nav.home}
             </Link>
             <HashLink hash="ecosystem" className="hover:text-primary transition-colors">
@@ -60,13 +61,13 @@ export function Footer() {
             <HashLink hash="capabilities" className="hover:text-primary transition-colors">
               {dict.nav.capabilities}
             </HashLink>
-            <Link to="/blog" className="hover:text-primary transition-colors">
+            <Link to={localizedPath("/blog")} className="hover:text-primary transition-colors">
               {dict.nav.blog}
             </Link>
-            <Link to="/academy" className="hover:text-primary transition-colors">
+            <Link to={localizedPath("/academy")} className="hover:text-primary transition-colors">
               {dict.nav.academy}
             </Link>
-            <Link to="/about" className="hover:text-primary transition-colors">
+            <Link to={localizedPath("/about")} className="hover:text-primary transition-colors">
               {dict.nav.about}
             </Link>
           </div>
@@ -84,7 +85,7 @@ export function Footer() {
             <a
               href="https://x.com/celio1878"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="X (Twitter)"
               onClick={() => trackOutbound("x_profile", "footer")}
               className={`${socialLinkClass} hover:text-emerald-500 hover:border-emerald-500/60`}
@@ -95,7 +96,7 @@ export function Footer() {
             <a
               href="https://substack.com/@celio1878"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="Substack"
               onClick={() => trackOutbound("substack_profile", "footer")}
               className={`${socialLinkClass} text-amber-500 hover:text-amber-400 hover:border-amber-500/60`}
@@ -106,7 +107,7 @@ export function Footer() {
             <a
               href="https://www.linkedin.com/in/celio-vieira"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="LinkedIn"
               onClick={() => trackOutbound("linkedin_profile", "footer")}
               className={`${socialLinkClass} hover:text-sky-500 hover:border-sky-500/60`}
@@ -117,7 +118,7 @@ export function Footer() {
             <a
               href="https://github.com/Celio1878"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="GitHub"
               onClick={() => trackOutbound("github_profile", "footer")}
               className={`${socialLinkClass} hover:text-emerald-500 hover:border-emerald-500/60`}
@@ -128,7 +129,7 @@ export function Footer() {
             <a
               href="https://www.youtube.com/@celio_vieira"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="YouTube"
               onClick={() => trackOutbound("youtube_channel", "footer")}
               className={`${socialLinkClass} hover:text-red-500 hover:border-red-500/60`}
@@ -139,7 +140,7 @@ export function Footer() {
             <a
               href="https://www.twitch.tv/celio1878"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="Twitch"
               onClick={() => trackOutbound("twitch_profile", "footer")}
               className={`${socialLinkClass} hover:text-purple-500 hover:border-purple-500/60`}
@@ -150,7 +151,7 @@ export function Footer() {
             <a
               href="https://medium.com/@celio.vieira1878"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               aria-label="Medium"
               onClick={() => trackOutbound("medium_profile", "footer")}
               className={`${socialLinkClass} hover:text-emerald-500 hover:border-emerald-500/60`}

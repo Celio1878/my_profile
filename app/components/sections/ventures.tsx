@@ -18,11 +18,12 @@ import type { MouseEvent } from "react";
 import { Reveal } from "~/components/reveal";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { useI18n } from "~/i18n";
+import { useI18n, useLocalizedPath } from "~/i18n";
 import { trackOutbound } from "~/lib/analytics";
 
 export function Ventures() {
   const { dict } = useI18n();
+  const localizedPath = useLocalizedPath();
 
   // Delegated outbound-click analytics for every external venture link.
   const handleOutboundClick = (event: MouseEvent<HTMLElement>) => {
@@ -84,14 +85,14 @@ export function Ventures() {
               <a
                 href="https://aldeon.app"
                 target="_blank"
-                rel="noreferrer"
+                rel="me noreferrer"
                 className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-mono font-bold bg-emerald-600 text-white hover:bg-emerald-500 transition-all hover:scale-105 shadow-sm"
               >
                 <span>{dict.ecosystem.visitAldeon}</span>
                 <SquareArrowOutUpRight size={13} aria-hidden="true" />
               </a>
               <Link
-                to="/blog/aldeon-unified-edge-ssr-multi-cloud-ecosystem"
+                to={localizedPath("/blog/aldeon-unified-edge-ssr-multi-cloud-ecosystem")}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-[#212836] bg-white/70 dark:bg-[#161e2b]/70 text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-all"
               >
                 <span>{dict.ecosystem.architectureDeepDive}</span>
@@ -193,7 +194,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/architecting-swango-dbt-bigquery-medallion-b3-finance"
+                  to={localizedPath("/blog/architecting-swango-dbt-bigquery-medallion-b3-finance")}
                   className="text-xs font-mono text-emerald-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -253,7 +254,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/ragon-air-gapped-zero-leak-rag-studio"
+                  to={localizedPath("/blog/ragon-air-gapped-zero-leak-rag-studio")}
                   className="text-xs font-mono text-cyan-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -313,7 +314,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/on-memory-deterministic-ai-engineering-governance"
+                  to={localizedPath("/blog/on-memory-deterministic-ai-engineering-governance")}
                   className="text-xs font-mono text-indigo-400 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -381,7 +382,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/engineering-handspeak-3d-libras-ai"
+                  to={localizedPath("/blog/engineering-handspeak-3d-libras-ai")}
                   className="text-xs font-mono text-teal-500 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -458,7 +459,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/building-be-your-stories"
+                  to={localizedPath("/blog/building-be-your-stories")}
                   className="text-xs font-mono text-emerald-500 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -535,7 +536,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/architecting-pack-multimodal-ocr-logistics"
+                  to={localizedPath("/blog/architecting-pack-multimodal-ocr-logistics")}
                   className="text-xs font-mono text-amber-500 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -612,7 +613,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/building-tatu-design-ai-stencil-ar-studio"
+                  to={localizedPath("/blog/building-tatu-design-ai-stencil-ar-studio")}
                   className="text-xs font-mono text-purple-500 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -689,7 +690,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to="/blog/autonomous-publishing-posthub-step-functions"
+                  to={localizedPath("/blog/autonomous-publishing-posthub-step-functions")}
                   className="text-xs font-mono text-emerald-500 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>

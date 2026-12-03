@@ -1,4 +1,11 @@
-import { CheckCircle2, Mail, Rocket, SquareArrowOutUpRight, Target } from "lucide-react";
+import {
+  CheckCircle2,
+  HelpCircle,
+  Mail,
+  Rocket,
+  SquareArrowOutUpRight,
+  Target,
+} from "lucide-react";
 import type { FC } from "react";
 import {
   GitHubIcon,
@@ -17,36 +24,52 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/com
 import { useI18n } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { trackOutbound } from "~/lib/analytics";
+import {
+  buildHreflangLinks,
+  getLocaleFromPathname,
+  localizePath,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "~/lib/locale-routing";
+import { dictionaries } from "~/lib/profile-translations";
+import {
+  buildAboutGraph,
+  getOgAlternateLocale,
+  getOgLocale,
+  ROBOTS_INDEX,
+  safeJsonLd,
+} from "~/lib/seo";
 import type { Route } from "./+types/about";
 
-const SITE_URL = "https://celiovieira.com";
+export function meta({ location }: Route.MetaArgs) {
+  const locale = getLocaleFromPathname(location.pathname);
+  const d = dictionaries[locale];
+  const pageUrl = toAbsoluteUrl(localizePath("/about", locale));
 
-export function meta({}: Route.MetaArgs) {
   return [
-    { title: "About Célio Vieira — Founder, AI & Data Engineer" },
-    {
-      name: "description",
-      content:
-        "Célio Vieira is an AI & Data Engineer, founder, and systems architect bridging deep distributed lakehouse engineering with commercial AI products and the Aldeon ecosystem.",
-    },
-    { property: "og:title", content: "About Célio Vieira — Founder, AI & Data Engineer" },
-    {
-      property: "og:description",
-      content:
-        "Founder, AI & Data Engineer architecting intelligent AI systems, lakehouses, and the Aldeon venture ecosystem.",
-    },
+    { title: d.meta.aboutTitle },
+    { name: "description", content: d.meta.aboutDescription },
+    { name: "keywords", content: d.meta.homeKeywords },
+    { name: "author", content: "Célio Vieira" },
+    { name: "robots", content: ROBOTS_INDEX },
+    { property: "og:title", content: d.meta.aboutTitle },
+    { property: "og:description", content: d.meta.aboutDescription },
     { property: "og:type", content: "profile" },
-    { property: "og:url", content: `${SITE_URL}/about` },
+    { property: "profile:first_name", content: "Célio" },
+    { property: "profile:last_name", content: "Vieira" },
+    { property: "profile:username", content: "celiovieira" },
+    { property: "og:url", content: pageUrl },
+    { property: "og:locale", content: getOgLocale(locale) },
+    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
     { property: "og:image", content: `${SITE_URL}/og.png` },
+    { property: "og:site_name", content: "Célio Vieira" },
     { name: "twitter:card", content: "summary_large_image" },
-    { name: "twitter:title", content: "About Célio Vieira — Founder, AI & Data Engineer" },
-    {
-      name: "twitter:description",
-      content:
-        "Founder, AI & Data Engineer architecting intelligent AI systems, lakehouses, and the Aldeon venture ecosystem.",
-    },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: d.meta.aboutTitle },
+    { name: "twitter:description", content: d.meta.aboutDescription },
     { name: "twitter:image", content: `${SITE_URL}/og.png` },
-    { tagName: "link", rel: "canonical", href: `${SITE_URL}/about` },
+    ...buildHreflangLinks({ enPath: "/about", ptPath: "/pt/about", activeLocale: locale }),
   ];
 }
 
@@ -61,7 +84,7 @@ interface SocialChannel {
 }
 
 export default function AboutRoute() {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   useLocalizedMeta(dict.meta.aboutTitle, dict.meta.aboutDescription);
 
   const socials: SocialChannel[] = [
@@ -135,6 +158,12 @@ export default function AboutRoute() {
 
   return (
     <div className="min-h-screen flex flex-col pt-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(buildAboutGraph(locale, dict.about.faqItems)),
+        }}
+      />
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-5xl py-12" id="main">
@@ -148,9 +177,12 @@ export default function AboutRoute() {
             </div>
 
             <div className="text-center md:text-left flex-1">
-              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-6 text-balance">
+              <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-3 text-balance">
                 {dict.about.heading}
               </h1>
+              <p className="font-mono text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
+                {dict.about.identityHandles}
+              </p>
               <div className="space-y-4 max-w-3xl text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                 {dict.about.missionParagraphs.map((paragraph, idx) => (
                   <p key={idx} className="text-pretty">
@@ -233,7 +265,53 @@ export default function AboutRoute() {
           </div>
         </section>
 
-        {/* Section 3: Connect & Social Channels */}
+        {/* Section 3: Entity Summary & Quick Answers (GEO / FAQPage) */}
+        <section className="mb-16" aria-labelledby="entity-faq-heading">
+          <Reveal delay={140}>
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-6">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary shrink-0 mt-0.5">
+                  <HelpCircle size={18} aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+                    {dict.about.faqBadge}
+                  </p>
+                  <h2
+                    id="entity-faq-heading"
+                    className="text-2xl font-bold tracking-tight text-gray-900 dark:text-white"
+                  >
+                    {dict.about.faqTitle}
+                  </h2>
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mt-1 text-pretty">
+                    {dict.about.faqSubtitle}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <dl className="grid gap-4 sm:grid-cols-2">
+            {dict.about.faqItems.map((item, idx) => (
+              <Reveal key={idx} delay={idx * 60 + 160}>
+                <Card className="h-full border border-gray-200/80 dark:border-gray-800/80 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md hover:border-primary/40 transition-colors shadow-sm">
+                  <CardHeader className="pb-2">
+                    <dt className="text-base font-bold text-gray-900 dark:text-white leading-snug text-balance">
+                      {item.question}
+                    </dt>
+                  </CardHeader>
+                  <CardContent>
+                    <dd className="text-sm text-gray-600 dark:text-gray-300 leading-relaxed text-pretty">
+                      {item.answer}
+                    </dd>
+                  </CardContent>
+                </Card>
+              </Reveal>
+            ))}
+          </dl>
+        </section>
+
+        {/* Section 4: Connect & Social Channels */}
         <section>
           <Reveal delay={160}>
             <div className="p-8 sm:p-10 rounded-2xl border border-gray-200/80 dark:border-gray-800/80 bg-linear-to-br from-white/90 via-slate-50/80 to-primary/5 dark:from-slate-900/90 dark:via-slate-950/80 dark:to-primary/10 backdrop-blur-md shadow-lg">
@@ -264,7 +342,7 @@ export default function AboutRoute() {
                       key={channel.key}
                       href={channel.href}
                       target="_blank"
-                      rel="noreferrer"
+                      rel="me noreferrer"
                       onClick={() => trackOutbound(channel.trackTarget, "about_socials")}
                       className={`${socialCardClass} ${channel.hoverClass}`}
                     >

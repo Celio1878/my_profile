@@ -8,53 +8,54 @@ import { LatestInsights } from "~/components/sections/latest-insights";
 import { Ventures } from "~/components/sections/ventures";
 import { useI18n } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
+import {
+  buildHreflangLinks,
+  getLocaleFromPathname,
+  localizePath,
+  SITE_URL,
+  toAbsoluteUrl,
+} from "~/lib/locale-routing";
+import { dictionaries } from "~/lib/profile-translations";
+import {
+  buildHomeGraph,
+  getOgAlternateLocale,
+  getOgLocale,
+  ROBOTS_INDEX,
+  safeJsonLd,
+} from "~/lib/seo";
 import type { Route } from "./+types/home";
 
-export function meta({}: Route.MetaArgs) {
+export function meta({ location }: Route.MetaArgs) {
+  const locale = getLocaleFromPathname(location.pathname);
+  const d = dictionaries[locale];
+  const pageUrl = toAbsoluteUrl(localizePath("/", locale));
+
   return [
-    { title: "Célio Vieira — Founder, AI & Data Engineer" },
-    {
-      name: "description",
-      content:
-        "Célio Vieira — Founder, AI & Data Engineer. Architecting intelligent AI systems, lakehouses, and commercial products under the Aldeon ecosystem.",
-    },
-    {
-      name: "keywords",
-      content:
-        "Célio Vieira, aldeon, founder, ai engineer, data engineer, lakehouse, apache iceberg, spark, rag, react, react native, node.js, aws, systems architecture",
-    },
+    { title: d.meta.homeTitle },
+    { name: "description", content: d.meta.homeDescription },
+    { name: "keywords", content: d.meta.homeKeywords },
     { name: "author", content: "Célio Vieira" },
-    {
-      property: "og:title",
-      content: "Célio Vieira — Founder, AI & Data Engineer",
-    },
-    {
-      property: "og:description",
-      content: "Architecting intelligent AI systems, lakehouses, and the Aldeon venture ecosystem.",
-    },
-    { property: "og:url", content: "https://celiovieira.com/" },
+    { name: "robots", content: ROBOTS_INDEX },
+    { property: "og:title", content: d.meta.homeTitle },
+    { property: "og:description", content: d.meta.homeDescription },
+    { property: "og:url", content: pageUrl },
     { property: "og:type", content: "website" },
-    { property: "og:image", content: "https://celiovieira.com/og.png" },
+    { property: "og:locale", content: getOgLocale(locale) },
+    { property: "og:locale:alternate", content: getOgAlternateLocale(locale) },
+    { property: "og:image", content: `${SITE_URL}/og.png` },
     { property: "og:site_name", content: "Célio Vieira" },
     { name: "twitter:card", content: "summary_large_image" },
-    {
-      name: "twitter:title",
-      content: "Célio Vieira — Founder, AI & Data Engineer",
-    },
-    {
-      name: "twitter:description",
-      content: "Architecting intelligent AI systems, lakehouses, and the Aldeon venture ecosystem.",
-    },
-    { name: "twitter:image", content: "https://celiovieira.com/og.png" },
+    { name: "twitter:site", content: "@celio1878" },
+    { name: "twitter:creator", content: "@celio1878" },
+    { name: "twitter:title", content: d.meta.homeTitle },
+    { name: "twitter:description", content: d.meta.homeDescription },
+    { name: "twitter:image", content: `${SITE_URL}/og.png` },
+    ...buildHreflangLinks({ enPath: "/", ptPath: "/pt", activeLocale: locale }),
   ];
 }
 
-export const links: Route.LinksFunction = () => [
-  { rel: "canonical", href: "https://celiovieira.com/" },
-];
-
 export default function Home() {
-  const { dict } = useI18n();
+  const { dict, locale } = useI18n();
   useLocalizedMeta(dict.meta.homeTitle, dict.meta.homeDescription);
 
   return (
@@ -62,25 +63,7 @@ export default function Home() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "Person",
-            name: "Célio Vieira",
-            url: "https://celiovieira.com/",
-            image: "https://celiovieira.com/me.jpeg",
-            jobTitle: "Founder, AI & Data Engineer",
-            sameAs: [
-              "https://x.com/celio1878",
-              "https://substack.com/@celio1878",
-              "https://medium.com/@celio.vieira1878",
-              "https://www.linkedin.com/in/celio-vieira",
-              "https://github.com/Celio1878",
-              "https://www.youtube.com/@celio_vieira",
-              "https://www.twitch.tv/celio1878",
-            ],
-            description:
-              "Célio Vieira is a Founder, AI & Data Engineer architecting intelligent AI systems, lakehouses, and the Aldeon venture ecosystem.",
-          }),
+          __html: safeJsonLd(buildHomeGraph(locale)),
         }}
       />
       <Nav />

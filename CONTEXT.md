@@ -54,22 +54,22 @@ A high-performance web platform serving as **Célio Vieira's** commercial showca
 ## Route Architecture
 | Route | Component | Purpose |
 |---|---|---|
-| `/` | `app/routes/home.tsx` | Flagship showcase: identity eyebrow + h1 value proposition, Aldeon Ecosystem (7 products + 2 npm tools), Capabilities, Latest Discoveries preview, Academy preview, and Contact CTA. Zero job-seeking or availability indicators. |
-| `/blog` | `app/routes/blog.tsx` | Knowledge Hub index: 82 technical articles (14 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with URL-synced filters (`?q=&tag=&source=`), localized topic tags, bilingual search, localized metadata bars, and clean outline section chips (`§ Heading`). |
-| `/blog/:slug` | `app/routes/blog-post.tsx` | Enhanced reader: loader-driven (real 404 for missing slugs), rAF reading progress bar, TOC with IntersectionObserver scroll spy, Shiki-highlighted code with guarded copy buttons, BlogPosting JSON-LD, X/LinkedIn/Web Share/copy actions, and tag-ranked related posts. |
-| `/academy` | `app/routes/academy.tsx` | YouTube Video Academy hub: 4 curriculum tracks, URL-synced filters (`?q=&track=&level=`), and 8 bilingual video lessons paired with native Engineering Blueprints. |
-| `/academy/:slug` | `app/routes/academy-lesson.tsx` | Lesson detail & player: loader-driven (real 404 for missing slugs), privacy-first click-to-play `youtube-nocookie.com` facade (or terminal Upcoming stage), learning outcomes, chapters, companion blueprints, and `VideoObject` / `LearningResource` JSON-LD. |
-| `/about` | `app/routes/about.tsx` | Streamlined founder profile: Mission, What I'm Building Now (8-card 4x2 grid), operating principles, and direct contact/social channels (4x2 grid incl. Twitch & Medium) with canonical brand icons. |
-| `/sitemap.xml` | `app/routes/sitemap.tsx` | Resource route: XML sitemap (static routes, Academy lessons, and all articles). Referenced by `public/robots.txt`. |
+| `/` & `/pt` | `app/routes/home.tsx` | Bilingual SSR flagship showcase: identity eyebrow + official handles (`celiovieira.com · @celio_vieira · @celio1878`), h1 value proposition, Aldeon Ecosystem (8 products + 2 npm tools), Capabilities, Latest Discoveries preview, Academy preview, Contact CTA, and `WebSite` + `Person` + `Organization` + `ProfilePage` + `ItemList` `@graph` JSON-LD. |
+| `/blog` & `/pt/blog` | `app/routes/blog.tsx` | Knowledge Hub index: 82 technical articles (14 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with URL-synced filters (`?q=&tag=&source=`), localized topic tags, bilingual search, `CollectionPage`/`Blog` JSON-LD, and clean outline section chips (`§ Heading`). |
+| `/blog/:slug` & `/pt/blog/:slug` | `app/routes/blog-post.tsx` | Enhanced SSR reader (EN and native `pt-BR` SSR HTML, real 404 for missing slugs), self-canonical URLs with Substack `isBasedOn`/`sameAs`, `TechArticle`/`BlogPosting` + `SpeakableSpecification` + `BreadcrumbList` JSON-LD, TOC scroll spy, Shiki code blocks, and tag-ranked related posts. |
+| `/academy` & `/pt/academy` | `app/routes/academy.tsx` | Bilingual YouTube Video Academy hub: 4 curriculum tracks, URL-synced filters (`?q=&track=&level=`), `Course` `ItemList` JSON-LD, and 8 video lessons paired with native Engineering Blueprints. |
+| `/academy/:slug` & `/pt/academy/:slug` | `app/routes/academy-lesson.tsx` | Lesson detail & player: click-to-play `youtube-nocookie.com` facade, learning outcomes, chapters, companion blueprints, and `VideoObject`/`LearningResource` + `BreadcrumbList` JSON-LD. |
+| `/about` & `/pt/about` | `app/routes/about.tsx` | Founder profile & GEO hub: Mission, What I'm Building Now (8-card 4x2 grid), Operating Principles, Entity Summary & Quick Answers (`FAQPage` + `ProfilePage` JSON-LD), and official social channels (`rel="me noreferrer"`). |
+| `/sitemap.xml` | `app/routes/sitemap.tsx` | Bilingual XML sitemap with `xmlns:xhtml` `hreflang` alternates (`en`, `pt-BR`, `x-default`). Referenced by `public/robots.txt`. |
 | `/rss.xml` | `app/routes/rss.tsx` | Resource route: RSS 2.0 feed (latest 50 articles), linked via `rel="alternate"` in root. |
-| `*` | `app/routes/not-found.tsx` | Catch-all: throws a real 404 rendered by the branded root ErrorBoundary (no stack traces in production). |
+| `/llms.txt` & `/llms-full.txt` | `app/routes/llms.tsx`, `app/routes/llms-full.tsx` | GEO discovery endpoints exposing canonical identity, aliases, Aldeon ventures, Academy tracks, Entity Q&As, and full 82-article structured index. |
+| `*` | `app/routes/not-found.tsx` | Catch-all: throws a real 404 rendered as branded HTML by `root.tsx` ErrorBoundary with `noindex, nofollow` (no stack traces in production). |
 
 ## Internationalization (i18n)
-- Streamlined to strictly **English (`en` as default)** and **Brazilian Portuguese (`pt-BR`)**.
+- Streamlined to strictly **English (`en` as default at `/*`)** and **Brazilian Portuguese (`pt-BR` via SSR `/pt/*` routes & client toggle)**.
 - German (`de`) and Spanish (`es`) have been eliminated.
-- Persistent user preference in `localStorage` (`preferred-locale`).
-- Binary `EN / PT` toggle in Navigation and Mobile drawer.
+- Persistent user preference in `localStorage` (`preferred-locale`), with `Nav` switching cleanly between `/*` and `/pt/*`.
 - **Zero hardcoded user-facing strings** (including aria-labels and code-copy buttons); article counts interpolated into `searchPlaceholder`; dates/numbers formatted per app locale (`formatDate`/`formatNumber`).
 
 ## Quality Gates (all must exit 0)
-`bun run lint` · `bun run typecheck` · `bun run format:check` · `bun run test` (Vitest, 29 tests) · `bun run audit:content` · `bun run build` · `bun run smoke` (SSR smoke suite, 17 checks). CI runs the full chain on push/PR.
+`bun run lint` · `bun run typecheck` · `bun run format:check` · `bun run test` (Vitest, 38 tests across `content-pipeline`, `academy`, and `seo`) · `bun run audit:content` · `bun run build` · `bun run smoke` (SSR smoke suite) · `bun run seo:indexnow --dry-run`. CI runs the full chain on push/PR.

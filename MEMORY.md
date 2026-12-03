@@ -203,7 +203,20 @@ This file logs hard-won debugging insights, breaking changes, and operational pa
 ### Tooling & QA
 - **Dockerfile was broken:** `npm ci` + `COPY package-lock.json` (file never existed; Bun-only repo). Rewritten on `oven/bun:1` with `bun.lock`.
 - Prettier config added (`.prettierrc.json`, 2 spaces/double quotes/100 cols); `format:check` is now a gate; `app/content`, `public`, `*.md` ignored.
-- QA chain: Vitest (`tests/content-pipeline.test.ts`, 20 tests) + `scripts/audit-content.ts` (corpus/index integrity) + `scripts/smoke-ssr.ts` (boots prod server, asserts titles/h1/404s/sitemap/rss/parsed markdown) + GitHub Actions CI on `develop`/`main`.
+- QA chain: Vitest (`tests/content-pipeline.test.ts` 21, `tests/academy.test.ts` 8, `tests/seo.test.ts` 9) + `scripts/audit-content.ts` (corpus/index integrity) + `scripts/smoke-ssr.ts` (boots prod server, asserts titles/h1/404s/sitemap/rss/llms/pt-BR/parsed markdown) + `scripts/submit-indexnow.ts` + GitHub Actions CI on `develop`/`main`.
 - Removed dead code: `Section`, `Separator`, `loader.tsx`, `getPostsByTag`, `yearsExperience`/`firstYear`, `isbot` dep, ~25 unused dictionary keys.
+
+---
+
+## 11. SEO, Bilingual SSR (`/pt`), Entity Disambiguation & GEO Architecture (Phase 20)
+
+### React Router 8 Resource Route Trap on `not-found.tsx` & Error `<head>` Metadata
+- **Issue:** `app/routes/not-found.tsx` previously exported only `loader` + `meta` without a `default` UI component, causing React Router 8 to treat `*` as a resource route and return raw JSON `"Page not found"` instead of branded HTML. Additionally, thrown `loader` 404s bypassed route `meta()` and rendered without `<title>` or `<meta name="robots" content="noindex, nofollow">` in SSR `<head>`.
+- **Fix:** Export `default function NotFoundRoute() { return null; }` in `not-found.tsx` so React Router invokes `ErrorBoundary`, and check `useRouteError()` inside `root.tsx` `Layout` to emit error `<title>` + `noindex, nofollow` (while moving `ROBOTS_INDEX` out of `root.tsx` into per-route `meta()` so normal routes never emit duplicate `robots` tags).
+
+### Bilingual SSR (`/pt/*`) & Self-Canonical Substack Strategy
+- **Bilingual SSR:** `app/routes.ts` registers `prefix("pt", [...])` with unique `{ id: "pt-*" }` route IDs. `app/lib/locale-routing.ts` resolves `routeLocale` synchronously from `pathname` on both SSR and client hydration (`<html lang="pt-BR">`), emits `hreflang="en" / "pt-BR" / "x-default"` alternates, and renders full `pt-BR` article HTML on `/pt/blog/<blueprint>` during SSR.
+- **Duplicate Prevention on English-Only Substack Dispatches:** All 82 articles are self-canonical on `celiovieira.com` (moving Substack links to `isBasedOn`/`sameAs` JSON-LD). If an untranslated Substack post is visited under `/pt/blog/:slug`, it emits `noindex, follow` + canonical pointing to `/blog/:slug`, and `/sitemap.xml` emits `/pt/blog/:slug` only for bilingual native blueprints.
+- **Cold-Search Disambiguation & GEO:** Live baseline web searches for `"celiovieira"` / `"celio_vieira"` ranked unrelated Brazilian entities above `celiovieira.com` due to missing visible handles, English-only SSR, and sparse JSON-LD. Added `app/lib/seo.ts` (`@graph` connecting `WebSite` + `Person` with `alternateName`/`identifier`/Wikidata `knowsAbout` + `Aldeon Organization` + 8 `SoftwareApplication` + `ProfilePage` + `FAQPage` + `TechArticle`/`Speakable`), visible handle labels & `rel="me noreferrer"`, Entity Reference Q&A cards on `/about`, `/llms.txt` + `/llms-full.txt`, AI crawler `robots.txt`, IndexNow key/script (`bun run seo:indexnow`), and `vercel.json` (`www` → apex redirect + `Link` header).
 
 

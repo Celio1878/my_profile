@@ -311,8 +311,18 @@
 
 ---
 
-### Session 24 (Current) — Full Bilingual (`en` / `pt-BR`) Coverage Across App, Tags, Head Meta & 14 Native Blueprints
+### Session 24 — Full Bilingual (`en` / `pt-BR`) Coverage Across App, Tags, Head Meta & 14 Native Blueprints
 
 - [x] Upgraded build-time blog pipeline (`scripts/lib/markdown.ts`, `scripts/build-blog.ts`, `scripts/audit-content.ts`) and runtime accessor (`app/lib/blog.ts`) to compile, validate, and lazily serve `app/content/blog/pt-BR/*.md` alongside canonical English articles (`82` total / `14` bilingual EN+pt-BR native blueprints).
 - [x] Translated all **14 native Engineering Blueprints** completely into Brazilian Portuguese (`app/content/blog/pt-BR/*.md`).
 - [x] Created `app/lib/tags.ts` (localized Blog & Academy tags) and `app/hooks/use-localized-meta.ts` (live `<title>` & `<meta name="description">` sync), eliminated remaining hardcoded English UI chips/badges across Hero, Ventures (`4×2`), Contact, Footer, and route headers, added localized EN-original fallback notice on Substack dispatches, and verified **29/29** Vitest tests, `audit:content`, and **17/17** SSR smoke checks.
+
+---
+
+### Session 25 (Current) — Technical SEO, Bilingual SSR (`/pt`), Cold-Search Disambiguation & GEO Architecture
+
+- [x] Verified live baseline via web searches (`site:celiovieira.com`, `"celiovieira"`, `"celio_vieira"`), confirming `celiovieira.com` was indexed in English only, lacked visible handle tokens (`celiovieira`, `@celio_vieira`), ranked behind unrelated entities for bare handle queries, and lost canonical credit on 68/82 posts to Substack.
+- [x] Built `app/lib/locale-routing.ts` + `/pt` SSR prefix routes in `app/routes.ts` (`/pt`, `/pt/about`, `/pt/blog`, `/pt/blog/:slug`, `/pt/academy`, `/pt/academy/:slug`) with `<html lang="pt-BR">`, `hreflang` alternates (`en`, `pt-BR`, `x-default`), SSR Portuguese blueprint HTML loading, and EN/PT route switching in `Nav`.
+- [x] Created `app/lib/seo.ts` implementing an interconnected `@graph` (`WebSite` + `SearchAction`, `Person` with `alternateName`/`identifier`/Wikidata `knowsAbout`, `Aldeon` `Organization`, `ProfilePage`, 8 `SoftwareApplication` + 2 `SoftwareSourceCode` items, `TechArticle`/`BlogPosting` + `SpeakableSpecification`, `Course`/`VideoObject`, `BreadcrumbList`, and `FAQPage`).
+- [x] Switched all 82 `/blog/:slug` routes to self-canonical on `celiovieira.com` (keeping Substack `isBasedOn`/`sameAs` attribution), added `noindex, follow` + EN canonical protection on untranslated `/pt/blog/<substack>` pages, surfaced visible handle labels + `rel="me noreferrer"` + Entity Reference Q&As on `/about`, and fixed `not-found.tsx` + `root.tsx` error `<head>` metadata (`<title>` + `noindex, nofollow`).
+- [x] Added `/llms.txt`, `/llms-full.txt`, bilingual `xmlns:xhtml` `/sitemap.xml`, AI crawler allowlist in `public/robots.txt`, `GOOGLE_SITE_VERIFICATION` SSR hook, IndexNow key (`public/a8f4c2e91b7d40369c5e2a18f3b7d904.txt`) + `scripts/submit-indexnow.ts` (`bun run seo:indexnow`), `vercel.json`, `tests/seo.test.ts`, and expanded `scripts/smoke-ssr.ts`.
