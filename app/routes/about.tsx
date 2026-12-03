@@ -17,6 +17,7 @@ import {
   YouTubeIcon,
   type BrandIconProps,
 } from "~/components/brand-icons";
+import { Breadcrumbs } from "~/components/breadcrumbs";
 import { Nav } from "~/components/nav";
 import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
@@ -35,6 +36,7 @@ import {
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildAboutGraph,
+  getAboutBreadcrumbs,
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
@@ -169,12 +171,22 @@ export default function AboutRoute() {
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-5xl py-12" id="main">
+        <Breadcrumbs items={getAboutBreadcrumbs(locale)} className="mb-8" />
+
         {/* Header Hero */}
         <Reveal>
           <div className="flex flex-col md:flex-row items-center md:items-start gap-8 mb-16 pb-12 border-b border-gray-200/80 dark:border-gray-800/80">
             <div className="relative group shrink-0 md:pt-2">
               <div className="w-36 h-36 sm:w-44 sm:h-44 rounded-full overflow-hidden border-2 border-primary/40 shadow-xl transition-all duration-300 group-hover:scale-[1.02] group-hover:border-primary">
-                <img src="/me.jpeg" alt="Célio Vieira" className="w-full h-full object-cover" />
+                <img
+                  src="/me.jpeg"
+                  alt="Célio Vieira"
+                  width={176}
+                  height={176}
+                  fetchPriority="high"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
               </div>
             </div>
 

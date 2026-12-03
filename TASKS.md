@@ -213,15 +213,22 @@
 - [x] Updated `scripts/build-assets.ts` (`8 live products` on `public/og.png` + 14 per-blueprint 1200×630 PNG cards in `public/og/blog/*.png`), wired `getPostOgImageUrl(post)`, and added `xmlns:image` `<image:image>` tags in `app/routes/sitemap.tsx`.
 - [x] Created `scripts/audit-seo.ts` (`bun run audit:seo`), expanded `tests/seo.test.ts` (10 tests → 39 total Vitest tests) and `scripts/smoke-ssr.ts`, and added `audit:seo` to `.github/workflows/ci.yml`.
 
+### Phase 22: Ventures & Topic Pillar Hubs, Substack Hygiene, `#tldr`, Feeds & Edge Polish
+- [x] Added bilingual Per-Venture Case Studies (`/ventures`, `/ventures/:slug` + `/pt/*` in `app/lib/ventures.ts`, `app/routes/ventures-index.tsx`, `app/routes/venture-detail.tsx`) and Curated Topic Pillar Hubs (`/topics`, `/topics/:slug` + `/pt/*` in `app/lib/topics.ts`, `app/routes/topics-index.tsx`, `app/routes/topic-detail.tsx`) cross-linked from Homepage Venture cards, Blog index, Article headers, Footer, Sitemap, `llms.txt`, and `llms-full.txt`.
+- [x] Fixed raw `# ` Markdown leaks and short meta descriptions via `sanitizeDescription()` in `scripts/lib/markdown.ts`, `scripts/build-blog.ts`, and `scripts/sync-substack.ts`, gated ultra-thin (`<300` word) Substack teasers as `noindex, follow` (omitted from `/sitemap.xml` & IndexNow), and extracted build-time `tldr` takeaways rendered in `<TldrBox />` (`#tldr` wired to `SpeakableSpecification`).
+- [x] Added `<Breadcrumbs />` (`app/components/breadcrumbs.tsx`) matching shared `app/lib/seo.ts` `BreadcrumbList` builders 1:1 across every sub-page, added Wikidata/Wikipedia `Thing` `about`/`mentions` entity linking + `timeRequired` on articles, and refactored `buildVenturesItemListNode()` to use `VENTURES` as single source of truth.
+- [x] Expanded `scripts/build-assets.ts` to generate bespoke 1200×630 OG cards for all **81 indexable articles** (`public/og/blog/*.png`) plus **8 venture** and **4 topic** OG cards (`public/og/ventures/*.png`, `public/og/topics/*.png`).
+- [x] Added bilingual `/pt/rss.xml` and JSON Feed 1.1 (`/feed.json` & `/pt/feed.json` in `app/routes/feed-json.tsx`), updated `root.tsx` `<link rel="alternate">` tags and `public/manifest.json`, added explicit `width`/`height` + lazy/async image attributes, configured CDN `Cache-Control` headers in `vercel.json`, and extended `tests/content-pipeline.test.ts` (24), `tests/seo.test.ts` (14), `scripts/audit-seo.ts`, and `scripts/smoke-ssr.ts`.
+
 ---
 
 ## Future Roadmap & Backlog
 
 - [ ] **Interactive Canvas Architecture Diagrams**: Canvas/Mermaid visualizations for complex lakehouse and RAG pipelines in blog articles.
 - [ ] **Full-text search index**: prebuilt compact index (e.g. MiniSearch) for body-content search on `/blog` (current search covers title/description/excerpt/tags/headings; full corpus index deferred to avoid client bundle weight).
-- [ ] **Per-venture case-study pages** (`/ventures/:slug`) and commercial advisory engagement models section (content decisions pending).
+- [x] **Per-venture case-study pages** (`/ventures/:slug` + `/pt/ventures/:slug`) and curated topic hubs (`/topics/:slug` + `/pt/topics/:slug`) completed in Phase 22.
 - [ ] **Substack latest-dispatches widget / subscribe embed** on home.
-- [ ] **Blueprint series grouping** UI for the 10 native Engineering Blueprints.
+- [ ] **Blueprint series grouping** UI for the native Engineering Blueprints.
 - [ ] **PWA offline shell** (service worker) — icons/manifest now installability-ready.
 - [ ] **Error tracking** (e.g. Sentry) and **Lighthouse CI performance budgets**.
 - [x] **Locale-prefixed routes** (`/pt/…`) for bilingual SEO (completed in Phase 20).

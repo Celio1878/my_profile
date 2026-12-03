@@ -92,6 +92,13 @@ export function Ventures() {
                 <SquareArrowOutUpRight size={13} aria-hidden="true" />
               </a>
               <Link
+                to={localizedPath("/ventures")}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:border-emerald-500 transition-all"
+              >
+                <span>{dict.ecosystem.allVenturesCta}</span>
+                <ArrowRight size={13} aria-hidden="true" />
+              </Link>
+              <Link
                 to={localizedPath("/blog/aldeon-unified-edge-ssr-multi-cloud-ecosystem")}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold border border-slate-200 dark:border-[#212836] bg-white/70 dark:bg-[#161e2b]/70 text-slate-800 dark:text-slate-200 hover:border-emerald-500 transition-all"
               >
@@ -144,7 +151,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <Compass size={19} className="text-emerald-500" aria-hidden="true" />
-                <span>{dict.ecosystem.swangoTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/swango")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.swangoTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {dict.ecosystem.swangoTagline}
@@ -222,7 +234,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <Search size={18} className="text-cyan-500" aria-hidden="true" />
-                <span>{dict.ecosystem.ragonTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/ragon")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.ragonTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-cyan-600 dark:text-cyan-400 mt-0.5">
                 {dict.ecosystem.ragonTagline}
@@ -282,7 +299,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <Terminal size={18} className="text-indigo-400" aria-hidden="true" />
-                <span>{dict.ecosystem.memonTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/memon")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.memonTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mt-0.5">
                 {dict.ecosystem.memonTagline}
@@ -341,7 +363,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <Sparkles size={18} className="text-teal-400" aria-hidden="true" />
-                <span>{dict.ecosystem.handspeakTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/handspeak")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.handspeakTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-teal-600 dark:text-teal-400 mt-0.5">
                 {dict.ecosystem.handspeakTagline}
@@ -409,7 +436,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <BookOpen size={18} className="text-sky-500" aria-hidden="true" />
-                <span>{dict.ecosystem.bysTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/be-your-stories")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.bysTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {dict.ecosystem.bysTagline}
@@ -486,7 +518,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <PackageCheck size={18} className="text-amber-500" aria-hidden="true" />
-                <span>{dict.ecosystem.packTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/pack")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.packTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {dict.ecosystem.packTagline}
@@ -563,7 +600,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <Paintbrush size={18} className="text-purple-500" aria-hidden="true" />
-                <span>{dict.ecosystem.tatuTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/tatu-design")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.tatuTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {dict.ecosystem.tatuTagline}
@@ -640,7 +682,12 @@ export function Ventures() {
               </div>
               <CardTitle className="text-xl font-bold flex items-center gap-2">
                 <Share2 size={18} className="text-emerald-500" aria-hidden="true" />
-                <span>{dict.ecosystem.postsTitle}</span>
+                <Link
+                  to={localizedPath("/ventures/posthub")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.postsTitle}
+                </Link>
               </CardTitle>
               <p className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 mt-0.5">
                 {dict.ecosystem.postsTagline}

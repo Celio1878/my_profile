@@ -10,7 +10,7 @@
  */
 import fs from "node:fs";
 import path from "node:path";
-import { parseFrontmatter } from "./lib/markdown";
+import { parseFrontmatter, sanitizeDescription } from "./lib/markdown";
 
 interface SubstackPost {
   id: number;
@@ -331,8 +331,9 @@ async function sync() {
     }
     const title = rawTitle.replace(/"/g, '\\"');
 
-    const rawDesc = (post.subtitle || post.description || "").trim();
-    const cleanDesc = decodeHtmlEntities(rawDesc).replace(/"/g, '\\"').replace(/\n+/g, " ").trim();
+    const rawDesc = decodeHtmlEntities((post.subtitle || post.description || "").trim())
+      .replace(/\n+/g, " ")
+      .trim();
 
     const rawBody = post.body_html || post.truncated_body_text || "";
     const fullMarkdown = htmlToCleanMarkdown(rawBody, post.id);
@@ -342,7 +343,14 @@ async function sync() {
     const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
     const readTime = `${readTimeMinutes} min read`;
 
-    const excerpt = cleanExcerpt(fullMarkdown, cleanDesc).replace(/"/g, '\\"');
+    const cleanExcerptText = cleanExcerpt(fullMarkdown, rawDesc);
+    const cleanDesc = sanitizeDescription(
+      rawDesc,
+      rawTitle,
+      cleanExcerptText,
+      fullMarkdown,
+    ).replace(/"/g, '\\"');
+    const excerpt = cleanExcerptText.replace(/"/g, '\\"');
     const date = post.post_date
       ? post.post_date.slice(0, 10)
       : new Date().toISOString().slice(0, 10);

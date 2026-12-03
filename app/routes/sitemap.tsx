@@ -1,7 +1,9 @@
 import { getAllLessons } from "~/lib/academy";
-import { getAllPosts } from "~/lib/blog";
+import { getIndexablePosts } from "~/lib/blog";
 import { localizePath, SITE_URL } from "~/lib/locale-routing";
-import { getPostOgImageUrl } from "~/lib/seo";
+import { getPostOgImageUrl, getTopicOgImageUrl, getVentureOgImageUrl } from "~/lib/seo";
+import { getAllTopics } from "~/lib/topics";
+import { getAllVentures } from "~/lib/ventures";
 import type { Route } from "./+types/sitemap";
 
 function escapeXml(value: string): string {
@@ -60,9 +62,11 @@ function bilingualAlternates(enPath: string, ptPath: string) {
 }
 
 export function loader({}: Route.LoaderArgs) {
-  const posts = getAllPosts();
+  const indexablePosts = getIndexablePosts();
   const lessons = getAllLessons();
-  const latestDate = posts[0]?.date ?? "2026-11-26";
+  const ventures = getAllVentures();
+  const topics = getAllTopics();
+  const latestDate = indexablePosts[0]?.date ?? "2026-11-26";
 
   const staticRoutes: Array<{
     enPath: string;
@@ -82,6 +86,8 @@ export function loader({}: Route.LoaderArgs) {
         { loc: `${SITE_URL}/me.jpeg`, title: "Célio Vieira — @celio_vieira" },
       ],
     },
+    { enPath: "/ventures", ptPath: "/pt/ventures", priority: "0.9" },
+    { enPath: "/topics", ptPath: "/pt/topics", priority: "0.9" },
     { enPath: "/blog", ptPath: "/pt/blog", priority: "0.9" },
     { enPath: "/academy", ptPath: "/pt/academy", priority: "0.9" },
     {
@@ -112,6 +118,49 @@ export function loader({}: Route.LoaderArgs) {
     });
   }
 
+  for (const venture of ventures) {
+    const enPath = `/ventures/${venture.slug}`;
+    const ptPath = localizePath(enPath, "pt-BR");
+    const alternates = bilingualAlternates(enPath, ptPath);
+    const images = [
+      { loc: getVentureOgImageUrl(venture.slug), title: `${venture.name} — Célio Vieira` },
+    ];
+    entries.push({
+      loc: `${SITE_URL}${enPath}`,
+      lastmod: latestDate,
+      priority: "0.85",
+      alternates,
+      images,
+    });
+    entries.push({
+      loc: `${SITE_URL}${ptPath}`,
+      lastmod: latestDate,
+      priority: "0.85",
+      alternates,
+      images,
+    });
+  }
+
+  for (const topic of topics) {
+    const enPath = `/topics/${topic.slug}`;
+    const ptPath = localizePath(enPath, "pt-BR");
+    const alternates = bilingualAlternates(enPath, ptPath);
+    entries.push({
+      loc: `${SITE_URL}${enPath}`,
+      lastmod: latestDate,
+      priority: "0.85",
+      alternates,
+      images: [{ loc: getTopicOgImageUrl(topic.slug), title: topic.title.en }],
+    });
+    entries.push({
+      loc: `${SITE_URL}${ptPath}`,
+      lastmod: latestDate,
+      priority: "0.85",
+      alternates,
+      images: [{ loc: getTopicOgImageUrl(topic.slug), title: topic.title["pt-BR"] }],
+    });
+  }
+
   for (const lesson of lessons) {
     const enPath = `/academy/${lesson.slug}`;
     const ptPath = localizePath(enPath, "pt-BR");
@@ -121,11 +170,10 @@ export function loader({}: Route.LoaderArgs) {
     entries.push({ loc: `${SITE_URL}${ptPath}`, lastmod, priority: "0.7", alternates });
   }
 
-  for (const post of posts) {
+  for (const post of indexablePosts) {
     const enPath = `/blog/${post.slug}`;
     const hasPt = Boolean(post.availableLocales?.includes("pt-BR"));
-    const postImages =
-      post.source === "native" ? [{ loc: getPostOgImageUrl(post), title: post.title }] : undefined;
+    const postImages = [{ loc: getPostOgImageUrl(post), title: post.title }];
     if (hasPt) {
       const ptPath = localizePath(enPath, "pt-BR");
       const alternates = bilingualAlternates(enPath, ptPath);
@@ -147,7 +195,8 @@ export function loader({}: Route.LoaderArgs) {
       entries.push({
         loc: `${SITE_URL}${enPath}`,
         lastmod: post.date,
-        priority: "0.6",
+        priority: "0.65",
+        images: postImages,
       });
     }
   }
@@ -163,7 +212,7 @@ export function loader({}: Route.LoaderArgs) {
   return new Response(xml, {
     headers: {
       "Content-Type": "application/xml; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

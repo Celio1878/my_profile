@@ -2,12 +2,16 @@ import { getAcademyTracks, getAllLessons } from "~/lib/academy";
 import { getAllPosts } from "~/lib/blog";
 import { SITE_URL } from "~/lib/locale-routing";
 import { dictionaries } from "~/lib/profile-translations";
+import { getAllTopics } from "~/lib/topics";
+import { getAllVentures } from "~/lib/ventures";
 import type { Route } from "./+types/llms-full";
 
 export function loader({}: Route.LoaderArgs) {
   const posts = getAllPosts();
   const tracks = getAcademyTracks();
   const lessons = getAllLessons();
+  const ventures = getAllVentures();
+  const topics = getAllTopics();
   const enFaq = dictionaries.en.about.faqItems;
   const ptFaq = dictionaries["pt-BR"].about.faqItems;
 
@@ -27,6 +31,23 @@ export function loader({}: Route.LoaderArgs) {
     ...enFaq.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
     "## Perguntas Frequentes da Entidade (Português / PT-BR)",
     ...ptFaq.flatMap((item) => [`### ${item.question}`, item.answer, ""]),
+    `## Aldeon Venture Case Studies (${ventures.length} Production Products)`,
+    ...ventures.flatMap((v) => [
+      `### ${v.name} (${SITE_URL}/ventures/${v.slug} · PT-BR: ${SITE_URL}/pt/ventures/${v.slug} · Live: ${v.liveUrl})`,
+      `- Category: ${v.applicationCategory} | OS: ${v.operatingSystem}`,
+      `- Summary: ${v.description.en}`,
+      `- Architecture: ${v.architectureHighlights.en.join(" | ")}`,
+      `- Blueprints: ${v.relatedBlueprintSlugs.map((s) => `${SITE_URL}/blog/${s}`).join(", ")}`,
+      "",
+    ]),
+    `## Engineering Pillar Topic Hubs (${topics.length} Domains)`,
+    ...topics.flatMap((t) => [
+      `### ${t.title.en} (${SITE_URL}/topics/${t.slug} · PT-BR: ${SITE_URL}/pt/topics/${t.slug})`,
+      `- Summary: ${t.description.en}`,
+      `- Key Takeaways: ${t.tldr.en.join(" | ")}`,
+      `- Entities: ${t.aboutEntities.map((e) => `${e.name} (${e.sameAs})`).join(", ")}`,
+      "",
+    ]),
     `## Academy Curriculum (${tracks.length} Tracks, ${lessons.length} Lessons)`,
     ...lessons.flatMap((lesson) => [
       `### ${lesson.title.en} (${SITE_URL}/academy/${lesson.slug} · PT-BR: ${SITE_URL}/pt/academy/${lesson.slug})`,
@@ -46,12 +67,15 @@ export function loader({}: Route.LoaderArgs) {
         post.headings.length > 0
           ? `- Sections: ${post.headings.map((h) => h.text).join(" · ")}`
           : null;
+      const tldrLine =
+        post.tldr && post.tldr.length > 0 ? `- Key Takeaways: ${post.tldr.join(" | ")}` : null;
       return [
         `### ${post.title}`,
         `- URL: ${enUrl}${ptLine}`,
         `- Published: ${post.date} | Source: ${post.source} | Words: ${post.wordCount} | Tags: ${post.tags.join(", ")}`,
         ...(post.canonicalUrl ? [`- Original Substack Dispatch: ${post.canonicalUrl}`] : []),
         `- Summary: ${post.description || post.excerpt}`,
+        ...(tldrLine ? [tldrLine] : []),
         ...(headingsLine ? [headingsLine] : []),
         "",
       ];
@@ -61,7 +85,7 @@ export function loader({}: Route.LoaderArgs) {
   return new Response(lines.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

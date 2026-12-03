@@ -13,18 +13,24 @@ import fs from "node:fs";
 import path from "node:path";
 import { createHighlighter } from "shiki";
 import {
+  cleanMarkdownText,
   countWords,
   extractExcerpt,
   extractHeadings,
+  extractTldr,
   parseFrontmatter,
   renderMarkdown,
+  sanitizeDescription,
   type ParsedHeading,
 } from "./lib/markdown";
+
+const MIN_INDEXABLE_WORD_COUNT = 300;
 
 export interface PostLocaleMeta {
   title: string;
   description: string;
   excerpt: string;
+  tldr: string[];
   headings: ParsedHeading[];
   wordCount: number;
   readTimeMinutes: number;
@@ -35,10 +41,12 @@ export interface PostMeta {
   title: string;
   description: string;
   excerpt: string;
+  tldr: string[];
   date: string;
   tags: string[];
   readTimeMinutes: number;
   wordCount: number;
+  indexable: boolean;
   headings: ParsedHeading[];
   source: "native" | "substack";
   coverImage?: string;
@@ -109,7 +117,7 @@ async function main() {
     seenSlugs.add(slug);
 
     const title = typeof data.title === "string" && data.title ? data.title : "Untitled Article";
-    const description = typeof data.description === "string" ? data.description : "";
+    const rawDescription = typeof data.description === "string" ? data.description : "";
     const date = typeof data.date === "string" && data.date ? data.date : "2026-01-01";
     const tags = Array.isArray(data.tags) ? (data.tags as string[]) : [];
     const canonicalUrl =
@@ -121,10 +129,13 @@ async function main() {
         : countWords(content);
     const readTimeMinutes = Math.max(1, Math.ceil(wordCount / 200));
     const headings = extractHeadings(content);
-    const excerpt =
-      typeof data.excerpt === "string" && data.excerpt
-        ? data.excerpt
-        : extractExcerpt(content, description);
+    const rawExcerpt =
+      typeof data.excerpt === "string" && data.excerpt ? cleanMarkdownText(data.excerpt) : "";
+    const description = sanitizeDescription(rawDescription, title, rawExcerpt, content);
+    const excerpt = rawExcerpt || extractExcerpt(content, description);
+    const tldr = extractTldr(data.tldr, content, description);
+    const source: "native" | "substack" = canonicalUrl ? "substack" : "native";
+    const indexable = source === "native" || wordCount >= MIN_INDEXABLE_WORD_COUNT;
 
     const html = renderMarkdown(content, highlighter);
     htmlBySlug.set(slug, html);
@@ -134,12 +145,14 @@ async function main() {
       title,
       description,
       excerpt,
+      tldr,
       date,
       tags,
       readTimeMinutes,
       wordCount,
+      indexable,
       headings,
-      source: canonicalUrl ? "substack" : "native",
+      source,
       coverImage:
         typeof data.coverImage === "string" && data.coverImage ? data.coverImage : undefined,
       lang: typeof data.lang === "string" && data.lang ? data.lang : "en",
@@ -172,15 +185,15 @@ async function main() {
           : countWords(content);
       const ptReadTimeMinutes = Math.max(1, Math.ceil(ptWordCount / 200));
       const ptHeadings = extractHeadings(content);
-      const ptDescription =
-        typeof data.description === "string" && data.description
-          ? data.description
-          : target.description;
-      const ptExcerpt =
-        typeof data.excerpt === "string" && data.excerpt
-          ? data.excerpt
-          : extractExcerpt(content, ptDescription);
       const ptTitle = typeof data.title === "string" && data.title ? data.title : target.title;
+      const rawPtDescription = typeof data.description === "string" ? data.description : "";
+      const rawPtExcerpt =
+        typeof data.excerpt === "string" && data.excerpt ? cleanMarkdownText(data.excerpt) : "";
+      const ptDescription = rawPtDescription
+        ? sanitizeDescription(rawPtDescription, ptTitle, rawPtExcerpt, content)
+        : target.description;
+      const ptExcerpt = rawPtExcerpt || extractExcerpt(content, ptDescription);
+      const ptTldr = extractTldr(data.tldr, content, ptDescription);
 
       const ptHtml = renderMarkdown(content, highlighter);
       ptHtmlBySlug.set(slug, ptHtml);
@@ -191,6 +204,7 @@ async function main() {
           title: ptTitle,
           description: ptDescription,
           excerpt: ptExcerpt,
+          tldr: ptTldr,
           headings: ptHeadings,
           wordCount: ptWordCount,
           readTimeMinutes: ptReadTimeMinutes,

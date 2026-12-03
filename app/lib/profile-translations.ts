@@ -5,6 +5,8 @@ export type Dictionary = {
     home: string;
     ecosystem: string;
     capabilities: string;
+    ventures: string;
+    topics: string;
     blog: string;
     academy: string;
     about: string;
@@ -32,6 +34,10 @@ export type Dictionary = {
     blogDescription: string;
     academyTitle: string;
     academyDescription: string;
+    venturesTitle: string;
+    venturesDescription: string;
+    topicsTitle: string;
+    topicsDescription: string;
     aboutTitle: string;
     aboutDescription: string;
     notFoundTitle: string;
@@ -97,6 +103,8 @@ export type Dictionary = {
     academyApp: string;
     stackComposerApp: string;
     deepDive: string;
+    caseStudyCta: string;
+    allVenturesCta: string;
     packTitle: string;
     packTagline: string;
     packDescription: string;
@@ -189,6 +197,41 @@ export type Dictionary = {
     englishOnlyBadge: string;
     englishOnlyNoticeTitle: string;
     englishOnlyNoticeText: string;
+    tldrTitle: string;
+    tldrBadge: string;
+    exploreTopicsTitle: string;
+    topicHubLabel: string;
+  };
+  venturesPage: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    backToVentures: string;
+    backToHome: string;
+    problemHeading: string;
+    architectureHeading: string;
+    stackHeading: string;
+    linksHeading: string;
+    blueprintsHeading: string;
+    topicsHeading: string;
+    academyHeading: string;
+    caseStudyCta: string;
+    liveProductCta: string;
+    authorLabel: string;
+  };
+  topicsPage: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    backToTopics: string;
+    exploreBlog: string;
+    tldrTitle: string;
+    entitiesHeading: string;
+    venturesHeading: string;
+    academyHeading: string;
+    articlesHeading: string;
+    viewPillar: string;
+    articlesCount: string;
   };
   academy: {
     badge: string;
@@ -293,6 +336,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       home: "Home",
       ecosystem: "Aldeon Ecosystem",
       capabilities: "Capabilities",
+      ventures: "Ventures",
+      topics: "Topics",
       blog: "Blog",
       academy: "Academy",
       about: "About",
@@ -324,6 +369,12 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       academyTitle: "Academy — Célio Vieira (celiovieira)",
       academyDescription:
         "Engineering video courses on YouTube (@celio_vieira) covering local AI, Medallion lakehouses, distributed cloud & Aldeon by Célio Vieira.",
+      venturesTitle: "Aldeon Ventures & Case Studies — Célio Vieira (celiovieira)",
+      venturesDescription:
+        "Production architecture case studies for all 8 Aldeon products by Célio Vieira: SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU Design, and PostHub.",
+      topicsTitle: "Engineering Pillar Topics — Célio Vieira (celiovieira)",
+      topicsDescription:
+        "Curated technical pillars by Célio Vieira covering Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.",
       aboutTitle: "About Célio Vieira (celiovieira) — AI & Data Engineer",
       aboutDescription:
         "Célio Vieira (celiovieira · @celio_vieira) is a Founder, AI & Data Engineer building applied AI systems, lakehouses & Aldeon (aldeon.app).",
@@ -434,6 +485,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       academyApp: "Academy",
       stackComposerApp: "Stack Composer & Linter",
       deepDive: "Deep-Dive",
+      caseStudyCta: "Case Study",
+      allVenturesCta: "All Venture Case Studies",
       packTitle: "Pack",
       packTagline:
         "Mailroom automation & sub-1.2s Gemini 3.8 Flash OCR delivery control for residential communities.",
@@ -623,6 +676,43 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
         "This external Substack article is displayed in its original English edition. All 14 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+      tldrTitle: "Key Takeaways (TL;DR)",
+      tldrBadge: "Summary",
+      exploreTopicsTitle: "Explore Engineering Pillars",
+      topicHubLabel: "Topic Pillar",
+    },
+    venturesPage: {
+      badge: "Aldeon Venture Architecture",
+      title: "Aldeon Venture Case Studies",
+      subtitle:
+        "Production architecture deep-dives, stack decisions, and operating metrics across all 8 software products built by Célio Vieira under aldeon.app.",
+      backToVentures: "All Ventures",
+      backToHome: "Back to Home",
+      problemHeading: "Problem Solved",
+      architectureHeading: "Production Architecture Highlights",
+      stackHeading: "Core Capabilities & Stack",
+      linksHeading: "Live Surfaces & Distribution",
+      blueprintsHeading: "Engineering Blueprints",
+      topicsHeading: "Related Topic Pillars",
+      academyHeading: "Companion Academy Tracks",
+      caseStudyCta: "Read Case Study",
+      liveProductCta: "Open Live App",
+      authorLabel: "Architected by Célio Vieira (Aldeon Studio)",
+    },
+    topicsPage: {
+      badge: "Curated Knowledge Pillars",
+      title: "Engineering Topic Hubs",
+      subtitle:
+        "Deep-linked topic clusters organizing technical blueprints, dispatches, Academy syllabi, and production Aldeon builds by domain.",
+      backToTopics: "All Topics",
+      exploreBlog: "Browse Full Knowledge Hub",
+      tldrTitle: "Pillar Executive Summary (TL;DR)",
+      entitiesHeading: "Canonical Knowledge Graph Entities",
+      venturesHeading: "Production Ventures in This Pillar",
+      academyHeading: "Structured Academy Tracks",
+      articlesHeading: "Published Blueprints & Technical Dispatches",
+      viewPillar: "Explore Pillar",
+      articlesCount: "{count} articles",
     },
     academy: {
       badge: "YouTube Video Academy",
@@ -778,6 +868,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       home: "Início",
       ecosystem: "Ecossistema Aldeon",
       capabilities: "Capacidades",
+      ventures: "Ventures",
+      topics: "Tópicos",
       blog: "Blog",
       academy: "Academy",
       about: "Sobre Mim",
@@ -814,6 +906,12 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       academyTitle: "Academy — Célio Vieira (celiovieira)",
       academyDescription:
         "Cursos em vídeo no YouTube (@celio_vieira) sobre IA local, lakehouses Medallion, nuvem distribuída e produtos Aldeon por Célio Vieira.",
+      venturesTitle: "Ventures & Estudos de Caso Aldeon — Célio Vieira (celiovieira)",
+      venturesDescription:
+        "Estudos de caso de arquitetura em produção dos 8 produtos Aldeon por Célio Vieira: SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU Design e PostHub.",
+      topicsTitle: "Pilares Técnicos de Engenharia — Célio Vieira (celiovieira)",
+      topicsDescription:
+        "Pilares técnicos selecionados por Célio Vieira cobrindo IA Aplicada & RAG, Data Lakehouses, Nuvem Distribuída e Produtos Multiplataforma.",
       aboutTitle: "Sobre Célio Vieira (celiovieira) — IA & Dados",
       aboutDescription:
         "Célio Vieira (celiovieira · @celio_vieira) é Founder e Engenheiro de IA & Dados criando sistemas de IA, lakehouses e a Aldeon (aldeon.app).",
@@ -924,6 +1022,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       academyApp: "Academia",
       stackComposerApp: "Stack Composer & Linter",
       deepDive: "Artigo Técnico",
+      caseStudyCta: "Estudo de Caso",
+      allVenturesCta: "Todos os Estudos de Caso",
       packTitle: "Pack",
       packTagline:
         "Automação de portaria & triagem de encomendas com OCR Gemini 3.8 Flash em sub-1.2s.",
@@ -1113,6 +1213,43 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
         "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 14 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+      tldrTitle: "Pontos-Chave (TL;DR)",
+      tldrBadge: "Resumo",
+      exploreTopicsTitle: "Explorar Pilares de Engenharia",
+      topicHubLabel: "Pilar Técnico",
+    },
+    venturesPage: {
+      badge: "Arquitetura de Ventures Aldeon",
+      title: "Estudos de Caso dos Ventures Aldeon",
+      subtitle:
+        "Detalhamento arquitetural de produção, escolhas de stack e métricas operacionais dos 8 produtos de software criados por Célio Vieira em aldeon.app.",
+      backToVentures: "Todos os Ventures",
+      backToHome: "Voltar ao Início",
+      problemHeading: "Problema Resolvido",
+      architectureHeading: "Destaques de Arquitetura em Produção",
+      stackHeading: "Capacidades & Stack Técnico",
+      linksHeading: "Aplicações no Ar & Distribuição",
+      blueprintsHeading: "Blueprints de Engenharia",
+      topicsHeading: "Pilares de Tópico Relacionados",
+      academyHeading: "Trilhas da Academy Relacionadas",
+      caseStudyCta: "Ver Estudo de Caso",
+      liveProductCta: "Acessar App ao Vivo",
+      authorLabel: "Arquitetado por Célio Vieira (Aldeon Studio)",
+    },
+    topicsPage: {
+      badge: "Pilares Curados de Conhecimento",
+      title: "Hubs de Tópicos em Engenharia",
+      subtitle:
+        "Clusters temáticos organizando blueprints técnicos, dispatches, trilhas da Academy e produtos da Aldeon em produção por domínio.",
+      backToTopics: "Todos os Tópicos",
+      exploreBlog: "Abrir Hub de Conhecimento",
+      tldrTitle: "Resumo Executivo do Pilar (TL;DR)",
+      entitiesHeading: "Entidades Canônicas do Grafo de Conhecimento",
+      venturesHeading: "Ventures em Produção Neste Pilar",
+      academyHeading: "Trilhas Estruturadas da Academy",
+      articlesHeading: "Blueprints & Dispatches Técnicos Publicados",
+      viewPillar: "Explorar Pilar",
+      articlesCount: "{count} artigos",
     },
     academy: {
       badge: "Academy em Vídeo no YouTube",

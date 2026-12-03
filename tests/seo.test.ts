@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { getAcademyTracks, getAllLessons } from "../app/lib/academy";
-import { getAllPosts, resolvePostForLocale } from "../app/lib/blog";
+import { getAllPosts, isPostIndexable, resolvePostForLocale } from "../app/lib/blog";
 import {
   buildHreflangLinks,
   getLocaleFromPathname,
@@ -19,13 +19,22 @@ import {
   buildBlogIndexGraph,
   buildBlogPostGraph,
   buildHomeGraph,
+  buildTopicHubGraph,
+  buildTopicsIndexGraph,
+  buildVentureDetailGraph,
+  buildVenturesIndexGraph,
   clampMetaText,
   getPostOgImageUrl,
+  getTopicOgImageUrl,
+  getVentureOgImageUrl,
   PERSON_ALTERNATE_NAMES,
   PERSON_ID,
+  resolveArticleEntities,
   safeJsonLd,
   WEBSITE_ID,
 } from "../app/lib/seo";
+import { getAllTopics, matchesTopicTags } from "../app/lib/topics";
+import { getAllVentures } from "../app/lib/ventures";
 import {
   buildIndexNowPayload,
   collectIndexNowUrls,
@@ -220,8 +229,14 @@ describe("GEO discovery, robots.txt & IndexNow tooling", () => {
     const urls = collectIndexNowUrls();
     expect(urls).toContain(`${SITE_URL}/`);
     expect(urls).toContain(`${SITE_URL}/pt`);
+    expect(urls).toContain(`${SITE_URL}/ventures`);
+    expect(urls).toContain(`${SITE_URL}/ventures/swango`);
+    expect(urls).toContain(`${SITE_URL}/topics/applied-ai-rag`);
     expect(urls).toContain(`${SITE_URL}/llms.txt`);
     expect(urls).toContain(`${SITE_URL}/llms-full.txt`);
+    expect(urls).toContain(`${SITE_URL}/feed.json`);
+    expect(urls).toContain(`${SITE_URL}/pt/feed.json`);
+    expect(urls).not.toContain(`${SITE_URL}/blog/deep-dive-transforming-ideas-into`);
 
     const payload = buildIndexNowPayload(urls);
     expect(payload.host).toBe("celiovieira.com");
@@ -243,6 +258,69 @@ describe("GEO discovery, robots.txt & IndexNow tooling", () => {
       fs.readFileSync(path.resolve(process.cwd(), "vercel.json"), "utf-8"),
     ) as { redirects?: unknown[]; headers?: Array<{ source: string }> };
     expect(vercel.redirects ?? []).toEqual([]);
-    expect(vercel.headers?.length).toBeGreaterThanOrEqual(2);
+    expect(vercel.headers?.length).toBeGreaterThanOrEqual(4);
+  });
+});
+
+describe("Phase 22 Ventures, Topics, Entity URIs & Indexability Gate", () => {
+  it("gates thin (<300 word) Substack dispatches as non-indexable while keeping native blueprints indexed", () => {
+    expect(isPostIndexable({ source: "native", wordCount: 120 })).toBe(true);
+    expect(isPostIndexable({ source: "substack", wordCount: 450 })).toBe(true);
+    expect(isPostIndexable({ source: "substack", wordCount: 153 })).toBe(false);
+
+    expect(getPostOgImageUrl({ slug: "thin-teaser", source: "substack", wordCount: 153 })).toBe(
+      `${SITE_URL}/og.png`,
+    );
+    expect(getPostOgImageUrl({ slug: "deep-article", source: "substack", wordCount: 520 })).toBe(
+      `${SITE_URL}/og/blog/deep-article.png`,
+    );
+  });
+
+  it("maps article tags cleanly to deduplicated Wikidata/Wikipedia Thing entities", () => {
+    const entities = resolveArticleEntities([
+      "AI",
+      "Agents",
+      "Local AI",
+      "Apache Iceberg",
+      "BigQuery",
+    ]);
+    expect(entities.length).toBeGreaterThanOrEqual(4);
+    expect(entities.every((e) => e["@type"] === "Thing" && e.sameAs.startsWith("https://"))).toBe(
+      true,
+    );
+  });
+
+  it("builds valid Venture and Topic Pillar JSON-LD graphs across all entries", () => {
+    const ventures = getAllVentures();
+    expect(ventures.length).toBe(8);
+    expect(buildVenturesIndexGraph("en")["@graph"].length).toBeGreaterThanOrEqual(5);
+
+    for (const venture of ventures) {
+      expect(getVentureOgImageUrl(venture.slug)).toBe(
+        `${SITE_URL}/og/ventures/${venture.slug}.png`,
+      );
+      const graph = buildVentureDetailGraph("pt-BR", venture)["@graph"] as Array<
+        Record<string, unknown>
+      >;
+      const appNode = graph.find((n) => n["@type"] === "SoftwareApplication");
+      expect(appNode?.author).toEqual({ "@id": PERSON_ID });
+      expect(appNode?.publisher).toEqual({ "@id": ALDEON_ID });
+    }
+
+    const topics = getAllTopics();
+    const posts = getAllPosts();
+    expect(topics.length).toBe(4);
+    expect(buildTopicsIndexGraph("en")["@graph"].length).toBeGreaterThanOrEqual(4);
+
+    for (const topic of topics) {
+      expect(getTopicOgImageUrl(topic.slug)).toBe(`${SITE_URL}/og/topics/${topic.slug}.png`);
+      const matched = posts.filter((p) => matchesTopicTags(p.tags, topic));
+      expect(matched.length).toBeGreaterThan(0);
+      const graph = buildTopicHubGraph("en", topic, matched)["@graph"] as Array<
+        Record<string, unknown>
+      >;
+      const hubNode = graph.find((n) => n["@type"] === "CollectionPage");
+      expect(Array.isArray(hubNode?.about)).toBe(true);
+    }
   });
 });

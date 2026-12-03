@@ -37,6 +37,10 @@ export function Footer() {
             <img
               src="/me.jpeg"
               alt="Célio Vieira"
+              width={40}
+              height={40}
+              loading="lazy"
+              decoding="async"
               className="w-10 h-10 rounded-full object-cover border border-emerald-500/40 shadow-sm"
             />
             <div>
@@ -58,6 +62,12 @@ export function Footer() {
             <HashLink hash="ecosystem" className="hover:text-primary transition-colors">
               {dict.nav.ecosystem}
             </HashLink>
+            <Link to={localizedPath("/ventures")} className="hover:text-primary transition-colors">
+              {dict.nav.ventures}
+            </Link>
+            <Link to={localizedPath("/topics")} className="hover:text-primary transition-colors">
+              {dict.nav.topics}
+            </Link>
             <HashLink hash="capabilities" className="hover:text-primary transition-colors">
               {dict.nav.capabilities}
             </HashLink>

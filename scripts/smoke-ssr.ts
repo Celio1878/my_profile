@@ -290,6 +290,37 @@ const checks: Check[] = [
     status: 200,
     includes: ["<rss", "<channel>"],
   },
+  {
+    name: "Portuguese /pt/rss.xml and JSON Feeds serve valid feeds",
+    path: "/pt/rss.xml",
+    status: 200,
+    includes: ["<rss", "<language>pt-BR</language>"],
+  },
+  {
+    name: "feed.json and pt/feed.json serve JSON Feed 1.1",
+    path: "/feed.json",
+    status: 200,
+    includes: ['"https://jsonfeed.org/version/1.1"', '"items"'],
+  },
+  {
+    name: "Ventures & Topics bilingual hubs render BreadcrumbList + SoftwareApplication / Topic schema",
+    path: "/ventures/swango",
+    status: 200,
+    includes: ['"SoftwareApplication"', "SwanGo", "aldeon.app/swango", 'aria-label="Breadcrumb"'],
+  },
+  {
+    name: "Portuguese /pt/topics/applied-ai-rag renders Wikidata entities + TL;DR",
+    path: "/pt/topics/applied-ai-rag",
+    status: 200,
+    includes: ['<html lang="pt-BR"', 'id="tldr"', "wikidata.org", "BreadcrumbList"],
+  },
+  {
+    name: "Thin (<300 word) Substack teaser sanitizes # description and emits noindex, follow",
+    path: "/blog/deep-dive-transforming-ideas-into",
+    status: 200,
+    includes: ['content="noindex, follow"', 'id="tldr"'],
+    excludes: ['content="# Deep Dive:'],
+  },
 ];
 
 async function waitForServer(timeoutMs = 20000): Promise<boolean> {

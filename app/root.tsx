@@ -35,8 +35,26 @@ export const links: Route.LinksFunction = () => [
   {
     rel: "alternate",
     type: "application/rss+xml",
-    title: "Célio Vieira — Knowledge Hub",
+    title: "Célio Vieira — Knowledge Hub (EN)",
     href: "/rss.xml",
+  },
+  {
+    rel: "alternate",
+    type: "application/rss+xml",
+    title: "Célio Vieira — Hub de Conhecimento (PT-BR)",
+    href: "/pt/rss.xml",
+  },
+  {
+    rel: "alternate",
+    type: "application/feed+json",
+    title: "Célio Vieira — JSON Feed (EN)",
+    href: "/feed.json",
+  },
+  {
+    rel: "alternate",
+    type: "application/feed+json",
+    title: "Célio Vieira — JSON Feed (PT-BR)",
+    href: "/pt/feed.json",
   },
   {
     rel: "alternate",

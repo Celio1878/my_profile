@@ -17,6 +17,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, data, useLoaderData } from "react-router";
 import { LinkedInIcon, XIcon, YouTubeIcon } from "~/components/brand-icons";
+import { Breadcrumbs } from "~/components/breadcrumbs";
 import { Nav } from "~/components/nav";
 import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
@@ -48,6 +49,7 @@ import { dictionaries } from "~/lib/profile-translations";
 import {
   buildAcademyLessonGraph,
   clampMetaText,
+  getAcademyLessonBreadcrumbs,
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
@@ -191,6 +193,11 @@ export default function AcademyLessonRoute() {
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-5xl py-10" id="main">
+        <Breadcrumbs
+          items={getAcademyLessonBreadcrumbs(locale, title, shareUrl)}
+          className="mb-4"
+        />
+
         {/* Breadcrumb & Share */}
         <Reveal>
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">

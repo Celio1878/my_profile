@@ -9,6 +9,8 @@
 import type { SupportedLocale } from "~/i18n";
 import postsIndex from "../content/generated/index.json";
 
+export const MIN_INDEXABLE_WORD_COUNT = 300;
+
 export interface BlogPostHeading {
   id: string;
   text: string;
@@ -19,6 +21,7 @@ export interface BlogPostLocaleMeta {
   title: string;
   description: string;
   excerpt: string;
+  tldr?: string[];
   headings: BlogPostHeading[];
   wordCount: number;
   readTimeMinutes: number;
@@ -29,10 +32,12 @@ export interface BlogPost {
   title: string;
   description: string;
   excerpt: string;
+  tldr?: string[];
   date: string;
   tags: string[];
   readTimeMinutes: number;
   wordCount: number;
+  indexable?: boolean;
   headings: BlogPostHeading[];
   source: "native" | "substack";
   coverImage?: string;
@@ -41,6 +46,13 @@ export interface BlogPost {
   canonicalUrl?: string;
   availableLocales?: SupportedLocale[];
   translations?: Partial<Record<SupportedLocale, BlogPostLocaleMeta>>;
+}
+
+export function isPostIndexable(
+  post: Pick<BlogPost, "source" | "wordCount" | "indexable">,
+): boolean {
+  if (typeof post.indexable === "boolean") return post.indexable;
+  return post.source === "native" || post.wordCount >= MIN_INDEXABLE_WORD_COUNT;
 }
 
 export interface ResolvedBlogPost extends BlogPost {
@@ -52,6 +64,10 @@ const posts: BlogPost[] = postsIndex as BlogPost[];
 
 export function getAllPosts(): BlogPost[] {
   return posts;
+}
+
+export function getIndexablePosts(): BlogPost[] {
+  return posts.filter((post) => isPostIndexable(post));
 }
 
 export function getPostBySlug(slug: string): BlogPost | undefined {
@@ -74,6 +90,7 @@ export function resolvePostForLocale(post: BlogPost, locale: SupportedLocale): R
       title: pt.title,
       description: pt.description,
       excerpt: pt.excerpt,
+      tldr: pt.tldr ?? post.tldr,
       headings: pt.headings,
       wordCount: pt.wordCount,
       readTimeMinutes: pt.readTimeMinutes,

@@ -9,6 +9,7 @@ import {
   Copy,
   FileText,
   Info,
+  Layers,
   Share2,
   Sparkles,
   SquareArrowOutUpRight,
@@ -16,16 +17,24 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, data, useLoaderData } from "react-router";
 import { LinkedInIcon, MediumIcon, SubstackIcon, XIcon } from "~/components/brand-icons";
+import { Breadcrumbs } from "~/components/breadcrumbs";
 import { MarkdownRenderer } from "~/components/markdown-renderer";
 import { Nav } from "~/components/nav";
 import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
+import { TldrBox } from "~/components/tldr-box";
 import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { useI18n, useLocalizedPath, type SupportedLocale } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
 import { trackOutbound } from "~/lib/analytics";
-import { getAllPosts, getPostBySlug, loadPostHtml, resolvePostForLocale } from "~/lib/blog";
+import {
+  getAllPosts,
+  getPostBySlug,
+  isPostIndexable,
+  loadPostHtml,
+  resolvePostForLocale,
+} from "~/lib/blog";
 import { copyText } from "~/lib/clipboard";
 import {
   buildHreflangLinks,
@@ -37,6 +46,7 @@ import { dictionaries } from "~/lib/profile-translations";
 import {
   buildBlogPostGraph,
   clampMetaText,
+  getBlogPostBreadcrumbs,
   getOgAlternateLocale,
   getOgLocale,
   getPostOgImageUrl,
@@ -46,6 +56,7 @@ import {
   safeJsonLd,
 } from "~/lib/seo";
 import { translateTag } from "~/lib/tags";
+import { getTopicsForTags } from "~/lib/topics";
 import { formatDate, formatNumber } from "~/utils/dates";
 import type { Route } from "./+types/blog-post";
 
@@ -83,13 +94,17 @@ export function meta({ params, location }: Route.MetaArgs) {
   const ogImage = getPostOgImageUrl(post);
   const metaDescription = clampMetaText(resolved.description, 158);
   const pageTitle = `${clampMetaText(resolved.title, 60)} — Célio Vieira`;
+  const indexable = isPostIndexable(post);
 
   return [
     { title: pageTitle },
     { name: "description", content: metaDescription },
     { name: "keywords", content: post.tags.join(", ") },
     { name: "author", content: post.author },
-    { name: "robots", content: isPtFallbackOnPtRoute ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX },
+    {
+      name: "robots",
+      content: isPtFallbackOnPtRoute || !indexable ? ROBOTS_NOINDEX_FOLLOW : ROBOTS_INDEX,
+    },
     { property: "og:title", content: resolved.title },
     { property: "og:description", content: metaDescription },
     { property: "og:type", content: "article" },
@@ -129,6 +144,7 @@ export default function BlogPostRoute() {
   const localizedPath = useLocalizedPath();
   const allPosts = useMemo(() => getAllPosts(), []);
   const resolved = useMemo(() => resolvePostForLocale(post, locale), [post, locale]);
+  const topicHubs = useMemo(() => getTopicsForTags(post.tags), [post.tags]);
 
   useLocalizedMeta(
     `${clampMetaText(resolved.title, 60)} — Célio Vieira`,
@@ -288,7 +304,12 @@ export default function BlogPostRoute() {
       </div>
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-4xl py-10" id="main">
-        {/* Breadcrumb & Share */}
+        <Breadcrumbs
+          items={getBlogPostBreadcrumbs(locale, resolved.title, canonicalUrl)}
+          className="mb-4"
+        />
+
+        {/* Back & Share */}
         <Reveal>
           <div className="flex items-center justify-between gap-4 mb-8">
             <Link
@@ -385,7 +406,10 @@ export default function BlogPostRoute() {
               ))}
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-gray-900 dark:text-white leading-tight text-balance">
+            <h1
+              id="article-headline"
+              className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight mb-4 text-gray-900 dark:text-white leading-tight text-balance"
+            >
               {resolved.title}
             </h1>
 
@@ -439,8 +463,36 @@ export default function BlogPostRoute() {
                 </a>
               </div>
             )}
+
+            {topicHubs.length > 0 && (
+              <div className="mt-5 flex flex-wrap items-center gap-2 text-xs font-mono">
+                <span className="text-muted-foreground">{dict.blog.topicHubLabel}:</span>
+                {topicHubs.map((hub) => (
+                  <Link
+                    key={hub.slug}
+                    to={localizedPath(`/topics/${hub.slug}`)}
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-500/25 bg-emerald-500/5 text-emerald-600 dark:text-emerald-400 hover:border-emerald-500 transition-colors font-semibold"
+                  >
+                    <Layers size={11} aria-hidden="true" />
+                    <span>{hub.title[locale]}</span>
+                  </Link>
+                ))}
+              </div>
+            )}
           </header>
         </Reveal>
+
+        {/* Key Takeaways (TL;DR) */}
+        {(resolved.tldr?.length ?? 0) > 0 && (
+          <Reveal delay={70}>
+            <TldrBox
+              title={dict.blog.tldrTitle}
+              badgeLabel={dict.blog.tldrBadge}
+              items={resolved.tldr ?? []}
+              className="mb-10"
+            />
+          </Reveal>
+        )}
 
         {/* Interactive Table of Contents with scroll spy */}
         {resolved.headings.length > 1 && (
@@ -508,6 +560,10 @@ export default function BlogPostRoute() {
               <img
                 src={post.coverImage}
                 alt={resolved.title}
+                width={1200}
+                height={630}
+                loading="lazy"
+                decoding="async"
                 className="w-full max-h-96 object-cover"
               />
             </div>
@@ -527,6 +583,10 @@ export default function BlogPostRoute() {
             <img
               src="/me.jpeg"
               alt="Célio Vieira"
+              width={64}
+              height={64}
+              loading="lazy"
+              decoding="async"
               className="w-16 h-16 rounded-full object-cover border-2 border-primary/50 shadow-sm shrink-0"
             />
             <div className="text-center sm:text-left flex-1">

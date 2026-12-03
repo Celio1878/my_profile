@@ -1,0 +1,467 @@
+/**
+ * Canonical registry of Aldeon Ecosystem ventures & developer tooling.
+ *
+ * Pure data module (zero Vite-only imports) consumed by runtime routes
+ * (/ventures, /ventures/:slug), JSON-LD builders, sitemap/llms generators,
+ * and build-time OG image generation (scripts/build-assets.ts).
+ */
+import type { AcademyTrackId } from "./academy";
+import { dictionaries, type SupportedLocale } from "./profile-translations";
+
+export type VentureAccent = "emerald" | "cyan" | "indigo" | "teal" | "sky" | "amber" | "purple";
+
+export interface VentureExternalLink {
+  label: Record<SupportedLocale, string>;
+  url: string;
+  primary?: boolean;
+}
+
+export interface VentureSpec {
+  slug: string;
+  name: string;
+  accent: VentureAccent;
+  badge: Record<SupportedLocale, string>;
+  meta: Record<SupportedLocale, string>;
+  tagline: Record<SupportedLocale, string>;
+  description: Record<SupportedLocale, string>;
+  chips: Record<SupportedLocale, string[]>;
+  liveUrl: string;
+  applicationCategory: string;
+  operatingSystem: string;
+  sameAs: string[];
+  links: VentureExternalLink[];
+  problemSolved: Record<SupportedLocale, string>;
+  architectureHighlights: Record<SupportedLocale, string[]>;
+  relatedBlueprintSlugs: string[];
+  relatedTopicSlugs: string[];
+  relatedTrackIds: AcademyTrackId[];
+}
+
+const EN_ECO = dictionaries.en.ecosystem;
+const PT_ECO = dictionaries["pt-BR"].ecosystem;
+
+export const VENTURES: VentureSpec[] = [
+  {
+    slug: "swango",
+    name: "SwanGo",
+    accent: "emerald",
+    badge: { en: EN_ECO.fintechBadge, "pt-BR": PT_ECO.fintechBadge },
+    meta: { en: EN_ECO.swangoMeta, "pt-BR": PT_ECO.swangoMeta },
+    tagline: { en: EN_ECO.swangoTagline, "pt-BR": PT_ECO.swangoTagline },
+    description: { en: EN_ECO.swangoDescription, "pt-BR": PT_ECO.swangoDescription },
+    chips: { en: EN_ECO.swangoChips, "pt-BR": PT_ECO.swangoChips },
+    liveUrl: "https://aldeon.app/swango",
+    applicationCategory: "FinanceApplication",
+    operatingSystem: "Web",
+    sameAs: ["https://aldeon.app/swango"],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/swango",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.simulatorApp, "pt-BR": PT_ECO.simulatorApp },
+        url: "https://aldeon.app/swango/simulator",
+      },
+      {
+        label: { en: EN_ECO.academyApp, "pt-BR": PT_ECO.academyApp },
+        url: "https://aldeon.app/swango/learn",
+      },
+    ],
+    problemSolved: {
+      en: "Eliminates manual spreadsheet reconciliation and mocked market numbers for Brazilian equity, FII, treasury, and global asset investors through deterministic Medallion pipelines and audit-ready financial engines.",
+      "pt-BR":
+        "Elimina conciliações manuais em planilhas e cotações fictícias para investidores de B3, FIIs, Tesouro e ativos globais com pipelines Medallion determinísticos e motores financeiros auditáveis.",
+    },
+    architectureHighlights: {
+      en: [
+        "20-table Bronze → Silver → Gold dbt-core + BigQuery Medallion warehouse with 49/49 automated data quality assertions.",
+        "Zero-mock asset intelligence indexing 1,076+ B3, CVM, BCB, and SEC EDGAR instruments synced into a sub-50ms hot cache.",
+        "Deterministic quantitative risk, CDI NPV, and DARF 6015 tax engines backed by SHA-256 verifiable workspaces.",
+      ],
+      "pt-BR": [
+        "Medallion warehouse Bronze → Silver → Gold em 20 tabelas no dbt-core + BigQuery com 49/49 testes automatizados de qualidade.",
+        "Inteligência de ativos zero-mock indexando 1.076+ ativos B3, CVM, BCB e SEC EDGAR sincronizados para cache quente sub-50ms.",
+        "Motores quantitativos determinísticos de risco, VPL vs. CDI e cálculo de DARF 6015 com workspaces verificáveis por SHA-256.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "architecting-swango-dbt-bigquery-medallion-b3-finance",
+      "scaling-lakehouses-spark-iceberg",
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+    ],
+    relatedTopicSlugs: ["data-lakehouses", "cloud-systems-devops"],
+    relatedTrackIds: ["data-lakehouses", "fullstack-ventures"],
+  },
+  {
+    slug: "ragon",
+    name: "RagOn",
+    accent: "cyan",
+    badge: { en: EN_ECO.ragBadge, "pt-BR": PT_ECO.ragBadge },
+    meta: { en: EN_ECO.ragonMeta, "pt-BR": PT_ECO.ragonMeta },
+    tagline: { en: EN_ECO.ragonTagline, "pt-BR": PT_ECO.ragonTagline },
+    description: { en: EN_ECO.ragonDescription, "pt-BR": PT_ECO.ragonDescription },
+    chips: { en: EN_ECO.ragonChips, "pt-BR": PT_ECO.ragonChips },
+    liveUrl: "https://aldeon.app/rag-on",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web, CLI",
+    sameAs: ["https://aldeon.app/rag-on"],
+    links: [
+      {
+        label: { en: EN_ECO.ragStudioApp, "pt-BR": PT_ECO.ragStudioApp },
+        url: "https://aldeon.app/rag-on",
+        primary: true,
+      },
+    ],
+    problemSolved: {
+      en: "Prevents API cost blowups, hallucinated answers, and secret exfiltration in production RAG workflows by running sub-2ms local extractive retrieval with hard grounding gates and pre-indexing secret redaction.",
+      "pt-BR":
+        "Evita explosão de custos de API, alucinações e vazamento de segredos em fluxos RAG com recuperação extrativa local em sub-2ms, travas rígidas de evidência e sanitização pré-indexação.",
+    },
+    architectureHighlights: {
+      en: [
+        "6-stage air-gapped retrieval pipeline combining NFD diacritic normalization, field-weighted BM25, and 3-gram cosine similarity in <2ms.",
+        "Client-side Zero-Leak JSON corpus auditor with 1-click Auto-Sanitize and AP-RAG-01..08 anti-pattern detection.",
+        "Portable 7-file cross-stack CLI starter kit (init-rag-on.mjs) with FNV-1a hashed client guardrails.",
+      ],
+      "pt-BR": [
+        "Pipeline air-gapped em 6 estágios combinando normalização Unicode NFD, BM25 ponderado e cosseno de 3-gramas em <2ms.",
+        "Auditor client-side Zero-Leak para corpus JSON com Auto-Sanitize em 1 clique e catálogo AP-RAG-01..08.",
+        "CLI portátil multi-stack de 7 arquivos (init-rag-on.mjs) com guardrails FNV-1a no cliente.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "ragon-air-gapped-zero-leak-rag-studio",
+      "on-memory-deterministic-ai-engineering-governance",
+      "enterprise-rag-with-local-llms",
+    ],
+    relatedTopicSlugs: ["applied-ai-rag", "cloud-systems-devops"],
+    relatedTrackIds: ["local-ai"],
+  },
+  {
+    slug: "memon",
+    name: "MemOn",
+    accent: "indigo",
+    badge: { en: EN_ECO.governanceBadge, "pt-BR": PT_ECO.governanceBadge },
+    meta: { en: EN_ECO.memonMeta, "pt-BR": PT_ECO.memonMeta },
+    tagline: { en: EN_ECO.memonTagline, "pt-BR": PT_ECO.memonTagline },
+    description: { en: EN_ECO.memonDescription, "pt-BR": PT_ECO.memonDescription },
+    chips: { en: EN_ECO.memonChips, "pt-BR": PT_ECO.memonChips },
+    liveUrl: "https://aldeon.app/mem-on",
+    applicationCategory: "DeveloperApplication",
+    operatingSystem: "Web, CLI",
+    sameAs: ["https://aldeon.app/mem-on"],
+    links: [
+      {
+        label: { en: EN_ECO.stackComposerApp, "pt-BR": PT_ECO.stackComposerApp },
+        url: "https://aldeon.app/mem-on",
+        primary: true,
+      },
+    ],
+    problemSolved: {
+      en: "Stops AI coding agents from drifting across long sessions, blowing up token budgets, or repeating resolved architectural mistakes by enforcing a deterministic <20KB project memory contract.",
+      "pt-BR":
+        "Impede que agentes de programação percam contexto em sessões longas, consumam tokens em excesso ou repitam erros arquiteturais com um contrato determinístico de memória <20KB.",
+    },
+    architectureHighlights: {
+      en: [
+        "Structured 3-phase governance protocol keeping repository context deterministic under a strict 20KB size budget (-83.6% token overhead).",
+        "Interactive Stack Composer & client-side repository linter checking zero-leak security rules and locked dependency boundaries.",
+        "Zero-dependency portable bootstrapper CLI (init-mem-on.mjs) enforcing 5-field anti-pattern registries in CI.",
+      ],
+      "pt-BR": [
+        "Protocolo estruturado em 3 fases mantendo o contexto determinístico sob teto estrito de 20KB (-83,6% de consumo de tokens).",
+        "Stack Composer interativo e linter client-side validando regras zero-leak e fronteiras travadas de stack.",
+        "CLI portátil sem dependências (init-mem-on.mjs) aplicando registro de anti-padrões em 5 campos no CI.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "on-memory-deterministic-ai-engineering-governance",
+      "mastering-gemini-models-in-antigravity-agy",
+      "antigravity-agy-commands-complete-guide",
+    ],
+    relatedTopicSlugs: ["applied-ai-rag", "cloud-systems-devops"],
+    relatedTrackIds: ["local-ai"],
+  },
+  {
+    slug: "handspeak",
+    name: "HandSpeak",
+    accent: "teal",
+    badge: { en: EN_ECO.accessibilityBadge, "pt-BR": PT_ECO.accessibilityBadge },
+    meta: { en: EN_ECO.handspeakMeta, "pt-BR": PT_ECO.handspeakMeta },
+    tagline: { en: EN_ECO.handspeakTagline, "pt-BR": PT_ECO.handspeakTagline },
+    description: { en: EN_ECO.handspeakDescription, "pt-BR": PT_ECO.handspeakDescription },
+    chips: { en: EN_ECO.handspeakChips, "pt-BR": PT_ECO.handspeakChips },
+    liveUrl: "https://aldeon.app/handspeak",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web",
+    sameAs: ["https://aldeon.app/handspeak", "https://aldeon.app/handspeak/learn"],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/handspeak",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.academyApp, "pt-BR": PT_ECO.academyApp },
+        url: "https://aldeon.app/handspeak/learn",
+      },
+    ],
+    problemSolved: {
+      en: "Bridges real-time Brazilian Sign Language (Libras) learning and live accessible video communication inside standard browsers without expensive server-side GPU vision pipelines.",
+      "pt-BR":
+        "Conecta o aprendizado de Libras em tempo real e chamadas de vídeo acessíveis diretamente no navegador sem depender de pipelines caros de visão computacional em servidores GPU.",
+    },
+    architectureHighlights: {
+      en: [
+        "On-device 60 FPS MediaPipe WASM 21-point 3D hand landmark tracking running at <16ms latency with $0 vision server cost.",
+        "Interactive Three.js WebGL anatomical hand rig supporting 57+ Libras poses across A–Z & 0–10 Practice Mode.",
+        "Context-aware Gemini 3.8 Flash translation paired with encrypted PeerJS WebRTC P2P calls on GCP Cloud Run.",
+      ],
+      "pt-BR": [
+        "Rastreamento local 3D de 21 pontos da mão a 60 FPS via MediaPipe WASM (<16ms de latência, $0 em GPU de servidor).",
+        "Rig anatômico interativo WebGL em Three.js com 57+ poses de Libras para prática de A–Z e 0–10.",
+        "Tradução contextual Gemini 3.8 Flash combinada com videochamadas PeerJS WebRTC criptografadas no GCP Cloud Run.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "engineering-handspeak-3d-libras-ai",
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+    ],
+    relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform"],
+    relatedTrackIds: ["fullstack-ventures", "local-ai"],
+  },
+  {
+    slug: "be-your-stories",
+    name: "Be Your Stories (BYS)",
+    accent: "sky",
+    badge: { en: EN_ECO.consumerBadge, "pt-BR": PT_ECO.consumerBadge },
+    meta: { en: EN_ECO.bysMeta, "pt-BR": PT_ECO.bysMeta },
+    tagline: { en: EN_ECO.bysTagline, "pt-BR": PT_ECO.bysTagline },
+    description: { en: EN_ECO.bysDescription, "pt-BR": PT_ECO.bysDescription },
+    chips: { en: EN_ECO.bysChips, "pt-BR": PT_ECO.bysChips },
+    liveUrl: "https://aldeon.app/bys",
+    applicationCategory: "LifestyleApplication",
+    operatingSystem: "Web, iOS, Android",
+    sameAs: [
+      "https://aldeon.app/bys",
+      "https://apps.apple.com/app/bys-be-your-stories/id6812739940",
+      "https://play.google.com/apps/testing/com.aldeon.bys",
+    ],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/bys",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.iosApp, "pt-BR": PT_ECO.iosApp },
+        url: "https://apps.apple.com/app/bys-be-your-stories/id6812739940",
+      },
+      {
+        label: { en: EN_ECO.androidBetaApp, "pt-BR": PT_ECO.androidBetaApp },
+        url: "https://play.google.com/apps/testing/com.aldeon.bys",
+      },
+    ],
+    problemSolved: {
+      en: "Replaces paywalled, cluttered reading apps with an offline-first multilingual publishing and audiobook platform accessible identically across Web, iOS, and Android.",
+      "pt-BR":
+        "Substitui aplicativos de leitura cheios de barreiras pagas por uma plataforma offline-first multilíngue com audiolivros funcionando de forma idêntica na Web, iOS e Android.",
+    },
+    architectureHighlights: {
+      en: [
+        "Offline-first Expo SDK 57 mobile + modern web architecture with 4 distraction-free reader themes and synchronized reading progress.",
+        "Sub-15ms typo-tolerant Meilisearch discovery index paired with built-in neural chapter translation.",
+        "On-demand AWS Polly audiobook synthesis and instant PIX Pro checkout.",
+      ],
+      "pt-BR": [
+        "Arquitetura offline-first com Expo SDK 57 e web moderna trazendo 4 temas de leitura e progresso sincronizado.",
+        "Busca tolerante a erros em sub-15ms com Meilisearch integrada à tradução automática de capítulos.",
+        "Narração sob demanda via AWS Polly e checkout instantâneo Pro via PIX.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "building-be-your-stories",
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+    ],
+    relatedTopicSlugs: ["mobile-cross-platform", "cloud-systems-devops"],
+    relatedTrackIds: ["fullstack-ventures"],
+  },
+  {
+    slug: "pack",
+    name: "Pack",
+    accent: "amber",
+    badge: { en: EN_ECO.logisticsBadge, "pt-BR": PT_ECO.logisticsBadge },
+    meta: { en: EN_ECO.packMeta, "pt-BR": PT_ECO.packMeta },
+    tagline: { en: EN_ECO.packTagline, "pt-BR": PT_ECO.packTagline },
+    description: { en: EN_ECO.packDescription, "pt-BR": PT_ECO.packDescription },
+    chips: { en: EN_ECO.packChips, "pt-BR": PT_ECO.packChips },
+    liveUrl: "https://aldeon.app/pack",
+    applicationCategory: "UtilitiesApplication",
+    operatingSystem: "Web, iOS, Android",
+    sameAs: [
+      "https://aldeon.app/pack",
+      "https://apps.apple.com/app/pack/id6797659977",
+      "https://play.google.com/apps/testing/com.aldeon.pack",
+    ],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/pack",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.iosApp, "pt-BR": PT_ECO.iosApp },
+        url: "https://apps.apple.com/app/pack/id6797659977",
+      },
+      {
+        label: { en: EN_ECO.androidBetaApp, "pt-BR": PT_ECO.androidBetaApp },
+        url: "https://play.google.com/apps/testing/com.aldeon.pack",
+      },
+    ],
+    problemSolved: {
+      en: "Eliminates paper logbooks and manual WhatsApp pinging in busy residential mailrooms through sub-1.2s multimodal AI parcel label ingestion and verified QR/PIN pickup.",
+      "pt-BR":
+        "Elimina livros de registro em papel e mensagens manuais em portarias de condomínios com leitura OCR multimodal em sub-1.2s e retirada verificada por QR/PIN.",
+    },
+    architectureHighlights: {
+      en: [
+        "Multimodal Gemini 3.8 Flash OCR pipeline extracting carrier, resident unit, and tracking data in <1.2s with 99.4% accuracy (-65% parcel dwell).",
+        "Legend-State v3 + Expo SDK 57 offline-resilient mobile reactivity synced across DynamoDB and Firestore.",
+        "Automated AWS EventBridge 48h escalation reminders and shelf coordinate mapping.",
+      ],
+      "pt-BR": [
+        "Pipeline OCR multimodal com Gemini 3.8 Flash extraindo bloco, unidade e rastreio em <1.2s com 99,4% de precisão (-65% de retenção).",
+        "Reatividade offline-first com Legend-State v3 e Expo SDK 57 sincronizada entre DynamoDB e Firestore.",
+        "Lembretes automáticos de permanência via AWS EventBridge em 48h e endereçamento de prateleiras.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "architecting-pack-multimodal-ocr-logistics",
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+    ],
+    relatedTopicSlugs: ["mobile-cross-platform", "applied-ai-rag"],
+    relatedTrackIds: ["fullstack-ventures"],
+  },
+  {
+    slug: "tatu-design",
+    name: "TATU Design",
+    accent: "purple",
+    badge: { en: EN_ECO.creativeBadge, "pt-BR": PT_ECO.creativeBadge },
+    meta: { en: EN_ECO.tatuMeta, "pt-BR": PT_ECO.tatuMeta },
+    tagline: { en: EN_ECO.tatuTagline, "pt-BR": PT_ECO.tatuTagline },
+    description: { en: EN_ECO.tatuDescription, "pt-BR": PT_ECO.tatuDescription },
+    chips: { en: EN_ECO.tatuChips, "pt-BR": PT_ECO.tatuChips },
+    liveUrl: "https://aldeon.app/tatu",
+    applicationCategory: "DesignApplication",
+    operatingSystem: "Web, iOS, Android",
+    sameAs: [
+      "https://aldeon.app/tatu",
+      "https://apps.apple.com/app/tatu-design/id6812737660",
+      "https://play.google.com/apps/testing/com.aldeon.tatu",
+    ],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/tatu",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.iosApp, "pt-BR": PT_ECO.iosApp },
+        url: "https://apps.apple.com/app/tatu-design/id6812737660",
+      },
+      {
+        label: { en: EN_ECO.androidBetaApp, "pt-BR": PT_ECO.androidBetaApp },
+        url: "https://play.google.com/apps/testing/com.aldeon.tatu",
+      },
+    ],
+    problemSolved: {
+      en: "Speeds up stencil preparation and client anatomical placement previews for tattoo artists by pairing Sobel/Bayer image processing and generative AI with real-time 60 FPS AR skin-lock.",
+      "pt-BR":
+        "Acelera a preparação de decalques e pré-visualização anatômica para tatuadores combinando processamento Sobel/Bayer, IA generativa e projeção AR na pele a 60 FPS.",
+    },
+    architectureHighlights: {
+      en: [
+        "Multi-style Gemini 3.8 Flash stencil generation (fine-line, blackwork, traditional, line-art) refined via deterministic Sobel/Bayer shaders.",
+        "60 FPS AR camera skin-lock projection allowing live scale, rotation, and anatomical curvature inspection.",
+        "Print-ready 4K thermal PNG export pipeline across Web, iOS, and Android.",
+      ],
+      "pt-BR": [
+        "Geração multi-estilo de decalques via Gemini 3.8 Flash (fine-line, blackwork, tradicional) refinada com filtros Sobel/Bayer.",
+        "Projeção AR em câmera a 60 FPS com travamento na pele para ajuste em tempo real de escala e curvatura.",
+        "Exportação térmica 4K em PNG pronta para impressão na Web, iOS e Android.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "building-tatu-design-ai-stencil-ar-studio",
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+    ],
+    relatedTopicSlugs: ["mobile-cross-platform", "applied-ai-rag"],
+    relatedTrackIds: ["fullstack-ventures"],
+  },
+  {
+    slug: "posthub",
+    name: "PostHub",
+    accent: "emerald",
+    badge: { en: EN_ECO.marketingBadge, "pt-BR": PT_ECO.marketingBadge },
+    meta: { en: EN_ECO.postsMeta, "pt-BR": PT_ECO.postsMeta },
+    tagline: { en: EN_ECO.postsTagline, "pt-BR": PT_ECO.postsTagline },
+    description: { en: EN_ECO.postsDescription, "pt-BR": PT_ECO.postsDescription },
+    chips: { en: EN_ECO.postsChips, "pt-BR": PT_ECO.postsChips },
+    liveUrl: "https://aldeon.app/postshub",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Web, iOS, Android",
+    sameAs: [
+      "https://aldeon.app/postshub",
+      "https://apps.apple.com/us/app/postshub/id6813979346",
+      "https://play.google.com/apps/testing/com.aldeon.posthub",
+    ],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/postshub",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.iosApp, "pt-BR": PT_ECO.iosApp },
+        url: "https://apps.apple.com/us/app/postshub/id6813979346",
+      },
+      {
+        label: { en: EN_ECO.androidBetaApp, "pt-BR": PT_ECO.androidBetaApp },
+        url: "https://play.google.com/apps/testing/com.aldeon.posthub",
+      },
+    ],
+    problemSolved: {
+      en: "Eliminates repetitive multi-network social formatting and fragile cron scripts with deterministic human-in-the-loop Step Functions pipelines and per-tenant KMS credential isolation.",
+      "pt-BR":
+        "Elimina a formatação manual em múltiplas redes sociais e crons frágeis por meio de workflows Step Functions determinísticos com aprovação humana e isolamento criptográfico KMS.",
+    },
+    architectureHighlights: {
+      en: [
+        "AWS Step Functions Wait-for-Task-Token state machines orchestrating 3x daily publishing across LinkedIn, X, Substack, Facebook, and Instagram.",
+        "Envelope encryption with AWS KMS isolating OAuth credentials per tenant plus live token health probes.",
+        "Automated ProseMirror AST conversion for rich Substack dispatches and WebSocket state sync via DynamoDB Streams.",
+      ],
+      "pt-BR": [
+        "Máquinas de estado AWS Step Functions Wait-for-Task-Token orquestrando 3 ondas diárias no LinkedIn, X, Substack, Facebook e Instagram.",
+        "Criptografia envelope com AWS KMS isolando credenciais OAuth por tenant e diagnóstico de validade ao vivo.",
+        "Conversão ProseMirror AST para artigos ricos no Substack e atualizações WebSocket via DynamoDB Streams.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "autonomous-publishing-posthub-step-functions",
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+    ],
+    relatedTopicSlugs: ["cloud-systems-devops", "mobile-cross-platform"],
+    relatedTrackIds: ["distributed-cloud"],
+  },
+];
+
+export function getAllVentures(): VentureSpec[] {
+  return VENTURES;
+}
+
+export function getVentureBySlug(slug: string): VentureSpec | undefined {
+  return VENTURES.find((v) => v.slug === slug);
+}

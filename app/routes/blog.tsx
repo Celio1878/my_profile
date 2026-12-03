@@ -12,6 +12,7 @@ import {
 import { useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
 import { MediumIcon, SubstackIcon } from "~/components/brand-icons";
+import { Breadcrumbs } from "~/components/breadcrumbs";
 import { Nav } from "~/components/nav";
 import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
@@ -31,6 +32,7 @@ import {
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildBlogIndexGraph,
+  getBlogIndexBreadcrumbs,
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
@@ -38,6 +40,7 @@ import {
   safeJsonLd,
 } from "~/lib/seo";
 import { translateTag } from "~/lib/tags";
+import { getAllTopics } from "~/lib/topics";
 import { formatDate } from "~/utils/dates";
 import type { Route } from "./+types/blog";
 
@@ -79,6 +82,7 @@ export default function BlogRoute() {
   useLocalizedMeta(dict.meta.blogTitle, dict.meta.blogDescription);
   const allPosts = useMemo(() => getAllPosts(), []);
   const allTags = useMemo(() => getAllTags(), []);
+  const topicHubs = useMemo(() => getAllTopics(), []);
 
   // Filters live in the URL so searches are shareable and back/forward works.
   const [searchParams, setSearchParams] = useSearchParams();
@@ -159,6 +163,8 @@ export default function BlogRoute() {
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-6xl py-10" id="main">
+        <Breadcrumbs items={getBlogIndexBreadcrumbs(locale)} className="mb-6" />
+
         {/* Header */}
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -222,6 +228,26 @@ export default function BlogRoute() {
         {/* Source Filter Tabs & Search Controls */}
         <Reveal delay={80}>
           <div className="space-y-5 mb-10 max-w-4xl mx-auto">
+            {/* Curated Topic Pillar Hubs */}
+            <div className="flex flex-wrap items-center justify-center gap-2 text-xs font-mono">
+              <Link
+                to={localizedPath("/topics")}
+                className="text-muted-foreground hover:text-primary font-bold uppercase tracking-wider px-2 py-1"
+              >
+                {dict.blog.exploreTopicsTitle}:
+              </Link>
+              {topicHubs.map((hub) => (
+                <Link
+                  key={hub.slug}
+                  to={localizedPath(`/topics/${hub.slug}`)}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-emerald-500/25 bg-emerald-500/5 text-emerald-700 dark:text-emerald-300 hover:border-emerald-500 transition-colors"
+                >
+                  <Layers size={11} aria-hidden="true" />
+                  <span>{hub.title[locale]}</span>
+                </Link>
+              ))}
+            </div>
+
             <div
               className="flex items-center justify-center p-1 rounded-xl bg-slate-100/90 dark:bg-slate-900/90 border border-gray-200 dark:border-gray-800 max-w-md mx-auto text-xs font-semibold shadow-inner"
               role="group"

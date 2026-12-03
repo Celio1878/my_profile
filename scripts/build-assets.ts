@@ -4,15 +4,20 @@
  *   bun run scripts/build-assets.ts
  *
  * Emits PWA icons (192/512), apple-touch-icon (180), main 1200×630 Open Graph
- * card (/og.png), and per-blueprint 1200×630 OG cards (/og/blog/<slug>.png)
- * consistent with the Terminal & Vector Minimalist palette.
+ * card (/og.png), and per-entry 1200×630 OG cards for indexable articles
+ * (/og/blog/<slug>.png), ventures (/og/ventures/<slug>.png), and topic pillar
+ * hubs (/og/topics/<slug>.png).
  */
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
+import { TOPICS } from "../app/lib/topics";
+import { VENTURES } from "../app/lib/ventures";
 
 const PUBLIC_DIR = path.resolve(process.cwd(), "public");
 const BLOG_OG_DIR = path.join(PUBLIC_DIR, "og", "blog");
+const VENTURES_OG_DIR = path.join(PUBLIC_DIR, "og", "ventures");
+const TOPICS_OG_DIR = path.join(PUBLIC_DIR, "og", "topics");
 const AVATAR = path.join(PUBLIC_DIR, "me.jpeg");
 const INDEX_PATH = path.resolve(process.cwd(), "app/content/generated/index.json");
 
@@ -77,9 +82,11 @@ async function buildIcons() {
   }
 }
 
-async function buildOgImage(avatar280: Buffer) {
+async function buildOgImage(avatar280: Buffer, totalArticles: number) {
   const width = 1200;
   const height = 630;
+  const articleLabel =
+    totalArticles > 0 ? `${totalArticles} engineering articles` : "engineering blueprints";
 
   const baseSvg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
@@ -104,7 +111,7 @@ async function buildOgImage(avatar280: Buffer) {
   <text x="80" y="325" font-family="Lato, DejaVu Sans, sans-serif" font-weight="600" font-size="38" fill="${EMERALD}">Founder, AI &amp; Data Engineer</text>
   <text x="80" y="410" font-family="Lato, DejaVu Sans, sans-serif" font-size="30" fill="${MUTED}">Architecting AI Systems, Lakehouses</text>
   <text x="80" y="453" font-family="Lato, DejaVu Sans, sans-serif" font-size="30" fill="${MUTED}">&amp; Distributed Cloud Engines</text>
-  <text x="80" y="555" font-family="Lato, DejaVu Sans, sans-serif" font-size="24" fill="${MUTED}">aldeon.app  ·  8 live products  ·  82 engineering articles</text>
+  <text x="80" y="555" font-family="Lato, DejaVu Sans, sans-serif" font-size="24" fill="${MUTED}">aldeon.app  ·  8 live products  ·  ${escapeSvg(articleLabel)}</text>
   <circle cx="970" cy="315" r="152" fill="none" stroke="${TITANIUM}" stroke-width="2"/>
   <circle cx="970" cy="315" r="146" fill="none" stroke="${EMERALD}" stroke-width="3" opacity="0.6"/>
 </svg>`;
@@ -122,32 +129,40 @@ interface IndexEntry {
   title: string;
   tags: string[];
   source: "native" | "substack";
+  wordCount: number;
   readTimeMinutes: number;
+  indexable?: boolean;
 }
 
-async function buildBlueprintOgImages(avatar96: Buffer) {
-  if (!fs.existsSync(INDEX_PATH)) return;
-  fs.mkdirSync(BLOG_OG_DIR, { recursive: true });
+interface OgCardOptions {
+  badge: string;
+  meta: string;
+  title: string;
+  tags: string[];
+  footerPath: string;
+  accentColor: string;
+  badgeFill: string;
+  badgeStroke: string;
+  outPath: string;
+  avatar96: Buffer;
+}
 
-  const posts = JSON.parse(fs.readFileSync(INDEX_PATH, "utf-8")) as IndexEntry[];
-  const natives = posts.filter((p) => p.source === "native");
+async function renderCardOgImage(opts: OgCardOptions) {
   const width = 1200;
   const height = 630;
+  const titleLines = wrapLines(opts.title, 30, 3);
+  const titleStartY = titleLines.length === 1 ? 265 : titleLines.length === 2 ? 235 : 205;
+  const titleSvg = titleLines
+    .map(
+      (line, idx) =>
+        `<text x="80" y="${titleStartY + idx * 68}" font-family="Lato, DejaVu Sans, sans-serif" font-weight="bold" font-size="52" fill="${TEXT}">${escapeSvg(line)}</text>`,
+    )
+    .join("\n  ");
 
-  for (const post of natives) {
-    const titleLines = wrapLines(post.title, 30, 3);
-    const titleStartY = titleLines.length === 1 ? 265 : titleLines.length === 2 ? 235 : 205;
-    const titleSvg = titleLines
-      .map(
-        (line, idx) =>
-          `<text x="80" y="${titleStartY + idx * 68}" font-family="Lato, DejaVu Sans, sans-serif" font-weight="bold" font-size="52" fill="${TEXT}">${escapeSvg(line)}</text>`,
-      )
-      .join("\n  ");
+  const badgeWidth = Math.max(250, Math.min(460, Math.round(opts.badge.length * 12.5) + 42));
+  const tagsLabel = escapeSvg(opts.tags.slice(0, 4).join("  ·  "));
 
-    const tagsLabel = escapeSvg(post.tags.slice(0, 4).join("  ·  "));
-    const readLabel = `${post.readTimeMinutes} min blueprint`;
-
-    const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
+  const svg = `<svg width="${width}" height="${height}" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <pattern id="dots" width="36" height="36" patternUnits="userSpaceOnUse">
       <circle cx="2" cy="2" r="1.2" fill="rgba(240,246,252,0.06)"/>
@@ -165,34 +180,113 @@ async function buildBlueprintOgImages(avatar96: Buffer) {
   <rect width="${width}" height="${height}" fill="url(#dots)"/>
   <rect width="${width}" height="${height}" fill="url(#glow)"/>
   <rect x="0" y="${height - 8}" width="${width}" height="8" fill="url(#accent)"/>
-  <rect x="80" y="76" width="310" height="40" rx="8" fill="rgba(16,185,129,0.12)" stroke="rgba(16,185,129,0.4)" stroke-width="1.5"/>
-  <text x="98" y="103" font-family="Lato, DejaVu Sans, sans-serif" font-weight="bold" font-size="18" fill="${EMERALD}" letter-spacing="1.2">ENGINEERING BLUEPRINT</text>
-  <text x="414" y="103" font-family="Lato, DejaVu Sans, sans-serif" font-size="20" fill="${MUTED}">${escapeSvg(readLabel)}</text>
+  <rect x="80" y="76" width="${badgeWidth}" height="40" rx="8" fill="${opts.badgeFill}" stroke="${opts.badgeStroke}" stroke-width="1.5"/>
+  <text x="98" y="103" font-family="Lato, DejaVu Sans, sans-serif" font-weight="bold" font-size="18" fill="${opts.accentColor}" letter-spacing="1.2">${escapeSvg(opts.badge)}</text>
+  <text x="${98 + badgeWidth}" y="103" font-family="Lato, DejaVu Sans, sans-serif" font-size="20" fill="${MUTED}">${escapeSvg(opts.meta)}</text>
   ${titleSvg}
-  <text x="80" y="455" font-family="Lato, DejaVu Sans, sans-serif" font-size="22" fill="${EMERALD}">${tagsLabel}</text>
+  <text x="80" y="455" font-family="Lato, DejaVu Sans, sans-serif" font-size="22" fill="${opts.accentColor}">${tagsLabel}</text>
   <line x1="80" y1="490" x2="1120" y2="490" stroke="${TITANIUM}" stroke-width="1.5"/>
   <text x="196" y="542" font-family="Lato, DejaVu Sans, sans-serif" font-weight="bold" font-size="26" fill="${TEXT}">Célio Vieira (celiovieira)</text>
-  <text x="196" y="575" font-family="Lato, DejaVu Sans, sans-serif" font-size="20" fill="${MUTED}">celiovieira.com/blog  ·  @celio_vieira  ·  @celio1878  ·  aldeon.app</text>
-  <circle cx="128" cy="548" r="52" fill="none" stroke="${EMERALD}" stroke-width="2.5" opacity="0.7"/>
+  <text x="196" y="575" font-family="Lato, DejaVu Sans, sans-serif" font-size="20" fill="${MUTED}">${escapeSvg(opts.footerPath)}  ·  @celio_vieira  ·  @celio1878  ·  aldeon.app</text>
+  <circle cx="128" cy="548" r="52" fill="none" stroke="${opts.accentColor}" stroke-width="2.5" opacity="0.7"/>
 </svg>`;
 
-    await sharp(Buffer.from(svg))
-      .composite([{ input: avatar96, left: 128 - 48, top: 548 - 48 }])
-      .png()
-      .toFile(path.join(BLOG_OG_DIR, `${post.slug}.png`));
+  await sharp(Buffer.from(svg))
+    .composite([{ input: opts.avatar96, left: 128 - 48, top: 548 - 48 }])
+    .png()
+    .toFile(opts.outPath);
+}
+
+function pruneStalePngs(dir: string, expectedFiles: Set<string>) {
+  if (!fs.existsSync(dir)) return;
+  for (const file of fs.readdirSync(dir)) {
+    if (file.endsWith(".png") && !expectedFiles.has(file)) {
+      fs.rmSync(path.join(dir, file));
+    }
+  }
+}
+
+async function buildBlogOgImages(posts: IndexEntry[], avatar96: Buffer) {
+  fs.mkdirSync(BLOG_OG_DIR, { recursive: true });
+  const indexablePosts = posts.filter(
+    (p) => p.indexable ?? (p.source === "native" || p.wordCount >= 300),
+  );
+  const expected = new Set(indexablePosts.map((p) => `${p.slug}.png`));
+  pruneStalePngs(BLOG_OG_DIR, expected);
+
+  for (const post of indexablePosts) {
+    const isNative = post.source === "native";
+    await renderCardOgImage({
+      badge: isNative ? "ENGINEERING BLUEPRINT" : "TECHNICAL DISPATCH",
+      meta: `${post.readTimeMinutes} min ${isNative ? "blueprint" : "read"}`,
+      title: post.title,
+      tags: post.tags,
+      footerPath: "celiovieira.com/blog",
+      accentColor: isNative ? EMERALD : AMBER,
+      badgeFill: isNative ? "rgba(16,185,129,0.12)" : "rgba(245,158,11,0.12)",
+      badgeStroke: isNative ? "rgba(16,185,129,0.4)" : "rgba(245,158,11,0.4)",
+      outPath: path.join(BLOG_OG_DIR, `${post.slug}.png`),
+      avatar96,
+    });
   }
 
-  console.log(`✓ Generated ${natives.length} per-blueprint OG cards → public/og/blog/`);
+  console.log(`✓ Generated ${indexablePosts.length} per-article OG cards → public/og/blog/`);
+}
+
+async function buildVentureAndTopicOgImages(avatar96: Buffer) {
+  fs.mkdirSync(VENTURES_OG_DIR, { recursive: true });
+  pruneStalePngs(VENTURES_OG_DIR, new Set(VENTURES.map((v) => `${v.slug}.png`)));
+  for (const venture of VENTURES) {
+    await renderCardOgImage({
+      badge: `ALDEON VENTURE · ${venture.name.toUpperCase()}`,
+      meta: venture.meta.en,
+      title: venture.tagline.en,
+      tags: venture.chips.en,
+      footerPath: `celiovieira.com/ventures/${venture.slug}`,
+      accentColor: EMERALD,
+      badgeFill: "rgba(16,185,129,0.12)",
+      badgeStroke: "rgba(16,185,129,0.4)",
+      outPath: path.join(VENTURES_OG_DIR, `${venture.slug}.png`),
+      avatar96,
+    });
+  }
+
+  fs.mkdirSync(TOPICS_OG_DIR, { recursive: true });
+  pruneStalePngs(TOPICS_OG_DIR, new Set(TOPICS.map((t) => `${t.slug}.png`)));
+  for (const topic of TOPICS) {
+    await renderCardOgImage({
+      badge: "ENGINEERING PILLAR HUB",
+      meta: "Bilingual Knowledge Cluster",
+      title: topic.title.en,
+      tags: topic.keywords,
+      footerPath: `celiovieira.com/topics/${topic.slug}`,
+      accentColor: EMERALD,
+      badgeFill: "rgba(16,185,129,0.12)",
+      badgeStroke: "rgba(16,185,129,0.4)",
+      outPath: path.join(TOPICS_OG_DIR, `${topic.slug}.png`),
+      avatar96,
+    });
+  }
+
+  console.log(
+    `✓ Generated ${VENTURES.length} venture + ${TOPICS.length} topic OG cards → public/og/{ventures,topics}/`,
+  );
 }
 
 async function main() {
+  const posts = fs.existsSync(INDEX_PATH)
+    ? (JSON.parse(fs.readFileSync(INDEX_PATH, "utf-8")) as IndexEntry[])
+    : [];
   const [avatar280, avatar96] = await Promise.all([
     createCircleAvatar(280),
     createCircleAvatar(96),
   ]);
   await buildIcons();
-  await buildOgImage(avatar280);
-  await buildBlueprintOgImages(avatar96);
+  await buildOgImage(avatar280, posts.length);
+  if (posts.length > 0) {
+    await buildBlogOgImages(posts, avatar96);
+  }
+  await buildVentureAndTopicOgImages(avatar96);
 }
 
 main().catch((err) => {

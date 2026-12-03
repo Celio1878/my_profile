@@ -4,8 +4,10 @@ import {
   countWords,
   extractExcerpt,
   extractHeadings,
+  extractTldr,
   parseFrontmatter,
   renderMarkdown,
+  sanitizeDescription,
   sanitizeUrl,
   slugifyHeading,
 } from "../scripts/lib/markdown";
@@ -201,5 +203,45 @@ describe("htmlToCleanMarkdown", () => {
     expect(md).toContain("**world**");
     expect(md).toContain("[link](https://a.com)");
     expect(md).toContain("- item one.");
+  });
+});
+
+describe("sanitizeDescription & extractTldr", () => {
+  it("strips raw # Markdown headings and falls back to clean prose", () => {
+    const title = "Deep Dive: Transforming Ideas into Modular Architecture";
+    const desc = sanitizeDescription(
+      `# ${title}`,
+      title,
+      "Today we unpack modularity, clean backend-frontend boundaries, and tightened CSP rules.",
+      "## The Challenge\n\nCoupling UI state with direct LLM SDK calls creates brittle client security boundaries.",
+    );
+    expect(desc.startsWith("#")).toBe(false);
+    expect(desc.length).toBeGreaterThanOrEqual(80);
+    expect(desc.length).toBeLessThanOrEqual(158);
+    expect(desc).toContain("modularity");
+  });
+
+  it("extracts bold-lead bullets for TL;DR while skipping Substack CTA lines", () => {
+    const body = [
+      "> **Originally published on Substack Publication.**",
+      "> [Read this full technical dispatch on Substack](https://celio1878.substack.com/p/test)",
+      "",
+      "- **Backend Service Shift**: Transitioned LLM calls to a dedicated server boundary.",
+      "- **Component Decoupling**: Extracted pure UI presenters away from state controllers.",
+    ].join("\n");
+    const tldr = extractTldr(undefined, body, "Fallback description");
+    expect(tldr).toEqual([
+      "Backend Service Shift: Transitioned LLM calls to a dedicated server boundary.",
+      "Component Decoupling: Extracted pure UI presenters away from state controllers.",
+    ]);
+  });
+
+  it("prefers explicit YAML tldr arrays when supplied in frontmatter", () => {
+    const tldr = extractTldr(
+      ["Point **one** with enough detail for summary."],
+      "Body text",
+      "Fallback",
+    );
+    expect(tldr).toEqual(["Point one with enough detail for summary."]);
   });
 });

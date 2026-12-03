@@ -43,6 +43,9 @@ export const YouTubePlayer: FC<YouTubePlayerProps> = ({ lesson, trackTitle }) =>
             <img
               src={getYouTubeThumbnailUrl(youtubeId)}
               alt={title}
+              width={480}
+              height={360}
+              decoding="async"
               className="w-full h-full object-cover opacity-85 group-hover:opacity-100 transition-opacity duration-300"
             />
             <div

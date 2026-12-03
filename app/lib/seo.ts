@@ -1,8 +1,10 @@
 import type { AcademyLesson, AcademyTrack } from "./academy";
 import { getYouTubeEmbedUrl, getYouTubeThumbnailUrl, getYouTubeWatchUrl } from "./academy";
-import type { BlogPost, ResolvedBlogPost } from "./blog";
+import { isPostIndexable, type BlogPost, type ResolvedBlogPost } from "./blog";
 import { localizePath, SITE_URL, toAbsoluteUrl } from "./locale-routing";
 import type { SupportedLocale } from "./profile-translations";
+import { getAllTopics, type TopicHub } from "./topics";
+import { getAllVentures, type VentureSpec } from "./ventures";
 
 export const PERSON_ID = `${SITE_URL}/#person`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -106,10 +108,116 @@ export function clampMetaText(text: string, maxLength = 158): string {
   return `${cut.replace(/[,.;:–—-]+$/, "").trim()}…`;
 }
 
-export function getPostOgImageUrl(post: Pick<BlogPost, "slug" | "source" | "coverImage">): string {
+const TAG_ENTITY_RULES: Array<{ match: string; name: string; sameAs: string }> = [
+  {
+    match: "rag",
+    name: "Retrieval-Augmented Generation",
+    sameAs: "https://en.wikipedia.org/wiki/Retrieval-augmented_generation",
+  },
+  {
+    match: "iceberg",
+    name: "Apache Iceberg",
+    sameAs: "https://en.wikipedia.org/wiki/Apache_Iceberg",
+  },
+  { match: "spark", name: "Apache Spark", sameAs: "https://www.wikidata.org/wiki/Q20042694" },
+  { match: "bigquery", name: "BigQuery", sameAs: "https://www.wikidata.org/wiki/Q4904885" },
+  { match: "aws", name: "Amazon Web Services", sameAs: "https://www.wikidata.org/wiki/Q456157" },
+  {
+    match: "serverless",
+    name: "Serverless Computing",
+    sameAs: "https://www.wikidata.org/wiki/Q28922664",
+  },
+  { match: "cloud", name: "Cloud Computing", sameAs: "https://www.wikidata.org/wiki/Q483639" },
+  {
+    match: "data engineering",
+    name: "Data Engineering",
+    sameAs: "https://www.wikidata.org/wiki/Q106200319",
+  },
+  {
+    match: "architecture",
+    name: "Software Architecture",
+    sameAs: "https://www.wikidata.org/wiki/Q846636",
+  },
+  { match: "agent", name: "Intelligent Agent", sameAs: "https://www.wikidata.org/wiki/Q542416" },
+  {
+    match: "llm",
+    name: "Large Language Model",
+    sameAs: "https://www.wikidata.org/wiki/Q115305900",
+  },
+  {
+    match: "local ai",
+    name: "Large Language Model",
+    sameAs: "https://www.wikidata.org/wiki/Q115305900",
+  },
+  { match: "ai", name: "Artificial Intelligence", sameAs: "https://www.wikidata.org/wiki/Q11660" },
+  {
+    match: "security",
+    name: "Computer Security",
+    sameAs: "https://www.wikidata.org/wiki/Q3510521",
+  },
+  { match: "typescript", name: "TypeScript", sameAs: "https://www.wikidata.org/wiki/Q978185" },
+  {
+    match: "react native",
+    name: "React Native",
+    sameAs: "https://www.wikidata.org/wiki/Q22908141",
+  },
+  { match: "react", name: "React", sameAs: "https://www.wikidata.org/wiki/Q19399674" },
+  {
+    match: "mobile",
+    name: "Mobile App Development",
+    sameAs: "https://www.wikidata.org/wiki/Q638608",
+  },
+  {
+    match: "augmented reality",
+    name: "Augmented Reality",
+    sameAs: "https://www.wikidata.org/wiki/Q254183",
+  },
+  { match: "vision", name: "Computer Vision", sameAs: "https://www.wikidata.org/wiki/Q844240" },
+  {
+    match: "accessibility",
+    name: "Web Accessibility",
+    sameAs: "https://www.wikidata.org/wiki/Q1054203",
+  },
+  {
+    match: "quantum",
+    name: "Quantum Computing",
+    sameAs: "https://www.wikidata.org/wiki/Q17995793",
+  },
+];
+
+export function resolveArticleEntities(tags: string[]) {
+  const seen = new Set<string>();
+  const entities: Array<{ "@type": "Thing"; name: string; sameAs: string }> = [];
+  const lowerTags = tags.map((t) => t.toLowerCase());
+
+  for (const rule of TAG_ENTITY_RULES) {
+    if (entities.length >= 6) break;
+    if (seen.has(rule.sameAs)) continue;
+    const matched = lowerTags.some((tag) =>
+      rule.match === "ai" ? tag === "ai" || /\bai\b/.test(tag) : tag.includes(rule.match),
+    );
+    if (matched) {
+      seen.add(rule.sameAs);
+      entities.push({ "@type": "Thing", name: rule.name, sameAs: rule.sameAs });
+    }
+  }
+  return entities;
+}
+
+export function getPostOgImageUrl(
+  post: Pick<BlogPost, "slug" | "source" | "wordCount" | "coverImage" | "indexable">,
+): string {
   if (post.coverImage) return toAbsoluteUrl(post.coverImage);
-  if (post.source === "native") return `${SITE_URL}/og/blog/${post.slug}.png`;
+  if (isPostIndexable(post)) return `${SITE_URL}/og/blog/${post.slug}.png`;
   return `${SITE_URL}/og.png`;
+}
+
+export function getVentureOgImageUrl(slug: string): string {
+  return `${SITE_URL}/og/ventures/${slug}.png`;
+}
+
+export function getTopicOgImageUrl(slug: string): string {
+  return `${SITE_URL}/og/topics/${slug}.png`;
 }
 
 /**
@@ -126,6 +234,105 @@ export function safeJsonLd(value: unknown): string {
 export interface BreadcrumbItem {
   name: string;
   url: string;
+}
+
+export function getAboutBreadcrumbs(locale: SupportedLocale): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    {
+      name: isPt ? "Sobre Célio Vieira" : "About Célio Vieira",
+      url: toAbsoluteUrl(localizePath("/about", locale)),
+    },
+  ];
+}
+
+export function getBlogIndexBreadcrumbs(locale: SupportedLocale): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    {
+      name: isPt ? "Blog & Blueprints" : "Blog & Blueprints",
+      url: toAbsoluteUrl(localizePath("/blog", locale)),
+    },
+  ];
+}
+
+export function getBlogPostBreadcrumbs(
+  locale: SupportedLocale,
+  headline: string,
+  canonicalUrl: string,
+): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: "Blog", url: toAbsoluteUrl(localizePath("/blog", locale)) },
+    { name: headline, url: canonicalUrl },
+  ];
+}
+
+export function getAcademyIndexBreadcrumbs(locale: SupportedLocale): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: "Academy", url: toAbsoluteUrl(localizePath("/academy", locale)) },
+  ];
+}
+
+export function getAcademyLessonBreadcrumbs(
+  locale: SupportedLocale,
+  title: string,
+  lessonUrl: string,
+): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: "Academy", url: toAbsoluteUrl(localizePath("/academy", locale)) },
+    { name: title, url: lessonUrl },
+  ];
+}
+
+export function getVenturesIndexBreadcrumbs(locale: SupportedLocale): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: "Ventures", url: toAbsoluteUrl(localizePath("/ventures", locale)) },
+  ];
+}
+
+export function getVentureDetailBreadcrumbs(
+  locale: SupportedLocale,
+  venture: VentureSpec,
+): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: "Ventures", url: toAbsoluteUrl(localizePath("/ventures", locale)) },
+    { name: venture.name, url: toAbsoluteUrl(localizePath(`/ventures/${venture.slug}`, locale)) },
+  ];
+}
+
+export function getTopicsIndexBreadcrumbs(locale: SupportedLocale): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: isPt ? "Tópicos" : "Topics", url: toAbsoluteUrl(localizePath("/topics", locale)) },
+  ];
+}
+
+export function getTopicDetailBreadcrumbs(
+  locale: SupportedLocale,
+  topic: TopicHub,
+): BreadcrumbItem[] {
+  const isPt = locale === "pt-BR";
+  return [
+    { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
+    { name: isPt ? "Tópicos" : "Topics", url: toAbsoluteUrl(localizePath("/topics", locale)) },
+    {
+      name: topic.title[locale],
+      url: toAbsoluteUrl(localizePath(`/topics/${topic.slug}`, locale)),
+    },
+  ];
 }
 
 export function buildBreadcrumbNode(items: BreadcrumbItem[]) {
@@ -249,96 +456,7 @@ export function buildWebSiteNode(locale: SupportedLocale) {
 
 export function buildVenturesItemListNode(locale: SupportedLocale) {
   const isPt = locale === "pt-BR";
-  const apps = [
-    {
-      name: "SwanGo",
-      url: "https://aldeon.app/swango",
-      applicationCategory: "FinanceApplication",
-      operatingSystem: "Web",
-      description: isPt
-        ? "Plataforma de inteligência de mercado B3 e controle financeiro com Medallion warehouse em dbt-core e BigQuery."
-        : "B3 market intelligence and financial control platform powered by a 20-table dbt-core + BigQuery Medallion warehouse.",
-    },
-    {
-      name: "RagOn",
-      url: "https://aldeon.app/rag-on",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Web, CLI",
-      description: isPt
-        ? "Estúdio gratuito de RAG air-gapped zero-leak com BM25 + 3-gramas em sub-2ms."
-        : "Free air-gapped zero-leak RAG studio with sub-2ms BM25 + 3-gram retrieval playground and 7-file CLI.",
-    },
-    {
-      name: "MemOn",
-      url: "https://aldeon.app/mem-on",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "Web, CLI",
-      description: isPt
-        ? "Protocolo de governança determinística de memória para agentes de IA sob teto de 20KB."
-        : "Deterministic AI engineering memory governance protocol, interactive stack composer, and <20KB linter.",
-    },
-    {
-      name: "HandSpeak",
-      url: "https://aldeon.app/handspeak",
-      applicationCategory: "EducationalApplication",
-      operatingSystem: "Web",
-      description: isPt
-        ? "Tradução de Libras em tempo real com visão 3D a 60 FPS, tutor WebGL e chamadas WebRTC."
-        : "Real-time 60 FPS 3D Libras sign language translation, WebGL tutor, Gemini translation, and P2P WebRTC video.",
-    },
-    {
-      name: "Be Your Stories (BYS)",
-      url: "https://aldeon.app/bys",
-      applicationCategory: "LifestyleApplication",
-      operatingSystem: "Web, iOS, Android",
-      description: isPt
-        ? "Plataforma multiplataforma de leitura offline-first, tradução de capítulos e audiolivros."
-        : "Cross-platform offline-first digital reading, chapter translation, Meilisearch discovery, and AWS Polly audiobooks.",
-      sameAs: [
-        "https://apps.apple.com/app/bys-be-your-stories/id6812739940",
-        "https://play.google.com/apps/testing/com.aldeon.bys",
-      ],
-    },
-    {
-      name: "Pack",
-      url: "https://aldeon.app/pack",
-      applicationCategory: "UtilitiesApplication",
-      operatingSystem: "Web, iOS, Android",
-      description: isPt
-        ? "Automação de portaria de condomínios e controle de encomendas com OCR multimodal."
-        : "Condominium mailroom parcel logistics powered by sub-1.2s Gemini multimodal OCR and QR/PIN handover.",
-      sameAs: [
-        "https://apps.apple.com/app/pack/id6797659977",
-        "https://play.google.com/apps/testing/com.aldeon.pack",
-      ],
-    },
-    {
-      name: "TATU Design",
-      url: "https://aldeon.app/tatu",
-      applicationCategory: "DesignApplication",
-      operatingSystem: "Web, iOS, Android",
-      description: isPt
-        ? "Estúdio de stencils de tatuagem por IA e projeção anatômica em AR a 60 FPS."
-        : "AI tattoo stencil studio with multi-style generation, 60 FPS AR camera skin-lock, and 4K thermal export.",
-      sameAs: [
-        "https://apps.apple.com/app/tatu-design/id6812737660",
-        "https://play.google.com/apps/testing/com.aldeon.tatu",
-      ],
-    },
-    {
-      name: "PostHub",
-      url: "https://aldeon.app/postshub",
-      applicationCategory: "BusinessApplication",
-      operatingSystem: "Web, iOS, Android",
-      description: isPt
-        ? "Pipeline autônomo de distribuição de conteúdo em 5 redes sociais com AWS Step Functions."
-        : "Autonomous 5-platform social publishing pipeline orchestrated by AWS Step Functions with KMS isolation.",
-      sameAs: [
-        "https://apps.apple.com/us/app/postshub/id6813979346",
-        "https://play.google.com/apps/testing/com.aldeon.posthub",
-      ],
-    },
-  ];
+  const apps = getAllVentures();
 
   const tools = [
     {
@@ -369,13 +487,14 @@ export function buildVenturesItemListNode(locale: SupportedLocale) {
         item: {
           "@type": "SoftwareApplication",
           name: app.name,
-          url: app.url,
+          url: app.liveUrl,
+          mainEntityOfPage: toAbsoluteUrl(localizePath(`/ventures/${app.slug}`, locale)),
           applicationCategory: app.applicationCategory,
           operatingSystem: app.operatingSystem,
-          description: app.description,
+          description: app.tagline[locale],
           author: { "@id": PERSON_ID },
           publisher: { "@id": ALDEON_ID },
-          ...(app.sameAs ? { sameAs: app.sameAs } : {}),
+          ...(app.sameAs.length > 0 ? { sameAs: app.sameAs } : {}),
         },
       })),
       ...tools.map((tool, idx) => ({
@@ -459,10 +578,7 @@ export function buildAboutGraph(
           cssSelector: ["h1", "#entity-faq-heading", "dt", "dd"],
         },
       },
-      buildBreadcrumbNode([
-        { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
-        { name: isPt ? "Sobre Célio Vieira" : "About Célio Vieira", url: pageUrl },
-      ]),
+      buildBreadcrumbNode(getAboutBreadcrumbs(locale)),
       {
         "@type": "FAQPage",
         "@id": `${pageUrl}#faq`,
@@ -523,10 +639,7 @@ export function buildBlogIndexGraph(locale: SupportedLocale, posts: BlogPost[]) 
         "@type": "ItemList",
         itemListElement: listed,
       },
-      buildBreadcrumbNode([
-        { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
-        { name: isPt ? "Blog & Blueprints" : "Blog & Blueprints", url: pageUrl },
-      ]),
+      buildBreadcrumbNode(getBlogIndexBreadcrumbs(locale)),
     ],
   };
 }
@@ -537,8 +650,13 @@ export function buildBlogPostGraph(
   resolved: ResolvedBlogPost,
   canonicalUrl: string,
 ) {
-  const isPt = locale === "pt-BR";
-  const blogIndexUrl = toAbsoluteUrl(localizePath("/blog", locale));
+  const entities = resolveArticleEntities(post.tags);
+  const about = entities.slice(0, 3);
+  const mentions = entities.slice(3, 6);
+  const speakableSelectors = ["#article-headline", "#article-summary"];
+  if ((resolved.tldr?.length ?? 0) > 0) speakableSelectors.push("#tldr");
+  if (resolved.headings.length > 0) speakableSelectors.push("#article-content h2");
+
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -553,8 +671,11 @@ export function buildBlogPostGraph(
         dateModified: post.date,
         inLanguage: resolved.resolvedLocale,
         wordCount: resolved.wordCount,
+        timeRequired: `PT${resolved.readTimeMinutes}M`,
         keywords: post.tags.join(", "),
         articleSection: post.tags[0] ?? "Software Architecture",
+        ...(about.length > 0 ? { about } : {}),
+        ...(mentions.length > 0 ? { mentions } : {}),
         author: { "@id": PERSON_ID },
         publisher: { "@id": PERSON_ID },
         isPartOf: { "@id": WEBSITE_ID },
@@ -565,15 +686,11 @@ export function buildBlogPostGraph(
         },
         speakable: {
           "@type": "SpeakableSpecification",
-          cssSelector: ["h1", "#article-summary", "#article-content h2"],
+          cssSelector: speakableSelectors,
         },
         ...(post.canonicalUrl ? { isBasedOn: post.canonicalUrl, sameAs: [post.canonicalUrl] } : {}),
       },
-      buildBreadcrumbNode([
-        { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
-        { name: "Blog", url: blogIndexUrl },
-        { name: resolved.title, url: canonicalUrl },
-      ]),
+      buildBreadcrumbNode(getBlogPostBreadcrumbs(locale, resolved.title, canonicalUrl)),
     ],
   };
 }
@@ -624,10 +741,7 @@ export function buildAcademyIndexGraph(
           },
         })),
       },
-      buildBreadcrumbNode([
-        { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
-        { name: "Academy", url: pageUrl },
-      ]),
+      buildBreadcrumbNode(getAcademyIndexBreadcrumbs(locale)),
     ],
   };
 }
@@ -637,9 +751,7 @@ export function buildAcademyLessonGraph(
   lesson: AcademyLesson,
   track: AcademyTrack | undefined,
 ) {
-  const isPt = locale === "pt-BR";
   const lessonUrl = toAbsoluteUrl(localizePath(`/academy/${lesson.slug}`, locale));
-  const academyUrl = toAbsoluteUrl(localizePath("/academy", locale));
   const title = lesson.title[locale];
   const summary = lesson.summary[locale];
   const isPublished = lesson.status === "published" && Boolean(lesson.youtubeId);
@@ -681,11 +793,176 @@ export function buildAcademyLessonGraph(
       buildWebSiteReferenceNode(),
       buildPersonReferenceNode(),
       primaryResource,
-      buildBreadcrumbNode([
-        { name: isPt ? "Início" : "Home", url: toAbsoluteUrl(localizePath("/", locale)) },
-        { name: "Academy", url: academyUrl },
-        { name: title, url: lessonUrl },
-      ]),
+      buildBreadcrumbNode(getAcademyLessonBreadcrumbs(locale, title, lessonUrl)),
+    ],
+  };
+}
+
+export function buildVenturesIndexGraph(locale: SupportedLocale) {
+  const isPt = locale === "pt-BR";
+  const pageUrl = toAbsoluteUrl(localizePath("/ventures", locale));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildWebSiteReferenceNode(),
+      buildPersonReferenceNode(),
+      buildAldeonNode(locale),
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#ventures`,
+        url: pageUrl,
+        inLanguage: locale,
+        name: isPt
+          ? "Estudos de Caso Aldeon — Célio Vieira"
+          : "Aldeon Venture Case Studies — Célio Vieira",
+        description: isPt
+          ? "Arquitetura de produção dos 8 produtos Aldeon desenvolvidos por Célio Vieira."
+          : "Production architecture case studies across all 8 Aldeon products engineered by Célio Vieira.",
+        author: { "@id": PERSON_ID },
+        about: { "@id": ALDEON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      buildVenturesItemListNode(locale),
+      buildBreadcrumbNode(getVenturesIndexBreadcrumbs(locale)),
+    ],
+  };
+}
+
+export function buildVentureDetailGraph(locale: SupportedLocale, venture: VentureSpec) {
+  const pageUrl = toAbsoluteUrl(localizePath(`/ventures/${venture.slug}`, locale));
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildWebSiteReferenceNode(),
+      buildPersonReferenceNode(),
+      buildAldeonNode(locale),
+      {
+        "@type": "SoftwareApplication",
+        "@id": `${pageUrl}#software`,
+        name: venture.name,
+        description: venture.description[locale],
+        applicationCategory: venture.applicationCategory,
+        operatingSystem: venture.operatingSystem,
+        url: venture.liveUrl,
+        mainEntityOfPage: pageUrl,
+        image: getVentureOgImageUrl(venture.slug),
+        inLanguage: locale,
+        featureList: venture.architectureHighlights[locale],
+        keywords: venture.chips[locale].join(", "),
+        author: { "@id": PERSON_ID },
+        creator: { "@id": PERSON_ID },
+        publisher: { "@id": ALDEON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        sameAs: venture.sameAs,
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["#venture-headline", "#venture-summary", "#tldr"],
+        },
+      },
+      buildBreadcrumbNode(getVentureDetailBreadcrumbs(locale, venture)),
+    ],
+  };
+}
+
+export function buildTopicsIndexGraph(locale: SupportedLocale) {
+  const isPt = locale === "pt-BR";
+  const pageUrl = toAbsoluteUrl(localizePath("/topics", locale));
+  const topics = getAllTopics();
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildWebSiteReferenceNode(),
+      buildPersonReferenceNode(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#topics`,
+        url: pageUrl,
+        inLanguage: locale,
+        name: isPt
+          ? "Hubs de Tópicos em Engenharia — Célio Vieira"
+          : "Engineering Pillar Topic Hubs — Célio Vieira",
+        author: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+      },
+      {
+        "@type": "ItemList",
+        name: isPt ? "Pilares de Engenharia" : "Engineering Pillars",
+        itemListElement: topics.map((topic, idx) => ({
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "CollectionPage",
+            name: topic.title[locale],
+            description: topic.subtitle[locale],
+            url: toAbsoluteUrl(localizePath(`/topics/${topic.slug}`, locale)),
+            about: topic.aboutEntities.map((entity) => ({
+              "@type": "Thing",
+              name: entity.name,
+              sameAs: entity.sameAs,
+            })),
+          },
+        })),
+      },
+      buildBreadcrumbNode(getTopicsIndexBreadcrumbs(locale)),
+    ],
+  };
+}
+
+export function buildTopicHubGraph(locale: SupportedLocale, topic: TopicHub, posts: BlogPost[]) {
+  const isPt = locale === "pt-BR";
+  const pageUrl = toAbsoluteUrl(localizePath(`/topics/${topic.slug}`, locale));
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      buildWebSiteReferenceNode(),
+      buildPersonReferenceNode(),
+      {
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#topic`,
+        url: pageUrl,
+        inLanguage: locale,
+        name: topic.title[locale],
+        description: clampMetaText(topic.description[locale], 158),
+        image: getTopicOgImageUrl(topic.slug),
+        author: { "@id": PERSON_ID },
+        publisher: { "@id": PERSON_ID },
+        isPartOf: { "@id": WEBSITE_ID },
+        about: topic.aboutEntities.map((entity) => ({
+          "@type": "Thing",
+          name: entity.name,
+          sameAs: entity.sameAs,
+        })),
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["#topic-headline", "#topic-summary", "#tldr"],
+        },
+      },
+      {
+        "@type": "ItemList",
+        name: `${topic.title[locale]} — Articles`,
+        itemListElement: posts.slice(0, 20).map((post, idx) => {
+          const usePt = isPt && post.availableLocales?.includes("pt-BR");
+          const postUrl = toAbsoluteUrl(
+            usePt ? localizePath(`/blog/${post.slug}`, "pt-BR") : `/blog/${post.slug}`,
+          );
+          const localized = usePt ? post.translations?.["pt-BR"] : undefined;
+          return {
+            "@type": "ListItem",
+            position: idx + 1,
+            item: {
+              "@type": post.source === "native" ? "TechArticle" : "BlogPosting",
+              headline: localized?.title ?? post.title,
+              url: postUrl,
+              datePublished: post.date,
+              author: { "@id": PERSON_ID },
+            },
+          };
+        }),
+      },
+      buildBreadcrumbNode(getTopicDetailBreadcrumbs(locale, topic)),
     ],
   };
 }

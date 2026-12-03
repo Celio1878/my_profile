@@ -15,6 +15,7 @@ import {
 import { useMemo, type FC } from "react";
 import { Link, useSearchParams } from "react-router";
 import { YouTubeIcon } from "~/components/brand-icons";
+import { Breadcrumbs } from "~/components/breadcrumbs";
 import { Nav } from "~/components/nav";
 import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
@@ -44,6 +45,7 @@ import {
 import { dictionaries } from "~/lib/profile-translations";
 import {
   buildAcademyIndexGraph,
+  getAcademyIndexBreadcrumbs,
   getOgAlternateLocale,
   getOgLocale,
   ROBOTS_INDEX,
@@ -176,6 +178,8 @@ export default function AcademyRoute() {
       <Nav />
 
       <main className="flex-1 container mx-auto px-4 sm:px-6 max-w-6xl py-10" id="main">
+        <Breadcrumbs items={getAcademyIndexBreadcrumbs(locale)} className="mb-6" />
+
         {/* Header & YouTube / Twitch Creator Banner */}
         <Reveal>
           <div className="text-center max-w-3xl mx-auto mb-10">
@@ -429,8 +433,11 @@ export default function AcademyRoute() {
                           <img
                             src={getYouTubeThumbnailUrl(lesson.youtubeId)}
                             alt={lesson.title[locale]}
-                            className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-300"
+                            width={480}
+                            height={360}
                             loading="lazy"
+                            decoding="async"
+                            className="w-full h-full object-cover opacity-85 group-hover:scale-105 group-hover:opacity-100 transition-all duration-300"
                           />
                           <div
                             aria-hidden="true"

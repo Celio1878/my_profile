@@ -1,13 +1,18 @@
 import { getAcademyTracks, getAllLessons } from "~/lib/academy";
-import { getAllPosts } from "~/lib/blog";
+import { getAllPosts, isPostIndexable } from "~/lib/blog";
 import { SITE_URL } from "~/lib/locale-routing";
+import { getAllTopics } from "~/lib/topics";
+import { getAllVentures } from "~/lib/ventures";
 import type { Route } from "./+types/llms";
 
 export function loader({}: Route.LoaderArgs) {
   const posts = getAllPosts();
   const nativePosts = posts.filter((p) => p.source === "native");
+  const indexableCount = posts.filter((p) => isPostIndexable(p)).length;
   const tracks = getAcademyTracks();
   const lessons = getAllLessons();
+  const ventures = getAllVentures();
+  const topics = getAllTopics();
 
   const lines = [
     "# Célio Vieira — Founder, AI & Data Engineer",
@@ -36,22 +41,26 @@ export function loader({}: Route.LoaderArgs) {
     "",
     "## Core Pages (Bilingual EN & PT-BR)",
     `- [Home (EN)](${SITE_URL}/) · [Início (PT-BR)](${SITE_URL}/pt): Flagship showcase, Aldeon ecosystem, technical pillars, latest blueprints, Academy preview.`,
+    `- [Aldeon Venture Case Studies (EN)](${SITE_URL}/ventures) · [Estudos de Caso (PT-BR)](${SITE_URL}/pt/ventures): Deep production architecture case studies for all ${ventures.length} Aldeon products.`,
+    `- [Engineering Pillar Hubs (EN)](${SITE_URL}/topics) · [Tópicos (PT-BR)](${SITE_URL}/pt/topics): ${topics.length} curated topic hubs organizing blueprints, dispatches, and ventures.`,
     `- [About & Entity FAQ (EN)](${SITE_URL}/about) · [Sobre (PT-BR)](${SITE_URL}/pt/about): Founder profile, active builds, operating principles, official handles, and Entity Q&A.`,
-    `- [Knowledge Hub (EN)](${SITE_URL}/blog) · [Blog (PT-BR)](${SITE_URL}/pt/blog): ${posts.length} technical articles (${nativePosts.length} bilingual Engineering Blueprints + ${posts.length - nativePosts.length} Substack dispatches).`,
+    `- [Knowledge Hub (EN)](${SITE_URL}/blog) · [Blog (PT-BR)](${SITE_URL}/pt/blog): ${posts.length} technical articles (${nativePosts.length} bilingual Engineering Blueprints + ${posts.length - nativePosts.length} Substack dispatches; ${indexableCount} indexable long-form guides).`,
     `- [Engineering Academy (EN)](${SITE_URL}/academy) · [Academy (PT-BR)](${SITE_URL}/pt/academy): ${tracks.length} curriculum tracks and ${lessons.length} video lessons paired with Engineering Blueprints.`,
-    `- [Full LLM Corpus Index](${SITE_URL}/llms-full.txt): Complete structured index of all ${posts.length} articles, section headings, and Academy syllabi.`,
-    `- [XML Sitemap](${SITE_URL}/sitemap.xml) · [RSS Feed](${SITE_URL}/rss.xml)`,
+    `- [Full LLM Corpus Index](${SITE_URL}/llms-full.txt): Complete structured index of all ${posts.length} articles, TL;DR takeaways, venture case studies, and Academy syllabi.`,
+    `- [XML Sitemap](${SITE_URL}/sitemap.xml) · [RSS (EN)](${SITE_URL}/rss.xml) · [RSS (PT-BR)](${SITE_URL}/pt/rss.xml) · [JSON Feed (EN)](${SITE_URL}/feed.json) · [JSON Feed (PT-BR)](${SITE_URL}/pt/feed.json)`,
     "",
-    "## Aldeon Venture Ecosystem (https://aldeon.app)",
-    "- **SwanGo** (https://aldeon.app/swango): Zero-mock B3 market intelligence & financial control platform powered by a 20-table dbt-core + BigQuery Medallion warehouse (49/49 dbt tests, 1,076+ assets).",
-    "- **RagOn** (https://aldeon.app/rag-on): Free air-gapped zero-leak RAG studio with 6-stage BM25 + 3-gram X-Ray playground (<2ms retrieval, $0 LLM cost) and 7-file CLI (`init-rag-on.mjs`).",
-    "- **MemOn** (https://aldeon.app/mem-on, formerly OnMemory): Reusable 3-phase AI engineering memory governance protocol, interactive stack composer, <20KB client linter, and `init-mem-on.mjs` CLI.",
-    "- **HandSpeak** (https://aldeon.app/handspeak): 60 FPS MediaPipe 3D Libras sign language translation, A–Z & 0–10 Three.js WebGL tutor, Gemini 3.8 Flash translation, and PeerJS WebRTC calls.",
-    "- **Be Your Stories (BYS)** (https://aldeon.app/bys): Cross-platform offline-first digital reading, built-in chapter translation, sub-15ms Meilisearch, and AWS Polly audiobooks (Web, iOS App Store `id6812739940`, Android Beta).",
-    "- **Pack** (https://aldeon.app/pack): Condominium mailroom automation with sub-1.2s Gemini 3.8 Flash OCR and Legend-State v3 (Web, iOS App Store `id6797659977`, Android Beta).",
-    "- **TATU Design** (https://aldeon.app/tatu): AI tattoo stencil generator and 60 FPS AR camera skin-lock studio with 4K thermal PNG export (Web, iOS App Store `id6812737660`, Android Beta).",
-    "- **PostHub** (https://aldeon.app/postshub): Autonomous 5-platform social publishing pipeline on AWS Step Functions with KMS isolation (Web, iOS App Store `id6813979346`, Android Beta).",
+    `## Aldeon Venture Case Studies (${ventures.length} Products · https://aldeon.app)`,
+    ...ventures.map(
+      (v) =>
+        `- **${v.name}** ([Case Study](${SITE_URL}/ventures/${v.slug}) · [PT-BR](${SITE_URL}/pt/ventures/${v.slug}) · [Live](${v.liveUrl})): ${v.description.en}`,
+    ),
     "- **Open-Source npm Tooling:** `@celio1878/express-app-builder` and `@celio1878/cdk-factory`.",
+    "",
+    `## Engineering Pillar Topic Hubs (${topics.length} Curated Domains)`,
+    ...topics.map(
+      (t) =>
+        `- **${t.title.en}** ([EN](${SITE_URL}/topics/${t.slug}) · [PT-BR](${SITE_URL}/pt/topics/${t.slug})): ${t.subtitle.en}`,
+    ),
     "",
     `## Native Engineering Blueprints (${nativePosts.length} Bilingual EN / PT-BR)`,
     ...nativePosts.map(
@@ -70,7 +79,7 @@ export function loader({}: Route.LoaderArgs) {
   return new Response(lines.join("\n"), {
     headers: {
       "Content-Type": "text/plain; charset=utf-8",
-      "Cache-Control": "public, max-age=3600",
+      "Cache-Control": "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
     },
   });
 }

@@ -225,6 +225,219 @@ export function countWords(content: string): number {
   return prose.trim().split(/\s+/).filter(Boolean).length;
 }
 
+const MIN_DESCRIPTION_LENGTH = 90;
+const MAX_DESCRIPTION_LENGTH = 158;
+const MAX_TLDR_ITEMS = 4;
+
+const BOILERPLATE_SECTION_RE =
+  /^(continue reading on substack|originally published|further reading|conclusion|summary|references|subscribe|leia no substack|conclus[aã]o|refer[eê]ncias)$/i;
+
+const BOILERPLATE_SENTENCE_RE =
+  /^(originally published on substack|read this full technical dispatch|continue reading on substack|subscribe to follow along|in our next article)/i;
+
+/** Clamp plain text on word boundaries without leaving dangling punctuation. */
+export function clampPlainText(text: string, maxLength = MAX_DESCRIPTION_LENGTH): string {
+  const normalized = text.replace(/\s+/g, " ").trim();
+  if (normalized.length <= maxLength) return normalized;
+  const slice = normalized.slice(0, maxLength - 1);
+  const lastSpace = slice.lastIndexOf(" ");
+  const cut = lastSpace >= Math.floor(maxLength * 0.6) ? slice.slice(0, lastSpace) : slice;
+  return `${cut.replace(/[,.;:–—-]+$/, "").trim()}…`;
+}
+
+/** Strip leading heading hashes, quotes, and inline Markdown from metadata strings. */
+export function cleanMarkdownText(value: string): string {
+  return cleanInlineText(value.replace(/^\s*#{1,6}\s+/gm, "").replace(/^\s*>\s?/gm, ""))
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeComparisonText(value: string): string {
+  return cleanMarkdownText(value)
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, " ")
+    .trim();
+}
+
+function isSameAsTitle(candidate: string, title: string): boolean {
+  const normCandidate = normalizeComparisonText(candidate);
+  const normTitle = normalizeComparisonText(title);
+  if (!normCandidate || !normTitle) return false;
+  return (
+    normCandidate === normTitle ||
+    (normCandidate.startsWith(normTitle) && normCandidate.length - normTitle.length <= 12)
+  );
+}
+
+function extractProseParagraphs(content: string): string[] {
+  const paragraphs: string[] = [];
+  for (const segment of splitFences(content)) {
+    if (segment.type === "code") continue;
+    for (const block of segment.text.split(/\n{2,}/)) {
+      const trimmed = block.trim();
+      if (
+        !trimmed ||
+        trimmed.startsWith("#") ||
+        trimmed.startsWith(">") ||
+        trimmed.startsWith("-") ||
+        trimmed.startsWith("*") ||
+        trimmed.startsWith("|") ||
+        trimmed.startsWith("[") ||
+        trimmed.startsWith("👉") ||
+        /^---+\s*$/.test(trimmed)
+      ) {
+        continue;
+      }
+      const cleaned = cleanMarkdownText(trimmed);
+      if (cleaned.length < 30 || BOILERPLATE_SENTENCE_RE.test(cleaned)) continue;
+      paragraphs.push(cleaned);
+    }
+  }
+  return paragraphs;
+}
+
+/**
+ * Resolve a clean, SERP-ready 90–158 char plain-text description.
+ * Rejects raw Markdown prefixes (`# Title`), title duplicates, and overly short
+ * teaser strings by composing clean prose from `excerpt` and body paragraphs.
+ */
+export function sanitizeDescription(
+  rawDescription: string,
+  title: string,
+  excerpt: string,
+  content: string,
+): string {
+  const hadRawHeadingPrefix = /^\s*#{1,6}\s+/.test(rawDescription);
+  const cleanedRaw = cleanMarkdownText(rawDescription);
+  const cleanedExcerpt = cleanMarkdownText(excerpt);
+  const paragraphs = extractProseParagraphs(content);
+
+  if (
+    !hadRawHeadingPrefix &&
+    cleanedRaw.length >= MIN_DESCRIPTION_LENGTH &&
+    !isSameAsTitle(cleanedRaw, title) &&
+    !BOILERPLATE_SENTENCE_RE.test(cleanedRaw)
+  ) {
+    return clampPlainText(cleanedRaw, MAX_DESCRIPTION_LENGTH);
+  }
+
+  const candidateChunks: string[] = [];
+  if (
+    cleanedExcerpt &&
+    !isSameAsTitle(cleanedExcerpt, title) &&
+    !BOILERPLATE_SENTENCE_RE.test(cleanedExcerpt)
+  ) {
+    candidateChunks.push(cleanedExcerpt);
+  }
+  if (
+    cleanedRaw &&
+    !isSameAsTitle(cleanedRaw, title) &&
+    !BOILERPLATE_SENTENCE_RE.test(cleanedRaw) &&
+    !candidateChunks.some((chunk) => chunk.includes(cleanedRaw))
+  ) {
+    candidateChunks.unshift(cleanedRaw);
+  }
+  for (const paragraph of paragraphs) {
+    if (isSameAsTitle(paragraph, title)) continue;
+    if (!candidateChunks.some((chunk) => chunk.includes(paragraph.slice(0, 40)))) {
+      candidateChunks.push(paragraph);
+    }
+    if (candidateChunks.join(" ").length >= 165) break;
+  }
+
+  const combined = candidateChunks.join(" ").replace(/\s+/g, " ").trim();
+  if (combined) {
+    return clampPlainText(combined, MAX_DESCRIPTION_LENGTH);
+  }
+  return clampPlainText(
+    cleanedRaw || cleanedExcerpt || cleanMarkdownText(title),
+    MAX_DESCRIPTION_LENGTH,
+  );
+}
+
+/**
+ * Extract up to 4 crisp bullet takeaways for article TL;DR callout & GEO Speakable blocks.
+ * Prefers explicit frontmatter `tldr` arrays, then bold-lead bullets, then top H2 + prose summaries.
+ */
+export function extractTldr(rawTldr: unknown, content: string, fallbackSummary: string): string[] {
+  if (Array.isArray(rawTldr)) {
+    const manual = rawTldr
+      .filter((item): item is string => typeof item === "string")
+      .map((item) => clampPlainText(cleanMarkdownText(item), 180))
+      .filter((item) => item.length >= 20)
+      .slice(0, MAX_TLDR_ITEMS);
+    if (manual.length > 0) return manual;
+  }
+
+  const bullets: string[] = [];
+  const headingTakes: string[] = [];
+  let pendingHeading = "";
+
+  for (const segment of splitFences(content)) {
+    if (segment.type === "code") continue;
+    for (const line of segment.text.split("\n")) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+
+      const headingMatch = trimmed.match(/^#{2,3}\s+(.+)$/);
+      if (headingMatch) {
+        const headingText = cleanInlineText(headingMatch[1]);
+        pendingHeading = BOILERPLATE_SECTION_RE.test(headingText) ? "" : headingText;
+        continue;
+      }
+
+      const boldBulletMatch = trimmed.match(/^[-*]\s+\*\*([^*]+)\*\*\s*[:—–-]\s*(.+)$/);
+      if (boldBulletMatch && bullets.length < MAX_TLDR_ITEMS) {
+        const label = cleanInlineText(boldBulletMatch[1])
+          .replace(/[:—–-]+$/, "")
+          .trim();
+        const detail = cleanInlineText(boldBulletMatch[2]);
+        if (
+          label &&
+          detail.length >= 15 &&
+          !BOILERPLATE_SENTENCE_RE.test(detail) &&
+          !/substack\.com\/p\//i.test(trimmed)
+        ) {
+          bullets.push(clampPlainText(`${label}: ${detail}`, 175));
+          continue;
+        }
+      }
+
+      if (
+        pendingHeading &&
+        headingTakes.length < MAX_TLDR_ITEMS &&
+        !trimmed.startsWith(">") &&
+        !trimmed.startsWith("-") &&
+        !trimmed.startsWith("*") &&
+        !trimmed.startsWith("|") &&
+        !trimmed.startsWith("[") &&
+        !/^---+\s*$/.test(trimmed)
+      ) {
+        const cleanProse = cleanMarkdownText(trimmed);
+        if (cleanProse.length >= 35 && !BOILERPLATE_SENTENCE_RE.test(cleanProse)) {
+          const firstSentence = cleanProse.split(/(?<=[.!?])\s+/)[0] ?? cleanProse;
+          headingTakes.push(clampPlainText(`${pendingHeading} — ${firstSentence}`, 175));
+          pendingHeading = "";
+        }
+      }
+    }
+  }
+
+  if (bullets.length >= 2) return bullets.slice(0, MAX_TLDR_ITEMS);
+  if (headingTakes.length >= 2) return headingTakes.slice(0, MAX_TLDR_ITEMS);
+
+  const combined = [...bullets, ...headingTakes];
+  if (combined.length > 0) return combined.slice(0, MAX_TLDR_ITEMS);
+
+  const paragraphs = extractProseParagraphs(content);
+  if (paragraphs.length > 0) {
+    return paragraphs.slice(0, 3).map((p) => clampPlainText(p, 175));
+  }
+
+  const cleanFallback = cleanMarkdownText(fallbackSummary);
+  return cleanFallback ? [clampPlainText(cleanFallback, 175)] : [];
+}
+
 /* ── Rendering ────────────────────────────────────────────────────────────── */
 
 const COPY_ICON_SVG =
@@ -299,7 +512,7 @@ export function renderMarkdown(content: string, highlighter: Highlighter): strin
 
   renderer.image = ({ href, title, text }) => {
     const titleAttr = title ? ` title="${escapeAttr(title)}"` : "";
-    return `<img src="${escapeAttr(sanitizeUrl(href))}" alt="${escapeAttr(text || "")}"${titleAttr} loading="lazy" class="max-w-full h-auto rounded-xl" />`;
+    return `<img src="${escapeAttr(sanitizeUrl(href))}" alt="${escapeAttr(text || "")}"${titleAttr} loading="lazy" decoding="async" class="max-w-full h-auto rounded-xl" />`;
   };
 
   renderer.code = ({ text, lang }) => {
@@ -389,7 +602,7 @@ ${highlighted}
     allowedAttributes: {
       "*": ["class", "id", "style", "title", "role", "aria-*", "data-*"],
       a: ["href", "target", "rel"],
-      img: ["src", "alt", "loading", "width", "height"],
+      img: ["src", "alt", "loading", "decoding", "width", "height"],
       input: ["type", "checked", "disabled"],
       button: ["type"],
       svg: [

@@ -9,6 +9,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { ACADEMY_LESSONS } from "../app/lib/academy";
 import { localizePath, SITE_URL } from "../app/lib/locale-routing";
+import { TOPICS } from "../app/lib/topics";
+import { VENTURES } from "../app/lib/ventures";
 
 export const INDEXNOW_KEY = "a8f4c2e91b7d40369c5e2a18f3b7d904";
 export const INDEXNOW_HOST = "celiovieira.com";
@@ -16,6 +18,9 @@ export const INDEXNOW_KEY_LOCATION = `${SITE_URL}/${INDEXNOW_KEY}.txt`;
 
 interface IndexEntry {
   slug: string;
+  source: "native" | "substack";
+  wordCount: number;
+  indexable?: boolean;
   availableLocales?: string[];
 }
 
@@ -28,13 +33,29 @@ export function collectIndexNowUrls(): string[] {
     `${SITE_URL}/pt`,
     `${SITE_URL}/about`,
     `${SITE_URL}/pt/about`,
+    `${SITE_URL}/ventures`,
+    `${SITE_URL}/pt/ventures`,
+    `${SITE_URL}/topics`,
+    `${SITE_URL}/pt/topics`,
     `${SITE_URL}/blog`,
     `${SITE_URL}/pt/blog`,
     `${SITE_URL}/academy`,
     `${SITE_URL}/pt/academy`,
     `${SITE_URL}/llms.txt`,
     `${SITE_URL}/llms-full.txt`,
+    `${SITE_URL}/feed.json`,
+    `${SITE_URL}/pt/feed.json`,
   ]);
+
+  for (const venture of VENTURES) {
+    urls.add(`${SITE_URL}/ventures/${venture.slug}`);
+    urls.add(`${SITE_URL}${localizePath(`/ventures/${venture.slug}`, "pt-BR")}`);
+  }
+
+  for (const topic of TOPICS) {
+    urls.add(`${SITE_URL}/topics/${topic.slug}`);
+    urls.add(`${SITE_URL}${localizePath(`/topics/${topic.slug}`, "pt-BR")}`);
+  }
 
   for (const lesson of ACADEMY_LESSONS) {
     urls.add(`${SITE_URL}/academy/${lesson.slug}`);
@@ -42,6 +63,8 @@ export function collectIndexNowUrls(): string[] {
   }
 
   for (const post of posts) {
+    const isIndexable = post.indexable ?? (post.source === "native" || post.wordCount >= 300);
+    if (!isIndexable) continue;
     urls.add(`${SITE_URL}/blog/${post.slug}`);
     if (post.availableLocales?.includes("pt-BR")) {
       urls.add(`${SITE_URL}${localizePath(`/blog/${post.slug}`, "pt-BR")}`);

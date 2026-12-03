@@ -2,12 +2,14 @@
  * Automated SEO & GEO audit gate — validates the compiled SSR server bundle
  * (`./build/server/index.js`) and `public/` assets directly in-process:
  *   - Every URL in /sitemap.xml returns HTTP 200 and matches canonical/hreflang
+ *   - Descriptions never leak `# ` Markdown syntax and stay <= 165 chars
  *   - Every JSON-LD @graph parses cleanly with zero unresolved @id references
+ *   - Every BreadcrumbList node has matching visible breadcrumb nav text
  *   - Every Speakable CSS selector and FAQPage Q&A matches visible HTML
- *   - Image sitemap entries and blueprint OG PNGs exist on disk
- *   - Filtered search URLs (?q=/?track=) emit noindex, follow
- *   - 404 routes render HTML <title> + noindex, nofollow
- *   - /llms.txt and /llms-full.txt expose disambiguated entity context
+ *   - Every rendered <img> in sitemap HTML defines explicit width & height
+ *   - Ultra-thin (<300 word) Substack teasers emit noindex, follow and stay off sitemap.xml
+ *   - /rss.xml, /pt/rss.xml, /feed.json, /pt/feed.json, /llms.txt, /llms-full.txt validate
+ *   - Optional `--live` flag verifies live apex (200) vs www -> apex (301/308) redirects
  *
  * Run after `bun run build`:
  *   bun run audit:seo
@@ -16,6 +18,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequestHandler } from "react-router";
 import { SITE_URL } from "../app/lib/locale-routing";
+
+interface CompiledIndexEntry {
+  slug: string;
+  source: "native" | "substack";
+  wordCount: number;
+  indexable?: boolean;
+}
 
 function decodeHtmlEntities(html: string): string {
   return html
@@ -61,6 +70,26 @@ function collectGraphIdsAndRefs(nodes: Array<Record<string, unknown>>) {
   return { ids, refs, unresolved };
 }
 
+async function auditLiveCanonicalHost(errors: string[]) {
+  try {
+    const apexRes = await fetch(`${SITE_URL}/`, { redirect: "manual" });
+    if (apexRes.status !== 200) {
+      errors.push(
+        `LIVE host check: ${SITE_URL}/ returned HTTP ${apexRes.status} (expected 200; fix Vercel Primary Domain)`,
+      );
+    }
+    const wwwRes = await fetch("https://www.celiovieira.com/", { redirect: "manual" });
+    const loc = wwwRes.headers.get("location") ?? "";
+    if (![301, 308].includes(wwwRes.status) || !loc.startsWith(SITE_URL)) {
+      errors.push(
+        `LIVE host check: https://www.celiovieira.com/ returned ${wwwRes.status} (location: "${loc}"), expected 301/308 → ${SITE_URL}/`,
+      );
+    }
+  } catch (err) {
+    errors.push(`LIVE host check failed: ${String(err)}`);
+  }
+}
+
 async function main() {
   const serverEntry = path.resolve(process.cwd(), "build/server/index.js");
   if (!fs.existsSync(serverEntry)) {
@@ -81,6 +110,28 @@ async function main() {
   const urlBlocks = [...sitemapXml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map((m) => m[1]);
   if (urlBlocks.length === 0) {
     errors.push("/sitemap.xml returned 0 <url> entries");
+  }
+
+  for (const expectedHub of [
+    "/ventures",
+    "/ventures/swango",
+    "/topics",
+    "/topics/applied-ai-rag",
+  ]) {
+    if (!sitemapXml.includes(`<loc>${SITE_URL}${expectedHub}</loc>`)) {
+      errors.push(`/sitemap.xml missing expected route ${expectedHub}`);
+    }
+  }
+
+  const indexJsonPath = path.resolve(process.cwd(), "app/content/generated/index.json");
+  const indexPosts = JSON.parse(fs.readFileSync(indexJsonPath, "utf-8")) as CompiledIndexEntry[];
+  const nonIndexablePosts = indexPosts.filter(
+    (p) => !(p.indexable ?? (p.source === "native" || p.wordCount >= 300)),
+  );
+  for (const thin of nonIndexablePosts) {
+    if (sitemapXml.includes(`<loc>${SITE_URL}/blog/${thin.slug}</loc>`)) {
+      errors.push(`/sitemap.xml includes thin (<300 word) dispatch: ${thin.slug}`);
+    }
   }
 
   const publicDir = path.resolve(process.cwd(), "public");
@@ -115,6 +166,8 @@ async function main() {
     }
 
     const html = await res.text();
+    const decodedHtml = decodeHtmlEntities(html);
+
     const titles = [...html.matchAll(/<title>(.*?)<\/title>/g)].map((m) =>
       decodeHtmlEntities(m[1]),
     );
@@ -132,7 +185,13 @@ async function main() {
     if (!rawDesc) {
       errors.push(`${loc}: missing meta description`);
     } else {
-      const desc = decodeHtmlEntities(rawDesc);
+      const desc = decodeHtmlEntities(rawDesc).trim();
+      if (desc.startsWith("#")) {
+        errors.push(`${loc}: meta description leaks raw Markdown heading prefix ("${desc}")`);
+      }
+      if (desc.length < 55) {
+        errors.push(`${loc}: meta description too short (${desc.length} chars)`);
+      }
       if (desc.length > 165) {
         errors.push(`${loc}: meta description exceeds 165 chars (${desc.length})`);
       }
@@ -151,6 +210,14 @@ async function main() {
     for (const alt of alts) {
       if (!htmlAlts.some((h) => h.hreflang === alt.hreflang && h.href === alt.href)) {
         errors.push(`${loc}: HTML missing hreflang=${alt.hreflang} (${alt.href})`);
+      }
+    }
+
+    // Verify rendered UI images carry explicit width & height dimensions
+    const imgTags = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
+    for (const tag of imgTags) {
+      if (!/\bwidth=/.test(tag) || !/\bheight=/.test(tag)) {
+        errors.push(`${loc}: <img> missing explicit width/height attributes: ${tag}`);
       }
     }
 
@@ -190,8 +257,23 @@ async function main() {
               }
             }
           }
+
+          if (node["@type"] === "BreadcrumbList" && Array.isArray(node.itemListElement)) {
+            const navMatch = decodedHtml.match(
+              /<nav[^>]*aria-label="(?:Breadcrumb|Trilha de navegação)"[^>]*>[\s\S]*?<\/nav>/,
+            );
+            if (!navMatch) {
+              errors.push(`${loc}: has BreadcrumbList JSON-LD without visible Breadcrumb <nav>`);
+            } else {
+              for (const crumb of node.itemListElement as Array<{ name?: string }>) {
+                if (crumb.name && !navMatch[0].includes(crumb.name)) {
+                  errors.push(`${loc}: visible breadcrumb <nav> missing item "${crumb.name}"`);
+                }
+              }
+            }
+          }
+
           if (node["@type"] === "FAQPage" && Array.isArray(node.mainEntity)) {
-            const decodedHtml = decodeHtmlEntities(html);
             for (const q of node.mainEntity as Array<{
               name: string;
               acceptedAnswer?: { text?: string };
@@ -211,7 +293,23 @@ async function main() {
     }
   }
 
-  // 2. Verify filtered search params emit noindex, follow while keeping canonical
+  // 2. Verify ultra-thin Substack teasers return 200 + clean description + noindex, follow
+  for (const thin of nonIndexablePosts.slice(0, 5)) {
+    const res = await handler(new Request(`${SITE_URL}/blog/${thin.slug}`));
+    const html = await res.text();
+    if (res.status !== 200) {
+      errors.push(`/blog/${thin.slug}: expected HTTP 200 for thin dispatch, got ${res.status}`);
+    }
+    if (!html.includes('content="noindex, follow"')) {
+      errors.push(`/blog/${thin.slug}: expected noindex, follow on thin (<300 word) dispatch`);
+    }
+    const rawDesc = html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)?.[1] ?? "";
+    if (decodeHtmlEntities(rawDesc).trim().startsWith("#")) {
+      errors.push(`/blog/${thin.slug}: meta description still starts with "#"`);
+    }
+  }
+
+  // 3. Verify filtered search params emit noindex, follow while keeping canonical
   for (const filtered of [
     { url: `${SITE_URL}/blog?q=ragon`, canonical: `${SITE_URL}/blog` },
     { url: `${SITE_URL}/pt/blog?tag=AI`, canonical: `${SITE_URL}/pt/blog` },
@@ -227,12 +325,14 @@ async function main() {
     }
   }
 
-  // 3. Verify 404 routes render HTML <title> + noindex, nofollow
+  // 4. Verify 404 routes render HTML <title> + noindex, nofollow
   for (const missingPath of [
     "/no-such-page",
     "/pt/no-such-page",
     "/blog/definitely-missing-article",
     "/academy/definitely-missing-lesson",
+    "/ventures/definitely-missing-venture",
+    "/topics/definitely-missing-topic",
   ]) {
     const res = await handler(new Request(`${SITE_URL}${missingPath}`));
     const html = await res.text();
@@ -243,14 +343,50 @@ async function main() {
     }
   }
 
-  // 4. Verify GEO endpoints
+  // 5. Verify RSS, JSON Feed & GEO endpoints
+  for (const rssPath of ["/rss.xml", "/pt/rss.xml"]) {
+    const res = await handler(new Request(`${SITE_URL}${rssPath}`));
+    const body = await res.text();
+    if (res.status !== 200) errors.push(`${rssPath}: expected 200, got ${res.status}`);
+    if (!body.includes("<rss") || !body.includes("<item>")) {
+      errors.push(`${rssPath}: invalid RSS XML`);
+    }
+  }
+
+  for (const feedPath of ["/feed.json", "/pt/feed.json"]) {
+    const res = await handler(new Request(`${SITE_URL}${feedPath}`));
+    if (res.status !== 200) {
+      errors.push(`${feedPath}: expected 200, got ${res.status}`);
+      continue;
+    }
+    try {
+      const parsed = JSON.parse(await res.text()) as { version?: string; items?: unknown[] };
+      if (parsed.version !== "https://jsonfeed.org/version/1.1" || !parsed.items?.length) {
+        errors.push(`${feedPath}: invalid JSON Feed 1.1 payload`);
+      }
+    } catch (err) {
+      errors.push(`${feedPath}: invalid JSON (${String(err)})`);
+    }
+  }
+
   for (const endpoint of ["/llms.txt", "/llms-full.txt"]) {
     const res = await handler(new Request(`${SITE_URL}${endpoint}`));
     const body = await res.text();
     if (res.status !== 200) errors.push(`${endpoint}: expected 200, got ${res.status}`);
-    for (const token of ["celiovieira", "celio_vieira", "aldeon.app", "Entity Disambiguation"]) {
+    for (const token of [
+      "celiovieira",
+      "celio_vieira",
+      "aldeon.app",
+      "Entity Disambiguation",
+      "/ventures",
+      "/topics",
+    ]) {
       if (!body.includes(token)) errors.push(`${endpoint}: missing "${token}"`);
     }
+  }
+
+  if (process.argv.includes("--live")) {
+    await auditLiveCanonicalHost(errors);
   }
 
   if (errors.length > 0) {
@@ -260,7 +396,7 @@ async function main() {
   }
 
   console.log(
-    `✓ SEO/GEO audit passed: ${urlBlocks.length} sitemap URLs, ${checkedImages.size} sitemap images, 0 unresolved JSON-LD refs, FAQ & Speakable verified.`,
+    `✓ SEO/GEO audit passed: ${urlBlocks.length} sitemap URLs, ${nonIndexablePosts.length} thin teasers noindexed, ${checkedImages.size} sitemap images, 0 unresolved JSON-LD refs, UI breadcrumbs, feeds & Speakable verified.`,
   );
 }
 
