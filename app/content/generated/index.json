@@ -304,6 +304,108 @@
     }
   },
   {
+    "slug": "speakon-phase-4-expo-cng-mobile-sqlite-offline-voice",
+    "title": "SpeakOn Phase 4: Pure CNG Expo 57 Client, Offline expo-sqlite Cache, and LAN/USB Pairing",
+    "description": "Building SpeakOn Mobile with Expo SDK 57 Continuous Native Generation (com.aldeon.speakon), CommonJS withLocalNetwork plugins, Bun Skia postinstall wiring…",
+    "excerpt": "Keeping an Expo mobile repository clean and reproducible means keeping android/ and ios/ out of source control while still verifying full native builds on every change. In Phase 4 of SpeakOn, we built the standalone open-source mobile client (Celio1878/sp…",
+    "tldr": [
+      "Pure Continuous Native Generation Without Checked-In Native Trees — Keeping an Expo mobile repository clean and reproducible means keeping android/ and ios/ out of source…",
+      "Local Network Plugin & Native Build Gotchas — Three concrete tooling constraints shaped how the native build works cleanly under Bun and @expo/config:",
+      "Offline-First expo-sqlite Architecture & Testability — Importing expo-sqlite directly in shared TypeScript files pulls in react-native/index.js, whose Flow import typeof *…",
+      "Verification, Native APK Compilation, and CI — Next up in Phase 5: building the Mandarin Studio backend inside speakon/services/app/mandarin/ with checksummed datasets…"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "Expo",
+      "React Native",
+      "TypeScript",
+      "SQLite",
+      "Android",
+      "iOS",
+      "SpeakOn",
+      "Mobile"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 644,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "pure-continuous-native-generation-without-checked-in-native-trees",
+        "text": "Pure Continuous Native Generation Without Checked-In Native Trees",
+        "level": 2
+      },
+      {
+        "id": "local-network-plugin-native-build-gotchas",
+        "text": "Local Network Plugin & Native Build Gotchas",
+        "level": 2
+      },
+      {
+        "id": "offline-first-expo-sqlite-architecture-testability",
+        "text": "Offline-First expo-sqlite Architecture & Testability",
+        "level": 2
+      },
+      {
+        "id": "lan-qr-usb-pairing-passwordless-auth-voice-transport",
+        "text": "LAN QR / USB Pairing, Passwordless Auth & Voice Transport",
+        "level": 2
+      },
+      {
+        "id": "verification-native-apk-compilation-and-ci",
+        "text": "Verification, Native APK Compilation, and CI",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Fase 4: Cliente Mobile Expo 57 em CNG Puro, Cache Offline com expo-sqlite e Pareamento LAN/USB",
+        "description": "Construindo o SpeakOn Mobile com Expo SDK 57 em CNG puro (com.aldeon.speakon), plugin CommonJS withLocalNetwork, pós-instalação Skia no Bun, cache offline…",
+        "excerpt": "Manter um repositório mobile Expo limpo e reproduzível exige deixar android/ e ios/ fora do controle de versão sem abrir mão da validação nativa completa a cada alteração. Na Fase 4 do SpeakOn, implementamos o cliente mobile open-source (Celio1878/speakon…",
+        "tldr": [
+          "Geração Nativa Contínua (CNG) Sem Diretórios Nativos no Git — Manter um repositório mobile Expo limpo e reproduzível exige deixar android/ e ios/ fora do controle de versão…",
+          "Armadilhas Reais do Build Nativo e Rede Local — Três detalhes concretos de tooling moldaram a configuração nativa com Bun e @expo/config:",
+          "Cache Offline em expo-sqlite Desacoplado para Testes Reais — Importar expo-sqlite diretamente em módulos compartilhados puxa react-native/index.js, cujo import typeof * em…",
+          "Verificações, APK Nativo e CI Verde — Na próxima etapa (Fase 5), construiremos o backend do Estúdio de Mandarim em speakon/services/app/mandarin/ com datasets verificados…"
+        ],
+        "headings": [
+          {
+            "id": "geracao-nativa-continua-cng-sem-diretorios-nativos-no-git",
+            "text": "Geração Nativa Contínua (CNG) Sem Diretórios Nativos no Git",
+            "level": 2
+          },
+          {
+            "id": "armadilhas-reais-do-build-nativo-e-rede-local",
+            "text": "Armadilhas Reais do Build Nativo e Rede Local",
+            "level": 2
+          },
+          {
+            "id": "cache-offline-em-expo-sqlite-desacoplado-para-testes-reais",
+            "text": "Cache Offline em expo-sqlite Desacoplado para Testes Reais",
+            "level": 2
+          },
+          {
+            "id": "pareamento-qrlanusb-login-sem-senha-e-audio-bidirecional",
+            "text": "Pareamento QR/LAN/USB, Login Sem Senha e Áudio Bidirecional",
+            "level": 2
+          },
+          {
+            "id": "verificacoes-apk-nativo-e-ci-verde",
+            "text": "Verificações, APK Nativo e CI Verde",
+            "level": 2
+          }
+        ],
+        "wordCount": 659,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "speakon-phase-3-zero-backend-web-ui-audioworklet",
     "title": "SpeakOn Phase 3: Zero-Backend Web UI with OpenAPI Types, AudioWorklet Streaming, and PNA Loopback",
     "description": "Integrating SpeakOn into React Router 7 SSR without any server-side backend or database: openapi-fetch typed schemas, Push-to-Talk MediaRecorder, 16 kHz…",
