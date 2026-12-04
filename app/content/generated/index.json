@@ -304,6 +304,108 @@
     }
   },
   {
+    "slug": "speakon-phase-3-zero-backend-web-ui-audioworklet",
+    "title": "SpeakOn Phase 3: Zero-Backend Web UI with OpenAPI Types, AudioWorklet Streaming, and PNA Loopback",
+    "description": "Integrating SpeakOn into React Router 7 SSR without any server-side backend or database: openapi-fetch typed schemas, Push-to-Talk MediaRecorder, 16 kHz…",
+    "excerpt": "Most web apps mirror every feature behind hosted database tables and metered API gateways. In Phase 3 of SpeakOn, we integrated the entire language tutor workspace (aldeon.app/speakon/ and speakon.aldeon.app) inside aldeon/app (develop) with zero api..ts…",
+    "tldr": [
+      "Zero Cloud Backend, Full Local Voice Immersion — Most web apps mirror every feature behind hosted database tables and metered API gateways.",
+      "Typed Browser Client & Safe React Router 7 Hydration — 1.",
+      "Push-to-Talk & 16 kHz AudioWorklet Hands-Free Streaming — The SpeakOn workspace supports two complementary low-latency capture paths:",
+      "Verification, Bundle Budgets, and Live Integration Smoke — Next up in Phase 4: building the native mobile client in speakon/mobile/ using Expo Prebuild (CNG), expo-sqlite…"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "React Router",
+      "TypeScript",
+      "WebAudio",
+      "WebSockets",
+      "SpeakOn",
+      "Security",
+      "SSR",
+      "Vercel"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 573,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "zero-cloud-backend-full-local-voice-immersion",
+        "text": "Zero Cloud Backend, Full Local Voice Immersion",
+        "level": 2
+      },
+      {
+        "id": "typed-browser-client-safe-react-router-7-hydration",
+        "text": "Typed Browser Client & Safe React Router 7 Hydration",
+        "level": 2
+      },
+      {
+        "id": "push-to-talk-16-khz-audioworklet-hands-free-streaming",
+        "text": "Push-to-Talk & 16 kHz AudioWorklet Hands-Free Streaming",
+        "level": 2
+      },
+      {
+        "id": "multilingual-ui-mandarin-pinyin-security-guardrails",
+        "text": "Multilingual UI, Mandarin Pinyin & Security Guardrails",
+        "level": 2
+      },
+      {
+        "id": "verification-bundle-budgets-and-live-integration-smoke",
+        "text": "Verification, Bundle Budgets, and Live Integration Smoke",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Fase 3: Interface Web Zero-Backend com OpenAPI Tipado, AudioWorklet e Acesso à Rede Local",
+        "description": "Integrando o SpeakOn ao React Router 7 SSR sem backend ou banco na nuvem: cliente openapi-fetch tipado, Push-to-Talk com MediaRecorder, WebSockets…",
+        "excerpt": "A maioria das aplicações web espelha cada tela em bancos hospedados e APIs tarifadas por uso. Na Fase 3 do SpeakOn, consolidamos todo o ambiente web (aldeon.app/speakon/ e speakon.aldeon.app) dentro de aldeon/app (develop) com zero rotas api..ts e zero re…",
+        "tldr": [
+          "Zero Backend em Nuvem, Imersão Local Completa por Voz — A maioria das aplicações web espelha cada tela em bancos hospedados e APIs tarifadas por uso.",
+          "Cliente Tipado & Hidratação Segura no React Router 7 — 1.",
+          "Push-to-Talk & Streaming PCM 16 kHz com AudioWorklet — O estúdio Conversar & Aprender oferece dois fluxos de captura de baixa latência:",
+          "Verificação, Orçamento de Bundle e Teste Ao Vivo — Próximo passo na Fase 4: cliente mobile nativo em speakon/mobile/ com Expo Prebuild (CNG), cache offline em expo-sqlite…"
+        ],
+        "headings": [
+          {
+            "id": "zero-backend-em-nuvem-imersao-local-completa-por-voz",
+            "text": "Zero Backend em Nuvem, Imersão Local Completa por Voz",
+            "level": 2
+          },
+          {
+            "id": "cliente-tipado-hidratacao-segura-no-react-router-7",
+            "text": "Cliente Tipado & Hidratação Segura no React Router 7",
+            "level": 2
+          },
+          {
+            "id": "push-to-talk-streaming-pcm-16-khz-com-audioworklet",
+            "text": "Push-to-Talk & Streaming PCM 16 kHz com AudioWorklet",
+            "level": 2
+          },
+          {
+            "id": "idiomas-em-dois-niveis-pinyin-tonal-guardrails-de-seguranca",
+            "text": "Idiomas em Dois Níveis, Pinyin Tonal & Guardrails de Segurança",
+            "level": 2
+          },
+          {
+            "id": "verificacao-orcamento-de-bundle-e-teste-ao-vivo",
+            "text": "Verificação, Orçamento de Bundle e Teste Ao Vivo",
+            "level": 2
+          }
+        ],
+        "wordCount": 597,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
     "slug": "mastering-gemini-models-in-antigravity-agy",
     "title": "Mastering Gemini Models in Antigravity (agy): Architecture, Memory, Security & Honest Limits",
     "description": "Field-tested engineering guide to running Gemini 4 tiers (Hydrogen, Neon, Argon, Carbon) inside Google Antigravity (agy) — covering dual-phase…",
