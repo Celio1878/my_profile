@@ -90,6 +90,118 @@
     }
   },
   {
+    "slug": "speakon-phase-2-desktop-orchestrator-sqlite-wal-auth",
+    "title": "SpeakOn Phase 2: Local-First Orchestrator with SQLite WAL, Passwordless OTP Auth, and Barge-In Voice Streaming",
+    "description": "Designing the Phase 2 FastAPI desktop orchestrator for SpeakOn: SQLite WAL + Alembic, Mailpit passwordless OTP and OAuth JWKS, X-SpeakOn-Device LAN pairing…",
+    "excerpt": "A fast speech-to-speech pipeline is only a demo until it persists sessions safely, authenticates clients without storing passwords, isolates LAN devices from loopback callers, and survives restarts or corrupt writes cleanly.",
+    "tldr": [
+      "Turning an AI Pipeline into a Stateful Local-First Server — A fast speech-to-speech pipeline is only a demo until it persists sessions safely, authenticates clients without…",
+      "Storage & Schema: SQLite WAL, Foreign Keys, and Alembic — SpeakOn stores all learner state on the user's machine with zero mandatory cloud database:",
+      "Passwordless Authentication & LAN Device Isolation — SpeakOn has zero password fields anywhere in its schema, API, or logs:",
+      "Voice Pipeline, Pronunciation Feedback, and Barge-In — Both POST /api/sessions/{id}/turn and /ws/sessions/{id}/voice run the complete local loop cleanly:"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "FastAPI",
+      "SQLite",
+      "Security",
+      "Auth",
+      "WebSockets",
+      "SpeakOn",
+      "Reliability",
+      "Docker"
+    ],
+    "readTimeMinutes": 5,
+    "wordCount": 809,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "turning-an-ai-pipeline-into-a-stateful-local-first-server",
+        "text": "Turning an AI Pipeline into a Stateful Local-First Server",
+        "level": 2
+      },
+      {
+        "id": "storage-schema-sqlite-wal-foreign-keys-and-alembic",
+        "text": "Storage & Schema: SQLite WAL, Foreign Keys, and Alembic",
+        "level": 2
+      },
+      {
+        "id": "passwordless-authentication-lan-device-isolation",
+        "text": "Passwordless Authentication & LAN Device Isolation",
+        "level": 2
+      },
+      {
+        "id": "voice-pipeline-pronunciation-feedback-and-barge-in",
+        "text": "Voice Pipeline, Pronunciation Feedback, and Barge-In",
+        "level": 2
+      },
+      {
+        "id": "four-production-bugs-caught-during-verification",
+        "text": "Four Production Bugs Caught During Verification",
+        "level": 2
+      },
+      {
+        "id": "verification-quality-gates",
+        "text": "Verification & Quality Gates",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Fase 2: Orquestrador Desktop com SQLite WAL, OTP sem Senha e Voz via WebSocket com Barge-In",
+        "description": "Construindo o orquestrador FastAPI da Fase 2 do SpeakOn: SQLite WAL + Alembic, autenticação sem senha via Mailpit e OAuth JWKS, pareamento LAN…",
+        "excerpt": "Um pipeline de voz só deixa de ser protótipo quando persiste sessões com segurança, autentica clientes sem armazenar senhas, isola dispositivos da rede local e sobrevive a quedas ou restaurações sem perder integridade.",
+        "tldr": [
+          "Transformando um Pipeline de IA em um Servidor Local-First de Produção — Um pipeline de voz só deixa de ser protótipo quando persiste sessões com segurança, autentica…",
+          "Persistência & Schema: SQLite WAL, Chaves Estrangeiras e Alembic — Todos os dados do estudante permanecem localmente na máquina sem exigir banco em nuvem:",
+          "Autenticação sem Senha e Isolamento de Dispositivos na LAN — Não existe campo de senha em nenhum modelo, rota ou log do SpeakOn:",
+          "Pipeline de Voz, Pronúncia e Barge-In — Tanto POST /api/sessions/{id}/turn quanto /ws/sessions/{id}/voice executam o fluxo completo localmente:"
+        ],
+        "headings": [
+          {
+            "id": "transformando-um-pipeline-de-ia-em-um-servidor-local-first-de-producao",
+            "text": "Transformando um Pipeline de IA em um Servidor Local-First de Produção",
+            "level": 2
+          },
+          {
+            "id": "persistencia-schema-sqlite-wal-chaves-estrangeiras-e-alembic",
+            "text": "Persistência & Schema: SQLite WAL, Chaves Estrangeiras e Alembic",
+            "level": 2
+          },
+          {
+            "id": "autenticacao-sem-senha-e-isolamento-de-dispositivos-na-lan",
+            "text": "Autenticação sem Senha e Isolamento de Dispositivos na LAN",
+            "level": 2
+          },
+          {
+            "id": "pipeline-de-voz-pronuncia-e-barge-in",
+            "text": "Pipeline de Voz, Pronúncia e Barge-In",
+            "level": 2
+          },
+          {
+            "id": "quatro-armadilhas-reais-encontradas-na-validacao",
+            "text": "Quatro Armadilhas Reais Encontradas na Validação",
+            "level": 2
+          },
+          {
+            "id": "verificacao-e-criterios-de-qualidade",
+            "text": "Verificação e Critérios de Qualidade",
+            "level": 2
+          }
+        ],
+        "wordCount": 813,
+        "readTimeMinutes": 5
+      }
+    }
+  },
+  {
     "slug": "speakon-phase-0-local-first-foundation-security-bootstrap",
     "title": "Bootstrapping SpeakOn: Local-First Architecture, Open-Source Security & Zero-Cost CI",
     "description": "How we bootstrapped SpeakOn's Phase 0 foundation across Apache-2.0 public repositories, loopback Private Network Access middleware, gitleaks/Terraform…",
