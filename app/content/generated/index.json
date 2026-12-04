@@ -1,5 +1,107 @@
 [
   {
+    "slug": "speakon-phase-0-local-first-foundation-security-bootstrap",
+    "title": "Bootstrapping SpeakOn: Local-First Architecture, Open-Source Security & Zero-Cost CI",
+    "description": "How we bootstrapped SpeakOn's Phase 0 foundation across Apache-2.0 public repositories, loopback Private Network Access middleware, gitleaks/Terraform…",
+    "excerpt": "Building a voice AI language tutor (STT -> LLM -> TTS) and Mandarin Studio completely free and open-source introduces an engineering paradox: the final product must run effortlessly on a developer's single desktop GPU, while its public repositories (speak…",
+    "tldr": [
+      "Why Local-First Open Source Demands Strict Phase 0 Governance — Building a voice AI language tutor (STT -> LLM -> TTS) and Mandarin Studio completely free and open-source…",
+      "Architecture: Loopback Web, Paired LAN Mobile, Zero Web Backend — SpeakOn splits responsibilities cleanly across three surfaces without ever duplicating state or violating…",
+      "Security: Private Network Access, Zero-Leak Gates, and License Hygiene — Shipping public repositories from an active multi-product workstation surfaces subtle security and…",
+      "Reliability: Diagnostics, Dependency Pinning, and OpenAPI Contracts — Reliable local AI tooling starts with fast environment verification and repeatable builds:"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "Architecture",
+      "Security",
+      "Reliability",
+      "FastAPI",
+      "Expo",
+      "Open Source",
+      "SpeakOn",
+      "Terraform"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 644,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-local-first-open-source-demands-strict-phase-0-governance",
+        "text": "Why Local-First Open Source Demands Strict Phase 0 Governance",
+        "level": 2
+      },
+      {
+        "id": "architecture-loopback-web-paired-lan-mobile-zero-web-backend",
+        "text": "Architecture: Loopback Web, Paired LAN Mobile, Zero Web Backend",
+        "level": 2
+      },
+      {
+        "id": "security-private-network-access-zero-leak-gates-and-license-hygiene",
+        "text": "Security: Private Network Access, Zero-Leak Gates, and License Hygiene",
+        "level": 2
+      },
+      {
+        "id": "reliability-diagnostics-dependency-pinning-and-openapi-contracts",
+        "text": "Reliability: Diagnostics, Dependency Pinning, and OpenAPI Contracts",
+        "level": 2
+      },
+      {
+        "id": "next-up",
+        "text": "Next Up",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Bootstrap do SpeakOn: Arquitetura Local-First, Segurança Open-Source e CI Custo Zero",
+        "description": "Como estruturamos a Fase 0 do SpeakOn com repositórios públicos Apache-2.0, middleware de Private Network Access em loopback, governança com…",
+        "excerpt": "Construir um tutor de idiomas por voz com IA (STT -> LLM -> TTS) e um Mandarin Studio totalmente gratuitos e open-source traz um paradoxo de engenharia: o produto final precisa rodar com folga em uma única GPU de desktop, enquanto os repositórios públicos…",
+        "tldr": [
+          "Por que um Projeto Local-First Open-Source Exige Governança na Fase 0 — Construir um tutor de idiomas por voz com IA (STT -> LLM -> TTS) e um Mandarin Studio totalmente…",
+          "Arquitetura: Web em Loopback, Mobile Pareado em LAN e Zero Backend na Web — O SpeakOn separa responsabilidades entre três superfícies sem duplicar estado nem violar a regra…",
+          "Segurança: Private Network Access, Portões Zero-Leak e Higiene de Licenças — Publicar repositórios abertos a partir de uma workstation com múltiplos produtos expõe…",
+          "Confiabilidade: Diagnósticos, Fixação de Dependências e Contratos OpenAPI — Operar IA local com confiabilidade começa com diagnóstico rápido do ambiente e builds…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-um-projeto-local-first-open-source-exige-governanca-na-fase-0",
+            "text": "Por que um Projeto Local-First Open-Source Exige Governança na Fase 0",
+            "level": 2
+          },
+          {
+            "id": "arquitetura-web-em-loopback-mobile-pareado-em-lan-e-zero-backend-na-web",
+            "text": "Arquitetura: Web em Loopback, Mobile Pareado em LAN e Zero Backend na Web",
+            "level": 2
+          },
+          {
+            "id": "seguranca-private-network-access-portoes-zero-leak-e-higiene-de-licencas",
+            "text": "Segurança: Private Network Access, Portões Zero-Leak e Higiene de Licenças",
+            "level": 2
+          },
+          {
+            "id": "confiabilidade-diagnosticos-fixacao-de-dependencias-e-contratos-openapi",
+            "text": "Confiabilidade: Diagnósticos, Fixação de Dependências e Contratos OpenAPI",
+            "level": 2
+          },
+          {
+            "id": "proximos-passos",
+            "text": "Próximos Passos",
+            "level": 2
+          }
+        ],
+        "wordCount": 703,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "mastering-gemini-models-in-antigravity-agy",
     "title": "Mastering Gemini Models in Antigravity (agy): Architecture, Memory, Security & Honest Limits",
     "description": "Field-tested engineering guide to running Gemini 4 tiers (Hydrogen, Neon, Argon, Carbon) inside Google Antigravity (agy) — covering dual-phase…",
