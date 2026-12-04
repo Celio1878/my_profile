@@ -1,5 +1,95 @@
 [
   {
+    "slug": "speakon-phase-1-modular-local-ai-pipeline",
+    "title": "SpeakOn Phase 1: Modular Local AI Pipeline Under 1.3s and 6 GB VRAM on an RTX 3070",
+    "description": "Engineering the modular STT -> LLM -> TTS + VAD pipeline for SpeakOn using faster-whisper, Ollama, Kokoro-82M, MIT Piper, and Silero VAD within an 8 GB VRAM…",
+    "excerpt": "Running a full conversational voice pipeline (faster-whisper -> Ollama -> Kokoro/Piper + Silero VAD) concurrently on a single 8 GB RTX 3070 looks straightforward on paper until real hardware measurements expose where the memory and milliseconds go.",
+    "tldr": [
+      "Measuring Real 8 GB VRAM Co-Residency Instead of Guessing — Running a full conversational voice pipeline (faster-whisper -> Ollama -> Kokoro/Piper + Silero VAD) concurrently…",
+      "Architecture: Pluggable Protocols, Shared GPU Weights, and CPU Offload — Every AI stage sits behind a strict interface in app/*/base.py, paired with deterministic in-memory…",
+      "What the RTX 3070 Benchmark Actually Measured — Initial benchmarks uncovered three empirical realities on an active Linux workstation (~0.86–1.21 GB desktop VRAM baseline…"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "AI",
+      "Local AI",
+      "FastAPI",
+      "Ollama",
+      "Whisper",
+      "TTS",
+      "SpeakOn",
+      "Reliability"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 604,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "measuring-real-8-gb-vram-co-residency-instead-of-guessing",
+        "text": "Measuring Real 8 GB VRAM Co-Residency Instead of Guessing",
+        "level": 2
+      },
+      {
+        "id": "architecture-pluggable-protocols-shared-gpu-weights-and-cpu-offload",
+        "text": "Architecture: Pluggable Protocols, Shared GPU Weights, and CPU Offload",
+        "level": 2
+      },
+      {
+        "id": "what-the-rtx-3070-benchmark-actually-measured",
+        "text": "What the RTX 3070 Benchmark Actually Measured",
+        "level": 2
+      },
+      {
+        "id": "security-reliability-hardening",
+        "text": "Security & Reliability Hardening",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Fase 1: Pipeline Modular de IA Local Abaixo de 1,3s e 6 GB de VRAM na RTX 3070",
+        "description": "Construindo o pipeline modular STT -> LLM -> TTS + VAD do SpeakOn com faster-whisper, Ollama, Kokoro-82M, Piper MIT e Silero VAD dentro de 8 GB de VRAM.",
+        "excerpt": "Executar um pipeline completo de conversação por voz (faster-whisper -> Ollama -> Kokoro/Piper + Silero VAD) simultaneamente em uma única RTX 3070 de 8 GB parece simples no papel até que medições reais no hardware revelem exatamente onde estão os gargalos…",
+        "tldr": [
+          "Medindo Co-Residência Real em 8 GB de VRAM em Vez de Estimar — Executar um pipeline completo de conversação por voz (faster-whisper -> Ollama -> Kokoro/Piper + Silero VAD)…",
+          "Arquitetura: Protocolos Plugáveis, Pesos Compartilhados e Offload em CPU — Cada estágio de IA fica isolado atrás de um protocolo estrito em app/*/base.py, com fakes…",
+          "O Que o Benchmark na RTX 3070 Realmente Revelou — Os primeiros testes expuseram três fatos empíricos em uma workstation Linux ativa (~0,86–1,21 GB de VRAM já ocupados pelo…"
+        ],
+        "headings": [
+          {
+            "id": "medindo-co-residencia-real-em-8-gb-de-vram-em-vez-de-estimar",
+            "text": "Medindo Co-Residência Real em 8 GB de VRAM em Vez de Estimar",
+            "level": 2
+          },
+          {
+            "id": "arquitetura-protocolos-plugaveis-pesos-compartilhados-e-offload-em-cpu",
+            "text": "Arquitetura: Protocolos Plugáveis, Pesos Compartilhados e Offload em CPU",
+            "level": 2
+          },
+          {
+            "id": "o-que-o-benchmark-na-rtx-3070-realmente-revelou",
+            "text": "O Que o Benchmark na RTX 3070 Realmente Revelou",
+            "level": 2
+          },
+          {
+            "id": "seguranca-confiabilidade-e-verificacao",
+            "text": "Segurança, Confiabilidade e Verificação",
+            "level": 2
+          }
+        ],
+        "wordCount": 661,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "speakon-phase-0-local-first-foundation-security-bootstrap",
     "title": "Bootstrapping SpeakOn: Local-First Architecture, Open-Source Security & Zero-Cost CI",
     "description": "How we bootstrapped SpeakOn's Phase 0 foundation across Apache-2.0 public repositories, loopback Private Network Access middleware, gitleaks/Terraform…",
