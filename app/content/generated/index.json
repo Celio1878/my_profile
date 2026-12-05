@@ -610,6 +610,98 @@
     }
   },
   {
+    "slug": "speakon-phase-7-reliability-drills-security-hardening-aldeon-gates",
+    "title": "SpeakOn Phase 7: Reliability Drills, Prompt-Injection Hardening, and Aldeon Release Gates",
+    "description": "Hardening SpeakOn across SQLite WAL SIGKILL drills, structured 503 AI failover, prompt sanitization, 0600/0700 filesystem modes, RTX 3070 1.92s voice…",
+    "excerpt": "Shipping a local voice and Mandarin tutor means hardening both traditional web/mobile attack surfaces and local AI failure modes. In Phase 7 of SpeakOn (Celio1878/speakon-services, commit a2fc8a7 on develop), we paired automated chaos/reliability drills w…",
+    "tldr": [
+      "Defense in Depth for a Local-First AI Tutor — Shipping a local voice and Mandarin tutor means hardening both traditional web/mobile attack surfaces and local AI failure modes.",
+      "Structured 503 Failover & Prompt-Injection Sanitization — Two subtle failure classes happen in local LLM applications: crashing with HTTP 500 when Ollama stops mid-session…",
+      "Five Automated Reliability Drills (scripts/drills/runreliabilitydrills.py) — Every drill runs deterministically in isolated temporary directories and exits non-zero on…",
+      "Live RTX 3070 GPU Benchmark & Cross-Repo Aldeon Gates — After warming en-core-web-sm and local HF/Ollama weights, the full RTX 3070 8 GB benchmark (scripts/bench_turn.py…"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "Security",
+      "SQLite",
+      "FastAPI",
+      "Reliability",
+      "CUDA",
+      "Testing",
+      "Open Source",
+      "SpeakOn"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 497,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "defense-in-depth-for-a-local-first-ai-tutor",
+        "text": "Defense in Depth for a Local-First AI Tutor",
+        "level": 2
+      },
+      {
+        "id": "structured-503-failover-prompt-injection-sanitization",
+        "text": "Structured 503 Failover & Prompt-Injection Sanitization",
+        "level": 2
+      },
+      {
+        "id": "five-automated-reliability-drills-scriptsdrillsrunreliabilitydrillspy",
+        "text": "Five Automated Reliability Drills (scripts/drills/runreliabilitydrills.py)",
+        "level": 2
+      },
+      {
+        "id": "live-rtx-3070-gpu-benchmark-cross-repo-aldeon-gates",
+        "text": "Live RTX 3070 GPU Benchmark & Cross-Repo Aldeon Gates",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Fase 7: Testes de Falha, Proteção contra Prompt Injection e Gates da Aldeon",
+        "description": "Endurecendo o SpeakOn com drills de SIGKILL em SQLite WAL, fallback HTTP 503 estruturado para IA, sanitização de prompts, permissões 0600/0700, benchmark de…",
+        "excerpt": "Colocar um tutor local de voz e mandarim em produção exige blindar tanto os fluxos tradicionais web/mobile quanto falhas reais de infraestrutura de IA. Na Fase 7 do SpeakOn (Celio1878/speakon-services, commit a2fc8a7 em develop), combinamos simulacros aut…",
+        "tldr": [
+          "Defesa em Profundidade para um Tutor de IA Local-First — Colocar um tutor local de voz e mandarim em produção exige blindar tanto os fluxos tradicionais web/mobile quanto…",
+          "Fallback Estruturado 503 e Sanitização contra Injeção de Prompt — Duas falhas clássicas em apps de LLM local são vazar erro 500 quando o Ollama cai no meio da sessão e…",
+          "Cinco Simulacros Automatizados de Confiabilidade (runreliabilitydrills.py) — Cada simulacro roda isolado em diretório temporário e falha o build em caso de regressão:",
+          "Benchmark na RTX 3070 e Aprovação nos Gates da Aldeon — Com en-core-web-sm e modelos locais aquecidos, o benchmark na RTX 3070 8 GB com llama3.1:latest atingiu 1.922,9 ms de…"
+        ],
+        "headings": [
+          {
+            "id": "defesa-em-profundidade-para-um-tutor-de-ia-local-first",
+            "text": "Defesa em Profundidade para um Tutor de IA Local-First",
+            "level": 2
+          },
+          {
+            "id": "fallback-estruturado-503-e-sanitizacao-contra-injecao-de-prompt",
+            "text": "Fallback Estruturado 503 e Sanitização contra Injeção de Prompt",
+            "level": 2
+          },
+          {
+            "id": "cinco-simulacros-automatizados-de-confiabilidade-runreliabilitydrillspy",
+            "text": "Cinco Simulacros Automatizados de Confiabilidade (runreliabilitydrills.py)",
+            "level": 2
+          },
+          {
+            "id": "benchmark-na-rtx-3070-e-aprovacao-nos-gates-da-aldeon",
+            "text": "Benchmark na RTX 3070 e Aprovação nos Gates da Aldeon",
+            "level": 2
+          }
+        ],
+        "wordCount": 531,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
     "slug": "speakon-phase-3-zero-backend-web-ui-audioworklet",
     "title": "SpeakOn Phase 3: Zero-Backend Web UI with OpenAPI Types, AudioWorklet Streaming, and PNA Loopback",
     "description": "Integrating SpeakOn into React Router 7 SSR without any server-side backend or database: openapi-fetch typed schemas, Push-to-Talk MediaRecorder, 16 kHz…",
