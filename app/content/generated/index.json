@@ -90,6 +90,118 @@
     }
   },
   {
+    "slug": "speakon-phase-5-mandarin-studio-backend-fsrs-offline-packs",
+    "title": "SpeakOn Phase 5: Mandarin Studio Backend, Open Datasets, FSRS Replay, and Signed SQLite Packs",
+    "description": "Building the Mandarin Studio backend in speakon-services: SHA-256 dataset lockfiles, bilingual YAML curriculum, deterministic jieba/pypinyin/OpenCC/DTW…",
+    "excerpt": "Third-party Mandarin resources span incompatible source licenses: Make Me a Hanzi pairs LGPL-3.0 definitions (dictionary.txt) with Arphic Public License stroke vectors (graphics.txt), CC-CEDICT is CC BY-SA 4.0, and complete-hsk-vocabulary is MIT. In Phase…",
+    "tldr": [
+      "Separating Copyleft Datasets from Apache-2.0 Source — Third-party Mandarin resources span incompatible source licenses: Make Me a Hanzi pairs LGPL-3.0 definitions…",
+      "11-Table Schema & Bilingual Foundations Curriculum — Migration 0002phase5mandarin_studio adds 11 SQLModel tables unified with users.id: HanziCharacter, DictionaryEntry…",
+      "Offline Linguistics, Sandhi Edge Cases & DTW Strokes — Every deterministic service under app/mandarin/ operates with zero network calls:",
+      "Cached Ollama AI Engines & HSK Vocabulary Gate — Extending OllamaLLMProvider.chatjson with schema validation and a single JSON repair retry powers four local AI workbenches…"
+    ],
+    "date": "2026-12-04",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "SQLite",
+      "Mandarin",
+      "FSRS",
+      "Ollama",
+      "Open Source",
+      "SpeakOn"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 611,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "separating-copyleft-datasets-from-apache-20-source",
+        "text": "Separating Copyleft Datasets from Apache-2.0 Source",
+        "level": 2
+      },
+      {
+        "id": "11-table-schema-bilingual-foundations-curriculum",
+        "text": "11-Table Schema & Bilingual Foundations Curriculum",
+        "level": 2
+      },
+      {
+        "id": "offline-linguistics-sandhi-edge-cases-dtw-strokes",
+        "text": "Offline Linguistics, Sandhi Edge Cases & DTW Strokes",
+        "level": 2
+      },
+      {
+        "id": "cached-ollama-ai-engines-hsk-vocabulary-gate",
+        "text": "Cached Ollama AI Engines & HSK Vocabulary Gate",
+        "level": 2
+      },
+      {
+        "id": "deterministic-fsrs-6x-replay-5-mb-sqlite-offline-packs",
+        "text": "Deterministic fsrs 6.x Replay & <= 5 MB SQLite Offline Packs",
+        "level": 2
+      },
+      {
+        "id": "verification-clean-public-ci",
+        "text": "Verification & Clean Public CI",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Fase 5: Backend do Estúdio de Mandarim, Datasets Abertos, FSRS e Pacotes SQLite",
+        "description": "Construindo o backend do Estúdio de Mandarim em speakon-services: lockfile SHA-256 para datasets, currículo bilíngue em YAML, serviços…",
+        "excerpt": "Os melhores recursos abertos de mandarim usam licenças heterogêneas: o Make Me a Hanzi separa definições em LGPL-3.0 (dictionary.txt) de traços sob a Arphic Public License (graphics.txt), o CC-CEDICT segue CC BY-SA 4.0 e o complete-hsk-vocabulary usa MIT.…",
+        "tldr": [
+          "Isolando Datasets Copyleft do Código Apache-2.0 — Os melhores recursos abertos de mandarim usam licenças heterogêneas: o Make Me a Hanzi separa definições em LGPL-3.0…",
+          "Schema de 11 Tabelas e Currículo Bilíngue de Fundamentos — A migração 0002phase5mandarin_studio adiciona 11 tabelas SQLModel ligadas a users.id: HanziCharacter…",
+          "Linguística Offline, Armadilha de Sandhi e Reconhecimento DTW — Todos os serviços linguísticos em app/mandarin/ rodam 100% offline:",
+          "Motores Locais no Ollama e Filtro Estrito de Vocabulário HSK — Estendemos OllamaLLMProvider.chatjson (validação por schema + 1 retentativa automática com trustenv=False)…"
+        ],
+        "headings": [
+          {
+            "id": "isolando-datasets-copyleft-do-codigo-apache-20",
+            "text": "Isolando Datasets Copyleft do Código Apache-2.0",
+            "level": 2
+          },
+          {
+            "id": "schema-de-11-tabelas-e-curriculo-bilingue-de-fundamentos",
+            "text": "Schema de 11 Tabelas e Currículo Bilíngue de Fundamentos",
+            "level": 2
+          },
+          {
+            "id": "linguistica-offline-armadilha-de-sandhi-e-reconhecimento-dtw",
+            "text": "Linguística Offline, Armadilha de Sandhi e Reconhecimento DTW",
+            "level": 2
+          },
+          {
+            "id": "motores-locais-no-ollama-e-filtro-estrito-de-vocabulario-hsk",
+            "text": "Motores Locais no Ollama e Filtro Estrito de Vocabulário HSK",
+            "level": 2
+          },
+          {
+            "id": "replay-deterministico-no-fsrs-6x-e-pacotes-offline-de-269-mib",
+            "text": "Replay Determinístico no fsrs 6.x e Pacotes Offline de 2,69 MiB",
+            "level": 2
+          },
+          {
+            "id": "verificacao-e-ci-publico-verde",
+            "text": "Verificação e CI Público Verde",
+            "level": 2
+          }
+        ],
+        "wordCount": 610,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "speakon-phase-2-desktop-orchestrator-sqlite-wal-auth",
     "title": "SpeakOn Phase 2: Local-First Orchestrator with SQLite WAL, Passwordless OTP Auth, and Barge-In Voice Streaming",
     "description": "Designing the Phase 2 FastAPI desktop orchestrator for SpeakOn: SQLite WAL + Alembic, Mailpit passwordless OTP and OAuth JWKS, X-SpeakOn-Device LAN pairing…",
