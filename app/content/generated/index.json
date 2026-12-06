@@ -1,5 +1,106 @@
 [
   {
+    "slug": "swango-mobile-expo-skia-sqlite-finance-cockpit",
+    "title": "SwanGo Mobile: Architecting a Native Expo 58 + Skia + SQLite Finance Telemetry Cockpit",
+    "description": "How we brought SwanGo's zero-mock financial control, Universal Can I Buy? engine, DARF 6015 math, and shared workspaces to native iOS and Android with Expo…",
+    "excerpt": "Taking a data-intensive web finance platform like SwanGo (aldeon.app/swango) to iOS and Android demands more than wrapping browser views in a WebView. Mobile users log expenses on the move, inspect installment cashflow over 12 months with one thumb, scan…",
+    "tldr": [
+      "3-Ring Skia Financial Pulse Orb (FinancialPulseOrb): Renders Free Cash coverage, Emergency Reserve ratio (targetMonths), and active Credit Card utilization simultaneously on…",
+      "12-Month Kinetic Runway Scrubber (RunwayScrubberChart): Projects Net Monthly Surplus alongside future installment commitments (1x–24x installments and recurring bills) over…",
+      "Credit Card Invoice Cycles: Tracks closingday and dueday on registered cards to surface utilization bars, days until invoice close, and Best Purchase Day (closing_day + 1)…",
+      "Budget Envelopes & Recurrence Detection: Measures category burn pace (spent_pct vs elapsed days of the month) on circular Skia burn rings and detects recurring statements…"
+    ],
+    "date": "2026-12-06",
+    "tags": [
+      "React Native",
+      "Expo",
+      "Skia",
+      "SQLite",
+      "FinTech",
+      "Security",
+      "Architecture"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 671,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "beyond-static-expense-trackers-designing-a-kinetic-telemetry-cockpit",
+        "text": "Beyond Static Expense Trackers: Designing a Kinetic Telemetry Cockpit",
+        "level": 2
+      },
+      {
+        "id": "1-personal-finance-control-built-around-real-cash-card-cycles",
+        "text": "1. Personal Finance Control Built Around Real Cash & Card Cycles",
+        "level": 2
+      },
+      {
+        "id": "2-deterministic-quantitative-parity-offline-and-online",
+        "text": "2. Deterministic Quantitative Parity Offline and Online",
+        "level": 2
+      },
+      {
+        "id": "3-native-hardware-security-chunked-keystore-privacy-veil",
+        "text": "3. Native Hardware Security, Chunked Keystore & Privacy Veil",
+        "level": 2
+      },
+      {
+        "id": "4-verification-discipline-across-mobile-backend-and-cloud",
+        "text": "4. Verification Discipline Across Mobile, Backend, and Cloud",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SwanGo Mobile: Arquitetando um Cockpit Financeiro Nativo com Expo 58, Skia e SQLite",
+        "description": "Como levamos o controle financeiro zero-mock, o motor universal Posso Comprar?, a apuração DARF 6015 e os workspaces compartilhados do SwanGo para iOS e…",
+        "excerpt": "Levar uma plataforma analítica intensa como o SwanGo (aldeon.app/swango) para iOS e Android exige muito mais do que empacotar telas web em WebView. No celular, o usuário registra despesas em movimento, arrasta o dedo por projeções de 12 meses para enxerga…",
+        "tldr": [
+          "Orb de Pulso Financeiro em 3 Anéis (FinancialPulseOrb): Desenha simultaneamente na GPU em Skia a cobertura de caixa livre, o nível da reserva de emergência e a utilização…",
+          "Runway Interativo de 12 Meses (RunwayScrubberChart): Projeta mês a mês a evolução do caixa livre líquido cruzada com o compromisso de parcelas (1x–24x) e contas recorrentes…",
+          "Ciclos de Fatura & Melhor Dia de Compra: Calcula automaticamente os dias restantes para fechamento e vencimento com base no closingday e dueday, indicando o Melhor Dia de…",
+          "Envelopes de Orçamento & Recorrências: Mede o ritmo de gasto da categoria (spent_pct contra percentual decorrido do mês) em anéis Skia individuais e detecta despesas…"
+        ],
+        "headings": [
+          {
+            "id": "alem-de-rastreadores-estaticos-um-cockpit-de-telemetria-cinetica",
+            "text": "Além de Rastreadores Estáticos: Um Cockpit de Telemetria Cinética",
+            "level": 2
+          },
+          {
+            "id": "1-controle-financeiro-pessoal-centrado-em-caixa-real-e-ciclos-de-cartao",
+            "text": "1. Controle Financeiro Pessoal Centrado em Caixa Real e Ciclos de Cartão",
+            "level": 2
+          },
+          {
+            "id": "2-paridade-matematica-deterministica-offline-e-online",
+            "text": "2. Paridade Matemática Determinística Offline e Online",
+            "level": 2
+          },
+          {
+            "id": "3-seguranca-nativa-em-hardware-keystore-fragmentado-e-veu-de-privacidade",
+            "text": "3. Segurança Nativa em Hardware, Keystore Fragmentado e Véu de Privacidade",
+            "level": 2
+          },
+          {
+            "id": "4-disciplina-de-validacao-multi-plataforma",
+            "text": "4. Disciplina de Validação Multi-Plataforma",
+            "level": 2
+          }
+        ],
+        "wordCount": 751,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "speakon-phase-1-modular-local-ai-pipeline",
     "title": "SpeakOn Phase 1: Modular Local AI Pipeline Under 1.3s and 6 GB VRAM on an RTX 3070",
     "description": "Engineering the modular STT -> LLM -> TTS + VAD pipeline for SpeakOn using faster-whisper, Ollama, Kokoro-82M, MIT Piper, and Silero VAD within an 8 GB VRAM…",
