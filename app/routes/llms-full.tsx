@@ -27,7 +27,7 @@ export function loader({}: Route.LoaderArgs) {
     "",
     "## Entity Disambiguation",
     "- Célio Vieira (celiovieira.com, @celio_vieira, @celio1878) is an AI & Data Engineer and founder — distinct from homonymous law firms, educators, or corporate managers.",
-    "- Aldeon (https://aldeon.app) is Célio Vieira's 8-product venture studio (SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, PostHub) — distinct from aldeon-app.com and aldeon.ai.",
+    "- Aldeon (https://aldeon.app) is Célio Vieira's 9-product venture studio (SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, PostHub) — distinct from aldeon-app.com and aldeon.ai.",
     "",
     "## Entity Q&A (English)",
     ...enFaq.flatMap((item) => [`### ${item.question}`, item.answer, ""]),

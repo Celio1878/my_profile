@@ -42,6 +42,68 @@ const PT_ECO = dictionaries["pt-BR"].ecosystem;
 
 export const VENTURES: VentureSpec[] = [
   {
+    slug: "speakon",
+    name: "SpeakOn",
+    accent: "teal",
+    badge: { en: EN_ECO.voiceAiBadge, "pt-BR": PT_ECO.voiceAiBadge },
+    meta: { en: EN_ECO.speakonMeta, "pt-BR": PT_ECO.speakonMeta },
+    tagline: { en: EN_ECO.speakonTagline, "pt-BR": PT_ECO.speakonTagline },
+    description: { en: EN_ECO.speakonDescription, "pt-BR": PT_ECO.speakonDescription },
+    chips: { en: EN_ECO.speakonChips, "pt-BR": PT_ECO.speakonChips },
+    liveUrl: "https://aldeon.app/speakon",
+    applicationCategory: "EducationalApplication",
+    operatingSystem: "Web, iOS, Android, Linux/Desktop",
+    sameAs: [
+      "https://aldeon.app/speakon",
+      "https://github.com/Celio1878/speakon-mobile",
+      "https://github.com/Celio1878/speakon-services",
+    ],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/speakon",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.desktopSetupApp, "pt-BR": PT_ECO.desktopSetupApp },
+        url: "https://aldeon.app/speakon/setup",
+      },
+      {
+        label: { en: EN_ECO.githubMobileRepo, "pt-BR": PT_ECO.githubMobileRepo },
+        url: "https://github.com/Celio1878/speakon-mobile",
+      },
+      {
+        label: { en: EN_ECO.githubServicesRepo, "pt-BR": PT_ECO.githubServicesRepo },
+        url: "https://github.com/Celio1878/speakon-services",
+      },
+    ],
+    problemSolved: {
+      en: "Eliminates cloud AI subscriptions and language-learning privacy leaks by running a 100% free, Apache-2.0 voice tutor and Mandarin Studio locally on desktop GPUs or standalone on-device on mobile.",
+      "pt-BR":
+        "Elimina assinaturas de IA na nuvem e exposição de áudio ao rodar um tutor de voz e Estúdio de Mandarim Apache-2.0 100% gratuito localmente em GPU desktop ou de forma autônoma no celular.",
+    },
+    architectureHighlights: {
+      en: [
+        "100% standalone Expo SDK 58 mobile app (llama.rn, whisper.rn, react-native-sherpa-onnx with 8 SHA-256-pinned Kokoro-82M & Piper neural voice packs, adaptive Silero VAD, and 44 unit tests).",
+        "Desktop FastAPI + SQLite WAL orchestrator pairing faster-whisper STT, Ollama local LLMs, Kokoro-82M & Piper TTS, and Silero VAD with a zero-backend React Router 7 web UI over loopback.",
+        "Offline Mandarin Studio powered by Make Me a Hanzi, CC-CEDICT, OpenCC, DTW freehand lookup, and FSRS spaced repetition inside expo-sqlite.",
+      ],
+      "pt-BR": [
+        "App mobile autônomo em Expo SDK 58 (llama.rn, whisper.rn, react-native-sherpa-onnx com 8 pacotes de voz neurais Kokoro-82M e Piper verificados por SHA-256, Silero VAD adaptativo e 44 testes).",
+        "Orquestrador desktop FastAPI + SQLite WAL unindo faster-whisper STT, LLMs locais no Ollama, Kokoro-82M e Piper TTS a uma web UI zero-backend via loopback.",
+        "Estúdio de Mandarim offline com Make Me a Hanzi, CC-CEDICT, OpenCC, reconhecimento DTW de traços e repetição espaçada FSRS em expo-sqlite.",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "speakon-mobile-standalone-on-device-ai-neural-tts",
+      "speakon-phase-1-modular-local-ai-pipeline",
+      "speakon-phase-5-mandarin-studio-backend-fsrs-offline-packs",
+      "speakon-phase-7-reliability-drills-security-hardening-aldeon-gates",
+    ],
+    relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform"],
+    relatedTrackIds: ["local-ai", "fullstack-ventures"],
+  },
+  {
     slug: "swango",
     name: "SwanGo",
     accent: "emerald",
@@ -52,7 +114,7 @@ export const VENTURES: VentureSpec[] = [
     chips: { en: EN_ECO.swangoChips, "pt-BR": PT_ECO.swangoChips },
     liveUrl: "https://aldeon.app/swango",
     applicationCategory: "FinanceApplication",
-    operatingSystem: "Web",
+    operatingSystem: "Web, iOS, Android",
     sameAs: ["https://aldeon.app/swango"],
     links: [
       {
@@ -77,21 +139,23 @@ export const VENTURES: VentureSpec[] = [
     architectureHighlights: {
       en: [
         "20-table Bronze → Silver → Gold dbt-core + BigQuery Medallion warehouse with 49/49 automated data quality assertions.",
-        "Zero-mock asset intelligence indexing 1,076+ B3, CVM, BCB, and SEC EDGAR instruments synced into a sub-50ms hot cache.",
-        "Deterministic quantitative risk, CDI NPV, and DARF 6015 tax engines backed by SHA-256 verifiable workspaces.",
+        "Native Expo SDK 58 mobile cockpit (expo-sqlite WAL, 5 GPU Skia v2.14 Smart Insights charts, 0 MB Instant AI + on-device llama.rn Receipt Scanner & Privacy Mode).",
+        "Zero-mock asset intelligence indexing 1,076+ B3, CVM, BCB, and SEC EDGAR instruments synced into a sub-50ms hot cache alongside deterministic Risk, CDI NPV & DARF 6015 engines.",
       ],
       "pt-BR": [
         "Medallion warehouse Bronze → Silver → Gold em 20 tabelas no dbt-core + BigQuery com 49/49 testes automatizados de qualidade.",
-        "Inteligência de ativos zero-mock indexando 1.076+ ativos B3, CVM, BCB e SEC EDGAR sincronizados para cache quente sub-50ms.",
-        "Motores quantitativos determinísticos de risco, VPL vs. CDI e cálculo de DARF 6015 com workspaces verificáveis por SHA-256.",
+        "Cockpit mobile nativo Expo SDK 58 (expo-sqlite WAL, 5 gráficos Skia v2.14 em Análises Inteligentes, IA Instantânea 0 MB + Leitor de Cupom Fiscal llama.rn e Modo Privado).",
+        "Inteligência zero-mock indexando 1.076+ ativos B3, CVM, BCB e SEC EDGAR em cache quente sub-50ms com motores determinísticos de Risco, VPL CDI e DARF 6015.",
       ],
     },
     relatedBlueprintSlugs: [
       "architecting-swango-dbt-bigquery-medallion-b3-finance",
+      "swango-mobile-local-ai-llama-skia-data-science",
+      "swango-mobile-expo-skia-sqlite-finance-cockpit",
       "scaling-lakehouses-spark-iceberg",
       "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
     ],
-    relatedTopicSlugs: ["data-lakehouses", "cloud-systems-devops"],
+    relatedTopicSlugs: ["data-lakehouses", "cloud-systems-devops", "mobile-cross-platform"],
     relatedTrackIds: ["data-lakehouses", "fullstack-ventures"],
   },
   {

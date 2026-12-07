@@ -155,7 +155,7 @@ describe("i18n dictionary parity (EN / pt-BR)", () => {
     const ptJsonDir = path.resolve(process.cwd(), "app/content/generated/pt-BR");
     const index = JSON.parse(fs.readFileSync(indexPath, "utf-8")) as BlogPost[];
     const natives = index.filter((p) => p.source === "native");
-    expect(natives.length).toBeGreaterThanOrEqual(14);
+    expect(natives.length).toBeGreaterThanOrEqual(25);
     for (const post of natives) {
       expect(post.availableLocales).toContain("pt-BR");
       expect(post.translations?.["pt-BR"]?.title.trim().length).toBeGreaterThan(0);

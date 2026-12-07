@@ -88,6 +88,12 @@ export const TOPICS: TopicHub[] = [
       "image processing",
       "ragon",
       "memon",
+      "whisper",
+      "tts",
+      "neural tts",
+      "llama.rn",
+      "speakon",
+      "voice",
     ],
     aboutEntities: [
       { name: "Artificial Intelligence", sameAs: "https://www.wikidata.org/wiki/Q11660" },
@@ -98,7 +104,7 @@ export const TOPICS: TopicHub[] = [
       { name: "Large Language Model", sameAs: "https://www.wikidata.org/wiki/Q115305900" },
       { name: "Computer Vision", sameAs: "https://www.wikidata.org/wiki/Q844240" },
     ],
-    relatedVentureSlugs: ["ragon", "memon", "handspeak", "pack", "tatu-design"],
+    relatedVentureSlugs: ["speakon", "ragon", "memon", "handspeak", "pack", "tatu-design"],
     relatedTrackIds: ["local-ai", "fullstack-ventures"],
   },
   {
@@ -176,9 +182,9 @@ export const TOPICS: TopicHub[] = [
         "Orquestração com AWS Step Functions, isolamento multi-tenant via KMS, Edge SSR e fronteiras zero-trust.",
     },
     description: {
-      en: "Architectural guides and deep-dives on event-driven serverless workflows (AWS Step Functions, EventBridge), KMS envelope encryption, Terraform/AWS CDK infrastructure-as-code, multi-cloud Edge SSR unifying 8 products under Aldeon, and high-integrity security hardening.",
+      en: "Architectural guides and deep-dives on event-driven serverless workflows (AWS Step Functions, EventBridge), KMS envelope encryption, Terraform/AWS CDK infrastructure-as-code, multi-cloud Edge SSR unifying 9 products under Aldeon, and high-integrity security hardening.",
       "pt-BR":
-        "Guias arquiteturais sobre workflows serverless orientados a eventos (AWS Step Functions, EventBridge), criptografia envelope KMS, infraestrutura como código com Terraform/AWS CDK, Edge SSR multi-cloud unificando 8 produtos na Aldeon e segurança.",
+        "Guias arquiteturais sobre workflows serverless orientados a eventos (AWS Step Functions, EventBridge), criptografia envelope KMS, infraestrutura como código com Terraform/AWS CDK, Edge SSR multi-cloud unificando 9 produtos na Aldeon e segurança.",
     },
     tldr: {
       en: [
@@ -282,6 +288,12 @@ export const TOPICS: TopicHub[] = [
       "product",
       "leadership",
       "substack",
+      "skia",
+      "sqlite",
+      "llama.rn",
+      "whisper",
+      "neural tts",
+      "speakon",
     ],
     aboutEntities: [
       { name: "Mobile App Development", sameAs: "https://www.wikidata.org/wiki/Q638608" },
@@ -289,7 +301,14 @@ export const TOPICS: TopicHub[] = [
       { name: "Augmented Reality", sameAs: "https://www.wikidata.org/wiki/Q254183" },
       { name: "TypeScript", sameAs: "https://www.wikidata.org/wiki/Q978185" },
     ],
-    relatedVentureSlugs: ["be-your-stories", "pack", "tatu-design", "handspeak"],
+    relatedVentureSlugs: [
+      "speakon",
+      "swango",
+      "be-your-stories",
+      "pack",
+      "tatu-design",
+      "handspeak",
+    ],
     relatedTrackIds: ["fullstack-ventures"],
   },
 ];

@@ -6,14 +6,16 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 
 ## 🚀 Vision & Objectives
 
-- **The Aldeon Ecosystem:** Showcase **Aldeon** (`aldeon.app`) as the umbrella venture studio alongside 7 active child products:
-  - **SwanGo:** B3-first financial control & market intelligence ([aldeon.app/swango](https://aldeon.app/swango)).
-  - **OnMemory:** AI engineering memory governance protocol ([aldeon.app/on-memory](https://aldeon.app/on-memory)).
+- **The Aldeon Ecosystem:** Showcase **Aldeon** (`aldeon.app`) as the umbrella venture studio alongside 9 active child products:
+  - **SpeakOn:** 100% free open-source private English fluency tutor (`aldeon.app/speakon`) + standalone on-device Expo SDK 58 mobile app.
+  - **SwanGo:** B3-first financial control & market intelligence ([aldeon.app/swango](https://aldeon.app/swango)) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
+  - **RagOn:** 100% free air-gapped zero-leak RAG studio ([aldeon.app/rag-on](https://aldeon.app/rag-on)).
+  - **MemOn:** AI engineering memory governance protocol ([aldeon.app/mem-on](https://aldeon.app/mem-on)).
   - **HandSpeak:** Real-time 3D Libras translation & accessibility ([aldeon.app/handspeak](https://aldeon.app/handspeak)).
-  - **Be Your Stories (BYS):** Cross-platform storytelling platform on [Web](https://aldeon.app/bys), [Apple App Store](https://apps.apple.com/app/be-your-stories/id6812739940), and [Google Play Closed Beta](https://play.google.com/apps/testing/com.aldeon.bys).
-  - **Pack:** Autonomous condo mailroom automation.
-  - **TATU Design (T3O2):** AI tattoo stencil studio & AR skin projection.
-  - **PostHub:** Multi-platform social content distribution.
+  - **Be Your Stories (BYS):** Cross-platform storytelling platform on [Web](https://aldeon.app/bys), [Apple App Store](https://apps.apple.com/app/bys-be-your-stories/id6812739940), and [Google Play Closed Beta](https://play.google.com/apps/testing/com.aldeon.bys).
+  - **Pack:** Autonomous condo mailroom automation ([Web](https://aldeon.app/pack), [Apple App Store](https://apps.apple.com/app/pack/id6797659977), [Google Play Closed Beta](https://play.google.com/apps/testing/com.aldeon.pack)).
+  - **TATU Design (T3O2):** AI tattoo stencil studio & AR skin projection ([Web](https://aldeon.app/tatu), [Apple App Store](https://apps.apple.com/app/tatu-design/id6812737660), [Google Play Closed Beta](https://play.google.com/apps/testing/com.aldeon.tatu)).
+  - **PostHub:** Multi-platform social content distribution ([Web](https://aldeon.app/postshub), [Apple App Store](https://apps.apple.com/us/app/postshub/id6813979346), [Google Play Closed Beta](https://play.google.com/apps/testing/com.aldeon.posthub)).
   - **NodeJS App Builder & AWS CDK Factory:** Modular developer tooling on npm.
 - **Knowledge Hub (`/blog`):** In-depth technical blueprints and architectural retrospectives on AI, Lakehouses, Cloud, and Product Engineering, plus Substack dispatches.
 - **Founder Profile (`/about`):** Personal mission, what is currently being built, operating principles, and direct collaboration channels.
@@ -23,11 +25,13 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 
 ## 🧭 Route Architecture
 
-- `/` — **Flagship Showcase:** Value proposition hero, Aldeon Ecosystem vector cards, core capabilities, and latest insights preview.
-- `/blog` — **Knowledge Hub Index:** Substack publication banner, URL-synced search/filters (`?q=&tag=&source=`), topic tags, and architectural article cards.
-- `/blog/:slug` — **Article Reader:** Build-time rendered & sanitized Markdown with Shiki syntax highlighting, guarded copy buttons, TOC scroll spy, reading progress, BlogPosting JSON-LD, and X/LinkedIn/Web Share actions. Real 404 for missing slugs.
-- `/about` — **Streamlined Founder Profile:** Personal mission, current builds across the Aldeon ecosystem, operating principles, and direct contact channels.
-- `/sitemap.xml` & `/rss.xml` — SEO sitemap and RSS 2.0 feed (resource routes).
+- `/` & `/pt` — **Flagship Showcase:** Value proposition hero, Aldeon Ecosystem vector cards, core capabilities, and latest insights preview.
+- `/ventures` & `/ventures/:slug` (+ `/pt/*`) — **Aldeon Venture Case Studies:** Bilingual production architecture pages for all 9 Aldeon products.
+- `/topics` & `/topics/:slug` (+ `/pt/*`) — **Topic Pillar Hubs:** Curated hubs for Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.
+- `/blog` & `/blog/:slug` (+ `/pt/*`) — **Knowledge Hub & Article Reader:** 93 compiled articles (25 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with Shiki syntax highlighting, `#tldr`, JSON-LD, and real 404s.
+- `/academy` & `/academy/:slug` (+ `/pt/*`) — **YouTube Video Academy:** 4 curriculum tracks and 8 bilingual lessons with click-to-play privacy-first facade.
+- `/about` & `/pt/about` — **Founder Profile & GEO Hub:** Personal mission, 3×3 current builds grid, operating principles, FAQPage quick answers, and direct contact channels.
+- `/sitemap.xml`, `/rss.xml` (`/pt/rss.xml`), `/feed.json` (`/pt/feed.json`), `/llms.txt` (`/.well-known/llms.txt`), `/llms-full.txt` — Bilingual SEO & GEO discovery endpoints.
 - `*` — Branded 404/error page (no stack traces in production).
 
 ---
@@ -73,10 +77,12 @@ bun run content:build
 bun run lint          # ESLint, zero warnings
 bun run typecheck     # React Router typegen + tsc
 bun run format:check  # Prettier
-bun run test          # Vitest content-pipeline suite
+bun run test          # Vitest suite (47 tests)
 bun run audit:content # Corpus + compiled index integrity
 bun run build         # Production client + SSR bundles
+bun run audit:seo     # SEO/GEO & JSON-LD graph audit
 bun run smoke         # SSR smoke tests against the production server
+bun run seo:indexnow --dry-run # IndexNow URL verification
 
 # Regenerate brand assets (OG card + PWA icons) after changing public/me.jpeg
 bun run scripts/build-assets.ts

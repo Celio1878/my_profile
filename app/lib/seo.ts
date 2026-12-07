@@ -47,6 +47,8 @@ export const ALDEON_SAME_AS = [
   "https://apps.apple.com/app/pack/id6797659977",
   "https://apps.apple.com/app/tatu-design/id6812737660",
   "https://apps.apple.com/us/app/postshub/id6813979346",
+  "https://github.com/Celio1878/speakon-mobile",
+  "https://github.com/Celio1878/speakon-services",
 ] as const;
 
 export const ROBOTS_INDEX =
@@ -437,10 +439,10 @@ export function buildAldeonNode(locale: SupportedLocale) {
     founder: { "@id": PERSON_ID },
     sameAs: [...ALDEON_SAME_AS],
     description: isPt
-      ? "Estúdio autônomo de produtos e IA aplicada fundado por Célio Vieira (aldeon.app), operando SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub."
-      : "Autonomous multi-product venture studio and applied AI ecosystem founded by Célio Vieira (aldeon.app), operating SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub.",
+      ? "Estúdio autônomo de produtos e IA aplicada fundado por Célio Vieira (aldeon.app), operando SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub."
+      : "Autonomous multi-product venture studio and applied AI ecosystem founded by Célio Vieira (aldeon.app), operating SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub.",
     disambiguatingDescription: isPt
-      ? "Plataforma web e ecossistema de 8 produtos digitais em aldeon.app fundada por Célio Vieira (celiovieira.com) — distinta do app AldeOn de associações (aldeon-app.com) e do assistente pessoal aldeon.ai."
+      ? "Plataforma web e ecossistema de 9 produtos digitais em aldeon.app fundada por Célio Vieira (celiovieira.com) — distinta do app AldeOn de associações (aldeon-app.com) e do assistente pessoal aldeon.ai."
       : "Multi-product web/mobile software studio at https://aldeon.app founded by Célio Vieira (celiovieira.com) — distinct from the AldeOn club/HOA app (aldeon-app.com) and the personal assistant app at aldeon.ai.",
   };
 }

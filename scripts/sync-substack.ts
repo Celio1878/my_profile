@@ -278,6 +278,17 @@ const PROTECTED_SLUGS = new Set([
   "ragon-air-gapped-zero-leak-rag-studio",
   "mastering-gemini-models-in-antigravity-agy",
   "antigravity-agy-commands-complete-guide",
+  "speakon-phase-0-local-first-foundation-security-bootstrap",
+  "speakon-phase-1-modular-local-ai-pipeline",
+  "speakon-phase-2-desktop-orchestrator-sqlite-wal-auth",
+  "speakon-phase-3-zero-backend-web-ui-audioworklet",
+  "speakon-phase-4-expo-cng-mobile-sqlite-offline-voice",
+  "speakon-phase-5-mandarin-studio-backend-fsrs-offline-packs",
+  "speakon-phase-6-mandarin-studio-web-mobile-offline-sqlite",
+  "speakon-phase-7-reliability-drills-security-hardening-aldeon-gates",
+  "speakon-mobile-standalone-on-device-ai-neural-tts",
+  "swango-mobile-expo-skia-sqlite-finance-cockpit",
+  "swango-mobile-local-ai-llama-skia-data-science",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {

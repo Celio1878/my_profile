@@ -240,4 +240,10 @@ This file logs hard-won debugging insights, breaking changes, and operational pa
 - **Google Search Console verification CLI (`scripts/verify-gsc.py`):** Added `bun run seo:gsc` (service-account or OAuth, `--ipv4`, `(15, 120)` retry/backoff, `--workers 12`, `sitemaps.submit`, priority `urlInspection`, `searchAnalytics` with `"dataState": "all"`). Keep external service account JSON outside the repo via `GOOGLE_APPLICATION_CREDENTIALS`; `.gitignore` ignores `*service-account*.json`, `.gsc-*.json`, and Python bytecode.
 - **Local `HTTP_PROXY` gotcha for `smoke-ssr.ts`:** If the parent shell sets `HTTP_PROXY`/`http_proxy` without `NO_PROXY=localhost,127.0.0.1`, Bun `fetch("http://localhost:...")` routes through the proxy and receives `403`. Run `HTTP_PROXY="" http_proxy="" NO_PROXY="localhost,127.0.0.1" bun run smoke` when a local agent proxy is active.
 
+---
+
+## 14. Phase 24 — 9-Product Ecosystem Sync (SpeakOn Standalone AI & SwanGo Mobile Dual Local AI)
+- **`PROTECTED_SLUGS` expansion in `scripts/sync-substack.ts`:** Expanded `PROTECTED_SLUGS` from 14 to 25 native blueprints so `sync-substack` never overwrites newly authored/updated bilingual blueprints (`speakon-mobile-standalone-on-device-ai-neural-tts` and `pt-BR` counterpart, plus all 25 compiled native blueprints across 93 total articles).
+- **Dynamic venture count in OG card generator (`scripts/build-assets.ts`):** Switched `scripts/build-assets.ts` from a hardcoded product count string to `${VENTURES.length} live products` so `public/og.png` (`9 live products`) stays synchronized whenever `app/lib/ventures.ts` grows, alongside `92` indexable blog OG cards, `9` venture cards, and `4` topic cards.
+
 

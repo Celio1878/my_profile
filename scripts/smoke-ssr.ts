@@ -33,6 +33,7 @@ const checks: Check[] = [
       "twitch.tv/celio1878",
       "medium.com/@celio.vieira1878",
       "/academy",
+      "aldeon.app/speakon",
       "aldeon.app/rag-on",
       "aldeon.app/mem-on",
       "aldeon.app/postshub",
@@ -162,6 +163,25 @@ const checks: Check[] = [
     status: 200,
     includes: ["<strong>self-hosted", "shiki", "application/ld+json", 'rel="canonical"'],
     excludes: ["**self-hosted"],
+  },
+  {
+    name: "SpeakOn Mobile standalone on-device & neural TTS blueprint renders cleanly",
+    path: "/blog/speakon-mobile-standalone-on-device-ai-neural-tts",
+    status: 200,
+    includes: ["llama.rn", "whisper.rn", "react-native-sherpa-onnx", "Kokoro-82M", "Silero VAD"],
+  },
+  {
+    name: "Portuguese SpeakOn Mobile blueprint renders cleanly",
+    path: "/pt/blog/speakon-mobile-standalone-on-device-ai-neural-tts",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "TTS Neural", "Kokoro-82M"],
+  },
+  {
+    name: "SwanGo Mobile local AI blueprint reflects clean Dual Local AI stack",
+    path: "/blog/swango-mobile-local-ai-llama-skia-data-science",
+    status: 200,
+    includes: ["Dual Local", "SwanGo Pro AI", "Smart Insights"],
+    excludes: ["Triple Local", "withLocalNetworkOllama"],
   },
   {
     name: "blueprint headings render clean (no raw backticks)",
@@ -308,6 +328,18 @@ const checks: Check[] = [
     path: "/ventures/swango",
     status: 200,
     includes: ['"SoftwareApplication"', "SwanGo", "aldeon.app/swango", 'aria-label="Breadcrumb"'],
+  },
+  {
+    name: "SpeakOn Venture page renders bilingual SoftwareApplication schema",
+    path: "/ventures/speakon",
+    status: 200,
+    includes: ['"SoftwareApplication"', "SpeakOn", "aldeon.app/speakon"],
+  },
+  {
+    name: "Portuguese /pt/ventures/speakon renders pt-BR SoftwareApplication schema",
+    path: "/pt/ventures/speakon",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "SpeakOn", "aldeon.app/speakon"],
   },
   {
     name: "Portuguese /pt/topics/applied-ai-rag renders Wikidata entities + TL;DR",

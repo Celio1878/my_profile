@@ -110,6 +110,14 @@ Para permitir que qualquer pessoa teste todos os motores antes de enviar extrato
 
 ---
 
+## 5. Cockpit Mobile Nativo (`swango/mobile`, Expo SDK 58)
+
+Os mesmos motores determinísticos zero-mock e cache quente no Supabase (`001`–`003_swango_mobile_personal_finance.sql`) alimentam o **SwanGo Mobile** (`com.aldeon.swango`) com armazenamento offline em `expo-sqlite` WAL, 5 gráficos Skia v2.14 em Análises Inteligentes e IA Local Dual (`0 MB` IA Instantânea + `llama.rn` Qwen3 / SmolVLM2 para cupons fiscais). Confira os blueprints dedicados:
+- [SwanGo Mobile: Expo SDK 58, Skia GPU & Cockpit SQLite](/pt/blog/swango-mobile-expo-skia-sqlite-finance-cockpit)
+- [SwanGo Mobile Dados & IA: llama.rn Local, Skia GPU & Finanças a Custo Zero](/pt/blog/swango-mobile-local-ai-llama-skia-data-science)
+
+---
+
 ## Resultados em Produção
 
 - **$0,00/mês** de custo base de warehouse e feeds de mercado no BigQuery Free Tier + Supabase + GCP Cloud Run (`southamerica-east1`).

@@ -3,6 +3,7 @@ import {
   BookOpen,
   Compass,
   Layers,
+  Mic,
   PackageCheck,
   Paintbrush,
   Search,
@@ -52,6 +53,8 @@ export function meta({ location }: Route.MetaArgs) {
 
 const VentureIcon: FC<{ slug: VentureSpec["slug"] }> = ({ slug }) => {
   switch (slug) {
+    case "speakon":
+      return <Mic size={18} className="text-teal-500" aria-hidden="true" />;
     case "swango":
       return <Compass size={18} className="text-emerald-500" aria-hidden="true" />;
     case "ragon":

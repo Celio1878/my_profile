@@ -7,7 +7,7 @@ This document defines the strict engineering guidelines, workflows, and quality 
 ## 1. Project Identity & Positioning
 
 - **Core Vision:** Commercial & entrepreneurial showcase for Célio Vieira (**Founder, AI & Data Engineer**).
-- **Primary Goal:** Showcase the **Aldeon** umbrella venture ecosystem (`aldeon.app`), live products (Be Your Stories on Web/iOS/Android, Pack, TATU Design, PostHub), developer tooling (NodeJS App Builder, AWS CDK Factory), deep technical blueprints (AI, Lakehouses, Cloud), and commercial advisory capabilities.
+- **Primary Goal:** Showcase the **Aldeon** umbrella venture ecosystem (`aldeon.app`), 9 live products (SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories on Web/iOS/Android, Pack, TATU Design, PostHub), developer tooling (NodeJS App Builder, AWS CDK Factory), deep technical blueprints (AI, Lakehouses, Cloud), and commercial advisory capabilities.
 - **Strict Prohibition:** **DO NOT** convert this project back into an employee CV or resume site. Do not re-add exhaustive job bullets, university degrees, certification badges, or embedded CV PDF viewers unless explicitly instructed.
 - **Target Audience:** Potential venture partners, technical co-founders, enterprise clients seeking AI/Lakehouse advisory, and the broader builder community.
 
@@ -18,7 +18,7 @@ This document defines the strict engineering guidelines, workflows, and quality 
 | Component | Technology | Strict Constraint |
 |---|---|---|
 | **Runtime & Package Manager** | **Bun** (v1.3+) | Always use `bun run ...` or `bun add ...`. **Never use npm or yarn.** |
-| **Framework** | **React Router 8** + **React 19** | SSR enabled in `react-router.config.ts`. Multi-route architecture (`/`, `/blog`, `/blog/:slug`, `/about`). |
+| **Framework** | **React Router 8** + **React 19** | SSR enabled in `react-router.config.ts`. Multi-route architecture (`/`, `/ventures`, `/ventures/:slug`, `/topics`, `/topics/:slug`, `/blog`, `/blog/:slug`, `/academy`, `/academy/:slug`, `/about`, plus `/pt/*`). |
 | **Language** | **TypeScript 6.0.3** | Strict typing enabled. `"noImplicitAny": true`. Zero typecheck errors. |
 | **Styling** | **Tailwind CSS v4** | CSS variables in `app.css`. System-based dark mode (`@media (prefers-color-scheme: dark)`). |
 | **Markdown Engine** | **marked v18** + Shiki + sanitize-html (build-time) | Compiled by `scripts/build-blog.ts` into `app/content/generated/` (metadata index + lazy per-slug HTML). Never parse markdown at runtime; never edit generated files by hand. |

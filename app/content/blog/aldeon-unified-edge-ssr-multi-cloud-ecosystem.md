@@ -1,7 +1,7 @@
 ---
-title: "The Aldeon Architecture: Orchestrating an Autonomous 8-Product Multi-Cloud Ecosystem"
+title: "The Aldeon Architecture: Orchestrating an Autonomous 9-Product Multi-Cloud Ecosystem"
 slug: "aldeon-unified-edge-ssr-multi-cloud-ecosystem"
-description: "Architectural blueprint of the Aldeon platform: Consolidating 8 autonomous applications under domain-sliced React Router 7 Edge SSR (TypeScript 7 + Biome), zero-backend portal isolation, AST-verified i18n, and multi-cloud infrastructure."
+description: "Architectural blueprint of the Aldeon platform: Consolidating 9 autonomous applications under domain-sliced React Router 7 Edge SSR (TypeScript 7 + Biome), zero-backend portal isolation, AST-verified i18n, and multi-cloud infrastructure."
 date: "2026-10-16"
 tags: ["Architecture", "Vercel SSR", "Multi-Cloud", "DevOps", "Terraform", "FinOps"]
 lang: "en"
@@ -10,9 +10,9 @@ author: "Célio Vieira"
 
 ## The Venture Studio Challenge: Multi-Product Synergy Without Monolithic Bloat
 
-As an engineering founder operating multiple consumer, fintech, developer, and B2B products—**SwanGo**, **RagOn**, **MemOn**, **HandSpeak**, **Be Your Stories**, **Pack**, **TATU Design**, and **PostHub**—traditional architecture choices present a false dichotomy:
+As an engineering founder operating multiple consumer, fintech, developer, education, and B2B products—**SpeakOn**, **SwanGo**, **RagOn**, **MemOn**, **HandSpeak**, **Be Your Stories**, **Pack**, **TATU Design**, and **PostHub**—traditional architecture choices present a false dichotomy:
 
-1. **Independent Disjointed Websites**: Building 8 distinct landing pages, domains, and legal compliance routes leads to operational chaos, divergent design languages, and fragmented branding.
+1. **Independent Disjointed Websites**: Building 9 distinct landing pages, domains, and legal compliance routes leads to operational chaos, divergent design languages, and fragmented branding.
 2. **Monolithic Backend Integration**: Unifying databases, backend APIs, and authentication into a single central server introduces tight coupling, catastrophic blast radiuses, and massive compliance headaches across Apple, Google, financial data workflows, and privacy regulators (GDPR/LGPD).
 
 To overcome this dilemma, we designed the **Aldeon Ecosystem Architecture** (`aldeon.app`). Aldeon acts as the central unified web platform and orchestration layer, while child applications maintain **absolute autonomy and data isolation** across their respective mobile clients and cloud backends.
@@ -27,7 +27,7 @@ To overcome this dilemma, we designed the **Aldeon Ecosystem Architecture** (`al
                              │                          │
         ┌────────────────────┴──────────┐               │
         ▼                               ▼               ▼
-[/swango & /learn]            [/mem-on & /rag-on]  [/handspeak & /learn]
+[/swango & /learn]            [/mem-on & /rag-on]  [/handspeak & /speakon]
 [/bys Web Suite]              [/pack Showcase]     [/tatu & /postshub]
         │                               │               │
 ════════╪═══════════════════════════════╪═══════════════╪════ [Zero Cross-Talk Boundary]
@@ -48,7 +48,7 @@ To overcome this dilemma, we designed the **Aldeon Ecosystem Architecture** (`al
 A foundational architectural invariant enforced across `aldeon/app` is the **Zero-Backend Footprint Rule**:
 - The web platform hosted on Vercel contains **zero** persistent databases (no Postgres or DynamoDB instances), **zero** ORMs (no Prisma or Drizzle), and **zero** stateful Redis connections.
 - It operates strictly as a presentation, edge routing, marketing showcase, interactive simulator, and legal compliance surface.
-- Internally, the portal follows a **domain-sliced module architecture** (`src/shared/` for UI primitives, unified `radix-ui`, i18n, and Stripe/Resend server helpers + `src/features/<product>/` for isolated product domains), with thin route entrypoints in `src/routes/` covering `/swango`, `/rag-on`, `/mem-on`, `/bys`, `/pack`, `/tatu`, `/postshub`, `/handspeak`, and `/support` via `@vercel/react-router/vite`.
+- Internally, the portal follows a **domain-sliced module architecture** (`src/shared/` for UI primitives, unified `radix-ui`, i18n, and Stripe/Resend server helpers + `src/features/<product>/` for isolated product domains), with thin route entrypoints in `src/routes/` covering `/speakon`, `/swango`, `/rag-on`, `/mem-on`, `/bys`, `/pack`, `/tatu`, `/postshub`, `/handspeak`, `/celio-vieira`, and `/support` via `@vercel/react-router/vite`.
 
 When the portal needs to interact with services (such as dispatching support tickets, running SwanGo Edge API proxies, or verifying deletion requests), it executes lightweight, isolated serverless actions communicating via secure REST APIs or transactional email via **Resend** (`noreply@aldeon.app`, `support@aldeon.app`).
 
@@ -74,7 +74,7 @@ This ensures instantaneous worldwide edge CDN delivery while respecting language
 
 ## 3. Core Web Vitals, AST i18n Parity & SSR Safety Gates
 
-Achieving Lighthouse 95+ performance scores and zero-regression SSR reliability across 8 distinct product surfaces requires strict automated verification:
+Achieving Lighthouse 95+ performance scores and zero-regression SSR reliability across 9 distinct product surfaces requires strict automated verification:
 
 1. **Self-Hosted Variable Fonts**: All typography uses self-hosted `@fontsource-variable` packages, completely eliminating render-blocking third-party Google Fonts DNS handshakes.
 2. **Pure CSS Hero Entrance (`.anim-rise`)**: Initial hero content avoids `motion.div` with `initial={{ opacity: 0 }}`. Statically rendered HTML includes full text opacity, allowing pure CSS animations to handle the visual lift and ensuring sub-second Largest Contentful Paint (LCP).
@@ -87,7 +87,8 @@ Achieving Lighthouse 95+ performance scores and zero-regression SSR reliability 
 ## 4. Multi-Cloud Tenant Isolation & Credentials Registry
 
 Each child application operates within its own dedicated cloud project:
-- **SwanGo**: Dedicated Supabase PostgreSQL (RLS in `sa-east-1`), BigQuery `swango_market` (`dbt-core` 20-table Medallion warehouse), and Python 3.12 FastAPI microservices on GCP Cloud Run (`southamerica-east1`).
+- **SpeakOn**: 100% free, Apache-2.0 open-source local-first Voice AI tutor & Mandarin Studio: zero-backend web UI (`aldeon/app/src/routes/speakon/`) connecting over loopback (`127.0.0.1:8000`) to a desktop FastAPI orchestrator (`faster-whisper`, `Ollama`, `Kokoro-82M`, `Piper`, `Silero VAD`, SQLite WAL), paired with a 100% standalone on-device Expo SDK 58 mobile client (`llama.rn`, `whisper.rn`, `react-native-sherpa-onnx`, `expo-sqlite`).
+- **SwanGo**: Dedicated Supabase PostgreSQL (RLS in `sa-east-1`, including migration `003`), BigQuery `swango_market` (`dbt-core` 20-table Medallion warehouse), Python 3.12 FastAPI microservices on GCP Cloud Run (`southamerica-east1`), and native **SwanGo Mobile** (Expo SDK 58, GPU Skia Smart Insights, `expo-sqlite` WAL, Dual Local AI).
 - **MemOn (`mem-on`, formerly OnMemory)**: Air-gapped compile-time datasets (`onMemoryData.ts`) powering the client-side `<20KB` memory linter and interactive stack composer, verified by zero-leak CI regex tests (`on-memory-security.test.ts`).
 - **RagOn (`rag-on`)**: Free air-gapped RAG studio powering the live 6-stage BM25 + 3-gram X-Ray playground, client-side corpus auditor, and 7-file starter kit, protected by FNV-1a hashed client guardrails and `rag-on-security.test.ts`.
 - **BYS**: Relational persistence and Auth in Supabase, full-text book indexing in Railway Meilisearch, and Python Lambda narrators on AWS S3.

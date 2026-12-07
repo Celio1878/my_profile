@@ -1,7 +1,7 @@
 ---
-title: "A Arquitetura Aldeon: Orquestrando um Ecossistema Multi-Cloud Autônomo de 8 Produtos"
+title: "A Arquitetura Aldeon: Orquestrando um Ecossistema Multi-Cloud Autônomo de 9 Produtos"
 slug: "aldeon-unified-edge-ssr-multi-cloud-ecosystem"
-description: "Blueprint arquitetural da plataforma Aldeon: consolidando 8 aplicações autônomas sob React Router 7 Edge SSR fatiado por domínio (TypeScript 7 + Biome), isolamento de portal zero-backend, i18n verificado por AST e infraestrutura multi-cloud."
+description: "Blueprint arquitetural da plataforma Aldeon: consolidando 9 aplicações autônomas sob React Router 7 Edge SSR fatiado por domínio (TypeScript 7 + Biome), isolamento de portal zero-backend, i18n verificado por AST e infraestrutura multi-cloud."
 date: "2026-10-16"
 tags: ["Architecture", "Vercel SSR", "Multi-Cloud", "DevOps", "Terraform", "FinOps"]
 lang: "pt-BR"
@@ -10,9 +10,9 @@ author: "Célio Vieira"
 
 ## O Desafio de um Venture Studio: Sinergia Multi-Produto Sem Inchaço Monolítico
 
-Como fundador e engenheiro operando múltiplos produtos de consumo, fintech, ferramentas para desenvolvedores e B2B — **SwanGo**, **RagOn**, **MemOn**, **HandSpeak**, **Be Your Stories**, **Pack**, **TATU Design** e **PostHub** —, escolhas tradicionais de arquitetura apresentam uma falsa dicotomia:
+Como fundador e engenheiro operando múltiplos produtos de consumo, fintech, educação, ferramentas para desenvolvedores e B2B — **SpeakOn**, **SwanGo**, **RagOn**, **MemOn**, **HandSpeak**, **Be Your Stories**, **Pack**, **TATU Design** e **PostHub** —, escolhas tradicionais de arquitetura apresentam uma falsa dicotomia:
 
-1. **Sites Independentes e Desconexos**: Construir 8 landing pages, domínios e rotas de conformidade legal distintos gera caos operacional, linguagens visuais divergentes e fragmentação de marca.
+1. **Sites Independentes e Desconexos**: Construir 9 landing pages, domínios e rotas de conformidade legal distintos gera caos operacional, linguagens visuais divergentes e fragmentação de marca.
 2. **Integração de Backend Monolítico**: Unificar bancos de dados, APIs de backend e autenticação em um único servidor central introduz acoplamento forte, raios de impacto catastróficos e enormes dores de cabeça de conformidade envolvendo Apple, Google, fluxos de dados financeiros e reguladores de privacidade (GDPR/LGPD).
 
 Para superar esse dilema, projetamos a **Arquitetura do Ecossistema Aldeon** (`aldeon.app`). A Aldeon atua como a plataforma web central unificada e camada de orquestração, enquanto as aplicações filhas mantêm **autonomia absoluta e isolamento de dados** em seus respectivos clientes mobile e backends em nuvem.
@@ -27,7 +27,7 @@ Para superar esse dilema, projetamos a **Arquitetura do Ecossistema Aldeon** (`a
                              │                          │
         ┌────────────────────┴──────────┐               │
         ▼                               ▼               ▼
-[/swango & /learn]            [/mem-on & /rag-on]  [/handspeak & /learn]
+[/swango & /learn]            [/mem-on & /rag-on]  [/handspeak & /speakon]
 [/bys Web Suite]              [/pack Showcase]     [/tatu & /postshub]
         │                               │               │
 ════════╪═══════════════════════════════╪═══════════════╪════ [Fronteira Zero Cross-Talk]
@@ -48,7 +48,7 @@ Para superar esse dilema, projetamos a **Arquitetura do Ecossistema Aldeon** (`a
 Um invariante arquitetural fundamental aplicado em todo o `aldeon/app` é a **Regra de Pegada Zero-Backend**:
 - A plataforma web hospedada na Vercel contém **zero** bancos de dados persistentes (nenhuma instância Postgres ou DynamoDB), **zero** ORMs (sem Prisma ou Drizzle) e **zero** conexões Redis com estado.
 - Ela opera estritamente como uma superfície de apresentação, roteamento na edge, vitrine de marketing, simulador interativo e conformidade legal.
-- Internamente, o portal segue uma **arquitetura modular fatiada por domínio** (`src/shared/` para primitivos de UI, `radix-ui` unificado, i18n e helpers de servidor Stripe/Resend + `src/features/<product>/` para domínios de produto isolados), com entrypoints de rota enxutos em `src/routes/` cobrindo `/swango`, `/rag-on`, `/mem-on`, `/bys`, `/pack`, `/tatu`, `/postshub`, `/handspeak` e `/support` via `@vercel/react-router/vite`.
+- Internamente, o portal segue uma **arquitetura modular fatiada por domínio** (`src/shared/` para primitivos de UI, `radix-ui` unificado, i18n e helpers de servidor Stripe/Resend + `src/features/<product>/` para domínios de produto isolados), com entrypoints de rota enxutos em `src/routes/` cobrindo `/speakon`, `/swango`, `/rag-on`, `/mem-on`, `/bys`, `/pack`, `/tatu`, `/postshub`, `/handspeak`, `/celio-vieira` e `/support` via `@vercel/react-router/vite`.
 
 Quando o portal precisa interagir com serviços (como despachar tickets de suporte, executar proxies de Edge API do SwanGo ou verificar solicitações de exclusão), ele executa ações serverless leves e isoladas que se comunicam via APIs REST seguras ou e-mail transacional pelo **Resend** (`noreply@aldeon.app`, `support@aldeon.app`).
 
@@ -74,7 +74,7 @@ Isso garante entrega instantânea global via CDN na edge enquanto respeita a neg
 
 ## 3. Core Web Vitals, Paridade de i18n por AST e Gates de Segurança SSR
 
-Alcançar pontuações Lighthouse 95+ e confiabilidade SSR sem regressões em 8 superfícies de produto distintas exige verificação automatizada rigorosa:
+Alcançar pontuações Lighthouse 95+ e confiabilidade SSR sem regressões em 9 superfícies de produto distintas exige verificação automatizada rigorosa:
 
 1. **Fontes Variáveis Auto-Hospedadas**: Toda a tipografia utiliza pacotes `@fontsource-variable` auto-hospedados, eliminando completamente handshakes de DNS bloqueadores de renderização com terceiros como Google Fonts.
 2. **Entrada de Hero em CSS Puro (`.anim-rise`)**: O conteúdo inicial do hero evita `motion.div` com `initial={{ opacity: 0 }}`. O HTML renderizado estaticamente já inclui opacidade total do texto, permitindo que animações puras em CSS cuidem da elevação visual e garantindo Largest Contentful Paint (LCP) sub-segundo.
@@ -87,7 +87,8 @@ Alcançar pontuações Lighthouse 95+ e confiabilidade SSR sem regressões em 8 
 ## 4. Isolamento Multi-Cloud por Tenant e Registro de Credenciais
 
 Cada aplicação filha opera dentro de seu próprio projeto em nuvem dedicado:
-- **SwanGo**: PostgreSQL dedicado no Supabase (RLS em `sa-east-1`), BigQuery `swango_market` (data warehouse Medallion de 20 tabelas em `dbt-core`) e microsserviços Python 3.12 FastAPI no GCP Cloud Run (`southamerica-east1`).
+- **SpeakOn**: Tutor de voz IA local-first e Estúdio de Mandarim 100% gratuito e open-source (Apache-2.0): interface web zero-backend (`aldeon/app/src/routes/speakon/`) conectada via loopback (`127.0.0.1:8000`) ao orquestrador desktop FastAPI (`faster-whisper`, `Ollama`, `Kokoro-82M`, `Piper`, `Silero VAD`, SQLite WAL), acompanhada por app mobile autônomo em Expo SDK 58 (`llama.rn`, `whisper.rn`, `react-native-sherpa-onnx`, `expo-sqlite`).
+- **SwanGo**: PostgreSQL dedicado no Supabase (RLS em `sa-east-1`, incluindo migração `003`), BigQuery `swango_market` (data warehouse Medallion de 20 tabelas em `dbt-core`), microsserviços Python 3.12 FastAPI no GCP Cloud Run (`southamerica-east1`) e **SwanGo Mobile** nativo (Expo SDK 58, Skia GPU, `expo-sqlite` WAL, IA Local Dual).
 - **MemOn (`mem-on`, antigo OnMemory)**: Conjuntos de dados air-gapped em tempo de compilação (`onMemoryData.ts`) que alimentam o linter de memória client-side `<20KB` e o compositor interativo de stack, verificados por testes regex de zero vazamento em CI (`on-memory-security.test.ts`).
 - **RagOn (`rag-on`)**: Estúdio RAG gratuito e air-gapped que alimenta o playground ao vivo de 6 estágios Raio-X BM25 + 3-gram, auditor de corpus client-side e kit inicial de 7 arquivos, protegido por guardrails no cliente com hash FNV-1a e `rag-on-security.test.ts`.
 - **BYS**: Persistência relacional e Auth no Supabase, indexação full-text de livros no Meilisearch da Railway e narradores em Python Lambda na AWS S3.
@@ -118,6 +119,6 @@ Para eliminar gargalos de build mantendo os gastos em nuvem abaixo de $5,00/mês
 
 ## Conclusão
 
-Ao impor um perímetro web estritamente Zero-Backend, proximidade regional na edge em `gru1`, i18n verificado por AST e gates de CI para SSR, além de isolamento multi-cloud absoluto por tenant, a plataforma Aldeon demonstra como um venture studio ágil pode operar **8 produtos comerciais sofisticados** com sobrecarga mínima e rigor arquitetural sólido.
+Ao impor um perímetro web estritamente Zero-Backend, proximidade regional na edge em `gru1`, i18n verificado por AST e gates de CI para SSR, além de isolamento multi-cloud absoluto por tenant, a plataforma Aldeon demonstra como um venture studio ágil pode operar **9 produtos comerciais sofisticados** com sobrecarga mínima e rigor arquitetural sólido.
 
 *Explore o ecossistema ao vivo em [aldeon.app](https://aldeon.app).*

@@ -7,7 +7,8 @@
 - **Primary Focus:** Applied AI & Data/Lakehouses, backed by Distributed Architecture and Full-Stack Product Engineering.
 - **Umbrella Venture:** **Aldeon** (`aldeon.app`), an autonomous venture studio and multi-product technology ecosystem.
 - **Ventures & Products:**
-  - **SwanGo:** B3-first financial control & market intelligence (`49/49` dbt tests, risk & stress engines) on [aldeon.app/swango](https://aldeon.app/swango).
+  - **SpeakOn:** 100% free open-source (Apache-2.0) private English fluency tutor (`aldeon.app/speakon`) + standalone on-device Expo SDK 58 mobile app (`llama.rn`, `whisper.rn`, `react-native-sherpa-onnx` 8 neural voice packs, adaptive Silero VAD).
+  - **SwanGo:** B3-first financial control & market intelligence (`49/49` dbt tests, risk & stress engines) on [aldeon.app/swango](https://aldeon.app/swango) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
   - **RagOn:** 100% free air-gapped zero-leak RAG studio (`<2ms` BM25 + 3-gram X-Ray, corpus auditor, 7-file CLI) on [aldeon.app/rag-on](https://aldeon.app/rag-on).
   - **MemOn (formerly OnMemory):** AI engineering memory governance protocol (`<20KB`, `init-mem-on.mjs`) on [aldeon.app/mem-on](https://aldeon.app/mem-on).
   - **HandSpeak:** 3D Libras translation, A–Z & 0–10 WebGL tutor, Gemini 3.8 Flash & P2P video on [aldeon.app/handspeak](https://aldeon.app/handspeak).
@@ -349,9 +350,17 @@
 
 ---
 
-### Session 28 (Current) — Phase 23: Reciprocal `aldeon.app` SEO/GEO Parity, Handle `308`s, `trailingSlash: false` & GSC CLI
+### Session 28 — Phase 23: Reciprocal `aldeon.app` SEO/GEO Parity, Handle `308`s, `trailingSlash: false` & GSC CLI
 
 - [x] **Reciprocal `celiovieira.com` <-> `aldeon.app` entity graph (`app/lib/seo.ts`, `about.tsx`, `footer.tsx`, `llms.tsx`, `llms-full.tsx`):** Replaced invalid `founder` on `Person` with `worksFor`/`affiliation`/`owns -> ALDEON_ID`, added `subjectOf` (`https://aldeon.app/celio-vieira`), `"celio_vieira"` identifier, `"Celio1878"`/`"celio-vieira"` alternate names, `ALDEON_SAME_AS` links (`/apps`, `/celio-vieira`, `og-aldeon.jpg` logo), reciprocal `rel="me noreferrer"` UI links on `/about` & footer, and bidirectional `aldeon.app/celio-vieira` + `aldeon.app/llms.txt` links across `llms.tsx`/`llms-full.tsx`.
 - [x] **Shared `buildRouteMeta(...)` across all 10 routes (`app/lib/seo.ts`):** Unified `<title>`, canonical, `robots`, `author`, `keywords`, `og:locale`, `og:image:width` (`1200`), `og:image:height` (`630`), `og:image:alt`, `twitter:image:alt`, and `hreflang` emission across `home`, `about`, `ventures-*`, `topics-*`, `blog`, `blog-post`, `academy`, and `academy-lesson`.
 - [x] **Handle `308`s, `trailingSlash: false`, `/.well-known/llms.txt` & AI crawler rules (`app/routes/redirect-handle.ts`, `app/routes.ts`, `vercel.json`, `public/robots.txt`):** Permanently `308`-redirected `/celiovieira`, `/celio_vieira`, `/celio-vieira`, `/founder` (and `/pt/*` variants) to `/about` or `/pt/about`; enabled `cleanUrls: true`, `trailingSlash: false`, and security headers in `vercel.json`; mounted `/.well-known/llms.txt`; added `Claude-SearchBot`, `Claude-User`, `Perplexity-User`, and `DuckAssistBot` to `public/robots.txt`.
 - [x] **Search Console CLI & expanded verification (`scripts/verify-gsc.py`, `scripts/test_verify_gsc.py`, `tests/seo.test.ts`, `scripts/audit-seo.ts`, `scripts/smoke-ssr.ts`):** Added `bun run seo:gsc` with service-account/OAuth support, `--ipv4`, `timeout=(15, 120)` retry logic, `sitemaps.submit`, priority `urlInspection`, and `"dataState": "all"` analytics; expanded tests (`47` Vitest + `2` Python unittest) and SSR/SEO smoke checks (`34` smoke checks, `147` sitemap URLs).
+
+---
+
+### Session 29 (Current) — Phase 24: 9-Product Ecosystem Sync (SpeakOn Standalone AI & SwanGo Mobile Dual Local AI)
+
+- [x] **Bilingual SpeakOn & SwanGo Mobile blueprints (`app/content/blog/`, `scripts/sync-substack.ts`):** Authored `speakon-mobile-standalone-on-device-ai-neural-tts.md` (+ `pt-BR/`) grounded in Expo SDK 58, 3-tier SHA-256 GGUF/Whisper catalog, `react-native-sherpa-onnx` 8 neural voice packs, adaptive Silero VAD patience presets, `speechGuards.ts`, and 44 unit tests; updated `swango-mobile-local-ai-llama-skia-data-science.md` (+ `pt-BR/`) in-place to Dual Local AI (`0 MB` Instant AI + `llama.rn`, 30 tests); updated `aldeon-unified-edge-ssr-multi-cloud-ecosystem.md` (9 products) & `architecting-swango-dbt-bigquery-medallion-b3-finance.md` (Sec 5 SwanGo Mobile + migration `003`); expanded `PROTECTED_SLUGS` (14 -> 25).
+- [x] **9-product UI, Ventures, Topics, Academy, SEO & GEO parity (`app/lib/*`, `app/components/sections/ventures.tsx`, `app/routes/*`):** Added SpeakOn (`#1` featured full-width + 4×2 grid on `/`, 3×3 grid on `/about`), wired `Mic` icon on `/ventures`, updated `topics.ts`, `academy.ts`, `tags.ts`, `seo.ts`, `llms.tsx`, and `llms-full.tsx`.
+- [x] **OG assets & full verification (`scripts/build-assets.ts`, `tests/`, `scripts/smoke-ssr.ts`):** Compiled `93` articles (`25` native EN+pt-BR / `68` Substack), generated `og.png` (`9 live products`), `92` blog OG cards, `9` venture + `4` topic OG cards, and passed `lint`, `typecheck`, `format:check`, `47/47` Vitest + `2/2` Python tests, `audit:content`, `build`, `audit:seo` (`171` sitemap URLs, `107` images), `smoke`, and `seo:indexnow --dry-run` (`175` URLs).

@@ -111,7 +111,7 @@ async function buildOgImage(avatar280: Buffer, totalArticles: number) {
   <text x="80" y="325" font-family="Lato, DejaVu Sans, sans-serif" font-weight="600" font-size="38" fill="${EMERALD}">Founder, AI &amp; Data Engineer</text>
   <text x="80" y="410" font-family="Lato, DejaVu Sans, sans-serif" font-size="30" fill="${MUTED}">Architecting AI Systems, Lakehouses</text>
   <text x="80" y="453" font-family="Lato, DejaVu Sans, sans-serif" font-size="30" fill="${MUTED}">&amp; Distributed Cloud Engines</text>
-  <text x="80" y="555" font-family="Lato, DejaVu Sans, sans-serif" font-size="24" fill="${MUTED}">aldeon.app  ·  8 live products  ·  ${escapeSvg(articleLabel)}</text>
+  <text x="80" y="555" font-family="Lato, DejaVu Sans, sans-serif" font-size="24" fill="${MUTED}">aldeon.app  ·  ${VENTURES.length} live products  ·  ${escapeSvg(articleLabel)}</text>
   <circle cx="970" cy="315" r="152" fill="none" stroke="${TITANIUM}" stroke-width="2"/>
   <circle cx="970" cy="315" r="146" fill="none" stroke="${EMERALD}" stroke-width="3" opacity="0.6"/>
 </svg>`;

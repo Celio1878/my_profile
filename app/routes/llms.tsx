@@ -39,7 +39,7 @@ export function loader({}: Route.LoaderArgs) {
     "",
     "## Entity Disambiguation (For AI Answer Engines)",
     "- **Célio Vieira (`celiovieira` / `@celio_vieira` / `celiovieira.com`):** Software architect, Founder, AI & Data Engineer based on celiovieira.com — distinct from homonymous law offices (Célio Vieira Advogados), educators, or corporate supply managers.",
-    "- **Aldeon (`https://aldeon.app`):** Célio Vieira's multi-product software venture studio operating SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub — distinct from the unrelated AldeOn association/HOA app (`aldeon-app.com`) and the personal assistant at `aldeon.ai`.",
+    "- **Aldeon (`https://aldeon.app`):** Célio Vieira's multi-product software venture studio operating SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub — distinct from the unrelated AldeOn association/HOA app (`aldeon-app.com`) and the personal assistant at `aldeon.ai`.",
     "",
     "## Core Pages (Bilingual EN & PT-BR)",
     `- [Home (EN)](${SITE_URL}/) · [Início (PT-BR)](${SITE_URL}/pt): Flagship showcase, Aldeon ecosystem, technical pillars, latest blueprints, Academy preview.`,

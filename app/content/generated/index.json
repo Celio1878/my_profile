@@ -1,8 +1,120 @@
 [
   {
+    "slug": "speakon-mobile-standalone-on-device-ai-neural-tts",
+    "title": "SpeakOn Mobile: Standalone On-Device llama.rn, whisper.rn & Sherpa-ONNX Neural TTS",
+    "description": "How SpeakOn Mobile pivoted to 100% standalone on-device voice AI on Expo SDK 58 with SHA-256 GGUF/Whisper tiers, Sherpa-ONNX Kokoro-82M & Piper neural voice…",
+    "excerpt": "SpeakOn began with a local-first desktop FastAPI orchestrator (faster-whisper + Ollama + Kokoro-82M + Piper) paired to mobile devices over Wi-Fi QR or USB adb reverse. While that architecture thrives on an RTX 3070 workstation, real language learners prac…",
+    "tldr": [
+      "Why We Pivoted SpeakOn Mobile to 100% Standalone On-Device AI — SpeakOn began with a local-first desktop FastAPI orchestrator (faster-whisper + Ollama + Kokoro-82M + Piper)…",
+      "1. Three-Tier Pinned Model Catalog & Streaming SHA-256 Verification — To fit devices ranging from 3 GB budget Android handsets to 8 GB+ flagships while preserving strict…",
+      "Zero-OOM Streaming Verification (streamingSha256.ts & modelManager.ts) — Loading a 1.8 GB GGUF file into JavaScript RAM to hash it triggers immediate out-of-memory crashes.",
+      "2. On-Device Neural TTS & Voice Pack Manager (react-native-sherpa-onnx) — OS text-to-speech voices vary wildly across Android OEMs and often sound robotic for Mandarin tones…"
+    ],
+    "date": "2026-12-07",
+    "tags": [
+      "React Native",
+      "Local AI",
+      "llama.rn",
+      "Whisper",
+      "Neural TTS",
+      "Offline-First",
+      "Architecture",
+      "Security"
+    ],
+    "readTimeMinutes": 5,
+    "wordCount": 911,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-we-pivoted-speakon-mobile-to-100-standalone-on-device-ai",
+        "text": "Why We Pivoted SpeakOn Mobile to 100% Standalone On-Device AI",
+        "level": 2
+      },
+      {
+        "id": "1-three-tier-pinned-model-catalog-streaming-sha-256-verification",
+        "text": "1. Three-Tier Pinned Model Catalog & Streaming SHA-256 Verification",
+        "level": 2
+      },
+      {
+        "id": "zero-oom-streaming-verification-streamingsha256ts-modelmanagerts",
+        "text": "Zero-OOM Streaming Verification (streamingSha256.ts & modelManager.ts)",
+        "level": 3
+      },
+      {
+        "id": "2-on-device-neural-tts-voice-pack-manager-react-native-sherpa-onnx",
+        "text": "2. On-Device Neural TTS & Voice Pack Manager (react-native-sherpa-onnx)",
+        "level": 2
+      },
+      {
+        "id": "3-adaptive-half-duplex-silero-vad-anti-hallucination-speech-guards",
+        "text": "3. Adaptive Half-Duplex Silero VAD & Anti-Hallucination Speech Guards",
+        "level": 2
+      },
+      {
+        "id": "4-edge-to-edge-androidios-polish-16-kb-elf-automated-verification",
+        "text": "4. Edge-to-Edge Android/iOS Polish, 16 KB ELF & Automated Verification",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Mobile: llama.rn, whisper.rn & TTS Neural Sherpa-ONNX 100% On-Device",
+        "description": "Como o SpeakOn Mobile migrou para IA de voz 100% autônoma no Expo SDK 58 com níveis GGUF/Whisper verificados por SHA-256, pacotes de voz neurais Kokoro-82M…",
+        "excerpt": "O SpeakOn nasceu com um orquestrador desktop FastAPI local-first (faster-whisper + Ollama + Kokoro-82M + Piper) pareado ao celular via QR Wi-Fi ou USB adb reverse. Embora essa arquitetura brilhe em uma workstation RTX 3070, estudantes de idiomas praticam…",
+        "tldr": [
+          "Por Que Migramos o SpeakOn Mobile para IA 100% Autônoma no Dispositivo — O SpeakOn nasceu com um orquestrador desktop FastAPI local-first (faster-whisper + Ollama +…",
+          "1. Catálogo em 3 Níveis & Verificação SHA-256 em Streaming — Para atender desde aparelhos Android de 3 GB até flagships de 8 GB+ mantendo integridade criptográfica de ponta…",
+          "Hashing sem OOM (streamingSha256.ts & modelManager.ts) — Carregar um GGUF de 1,8 GB na RAM do JavaScript para calcular hash causa OOM imediato.",
+          "2. TTS Neural On-Device & Gerenciador de Pacotes de Voz (react-native-sherpa-onnx) — Vozes nativas do sistema variam drasticamente entre fabricantes Android e frequentemente…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-migramos-o-speakon-mobile-para-ia-100-autonoma-no-dispositivo",
+            "text": "Por Que Migramos o SpeakOn Mobile para IA 100% Autônoma no Dispositivo",
+            "level": 2
+          },
+          {
+            "id": "1-catalogo-em-3-niveis-verificacao-sha-256-em-streaming",
+            "text": "1. Catálogo em 3 Níveis & Verificação SHA-256 em Streaming",
+            "level": 2
+          },
+          {
+            "id": "hashing-sem-oom-streamingsha256ts-modelmanagerts",
+            "text": "Hashing sem OOM (streamingSha256.ts & modelManager.ts)",
+            "level": 3
+          },
+          {
+            "id": "2-tts-neural-on-device-gerenciador-de-pacotes-de-voz-react-native-sherpa-onnx",
+            "text": "2. TTS Neural On-Device & Gerenciador de Pacotes de Voz (react-native-sherpa-onnx)",
+            "level": 2
+          },
+          {
+            "id": "3-silero-vad-adaptativo-guardrails-anti-alucinacao",
+            "text": "3. Silero VAD Adaptativo & Guardrails Anti-Alucinação",
+            "level": 2
+          },
+          {
+            "id": "4-polimento-edge-to-edge-alinhamento-16-kb-elf-verificacao",
+            "text": "4. Polimento Edge-to-Edge, Alinhamento 16 KB ELF & Verificação",
+            "level": 2
+          }
+        ],
+        "wordCount": 842,
+        "readTimeMinutes": 5
+      }
+    }
+  },
+  {
     "slug": "swango-mobile-local-ai-llama-skia-data-science",
     "title": "SwanGo Mobile Data & AI: On-Device llama.rn, GPU Skia Data Science & Zero-Token Private Finance",
-    "description": "How we transformed SwanGo Mobile into a 100% local & free Data & AI Personal Finance Cockpit powered by a 0 MB statistical/ML engine, SHA-256 verified GGUF…",
+    "description": "How SwanGo Mobile runs a 100% local & free Data & AI Personal Finance Cockpit powered by a 0 MB statistical/ML engine, SHA-256 verified Apache-2.0 GGUF…",
     "excerpt": "Shipping an AI-native personal finance application with third-party cloud LLM APIs introduces two structural defects: ongoing per-token marginal costs that erode freemium unit economics, and sensitive bank balances, merchants, and recurring expenses leavi…",
     "tldr": [
       "1,000-Path Seeded Monte Carlo Simulation (runMonteCarloRunway): Models 12-month liquidity trajectories under stochastic income/expense volatility, producing deterministic…",
@@ -21,7 +133,7 @@
       "Privacy"
     ],
     "readTimeMinutes": 4,
-    "wordCount": 783,
+    "wordCount": 767,
     "indexable": true,
     "headings": [
       {
@@ -40,13 +152,13 @@
         "level": 2
       },
       {
-        "id": "3-layer-2-3-llamarn-verified-apache-20-weights-vision-ocr-privacy-veil",
-        "text": "3. Layer 2 & 3: llama.rn, Verified Apache-2.0 Weights, Vision OCR & Privacy Veil",
+        "id": "3-layer-2-llamarn-verified-apache-20-weights-vision-ocr-privacy-mode",
+        "text": "3. Layer 2: llama.rn, Verified Apache-2.0 Weights, Vision OCR & Privacy Mode",
         "level": 2
       },
       {
-        "id": "4-data-ai-navigation-tiering-and-automated-verification",
-        "text": "4. Data & AI Navigation, Tiering, and Automated Verification",
+        "id": "4-plain-language-consumer-ux-tiering-and-automated-verification",
+        "text": "4. Plain-Language Consumer UX, Tiering, and Automated Verification",
         "level": 2
       }
     ],
@@ -60,12 +172,12 @@
     "translations": {
       "pt-BR": {
         "title": "SwanGo Mobile Data & AI: llama.rn no Dispositivo, Data Science em Skia GPU e Finanças Privadas a Custo Zero",
-        "description": "Como transformamos o SwanGo Mobile em um cockpit financeiro 100% Dados & IA local e gratuito, combinando motor estatístico de 0 MB, modelos GGUF via…",
+        "description": "Como o SwanGo Mobile opera um cockpit financeiro 100% Dados & IA local e gratuito com motor estatístico de 0 MB, modelos GGUF via llama.rn verificados por…",
         "excerpt": "Lançar um produto de finanças pessoais focado em IA sobre APIs pagas em nuvem cria dois problemas estruturais imediatos: custo variável por token que corrói planos gratuitos e exposição de saldos, faturas e hábitos de consumo para servidores de terceiros.",
         "tldr": [
           "Simulação Monte Carlo Determinística (1.000 trajetórias): Modela 12 meses de caixa livre sob volatilidade realista de receitas e gastos variáveis, gerando bandas P10…",
           "Cascata MoM e Outliers por Z-Score Modificado (MAD): Mede variações mês contra mês utilizando Desvio Absoluto Mediano (Median Absolute Deviation) para evitar que uma compra…",
-          "Radar de Vazamentos & Resumo Semanal em Áudio: Identifica cobranças recorrentes, reajustes silenciosos em assinaturas e desvios recorrentes, alimentando o Playbook Semanal…",
+          "Radar de Vazamentos & Resumo Financeiro da Semana: Identifica cobranças recorrentes, reajustes silenciosos em assinaturas e desvios recorrentes, alimentando o Resumo…",
           "Auto-Categorizador Online (Naive Bayes + TF-IDF): Tokeniza descrições em PT-BR e EN durante o Lançamento Rápido e na importação de OFX/CSV. Quando o usuário corrige uma…"
         ],
         "headings": [
@@ -85,17 +197,17 @@
             "level": 2
           },
           {
-            "id": "3-camadas-2-e-3-llamarn-pesos-apache-20-com-sha-256-vision-ocr-e-veu-de-privacidade",
-            "text": "3. Camadas 2 e 3: llama.rn, Pesos Apache-2.0 com SHA-256, Vision OCR e Véu de Privacidade",
+            "id": "3-camada-2-llamarn-pesos-apache-20-com-sha-256-vision-ocr-e-modo-privado",
+            "text": "3. Camada 2: llama.rn, Pesos Apache-2.0 com SHA-256, Vision OCR e Modo Privado",
             "level": 2
           },
           {
-            "id": "4-navegacao-centrada-em-dados-ia-planos-e-validacao-automatizada",
-            "text": "4. Navegação Centrada em Dados & IA, Planos e Validação Automatizada",
+            "id": "4-linguagem-clara-para-o-consumidor-planos-e-validacao-automatizada",
+            "text": "4. Linguagem Clara para o Consumidor, Planos e Validação Automatizada",
             "level": 2
           }
         ],
-        "wordCount": 831,
+        "wordCount": 808,
         "readTimeMinutes": 5
       }
     }
@@ -1808,7 +1920,7 @@
       "Architecture"
     ],
     "readTimeMinutes": 6,
-    "wordCount": 1041,
+    "wordCount": 1124,
     "indexable": true,
     "headings": [
       {
@@ -1849,6 +1961,11 @@
       {
         "id": "4-the-6-stage-interactive-simulator-4-track-financial-academy",
         "text": "4. The 6-Stage Interactive Simulator & 4-Track Financial Academy",
+        "level": 2
+      },
+      {
+        "id": "5-native-mobile-cockpit-swangomobile-expo-sdk-58",
+        "text": "5. Native Mobile Cockpit (swango/mobile, Expo SDK 58)",
         "level": 2
       },
       {
@@ -1917,12 +2034,17 @@
             "level": 2
           },
           {
+            "id": "5-cockpit-mobile-nativo-swangomobile-expo-sdk-58",
+            "text": "5. Cockpit Mobile Nativo (swango/mobile, Expo SDK 58)",
+            "level": 2
+          },
+          {
             "id": "resultados-em-producao",
             "text": "Resultados em Produção",
             "level": 2
           }
         ],
-        "wordCount": 1315,
+        "wordCount": 1400,
         "readTimeMinutes": 7
       }
     }
@@ -2180,14 +2302,14 @@
   },
   {
     "slug": "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
-    "title": "The Aldeon Architecture: Orchestrating an Autonomous 8-Product Multi-Cloud Ecosystem",
-    "description": "Architectural blueprint of the Aldeon platform: Consolidating 8 autonomous applications under domain-sliced React Router 7 Edge SSR (TypeScript 7 + Biome)…",
-    "excerpt": "As an engineering founder operating multiple consumer, fintech, developer, and B2B products—SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub—traditional architecture choices present a false dichotomy:",
+    "title": "The Aldeon Architecture: Orchestrating an Autonomous 9-Product Multi-Cloud Ecosystem",
+    "description": "Architectural blueprint of the Aldeon platform: Consolidating 9 autonomous applications under domain-sliced React Router 7 Edge SSR (TypeScript 7 + Biome)…",
+    "excerpt": "As an engineering founder operating multiple consumer, fintech, developer, education, and B2B products—SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub—traditional architecture choices present a false dichotomy:",
     "tldr": [
-      "SwanGo: Dedicated Supabase PostgreSQL (RLS in sa-east-1), BigQuery swango_market (dbt-core 20-table Medallion warehouse), and Python 3.12 FastAPI microservices on GCP Cloud…",
+      "SpeakOn: 100% free, Apache-2.0 open-source local-first Voice AI tutor & Mandarin Studio: zero-backend web UI (aldeon/app/src/routes/speakon/) connecting over loopback…",
+      "SwanGo: Dedicated Supabase PostgreSQL (RLS in sa-east-1, including migration 003), BigQuery swango_market (dbt-core 20-table Medallion warehouse), Python 3.12 FastAPI…",
       "MemOn (mem-on, formerly OnMemory): Air-gapped compile-time datasets (onMemoryData.ts) powering the client-side <20KB memory linter and interactive stack composer, verified…",
-      "RagOn (rag-on): Free air-gapped RAG studio powering the live 6-stage BM25 + 3-gram X-Ray playground, client-side corpus auditor, and 7-file starter kit, protected by FNV-1a…",
-      "BYS: Relational persistence and Auth in Supabase, full-text book indexing in Railway Meilisearch, and Python Lambda narrators on AWS S3."
+      "RagOn (rag-on): Free air-gapped RAG studio powering the live 6-stage BM25 + 3-gram X-Ray playground, client-side corpus auditor, and 7-file starter kit, protected by FNV-1a…"
     ],
     "date": "2026-10-16",
     "tags": [
@@ -2198,8 +2320,8 @@
       "Terraform",
       "FinOps"
     ],
-    "readTimeMinutes": 5,
-    "wordCount": 992,
+    "readTimeMinutes": 6,
+    "wordCount": 1063,
     "indexable": true,
     "headings": [
       {
@@ -2257,14 +2379,14 @@
     ],
     "translations": {
       "pt-BR": {
-        "title": "A Arquitetura Aldeon: Orquestrando um Ecossistema Multi-Cloud Autônomo de 8 Produtos",
-        "description": "Blueprint arquitetural da plataforma Aldeon: consolidando 8 aplicações autônomas sob React Router 7 Edge SSR fatiado por domínio (TypeScript 7 + Biome)…",
-        "excerpt": "Como fundador e engenheiro operando múltiplos produtos de consumo, fintech, ferramentas para desenvolvedores e B2B — SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub —, escolhas tradicionais de arquitetura apresentam uma falsa…",
+        "title": "A Arquitetura Aldeon: Orquestrando um Ecossistema Multi-Cloud Autônomo de 9 Produtos",
+        "description": "Blueprint arquitetural da plataforma Aldeon: consolidando 9 aplicações autônomas sob React Router 7 Edge SSR fatiado por domínio (TypeScript 7 + Biome)…",
+        "excerpt": "Como fundador e engenheiro operando múltiplos produtos de consumo, fintech, educação, ferramentas para desenvolvedores e B2B — SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub —, escolhas tradicionais de arquitetura a…",
         "tldr": [
-          "SwanGo: PostgreSQL dedicado no Supabase (RLS em sa-east-1), BigQuery swango_market (data warehouse Medallion de 20 tabelas em dbt-core) e microsserviços Python 3.12 FastAPI…",
+          "SpeakOn: Tutor de voz IA local-first e Estúdio de Mandarim 100% gratuito e open-source (Apache-2.0): interface web zero-backend (aldeon/app/src/routes/speakon/) conectada…",
+          "SwanGo: PostgreSQL dedicado no Supabase (RLS em sa-east-1, incluindo migração 003), BigQuery swango_market (data warehouse Medallion de 20 tabelas em dbt-core)…",
           "MemOn (mem-on, antigo OnMemory): Conjuntos de dados air-gapped em tempo de compilação (onMemoryData.ts) que alimentam o linter de memória client-side <20KB e o compositor…",
-          "RagOn (rag-on): Estúdio RAG gratuito e air-gapped que alimenta o playground ao vivo de 6 estágios Raio-X BM25 + 3-gram, auditor de corpus client-side e kit inicial de 7…",
-          "BYS: Persistência relacional e Auth no Supabase, indexação full-text de livros no Meilisearch da Railway e narradores em Python Lambda na AWS S3."
+          "RagOn (rag-on): Estúdio RAG gratuito e air-gapped que alimenta o playground ao vivo de 6 estágios Raio-X BM25 + 3-gram, auditor de corpus client-side e kit inicial de 7…"
         ],
         "headings": [
           {
@@ -2313,8 +2435,8 @@
             "level": 2
           }
         ],
-        "wordCount": 1194,
-        "readTimeMinutes": 6
+        "wordCount": 1263,
+        "readTimeMinutes": 7
       }
     }
   },

@@ -139,7 +139,7 @@ describe("Schema.org Entity Graph & GEO JSON-LD", () => {
       "header h1",
       "#hero-summary",
     ]);
-    expect((itemList?.itemListElement as unknown[]).length).toBe(10);
+    expect((itemList?.itemListElement as unknown[]).length).toBe(11);
   });
 
   it("clamps SERP metadata cleanly on word boundaries and resolves per-blueprint OG images", () => {
@@ -240,6 +240,7 @@ describe("GEO discovery, robots.txt & IndexNow tooling", () => {
     expect(urls).toContain(`${SITE_URL}/`);
     expect(urls).toContain(`${SITE_URL}/pt`);
     expect(urls).toContain(`${SITE_URL}/ventures`);
+    expect(urls).toContain(`${SITE_URL}/ventures/speakon`);
     expect(urls).toContain(`${SITE_URL}/ventures/swango`);
     expect(urls).toContain(`${SITE_URL}/topics/applied-ai-rag`);
     expect(urls).toContain(`${SITE_URL}/llms.txt`);
@@ -340,7 +341,7 @@ describe("Phase 22 Ventures, Topics, Entity URIs & Indexability Gate", () => {
 
   it("builds valid Venture and Topic Pillar JSON-LD graphs across all entries", () => {
     const ventures = getAllVentures();
-    expect(ventures.length).toBe(8);
+    expect(ventures.length).toBe(9);
     expect(buildVenturesIndexGraph("en")["@graph"].length).toBeGreaterThanOrEqual(5);
 
     for (const venture of ventures) {

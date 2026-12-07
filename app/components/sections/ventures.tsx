@@ -5,6 +5,7 @@ import {
   Compass,
   ExternalLink,
   Layers,
+  Mic,
   PackageCheck,
   Paintbrush,
   Search,
@@ -125,7 +126,7 @@ export function Ventures() {
         </div>
       </Reveal>
 
-      {/* Child Ventures Grid (Symmetrical 4x2: 8 Active Products) */}
+      {/* Child Ventures Grid (Full-Width SpeakOn Flagship + Symmetrical 4x2: 9 Active Products) */}
       <div className="mb-6">
         <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-muted-foreground mb-6 flex items-center gap-2">
           <Layers size={14} className="text-emerald-500" aria-hidden="true" />
@@ -134,6 +135,98 @@ export function Ventures() {
       </div>
 
       <div className="grid md:grid-cols-2 gap-6 mb-12">
+        {/* Highlight Card (Full Width): SpeakOn */}
+        <Reveal delay={110} className="md:col-span-2">
+          <Card className="card-hover h-full flex flex-col border border-teal-500/35 bg-linear-to-br from-white/85 via-slate-50/75 to-teal-500/5 dark:from-[#0d1620]/85 dark:via-[#0a0f18]/75 dark:to-teal-950/15 backdrop-blur-md relative overflow-hidden shadow-sm">
+            <CardHeader className="pb-3 flex-1">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <Badge
+                  variant="outline"
+                  className="bg-teal-500/15 text-teal-600 dark:text-teal-400 border-teal-500/30 text-xs font-mono font-semibold"
+                >
+                  {dict.ecosystem.voiceAiBadge}
+                </Badge>
+                <span className="text-[11px] font-mono text-teal-500 font-bold">
+                  {dict.ecosystem.speakonMeta}
+                </span>
+              </div>
+              <CardTitle className="text-xl font-bold flex items-center gap-2">
+                <Mic size={19} className="text-teal-500" aria-hidden="true" />
+                <Link
+                  to={localizedPath("/ventures/speakon")}
+                  className="hover:text-primary transition-colors"
+                >
+                  {dict.ecosystem.speakonTitle}
+                </Link>
+              </CardTitle>
+              <p className="text-xs font-semibold text-teal-600 dark:text-teal-400 mt-0.5">
+                {dict.ecosystem.speakonTagline}
+              </p>
+              <CardDescription className="text-xs sm:text-sm mt-2 text-slate-600 dark:text-slate-300 leading-relaxed">
+                {dict.ecosystem.speakonDescription}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-0">
+              <div className="flex flex-wrap gap-1.5 mb-5 font-mono">
+                {dict.ecosystem.speakonChips.map((tag) => (
+                  <Badge
+                    key={tag}
+                    variant="outline"
+                    className="text-[11px] bg-teal-500/5 border-teal-500/20 text-teal-700 dark:text-teal-300"
+                  >
+                    {tag}
+                  </Badge>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-100 dark:border-[#212836]">
+                <a
+                  href="https://aldeon.app/speakon"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-mono font-bold bg-teal-600 text-white hover:bg-teal-500 transition-colors shadow-sm"
+                >
+                  <span>{dict.ecosystem.webApp}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://aldeon.app/speakon/setup"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.desktopSetupApp}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/speakon-mobile"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubMobileRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/speakon-services"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-teal-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubServicesRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <Link
+                  to={localizedPath("/blog/speakon-mobile-standalone-on-device-ai-neural-tts")}
+                  className="text-xs font-mono text-teal-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
+                >
+                  <span>{dict.ecosystem.deepDive}</span>
+                  <ArrowRight size={12} aria-hidden="true" />
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </Reveal>
+
         {/* Row 1, Card 1: SwanGo */}
         <Reveal delay={120}>
           <Card className="card-hover h-full flex flex-col border border-emerald-500/30 bg-linear-to-br from-white/80 via-slate-50/70 to-emerald-500/5 dark:from-[#0d1520]/80 dark:via-[#0a0f18]/70 dark:to-emerald-950/10 backdrop-blur-md relative overflow-hidden shadow-sm">

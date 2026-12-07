@@ -110,6 +110,14 @@ To let anyone test every engine before uploading personal statements—without v
 
 ---
 
+## 5. Native Mobile Cockpit (`swango/mobile`, Expo SDK 58)
+
+The same zero-mock deterministic engines and Supabase hot cache (`001`–`003_swango_mobile_personal_finance.sql`) power **SwanGo Mobile** (`com.aldeon.swango`) with offline `expo-sqlite` WAL storage, 5 GPU Skia v2.14 Smart Insights charts, and a clean Dual Local AI runtime (`0 MB` Instant AI + `llama.rn` Qwen3 / SmolVLM2 Receipt Scanner). See the dedicated deep-dives:
+- [SwanGo Mobile: Expo SDK 58, GPU Skia & SQLite Finance Cockpit](/blog/swango-mobile-expo-skia-sqlite-finance-cockpit)
+- [SwanGo Mobile Data & AI: On-Device llama.rn, GPU Skia & Zero-Token Finance](/blog/swango-mobile-local-ai-llama-skia-data-science)
+
+---
+
 ## Production Outcomes
 
 - **$0.00/month** warehouse and market-feed baseline cost on BigQuery Free Tier + Supabase + GCP Cloud Run (`southamerica-east1`).

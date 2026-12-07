@@ -161,7 +161,10 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       ],
     },
     tags: ["Ollama", "OpenCode", "Qwen 3.5", "Qwen3-Coder", "Hardware"],
-    relatedBlogSlugs: ["local-ai-coding-stack-ollama-opencode-qwen3"],
+    relatedBlogSlugs: [
+      "local-ai-coding-stack-ollama-opencode-qwen3",
+      "speakon-mobile-standalone-on-device-ai-neural-tts",
+    ],
   },
   {
     slug: "private-rag-onmemory-agent-governance",
@@ -255,7 +258,11 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       ],
     },
     tags: ["dbt-core", "BigQuery", "Medallion", "FinTech", "FinOps"],
-    relatedBlogSlugs: ["architecting-swango-dbt-bigquery-medallion-b3-finance"],
+    relatedBlogSlugs: [
+      "architecting-swango-dbt-bigquery-medallion-b3-finance",
+      "swango-mobile-local-ai-llama-skia-data-science",
+      "swango-mobile-expo-skia-sqlite-finance-cockpit",
+    ],
   },
   {
     slug: "scaling-lakehouses-spark-iceberg",
@@ -356,9 +363,9 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       "pt-BR": "Edge SSR Unificado & Arquitetura Multi-Cloud Fatiada por Domínio na Aldeon",
     },
     summary: {
-      en: "How a single React Router SSR portal in gru1 orchestrates 8 autonomous products using TypeScript 7, Biome, AST-verified i18n parity, and strict gzip route budgets.",
+      en: "How a single React Router SSR portal in gru1 orchestrates 9 autonomous products using TypeScript 7, Biome, AST-verified i18n parity, and strict gzip route budgets.",
       "pt-BR":
-        "Como um único portal React Router SSR em gru1 orquestra 8 produtos autônomos com TypeScript 7, Biome, paridade i18n por AST e orçamentos estritos de bundle.",
+        "Como um único portal React Router SSR em gru1 orquestra 9 produtos autônomos com TypeScript 7, Biome, paridade i18n por AST e orçamentos estritos de bundle.",
     },
     outcomes: {
       en: [
@@ -475,7 +482,12 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       ],
     },
     tags: ["React Native", "Multimodal OCR", "Meilisearch", "Offline-First", "Mobile"],
-    relatedBlogSlugs: ["architecting-pack-multimodal-ocr-logistics", "building-be-your-stories"],
+    relatedBlogSlugs: [
+      "architecting-pack-multimodal-ocr-logistics",
+      "building-be-your-stories",
+      "speakon-mobile-standalone-on-device-ai-neural-tts",
+      "swango-mobile-local-ai-llama-skia-data-science",
+    ],
   },
 ];
 

@@ -226,6 +226,12 @@
 - [x] Added permanent `308` handle redirects (`/celiovieira`, `/celio_vieira`, `/celio-vieira`, `/founder`, and `/pt/*` variants) in `app/routes/redirect-handle.ts` + `app/routes.ts`, enabled `cleanUrls: true`, `trailingSlash: false`, and baseline security headers in `vercel.json`, mounted `/.well-known/llms.txt`, and expanded `public/robots.txt` AI crawler allowlist.
 - [x] Added Google Search Console verification CLI (`scripts/verify-gsc.py`, `bun run seo:gsc`, `scripts/test_verify_gsc.py`) and extended `scripts/audit-seo.ts`, `scripts/smoke-ssr.ts` (`34` checks), and `tests/seo.test.ts` (`47` Vitest tests total).
 
+### Phase 24: 9-Product Ecosystem Sync (SpeakOn Standalone AI & SwanGo Mobile Dual Local AI)
+- [x] Authored bilingual SpeakOn Mobile Engineering Blueprint (`app/content/blog/speakon-mobile-standalone-on-device-ai-neural-tts.md` + `pt-BR/`) covering standalone Expo SDK 58 + RN 0.88, 3-tier SHA-256 GGUF/Whisper catalog, `react-native-sherpa-onnx` 8 neural voice packs, adaptive Silero VAD patience presets, `speechGuards.ts`, and 44 unit tests.
+- [x] Updated SwanGo Mobile blueprint (`swango-mobile-local-ai-llama-skia-data-science.md` + `pt-BR/`) in-place to Dual Local AI (`0 MB` Instant AI + `llama.rn` Qwen3-1.7B / Qwen2.5-1.5B / SmolVLM2-500M, 30 unit tests), updated `aldeon-unified-edge-ssr-multi-cloud-ecosystem.md` (8 -> 9 products) and `architecting-swango-dbt-bigquery-medallion-b3-finance.md` (Sec 5 SwanGo Mobile + migration `003`), and expanded `PROTECTED_SLUGS` in `scripts/sync-substack.ts` (14 -> 25).
+- [x] Integrated **SpeakOn** across `app/lib/ventures.ts` (9 ventures), `app/components/sections/ventures.tsx` (featured full-width SpeakOn + 4×2 grid), `app/routes/ventures-index.tsx` (`Mic` icon), `app/routes/about.tsx` (3×3 grid), `app/lib/profile-translations.ts`, `app/lib/topics.ts`, `app/lib/academy.ts`, `app/lib/tags.ts`, `app/lib/seo.ts`, and `app/routes/{llms,llms-full}.tsx`.
+- [x] Updated `scripts/build-assets.ts` (`${VENTURES.length} live products`), `tests/{seo,academy}.test.ts`, and `scripts/smoke-ssr.ts`; compiled `93` articles (`25` native EN+pt-BR / `68` Substack), generated `92` blog + `9` venture + `4` topic OG cards, and passed `lint`, `typecheck`, `format:check`, `47/47` Vitest + `2/2` Python tests, `audit:content`, `build`, `audit:seo` (`171` sitemap URLs, `107` images), `smoke`, and `seo:indexnow --dry-run` (`175` URLs).
+
 ---
 
 ## Future Roadmap & Backlog
