@@ -1,5 +1,106 @@
 [
   {
+    "slug": "swango-mobile-local-ai-llama-skia-data-science",
+    "title": "SwanGo Mobile Data & AI: On-Device llama.rn, GPU Skia Data Science & Zero-Token Private Finance",
+    "description": "How we transformed SwanGo Mobile into a 100% local & free Data & AI Personal Finance Cockpit powered by a 0 MB statistical/ML engine, SHA-256 verified GGUF…",
+    "excerpt": "Shipping an AI-native personal finance application with third-party cloud LLM APIs introduces two structural defects: ongoing per-token marginal costs that erode freemium unit economics, and sensitive bank balances, merchants, and recurring expenses leavi…",
+    "tldr": [
+      "1,000-Path Seeded Monte Carlo Simulation (runMonteCarloRunway): Models 12-month liquidity trajectories under stochastic income/expense volatility, producing deterministic…",
+      "Modified Z-Score (MAD) Anomaly & Variance Waterfall: Compares month-over-month category deltas using Median Absolute Deviation rather than brittle arithmetic means so a…",
+      "Money Leak & Subscription Creep Radar: Flags multi-month repeating charges, rising ticket amounts across consecutive billing cycles, and silent discretionary leaks—feeding…",
+      "Self-Learning Online Naive Bayes + TF-IDF Categorizer: Tokenizes normalized Portuguese and English merchant strings on every keystroke inside Quick-Log and during OFX/CSV…"
+    ],
+    "date": "2026-12-06",
+    "tags": [
+      "React Native",
+      "Local AI",
+      "llama.rn",
+      "Skia",
+      "Data Science",
+      "FinTech",
+      "Privacy"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 783,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-personal-finance-ai-must-run-locally-at-000-token-cost",
+        "text": "Why Personal Finance AI Must Run Locally at $0.00 Token Cost",
+        "level": 2
+      },
+      {
+        "id": "1-layer-1-zero-download-0-mb-on-device-data-science-self-learning-ml",
+        "text": "1. Layer 1: Zero-Download (0 MB) On-Device Data Science & Self-Learning ML",
+        "level": 2
+      },
+      {
+        "id": "2-five-interactive-gpu-skia-v214-data-lab-visualizations",
+        "text": "2. Five Interactive GPU Skia v2.14 Data Lab Visualizations",
+        "level": 2
+      },
+      {
+        "id": "3-layer-2-3-llamarn-verified-apache-20-weights-vision-ocr-privacy-veil",
+        "text": "3. Layer 2 & 3: llama.rn, Verified Apache-2.0 Weights, Vision OCR & Privacy Veil",
+        "level": 2
+      },
+      {
+        "id": "4-data-ai-navigation-tiering-and-automated-verification",
+        "text": "4. Data & AI Navigation, Tiering, and Automated Verification",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SwanGo Mobile Data & AI: llama.rn no Dispositivo, Data Science em Skia GPU e Finanças Privadas a Custo Zero",
+        "description": "Como transformamos o SwanGo Mobile em um cockpit financeiro 100% Dados & IA local e gratuito, combinando motor estatístico de 0 MB, modelos GGUF via…",
+        "excerpt": "Lançar um produto de finanças pessoais focado em IA sobre APIs pagas em nuvem cria dois problemas estruturais imediatos: custo variável por token que corrói planos gratuitos e exposição de saldos, faturas e hábitos de consumo para servidores de terceiros.",
+        "tldr": [
+          "Simulação Monte Carlo Determinística (1.000 trajetórias): Modela 12 meses de caixa livre sob volatilidade realista de receitas e gastos variáveis, gerando bandas P10…",
+          "Cascata MoM e Outliers por Z-Score Modificado (MAD): Mede variações mês contra mês utilizando Desvio Absoluto Mediano (Median Absolute Deviation) para evitar que uma compra…",
+          "Radar de Vazamentos & Resumo Semanal em Áudio: Identifica cobranças recorrentes, reajustes silenciosos em assinaturas e desvios recorrentes, alimentando o Playbook Semanal…",
+          "Auto-Categorizador Online (Naive Bayes + TF-IDF): Tokeniza descrições em PT-BR e EN durante o Lançamento Rápido e na importação de OFX/CSV. Quando o usuário corrige uma…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-ia-financeira-pessoal-precisa-rodar-localmente-a-r-000-de-tokens",
+            "text": "Por Que IA Financeira Pessoal Precisa Rodar Localmente a R$ 0,00 de Tokens",
+            "level": 2
+          },
+          {
+            "id": "1-camada-1-data-science-instantaneo-0-mb-ml-auto-adaptativo",
+            "text": "1. Camada 1: Data Science Instantâneo (0 MB) & ML Auto-Adaptativo",
+            "level": 2
+          },
+          {
+            "id": "2-cinco-novos-dashboards-em-skia-gpu-v214-no-insights-data-lab",
+            "text": "2. Cinco Novos Dashboards em Skia GPU (v2.14) no Insights Data Lab",
+            "level": 2
+          },
+          {
+            "id": "3-camadas-2-e-3-llamarn-pesos-apache-20-com-sha-256-vision-ocr-e-veu-de-privacidade",
+            "text": "3. Camadas 2 e 3: llama.rn, Pesos Apache-2.0 com SHA-256, Vision OCR e Véu de Privacidade",
+            "level": 2
+          },
+          {
+            "id": "4-navegacao-centrada-em-dados-ia-planos-e-validacao-automatizada",
+            "text": "4. Navegação Centrada em Dados & IA, Planos e Validação Automatizada",
+            "level": 2
+          }
+        ],
+        "wordCount": 831,
+        "readTimeMinutes": 5
+      }
+    }
+  },
+  {
     "slug": "swango-mobile-expo-skia-sqlite-finance-cockpit",
     "title": "SwanGo Mobile: Architecting a Native Expo 58 + Skia + SQLite Finance Telemetry Cockpit",
     "description": "How we brought SwanGo's zero-mock financial control, Universal Can I Buy? engine, DARF 6015 math, and shared workspaces to native iOS and Android with Expo…",
