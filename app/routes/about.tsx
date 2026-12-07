@@ -23,8 +23,8 @@ import { Nav } from "~/components/nav";
 import { Reveal } from "~/components/reveal";
 import { Footer } from "~/components/sections/footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
-import { useI18n } from "~/i18n";
 import { useLocalizedMeta } from "~/hooks/use-localized-meta";
+import { useI18n } from "~/i18n";
 import { trackOutbound } from "~/lib/analytics";
 import { getAllPosts } from "~/lib/blog";
 import { getLocaleFromPathname, localizePath, toAbsoluteUrl } from "~/lib/locale-routing";
@@ -186,9 +186,7 @@ export default function AboutRoute() {
               <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-gray-900 dark:text-white mb-3 text-balance">
                 {dict.about.heading}
               </h1>
-              <p className="font-mono text-xs sm:text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-6">
-                {dict.about.identityHandles}
-              </p>
+
               <div className="space-y-4 max-w-3xl text-base sm:text-lg text-gray-600 dark:text-gray-300 leading-relaxed">
                 {dict.about.missionParagraphs.map((paragraph, idx) => (
                   <p key={idx} className="text-pretty">

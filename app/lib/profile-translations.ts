@@ -362,35 +362,35 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       role: "Founder, AI & Data Engineer",
       identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       tagline: "Architecting AI Systems, Lakehouses & Distributed Cloud Engines",
-      bio: "Célio Vieira (celiovieira) is a Founder, AI & Data Engineer building the Aldeon venture ecosystem (aldeon.app) — applied AI pipelines, local voice AI (SpeakOn), air-gapped RAG (RagOn), agent memory governance (MemOn), Spark/Iceberg & dbt/BigQuery lakehouses, and 9 production software products.",
+      bio: "Célio Vieira is a Founder, AI & Data Engineer building the Aldeon venture ecosystem (aldeon.app) — applied AI pipelines, local voice AI (SpeakOn), air-gapped RAG (RagOn), agent memory governance (MemOn), Spark/Iceberg & dbt/BigQuery lakehouses, and 9 production software products.",
       chips: ["Applied AI & RAG", "Lakehouses & Spark", "System Architecture", "FullStack Systems"],
       ctaEcosystem: "Explore Aldeon Ecosystem",
       ctaBlog: "Read Discoveries",
       ctaContact: "Get in Touch",
     },
     meta: {
-      homeTitle: "Célio Vieira (celiovieira) — Founder, AI & Data Engineer",
+      homeTitle: "Célio Vieira — Founder, AI & Data Engineer",
       homeDescription:
-        "Célio Vieira (celiovieira · @celio_vieira · @celio1878) — Founder, AI & Data Engineer building applied AI, lakehouses & Aldeon (aldeon.app).",
+        "Célio Vieira — Founder, AI & Data Engineer building applied AI, lakehouses & Aldeon (aldeon.app).",
       homeKeywords:
         "Célio Vieira, Celio Vieira, celiovieira, celio_vieira, celio1878, aldeon, aldeon.app, founder, ai engineer, data engineer, lakehouse, apache iceberg, spark, rag, dbt, bigquery, aws, systems architecture",
-      blogTitle: "Knowledge Hub — Célio Vieira (celiovieira)",
+      blogTitle: "Knowledge Hub",
       blogDescription:
-        "Engineering blueprints, AI architectures, lakehouses & product systems by Célio Vieira (celiovieira · @celio_vieira · @celio1878).",
-      academyTitle: "Academy — Célio Vieira (celiovieira)",
+        "Engineering blueprints, AI architectures, lakehouses & product systems by Célio Vieira.",
+      academyTitle: "Academy",
       academyDescription:
         "Engineering video courses on YouTube (@celio_vieira) covering local AI, Medallion lakehouses, distributed cloud & Aldeon by Célio Vieira.",
-      venturesTitle: "Aldeon Ventures & Case Studies — Célio Vieira (celiovieira)",
+      venturesTitle: "Aldeon Ventures & Case Studies",
       venturesDescription:
         "Production architecture case studies for all 9 Aldeon products by Célio Vieira: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU Design, and PostHub.",
-      topicsTitle: "Engineering Pillar Topics — Célio Vieira (celiovieira)",
+      topicsTitle: "Engineering Pillar Topics",
       topicsDescription:
         "Curated technical pillars by Célio Vieira covering Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.",
-      aboutTitle: "About Célio Vieira (celiovieira) — AI & Data Engineer",
+      aboutTitle: "About Célio Vieira — AI & Data Engineer",
       aboutDescription:
         "Célio Vieira (celiovieira · @celio_vieira) is a Founder, AI & Data Engineer building applied AI systems, lakehouses & Aldeon (aldeon.app).",
-      notFoundTitle: "Page Not Found — Célio Vieira",
-      errorTitle: "Error — Célio Vieira",
+      notFoundTitle: "Page Not Found",
+      errorTitle: "Error",
     },
     ui: {
       openMenu: "Open navigation menu",
@@ -842,7 +842,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Canonical identity, official handles, and architectural scope for Célio Vieira and the Aldeon venture ecosystem.",
       faqItems: [
         {
-          question: "Who is Célio Vieira (celiovieira / @celio_vieira / @celio1878)?",
+          question: "Who is Célio Vieira?",
           answer:
             "Célio Vieira (also searched as Celio Vieira, celiovieira, @celio_vieira, and @celio1878) is a Founder, AI & Data Engineer, and software systems architect at celiovieira.com. Distinct from homonymous law firms, educators, or corporate managers, he builds applied AI pipelines, air-gapped RAG engines, local LLM stacks, petabyte lakehouses, and the Aldeon ecosystem (aldeon.app).",
         },
@@ -915,7 +915,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       role: "Founder, Engenheiro de IA & Dados",
       identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       tagline: "Arquitetando Sistemas de IA, Lakehouses & Plataformas em Nuvem",
-      bio: "Célio Vieira (celiovieira) é Founder e Engenheiro de IA & Dados à frente do ecossistema Aldeon (aldeon.app) — pipelines de IA aplicada, IA de voz local (SpeakOn), RAG air-gapped (RagOn), governança de memória para agentes (MemOn), lakehouses Spark/Iceberg e dbt/BigQuery, e 9 produtos digitais no ar.",
+      bio: "Célio Vieira é Founder e Engenheiro de IA & Dados à frente do ecossistema Aldeon (aldeon.app) — pipelines de IA aplicada, IA de voz local (SpeakOn), RAG air-gapped (RagOn), governança de memória para agentes (MemOn), lakehouses Spark/Iceberg e dbt/BigQuery, e 9 produtos digitais no ar.",
       chips: [
         "IA Aplicada & RAG",
         "Lakehouses & Spark",
@@ -927,28 +927,28 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       ctaContact: "Entrar em Contato",
     },
     meta: {
-      homeTitle: "Célio Vieira (celiovieira) — Founder, IA & Dados",
+      homeTitle: "Célio Vieira — Founder, IA & Dados",
       homeDescription:
-        "Célio Vieira (celiovieira · @celio_vieira · @celio1878) — Founder, Engenheiro de IA & Dados criando sistemas de IA, lakehouses e a Aldeon.",
+        "Célio Vieira — Founder, Engenheiro de IA & Dados criando sistemas de IA, lakehouses e a Aldeon.",
       homeKeywords:
         "Célio Vieira, Celio Vieira, celiovieira, celio_vieira, celio1878, aldeon, aldeon.app, founder, engenheiro de ia, engenheiro de dados, lakehouse, apache iceberg, spark, rag, dbt, bigquery, aws, arquitetura de sistemas",
-      blogTitle: "Hub de Conhecimento — Célio Vieira (celiovieira)",
+      blogTitle: "Hub de Conhecimento",
       blogDescription:
-        "Blueprints de engenharia, arquiteturas de IA, lakehouses e produtos digitais por Célio Vieira (celiovieira · @celio_vieira · @celio1878).",
-      academyTitle: "Academy — Célio Vieira (celiovieira)",
+        "Blueprints de engenharia, arquiteturas de IA, lakehouses e produtos digitais por Célio Vieira.",
+      academyTitle: "Academy",
       academyDescription:
         "Cursos em vídeo no YouTube (@celio_vieira) sobre IA local, lakehouses Medallion, nuvem distribuída e produtos Aldeon por Célio Vieira.",
-      venturesTitle: "Ventures & Estudos de Caso Aldeon — Célio Vieira (celiovieira)",
+      venturesTitle: "Ventures & Estudos de Caso Aldeon",
       venturesDescription:
         "Estudos de caso de arquitetura em produção dos 9 produtos Aldeon por Célio Vieira: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU Design e PostHub.",
-      topicsTitle: "Pilares Técnicos de Engenharia — Célio Vieira (celiovieira)",
+      topicsTitle: "Pilares Técnicos de Engenharia",
       topicsDescription:
         "Pilares técnicos selecionados por Célio Vieira cobrindo IA Aplicada & RAG, Data Lakehouses, Nuvem Distribuída e Produtos Multiplataforma.",
-      aboutTitle: "Sobre Célio Vieira (celiovieira) — IA & Dados",
+      aboutTitle: "Sobre Célio Vieira — IA & Dados",
       aboutDescription:
         "Célio Vieira (celiovieira · @celio_vieira) é Founder e Engenheiro de IA & Dados criando sistemas de IA, lakehouses e a Aldeon (aldeon.app).",
-      notFoundTitle: "Página Não Encontrada — Célio Vieira",
-      errorTitle: "Erro — Célio Vieira",
+      notFoundTitle: "Página Não Encontrada",
+      errorTitle: "Erro",
     },
     ui: {
       openMenu: "Abrir menu de navegação",
@@ -1400,7 +1400,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Identidade canônica, perfis oficiais e escopo técnico de Célio Vieira e do ecossistema Aldeon.",
       faqItems: [
         {
-          question: "Quem é Célio Vieira (celiovieira / @celio_vieira / @celio1878)?",
+          question: "Quem é Célio Vieira?",
           answer:
             "Célio Vieira (também buscado como Celio Vieira, celiovieira, @celio_vieira e @celio1878) é Founder, Engenheiro de IA & Dados e arquiteto de sistemas em celiovieira.com. Distinto de escritórios de advocacia, educadores ou homônimos corporativos, projeta pipelines de IA aplicada, RAG air-gapped, LLMs locais, lakehouses e o ecossistema Aldeon (aldeon.app).",
         },

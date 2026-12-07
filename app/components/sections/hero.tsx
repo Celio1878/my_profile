@@ -23,18 +23,9 @@ export function Hero() {
           {dict.hero.role}
         </p>
 
-        {/* Official Handle & Domain Strip */}
-        <p className="animate-fade-in-up delay-100 mt-1.5 font-mono text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
-          <Link to={localizedPath("/about")} className="hover:text-primary transition-colors">
-            {dict.hero.identityHandles}
-          </Link>
-        </p>
-
         {/* Entity Headline */}
         <div className="animate-fade-in-up delay-200 mt-3 max-w-4xl mx-auto">
           <h1 className="text-xl sm:text-4xl font-semibold text-slate-800 dark:text-slate-200 leading-snug text-balance">
-            <span className="font-extrabold text-slate-900 dark:text-white">{dict.hero.title}</span>
-            {" — "}
             {dict.hero.tagline}
           </h1>
         </div>
