@@ -115,7 +115,7 @@ export const VENTURES: VentureSpec[] = [
     chips: { en: EN_ECO.swangoChips, "pt-BR": PT_ECO.swangoChips },
     liveUrl: "https://aldeon.app/swango",
     applicationCategory: "FinanceApplication",
-    operatingSystem: "Web, iOS, Android",
+    operatingSystem: "Web, Linux/Desktop, iOS, Android",
     sameAs: ["https://aldeon.app/swango"],
     links: [
       {
@@ -133,32 +133,33 @@ export const VENTURES: VentureSpec[] = [
       },
     ],
     problemSolved: {
-      en: "Eliminates manual spreadsheet reconciliation and mocked market numbers for Brazilian equity, FII, treasury, and global asset investors through deterministic Medallion pipelines and audit-ready financial engines.",
+      en: "Eliminates cloud databases, paid LLM subscriptions, and mocked market numbers for Brazilian equity, FII, crypto, and global asset investors through embedded dbt-duckdb pipelines, local Ollama/WebGPU + scikit-learn ML, and zero-server SHA-256 verification.",
       "pt-BR":
-        "Elimina conciliações manuais em planilhas e cotações fictícias para investidores de B3, FIIs, Tesouro e ativos globais com pipelines Medallion determinísticos e motores financeiros auditáveis.",
+        "Elimina bancos em nuvem, assinaturas de IA pagas e cotações fictícias para investidores de B3, FIIs, cripto e ativos globais com pipelines dbt-duckdb embarcados, Ollama/WebGPU + scikit-learn locais e verificação SHA-256 sem servidor.",
     },
     architectureHighlights: {
       en: [
-        "20-table Bronze → Silver → Gold dbt-core + BigQuery Medallion warehouse with 49/49 automated data quality assertions.",
-        "Native Expo SDK 58 mobile cockpit (expo-sqlite WAL, 5 GPU Skia v2.14 Smart Insights charts, 0 MB Instant AI + on-device llama.rn Receipt Scanner & Privacy Mode).",
-        "Zero-mock asset intelligence indexing 1,076+ B3, CVM, BCB, and SEC EDGAR instruments synced into a sub-50ms hot cache alongside deterministic Risk, CDI NPV & DARF 6015 engines.",
+        "Embedded 20-model Bronze → Silver → Gold dbt-duckdb warehouse (swango.duckdb, 49/49 dbt assertions) + read-only SQL Workbench and two-tier manual B3/CVM/BCB/Crypto/SEC EDGAR ETL reload (127.0.0.1:8020).",
+        "Dual-runtime Local AI & ML Workbench pairing VRAM-aware Ollama (100/100 Numeric & CVM Res. 20 Critic + CLIP Vision OCR) + lazy WebGPU with scikit-learn and pure-TS walk-forward forecasting, K-Means+PCA clustering, IsolationForest anomalies, and factor attribution.",
+        "Zero-cloud React Router 7 Web Console + unreleased 1.0.0 Expo SDK 58 Mobile (GPU Skia, SQLite WAL, fflate binary parsers, 4-tier GGUF/SmolVLM2) connected by stateless #v1= deflate+SHA-256 verifiable share links.",
       ],
       "pt-BR": [
-        "Medallion warehouse Bronze → Silver → Gold em 20 tabelas no dbt-core + BigQuery com 49/49 testes automatizados de qualidade.",
-        "Cockpit mobile nativo Expo SDK 58 (expo-sqlite WAL, 5 gráficos Skia v2.14 em Análises Inteligentes, IA Instantânea 0 MB + Leitor de Cupom Fiscal llama.rn e Modo Privado).",
-        "Inteligência zero-mock indexando 1.076+ ativos B3, CVM, BCB e SEC EDGAR em cache quente sub-50ms com motores determinísticos de Risco, VPL CDI e DARF 6015.",
+        "Warehouse Medallion dbt-duckdb embarcado em 20 modelos (swango.duckdb, 49/49 testes dbt) + SQL Workbench read-only e reload manual em 2 níveis (Quick Sync e SSE dbt) para B3, CVM, BCB, Cripto e SEC EDGAR (127.0.0.1:8020).",
+        "Bancada dupla de IA & ML local unindo Ollama ciente de VRAM (Crítico Numérico CVM Res. 20 nota 100/100 + CLIP Vision OCR) e WebGPU com scikit-learn e TypeScript puro (previsão walk-forward, K-Means+PCA, IsolationForest e atribuição de fatores).",
+        "Console Web zero-cloud em React Router 7 + app Mobile 1.0.0 em Expo SDK 58 (GPU Skia, SQLite WAL, parsers fflate, 4 tiers GGUF/SmolVLM2) integrados por links verificáveis #v1= deflate+SHA-256 sem servidor.",
       ],
     },
     relatedBlueprintSlugs: [
-      "architecting-swango-dbt-bigquery-medallion-b3-finance",
+      "swango-v2-zero-cloud-duckdb-ollama-local-finance",
+      "swango-local-ml-workbench-loopback-pna-zero-mock",
+      "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
       "swango-mobile-local-ai-llama-skia-data-science",
       "swango-mobile-expo-skia-sqlite-finance-cockpit",
+      "architecting-swango-dbt-bigquery-medallion-b3-finance",
       "aldeon-local-first-ai-playbook-desktop-web-mobile",
-      "scaling-lakehouses-spark-iceberg",
-      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
     ],
-    relatedTopicSlugs: ["data-lakehouses", "cloud-systems-devops", "mobile-cross-platform"],
-    relatedTrackIds: ["data-lakehouses", "fullstack-ventures"],
+    relatedTopicSlugs: ["applied-ai-rag", "data-lakehouses", "mobile-cross-platform"],
+    relatedTrackIds: ["local-ai", "data-lakehouses", "fullstack-ventures"],
   },
   {
     slug: "ragon",
@@ -516,6 +517,7 @@ export const VENTURES: VentureSpec[] = [
       ],
     },
     relatedBlueprintSlugs: [
+      "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
       "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
       "on-device-content-intelligence-rag-critic-mobile-vlm",
       "zero-cloud-secret-isolation-five-channel-publishing-hardening",

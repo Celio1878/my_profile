@@ -132,20 +132,20 @@ export const TOPICS: TopicHub[] = [
         "Topologias em petabytes com Apache Spark + Iceberg, pipelines Medallion em BigQuery e otimização FinOps.",
     },
     description: {
-      en: "Production blueprints covering ACID open table formats (Apache Iceberg), Spark partition & compaction tuning on S3, and SwanGo's 20-table dbt-core + BigQuery Medallion warehouse indexing 1,076+ Brazilian B3, CVM, and BCB financial instruments with zero mocks.",
+      en: "Production blueprints covering ACID open table formats (Apache Iceberg), Spark partition & compaction tuning on S3, and SwanGo's zero-cloud 20-model dbt-duckdb + BigQuery Medallion warehouse indexing Brazilian B3, CVM, BCB, Crypto, and SEC EDGAR instruments with zero mocks.",
       "pt-BR":
-        "Blueprints de produção cobrindo tabelas ACID (Apache Iceberg), compactação e particionamento Spark no S3 e o Medallion warehouse de 20 tabelas em dbt-core + BigQuery do SwanGo indexando 1.076+ ativos B3, CVM e BCB sem dados fictícios.",
+        "Blueprints de produção cobrindo tabelas ACID (Apache Iceberg), compactação e particionamento Spark no S3 e o Medallion warehouse de 20 modelos do SwanGo em dbt-duckdb embarcado + BigQuery indexando ativos B3, CVM, BCB, Cripto e SEC EDGAR sem dados fictícios.",
     },
     tldr: {
       en: [
         "Hidden partitioning and scheduled compaction in Apache Iceberg eliminate Hive small-file bottlenecks and S3 listing overhead.",
-        "SwanGo runs a 20-table Bronze-Silver-Gold dbt-core + BigQuery Medallion warehouse (49/49 tests passing) inside free-tier FinOps guardrails.",
-        "Curated Gold tables replicate safely via publish gates into a low-latency operational hot cache (<50ms API reads).",
+        "SwanGo runs a 20-model Bronze-Silver-Gold dbt-duckdb embedded warehouse (49/49 tests passing) with a publish-gated SQLite WAL hot cache.",
+        "Curated Gold tables feed deterministic quantitative engines and scikit-learn / pure-TS walk-forward ML pipelines with zero mocked prices.",
       ],
       "pt-BR": [
         "Particionamento oculto e compactação programada no Apache Iceberg eliminam o gargalo de small files e chamadas caras ao S3.",
-        "O SwanGo opera um Medallion warehouse de 20 tabelas em dbt-core + BigQuery (49/49 testes) dentro do tier gratuito de FinOps.",
-        "Tabelas Gold passam por portões de publicação para alimentar caches operacionais quentes em sub-50ms.",
+        "O SwanGo opera um Medallion warehouse de 20 modelos em dbt-duckdb embarcado (49/49 testes) com cache quente SQLite WAL protegido por publish-gate.",
+        "Tabelas Gold alimentam motores quantitativos determinísticos e pipelines ML walk-forward em scikit-learn / TS puro sem cotações fictícias.",
       ],
     },
     keywords: [

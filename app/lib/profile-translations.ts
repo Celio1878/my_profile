@@ -362,7 +362,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       role: "Founder, AI & Data Engineer",
       identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       tagline: "Architecting AI Systems, Lakehouses & Distributed Cloud Engines",
-      bio: "Célio Vieira is a Founder, AI & Data Engineer building the Aldeon venture ecosystem (aldeon.app) — applied AI pipelines, local voice AI (SpeakOn), air-gapped RAG (RagOn), agent memory governance (MemOn), Spark/Iceberg & dbt/BigQuery lakehouses, and 9 production software products.",
+      bio: "Célio Vieira is a Founder, AI & Data Engineer building the Aldeon venture ecosystem (aldeon.app) — applied AI pipelines, zero-cloud desktop/mobile AI across SpeakOn, PostHub, and SwanGo, air-gapped RAG (RagOn), agent memory governance (MemOn), DuckDB + Spark/Iceberg lakehouses, and 9 production software products.",
       chips: ["Applied AI & RAG", "Lakehouses & Spark", "System Architecture", "FullStack Systems"],
       ctaEcosystem: "Explore Aldeon Ecosystem",
       ctaBlog: "Read Discoveries",
@@ -415,9 +415,9 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "9 Active Products",
         "Vercel Edge SSR (gru1)",
         "TypeScript 7 • Biome",
-        "AWS • GCP • Supabase • BigQuery",
-        "dbt-core & Terraform IaC",
-        "SpeakOn, PostHub, MemOn & RagOn OSS",
+        "DuckDB • Spark • Iceberg",
+        "AWS • GCP • dbt-duckdb",
+        "SpeakOn, PostHub & SwanGo Apache-2.0",
       ],
       visitAldeon: "Visit aldeon.app",
       architectureDeepDive: "Architecture Deep-Dive",
@@ -453,17 +453,17 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       githubServicesRepo: "Services Repo",
       swangoTitle: "SwanGo",
       swangoTagline:
-        "B3 market intelligence, $0/mo dbt + BigQuery Medallion warehouse & native Mobile AI finance cockpit.",
+        "Zero-cloud Apache-2.0 dbt-duckdb Medallion warehouse, Ollama/WebGPU AI & local ML Workbench.",
       swangoDescription:
-        'Zero-mock financial control across Web and native Mobile (Expo SDK 58, 5 GPU Skia Smart Insights charts, Dual Local AI: 0 MB Instant AI + on-device llama.rn Receipt Scanner), indexing 1,076+ B3, CVM, BCB, Crypto & SEC EDGAR assets via a 20-table dbt-core + BigQuery Medallion warehouse (49/49 dbt tests), "Can I Buy?" CDI NPV, Risk/Stress & DARF 6015 engines, and SHA-256 workspaces.',
-      swangoMeta: "Web + Mobile • BigQuery + dbt",
+        '100% free zero-cloud financial data engineering, interactive dashboards, local AI & ML workbench across Web, Desktop Loopback (127.0.0.1:8020), and Expo SDK 58 Mobile 1.0.0: embedded 20-model dbt-duckdb warehouse (49/49 tests) + read-only SQL Workbench, Ollama (100/100 Numeric & CVM Res. 20 Critic) & WebGPU copilots, scikit-learn & Browser-TS ML Lab, "Can I Buy?" CDI NPV, DARF 6015, and stateless #v1= share links.',
+      swangoMeta: "Apache-2.0 • dbt-duckdb + Local ML",
       swangoChips: [
-        "dbt-core + BigQuery (49/49 Tests)",
-        "Expo SDK 58 + GPU Skia",
-        "Dual Local AI (llama.rn)",
-        "1,076+ B3/CVM/BCB Assets",
-        "SHA-256 Workspaces",
-        "6-Stage Simulator & Academy",
+        "100% Free Apache-2.0",
+        "dbt-duckdb (49/49 Tests)",
+        "scikit-learn + Browser ML",
+        "Ollama & WebGPU (100/100 Critic)",
+        "Expo SDK 58 Mobile 1.0.0",
+        "#v1= Stateless Share Links",
       ],
       ragonTitle: "RagOn (rag-on)",
       ragonTagline:
@@ -604,18 +604,18 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           ],
         },
         {
-          title: "Lakehouses & Data Engineering",
+          title: "Lakehouses, DuckDB & Data Engineering",
           description:
-            "Designing high-throughput streaming and batch lakehouses and Medallion warehouses (dbt-core with 49/49 tests, BigQuery) handling billions of events with ACID transactions, partition evolution, and S3 cost optimization using Spark and Iceberg.",
+            "Designing high-throughput streaming and batch lakehouses (Apache Spark, Apache Iceberg) and embedded zero-cloud Medallion warehouses (dbt-duckdb, SQLite WAL, read-only SQL + scikit-learn ML) alongside cloud BigQuery pipelines handling billions of events with ACID transactions.",
           tags: [
             "Apache Spark",
             "Apache Iceberg",
-            "dbt-core (49/49 Tests)",
+            "dbt-duckdb (49/49 Tests)",
+            "scikit-learn Local ML",
             "BigQuery Medallion",
             "Kafka",
             "Airflow",
             "AWS Glue",
-            "Athena",
           ],
         },
         {
@@ -705,7 +705,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
-        "This external Substack article is displayed in its original English edition. All 29 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+        "This external Substack article is displayed in its original English edition. All 32 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
       tldrTitle: "Key Takeaways (TL;DR)",
       tldrBadge: "Summary",
       exploreTopicsTitle: "Explore Engineering Pillars",
@@ -810,7 +810,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       buildingList: [
         "Expanding Aldeon (aldeon.app) as a consolidated 9-product Edge SSR platform in gru1 using TypeScript 7, Biome, bun:test, AST-verified bilingual i18n, and strict route bundle budgets.",
         "Building SpeakOn (aldeon.app/speakon) as a 100% free Apache-2.0 voice AI tutor & Mandarin Studio across desktop GPU (faster-whisper, Ollama, Kokoro-82M) and standalone Expo SDK 58 mobile (llama.rn, whisper.rn, Sherpa-ONNX neural TTS).",
-        "Operating SwanGo (aldeon.app/swango) across Web & Expo SDK 58 Mobile (GPU Skia Smart Insights, Dual Local AI llama.rn + 0 MB Instant AI) backed by a $0/mo dbt-core + BigQuery 20-table Medallion warehouse (49/49 tests).",
+        "Operating SwanGo (aldeon.app/swango, Apache-2.0) across Desktop (127.0.0.1:8020 dbt-duckdb 20-model Medallion warehouse, SQLite WAL, VRAM-aware Ollama, scikit-learn ML), Web (WebGPU, pure-TS ML Lab, #v1= share links), and unreleased Expo SDK 58 Mobile 1.0.0.",
         "Launching RagOn (aldeon.app/rag-on) as a 100% free air-gapped zero-leak RAG studio featuring a live 6-stage BM25 + 3-gram X-Ray (<2ms, $0), client-side corpus auditor & 7-file CLI (init-rag-on.mjs).",
         "Advancing MemOn (aldeon.app/mem-on, formerly OnMemory) as a reusable 3-phase AI agent memory governance protocol with an interactive stack composer, <20KB client linter & init-mem-on.mjs CLI.",
         "Scaling HandSpeak (aldeon.app/handspeak) with 60 FPS 3D Libras vision, A–Z & 0–10 WebGL tutor, Practice Mode scoring, Gemini 3.8 Flash translation, persistent history, P2P WebRTC & Libras Academy.",
@@ -860,7 +860,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "What technical blueprints and Academy courses does Célio Vieira publish?",
           answer:
-            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 97 technical articles (including 29 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, PostHub v2 zero-cloud publishing & local RAG/Critic, SwanGo Mobile & dbt-core Medallion warehouses, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
+            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 100 technical articles (including 32 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, PostHub v2 zero-cloud publishing & local RAG/Critic, SwanGo dbt-duckdb Medallion + local ML workbench, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
       socialsTitle: "Connect & Inquire",
@@ -916,7 +916,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       role: "Founder, Engenheiro de IA & Dados",
       identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       tagline: "Arquitetando Sistemas de IA, Lakehouses & Plataformas em Nuvem",
-      bio: "Célio Vieira é Founder e Engenheiro de IA & Dados à frente do ecossistema Aldeon (aldeon.app) — pipelines de IA aplicada, IA de voz local (SpeakOn), RAG air-gapped (RagOn), governança de memória para agentes (MemOn), lakehouses Spark/Iceberg e dbt/BigQuery, e 9 produtos digitais no ar.",
+      bio: "Célio Vieira é Founder e Engenheiro de IA & Dados à frente do ecossistema Aldeon (aldeon.app) — pipelines de IA aplicada, IA local zero-cloud no SpeakOn, PostHub e SwanGo, RAG air-gapped (RagOn), governança de memória (MemOn), lakehouses DuckDB + Spark/Iceberg e 9 produtos digitais no ar.",
       chips: [
         "IA Aplicada & RAG",
         "Lakehouses & Spark",
@@ -974,9 +974,9 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "9 Produtos Ativos",
         "Vercel Edge SSR (gru1)",
         "TypeScript 7 • Biome",
-        "AWS • GCP • Supabase • BigQuery",
-        "dbt-core & Terraform IaC",
-        "SpeakOn, PostHub, MemOn & RagOn OSS",
+        "DuckDB • Spark • Iceberg",
+        "AWS • GCP • dbt-duckdb",
+        "SpeakOn, PostHub & SwanGo Apache-2.0",
       ],
       visitAldeon: "Acessar aldeon.app",
       architectureDeepDive: "Arquitetura em Detalhes",
@@ -1012,17 +1012,17 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       githubServicesRepo: "Repo Serviços",
       swangoTitle: "SwanGo",
       swangoTagline:
-        "Inteligência de mercado B3, Medallion warehouse dbt + BigQuery & cockpit financeiro mobile com IA local.",
+        "Warehouse Medallion dbt-duckdb Apache-2.0 zero-cloud, IA Ollama/WebGPU & Bancada de ML Local.",
       swangoDescription:
-        'Controle financeiro zero-mock na Web e no Mobile nativo (Expo SDK 58, 5 gráficos Skia GPU em Análises Inteligentes, IA Local Dual: IA Instantânea 0 MB + Leitor de Cupom Fiscal via llama.rn), indexando 1.076+ ativos B3, CVM, BCB, Cripto e SEC EDGAR em 20 tabelas dbt-core + BigQuery (49/49 testes dbt), "Posso Comprar?" (VPL vs. CDI), Risco/Estresse, DARF 6015 e workspaces SHA-256.',
-      swangoMeta: "Web + Mobile • BigQuery + dbt",
+        'Engenharia de dados financeiros zero-cloud 100% gratuita, dashboards interativos, IA & ML local na Web, Desktop Loopback (127.0.0.1:8020) e Mobile Expo SDK 58 (1.0.0): warehouse dbt-duckdb de 20 modelos (49/49 testes) + SQL Workbench read-only, Ollama (Crítico CVM Res. 20 nota 100/100) & WebGPU, Lab ML em scikit-learn e TypeScript puro, "Posso Comprar?" no CDI, DARF 6015 e links #v1= sem servidor.',
+      swangoMeta: "Apache-2.0 • dbt-duckdb + ML Local",
       swangoChips: [
-        "dbt-core + BigQuery (49/49 Testes)",
-        "Expo SDK 58 + Skia GPU",
-        "IA Local Dual (llama.rn)",
-        "1.076+ Ativos B3/CVM/BCB",
-        "Workspaces SHA-256",
-        "Simulador 6 Etapas & Academia",
+        "100% Gratuito Apache-2.0",
+        "dbt-duckdb (49/49 Testes)",
+        "scikit-learn + ML Browser",
+        "Ollama & WebGPU (100/100 Crítico)",
+        "Mobile Expo SDK 58 (1.0.0)",
+        "Links #v1= Sem Servidor",
       ],
       ragonTitle: "RagOn (rag-on)",
       ragonTagline:
@@ -1164,18 +1164,18 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           ],
         },
         {
-          title: "Lakehouses & Engenharia de Dados",
+          title: "Lakehouses, DuckDB & Engenharia de Dados",
           description:
-            "Desenvolvimento de lakehouses streaming e batch e Medallion warehouses (dbt-core com 49/49 testes, BigQuery) para bilhões de eventos com transações ACID, evolução de partições e otimização de custo S3 via Spark e Iceberg.",
+            "Desenvolvimento de lakehouses streaming e batch (Apache Spark, Apache Iceberg) e warehouses Medallion zero-cloud embarcados (dbt-duckdb, SQLite WAL, SQL read-only + ML scikit-learn) além de pipelines BigQuery em escala com transações ACID.",
           tags: [
             "Apache Spark",
             "Apache Iceberg",
-            "dbt-core (49/49 Testes)",
+            "dbt-duckdb (49/49 Testes)",
+            "scikit-learn ML Local",
             "BigQuery Medallion",
             "Kafka",
             "Airflow",
             "AWS Glue",
-            "Athena",
           ],
         },
         {
@@ -1264,7 +1264,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
-        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 29 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 32 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
       tldrTitle: "Pontos-Chave (TL;DR)",
       tldrBadge: "Resumo",
       exploreTopicsTitle: "Explorar Pilares de Engenharia",
@@ -1369,7 +1369,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       buildingList: [
         "Expandindo a Aldeon (aldeon.app) como plataforma Edge SSR consolidada para 9 produtos em gru1 com TypeScript 7, Biome, bun:test, i18n verificado via AST e orçamentos estritos de bundle.",
         "Construindo o SpeakOn (aldeon.app/speakon) como tutor de voz IA e Estúdio de Mandarim Apache-2.0 100% gratuito no desktop GPU (faster-whisper, Ollama, Kokoro-82M) e mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, Sherpa-ONNX TTS neural).",
-        "Operando o SwanGo (aldeon.app/swango) na Web e no Mobile Expo SDK 58 (Análises Inteligentes Skia GPU, IA Local Dual llama.rn + IA Instantânea 0 MB) com Medallion warehouse de 20 tabelas em dbt-core + BigQuery (49/49 testes).",
+        "Operando o SwanGo (aldeon.app/swango, Apache-2.0) no Desktop (127.0.0.1:8020 warehouse Medallion dbt-duckdb de 20 modelos, SQLite WAL, Ollama ciente de VRAM, scikit-learn ML), na Web (WebGPU, Lab ML em TS puro, links #v1=) e no app Mobile 1.0.0 em Expo SDK 58.",
         "Lançando o RagOn (aldeon.app/rag-on) como estúdio gratuito de RAG air-gapped zero-leak com Raio-X BM25 + 3-gramas em 6 estágios (<2ms, $0), auditor client-side e CLI multi-stack (init-rag-on.mjs).",
         "Evoluindo o MemOn (aldeon.app/mem-on, antigo OnMemory) como protocolo reutilizável de memória em 3 fases para agentes de IA com Stack Composer, linter <20KB e CLI init-mem-on.mjs.",
         "Aprimorando o HandSpeak (aldeon.app/handspeak) com visão 3D de Libras a 60 FPS, tutor WebGL A–Z e 0–10, Modo Prática, tradução Gemini 3.8 Flash, histórico persistente, WebRTC P2P e Academia de Libras.",
@@ -1419,7 +1419,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
-            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 97 artigos técnicos (incluindo 29 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), publicação zero-cloud PostHub v2 com RAG e Crítico local, SwanGo Mobile e Medallion warehouses com dbt-core + BigQuery, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 100 artigos técnicos (incluindo 32 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), publicação zero-cloud PostHub v2 com RAG e Crítico local, SwanGo com dbt-duckdb Medallion + bancada de ML local, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
         },
       ],
       socialsTitle: "Conexão & Contato",
