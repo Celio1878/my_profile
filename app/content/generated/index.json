@@ -1,5 +1,125 @@
 [
   {
+    "slug": "swango-v2-zero-cloud-duckdb-ollama-local-finance",
+    "title": "SwanGo v2: Replacing Paid Cloud AI and BigQuery with Embedded dbt-duckdb, Ollama, and On-Device GBNF Finance",
+    "description": "How we replaced Gemini, Cloud Run, BigQuery, Supabase, Stripe, and 18 Vercel API routes across SwanGo Desktop, Web, and Mobile with an Apache-2.0 zero-cloud…",
+    "excerpt": "Personal financial statements, brokerage notes, tax ledgers, and household budgets are among the most sensitive datasets an individual owns. While SwanGo (aldeon.app/swango) originally shipped on Google Cloud Run, BigQuery, Supabase RLS, Stripe, RevenueCa…",
+    "tldr": [
+      "Why Personal Finance Belongs 100% on Local Hardware — Personal financial statements, brokerage notes, tax ledgers, and household budgets are among the most sensitive…",
+      "1. Embedded dbt-duckdb Medallion Warehouse & The Catalog-Stem Pitfall — Rather than discarding our investment in SQL data quality, we migrated every Bronze, Silver, and Gold…",
+      "2. Outperforming Single-Shot Cloud Models with VRAM-Aware Local AI — Replacing a single cloud LLM prompt with a structured local architecture allowed us to ship four…",
+      "Live RTX 3070 8 GB Benchmark & Numeric Critic Results — On an 8 GB desktop GPU (~6.9 GB free VRAM behind a desktop compositor), routing 3 sequential research passes…"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Local AI",
+      "DuckDB",
+      "dbt",
+      "Ollama",
+      "Local-First",
+      "Open Source"
+    ],
+    "readTimeMinutes": 6,
+    "wordCount": 1091,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-personal-finance-belongs-100-on-local-hardware",
+        "text": "Why Personal Finance Belongs 100% on Local Hardware",
+        "level": 2
+      },
+      {
+        "id": "1-embedded-dbt-duckdb-medallion-warehouse-the-catalog-stem-pitfall",
+        "text": "1. Embedded dbt-duckdb Medallion Warehouse & The Catalog-Stem Pitfall",
+        "level": 2
+      },
+      {
+        "id": "2-outperforming-single-shot-cloud-models-with-vram-aware-local-ai",
+        "text": "2. Outperforming Single-Shot Cloud Models with VRAM-Aware Local AI",
+        "level": 2
+      },
+      {
+        "id": "live-rtx-3070-8-gb-benchmark-numeric-critic-results",
+        "text": "Live RTX 3070 8 GB Benchmark & Numeric Critic Results",
+        "level": 3
+      },
+      {
+        "id": "3-zero-relay-web-console-stateless-v1-verifiable-sharing",
+        "text": "3. Zero-Relay Web Console & Stateless #v1= Verifiable Sharing",
+        "level": 2
+      },
+      {
+        "id": "4-standalone-swango-mobile-v200-expo-sdk-58-llamarn-gbnf",
+        "text": "4. Standalone SwanGo Mobile v2.0.0 (Expo SDK 58 + llama.rn GBNF)",
+        "level": 2
+      },
+      {
+        "id": "verification-matrix",
+        "text": "Verification Matrix",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SwanGo v2: Substituindo IA Paga e BigQuery por dbt-duckdb Embarcado, Ollama e Finanças Locais com GBNF",
+        "description": "Como substituímos Gemini, Cloud Run, BigQuery, Supabase, Stripe e 18 rotas de API na Vercel no SwanGo Desktop, Web e Mobile por uma stack Apache-2.0…",
+        "excerpt": "Extratos bancários, notas de corretagem, apuração de DARF e orçamento familiar estão entre os dados mais sensíveis de qualquer pessoa. Embora o SwanGo (aldeon.app/swango) tenha nascido sobre Google Cloud Run, BigQuery, Supabase RLS, Stripe, RevenueCat e G…",
+        "tldr": [
+          "Por Que Finanças Pessoais Pertencem 100% ao Hardware Local — Extratos bancários, notas de corretagem, apuração de DARF e orçamento familiar estão entre os dados mais…",
+          "1. Warehouse Medallion dbt-duckdb Embarcado e a Colisão de Catálogo — Em vez de abrir mão da governança de dados em SQL, migramos todos os modelos Bronze, Silver e Gold do…",
+          "2. Superando Modelos em Nuvem de Chamada Única com IA Local Ciente de VRAM — Trocar um prompt único pago na nuvem por uma arquitetura local estruturada permitiu quatro…",
+          "Benchmark Real na RTX 3070 (8 GB) e Auditoria do Crítico Numérico — Em uma GPU desktop de 8 GB (~6,9 GB livres com o compositor gráfico ativo), enviar 3 passagens…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-financas-pessoais-pertencem-100-ao-hardware-local",
+            "text": "Por Que Finanças Pessoais Pertencem 100% ao Hardware Local",
+            "level": 2
+          },
+          {
+            "id": "1-warehouse-medallion-dbt-duckdb-embarcado-e-a-colisao-de-catalogo",
+            "text": "1. Warehouse Medallion dbt-duckdb Embarcado e a Colisão de Catálogo",
+            "level": 2
+          },
+          {
+            "id": "2-superando-modelos-em-nuvem-de-chamada-unica-com-ia-local-ciente-de-vram",
+            "text": "2. Superando Modelos em Nuvem de Chamada Única com IA Local Ciente de VRAM",
+            "level": 2
+          },
+          {
+            "id": "benchmark-real-na-rtx-3070-8-gb-e-auditoria-do-critico-numerico",
+            "text": "Benchmark Real na RTX 3070 (8 GB) e Auditoria do Crítico Numérico",
+            "level": 3
+          },
+          {
+            "id": "3-console-web-sem-relays-e-links-verificaveis-v1-sem-servidor",
+            "text": "3. Console Web Sem Relays e Links Verificáveis #v1= Sem Servidor",
+            "level": 2
+          },
+          {
+            "id": "4-swango-mobile-v200-independente-expo-sdk-58-llamarn-gbnf",
+            "text": "4. SwanGo Mobile v2.0.0 Independente (Expo SDK 58 + llama.rn GBNF)",
+            "level": 2
+          },
+          {
+            "id": "matriz-de-validacao",
+            "text": "Matriz de Validação",
+            "level": 2
+          }
+        ],
+        "wordCount": 1138,
+        "readTimeMinutes": 6
+      }
+    }
+  },
+  {
     "slug": "on-device-content-intelligence-rag-critic-mobile-vlm",
     "title": "On-Device Content Intelligence: Per-Platform JSON-Schema Passes, Voice Memory RAG, Editorial Critic & SmolVLM2 on Expo SDK 58",
     "description": "Inside PostHub's local AI pipeline: per-platform token budgets, BM25 + 3-gram Creator Voice Memory RAG, a 0–100 Editorial Critic, Qwen3-4B, and…",

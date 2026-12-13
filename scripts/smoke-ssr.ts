@@ -220,6 +220,18 @@ const checks: Check[] = [
     excludes: ["Triple Local", "withLocalNetworkOllama"],
   },
   {
+    name: "SwanGo v2 zero-cloud dbt-duckdb & Ollama blueprint renders cleanly in EN",
+    path: "/blog/swango-v2-zero-cloud-duckdb-ollama-local-finance",
+    status: 200,
+    includes: ["dbt-duckdb", "swango.duckdb", "127.0.0.1:8020", "7.40 s", "Numeric Critic"],
+  },
+  {
+    name: "Portuguese SwanGo v2 zero-cloud blueprint renders cleanly in pt-BR",
+    path: "/pt/blog/swango-v2-zero-cloud-duckdb-ollama-local-finance",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "dbt-duckdb", "swango.duckdb", "127.0.0.1:8020"],
+  },
+  {
     name: "blueprint headings render clean (no raw backticks)",
     path: "/blog/architecting-swango-dbt-bigquery-medallion-b3-finance",
     status: 200,
