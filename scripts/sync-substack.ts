@@ -293,6 +293,9 @@ const PROTECTED_SLUGS = new Set([
   "on-device-content-intelligence-rag-critic-mobile-vlm",
   "zero-cloud-secret-isolation-five-channel-publishing-hardening",
   "aldeon-local-first-ai-playbook-desktop-web-mobile",
+  "swango-v2-zero-cloud-duckdb-ollama-local-finance",
+  "swango-local-ml-workbench-loopback-pna-zero-mock",
+  "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {

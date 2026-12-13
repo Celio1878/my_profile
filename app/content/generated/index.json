@@ -49,8 +49,8 @@
         "level": 2
       },
       {
-        "id": "4-standalone-swango-mobile-v200-expo-sdk-58-llamarn-gbnf",
-        "text": "4. Standalone SwanGo Mobile v2.0.0 (Expo SDK 58 + llama.rn GBNF)",
+        "id": "4-standalone-swango-mobile-100-expo-sdk-58-llamarn-gbnf",
+        "text": "4. Standalone SwanGo Mobile 1.0.0 (Expo SDK 58 + llama.rn GBNF)",
         "level": 2
       },
       {
@@ -104,8 +104,8 @@
             "level": 2
           },
           {
-            "id": "4-swango-mobile-v200-independente-expo-sdk-58-llamarn-gbnf",
-            "text": "4. SwanGo Mobile v2.0.0 Independente (Expo SDK 58 + llama.rn GBNF)",
+            "id": "4-swango-mobile-100-independente-expo-sdk-58-llamarn-gbnf",
+            "text": "4. SwanGo Mobile 1.0.0 Independente (Expo SDK 58 + llama.rn GBNF)",
             "level": 2
           },
           {
@@ -450,6 +450,136 @@
     }
   },
   {
+    "slug": "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
+    "title": "One Loopback Pattern, Three Local AI Workloads: Engineering SpeakOn, PostHub, and SwanGo Across the Aldeon Ecosystem",
+    "description": "Architectural retrospective comparing how SpeakOn (voice AI), PostHub (multimodal publishing), and SwanGo (Medallion DuckDB & ML) converged on a zero-cloud…",
+    "excerpt": "Operating nine specialized software applications inside Aldeon (aldeon.app) forced an honest architectural split that textbook system design diagrams rarely discuss: which workloads gain security and precision from leaving the cloud entirely, and which ge…",
+    "tldr": [
+      "1. Not Every Product Belongs in the Cloud—and Not Every Product Belongs Only Offline — Operating nine specialized software applications inside Aldeon (aldeon.app) forced an…",
+      "2. Why SpeakOn, PostHub, and SwanGo Converged on the Same Loopback Blueprint — Even though audio tutoring, social publishing, and quantitative finance share almost no domain…",
+      "1. Port-Scoped FastAPI Desktop Orchestrators with PNA + StrictOrigin — Each product runs a self-contained uv-managed Python FastAPI backend bound strictly to loopback…",
+      "3. VRAM-Aware Two-Lane Local Inference + Deterministic Critics — On an 8 GB desktop GPU (~6.9 GB free VRAM), naively dispatching multi-pass calls or audio pipelines…"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Local AI",
+      "Architecture",
+      "Ollama",
+      "DuckDB",
+      "React Native",
+      "Open Source"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 774,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-not-every-product-belongs-in-the-cloudand-not-every-product-belongs-only-offline",
+        "text": "1. Not Every Product Belongs in the Cloud—and Not Every Product Belongs Only Offline",
+        "level": 2
+      },
+      {
+        "id": "2-why-speakon-posthub-and-swango-converged-on-the-same-loopback-blueprint",
+        "text": "2. Why SpeakOn, PostHub, and SwanGo Converged on the Same Loopback Blueprint",
+        "level": 2
+      },
+      {
+        "id": "1-port-scoped-fastapi-desktop-orchestrators-with-pna-strictorigin",
+        "text": "1. Port-Scoped FastAPI Desktop Orchestrators with PNA + StrictOrigin",
+        "level": 3
+      },
+      {
+        "id": "2-sqlite-wal-vaults-with-domain-appropriate-isolation",
+        "text": "2. SQLite WAL Vaults with Domain-Appropriate Isolation",
+        "level": 3
+      },
+      {
+        "id": "3-vram-aware-two-lane-local-inference-deterministic-critics",
+        "text": "3. VRAM-Aware Two-Lane Local Inference + Deterministic Critics",
+        "level": 3
+      },
+      {
+        "id": "4-standalone-expo-sdk-58-mobile-without-mandatory-desktop-tethering",
+        "text": "4. Standalone Expo SDK 58 Mobile Without Mandatory Desktop Tethering",
+        "level": 3
+      },
+      {
+        "id": "3-selective-cloud-evolution-bys-v202-pack-v101-tatu-v101-and-handspeak",
+        "text": "3. Selective Cloud Evolution: BYS v2.0.2, Pack v1.0.1, TATU v1.0.1, and HandSpeak",
+        "level": 2
+      },
+      {
+        "id": "4-key-engineering-takeaways-for-multi-product-teams",
+        "text": "4. Key Engineering Takeaways for Multi-Product Teams",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Um Padrão Loopback, Três Cargas de IA Local: Lições de Engenharia do SpeakOn, PostHub e SwanGo no Ecossistema Aldeon",
+        "description": "Retrospectiva arquitetural comparando como SpeakOn (IA de voz), PostHub (publicação multimodal) e SwanGo (DuckDB Medallion & ML) convergiram para um padrão…",
+        "excerpt": "Operar nove produtos especializados dentro da Aldeon (aldeon.app) impôs uma separação arquitetural prática que raramente aparece em diagramas teóricos: quais cargas ganham segurança e precisão saindo totalmente da nuvem, e quais precisam de coordenação mu…",
+        "tldr": [
+          "1. Nem Todo Sistema Pertence à Nuvem — e Nem Todo Produto Deve Ser Apenas Offline — Operar nove produtos especializados dentro da Aldeon (aldeon.app) impôs uma separação…",
+          "2. Por Que SpeakOn, PostHub e SwanGo Convergiram para o Mesmo Padrão Loopback — Embora tutoria de idiomas por voz, publicação social e finanças quantitativas quase não…",
+          "1. Orquestradores FastAPI por Porta Fixa com PNA + StrictOrigin — Cada serviço sobe um backend Python FastAPI isolado em 127.0.0.1 nas portas 8000, 8010 e 8020.",
+          "3. Inferência Local Ciente de VRAM + Críticos Determinísticos — Em GPUs desktop de 8 GB (~6,9 GB livres), disparar várias etapas LLM em sequência junto de modelos pesados…"
+        ],
+        "headings": [
+          {
+            "id": "1-nem-todo-sistema-pertence-a-nuvem-e-nem-todo-produto-deve-ser-apenas-offline",
+            "text": "1. Nem Todo Sistema Pertence à Nuvem — e Nem Todo Produto Deve Ser Apenas Offline",
+            "level": 2
+          },
+          {
+            "id": "2-por-que-speakon-posthub-e-swango-convergiram-para-o-mesmo-padrao-loopback",
+            "text": "2. Por Que SpeakOn, PostHub e SwanGo Convergiram para o Mesmo Padrão Loopback",
+            "level": 2
+          },
+          {
+            "id": "1-orquestradores-fastapi-por-porta-fixa-com-pna-strictorigin",
+            "text": "1. Orquestradores FastAPI por Porta Fixa com PNA + StrictOrigin",
+            "level": 3
+          },
+          {
+            "id": "2-cofres-sqlite-wal-com-isolamento-especifico-de-dominio",
+            "text": "2. Cofres SQLite WAL com Isolamento Específico de Domínio",
+            "level": 3
+          },
+          {
+            "id": "3-inferencia-local-ciente-de-vram-criticos-deterministicos",
+            "text": "3. Inferência Local Ciente de VRAM + Críticos Determinísticos",
+            "level": 3
+          },
+          {
+            "id": "4-mobile-expo-sdk-58-autonomo-sem-dependencia-obrigatoria-do-pc",
+            "text": "4. Mobile Expo SDK 58 Autônomo Sem Dependência Obrigatória do PC",
+            "level": 3
+          },
+          {
+            "id": "3-evolucoes-seletivas-em-nuvem-bys-v202-pack-v101-tatu-v101-e-handspeak",
+            "text": "3. Evoluções Seletivas em Nuvem: BYS v2.0.2, Pack v1.0.1, TATU v1.0.1 e HandSpeak",
+            "level": 2
+          },
+          {
+            "id": "4-licoes-praticas-de-engenharia-para-suites-multi-produto",
+            "text": "4. Lições Práticas de Engenharia para Suítes Multi-Produto",
+            "level": 2
+          }
+        ],
+        "wordCount": 783,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "zero-cloud-secret-isolation-five-channel-publishing-hardening",
     "title": "Zero-Cloud Secret Isolation & 5-Channel Publishing Hardening: OS Keyring Vaults, Substack ProseMirror & Loopback OAuth PKCE",
     "description": "Hardening local-first social publishing: OS Keyring Fernet vaults, zero IndexedDB secrets, PBKDF2 backups, Substack ProseMirror JSON serialization, and…",
@@ -545,6 +675,126 @@
         ],
         "wordCount": 625,
         "readTimeMinutes": 4
+      }
+    }
+  },
+  {
+    "slug": "swango-local-ml-workbench-loopback-pna-zero-mock",
+    "title": "Walk-Forward Local ML & Loopback PNA Resilience: Inside SwanGo's Zero-Mock Quantitative Workbench",
+    "description": "How we engineered SwanGo's scikit-learn and pure-TypeScript ML Workbench, eliminated chronological scaler leakage, fixed dynamic localhost CORS/Private…",
+    "excerpt": "Most consumer fintech products confuse \"AI features\" with sending user portfolio data to a cloud endpoint or returning decorative forecasts with zero out-of-sample evaluation. Inside SwanGo (aldeon.app/swango), our Data Engineering, Visualization, Local A…",
+    "tldr": [
+      "1. Dual-Runtime Local Machine Learning Without Cloud Compute — Most consumer fintech products confuse \"AI features\" with sending user portfolio data to a cloud endpoint or…",
+      "2. Eliminating Look-Ahead Leakage in Financial Time Series — A common bug in quick ML prototypes is normalizing an entire price or return series…",
+      "3. Debugging Real Loopback Pitfalls: CORS, PNA Preflights & Blocking Health Probes — Bridging a public HTTPS origin (https://aldeon.app or local Vite http://localhost:5174)…",
+      "A. Middleware Execution Order Matters for Private Network Access (PNA) — Chrome's Private Network Access specification sends an OPTIONS preflight with…"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Local AI",
+      "Machine Learning",
+      "DuckDB",
+      "Data Engineering",
+      "TypeScript",
+      "Security"
+    ],
+    "readTimeMinutes": 5,
+    "wordCount": 867,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-dual-runtime-local-machine-learning-without-cloud-compute",
+        "text": "1. Dual-Runtime Local Machine Learning Without Cloud Compute",
+        "level": 2
+      },
+      {
+        "id": "2-eliminating-look-ahead-leakage-in-financial-time-series",
+        "text": "2. Eliminating Look-Ahead Leakage in Financial Time Series",
+        "level": 2
+      },
+      {
+        "id": "3-debugging-real-loopback-pitfalls-cors-pna-preflights-blocking-health-probes",
+        "text": "3. Debugging Real Loopback Pitfalls: CORS, PNA Preflights & Blocking Health Probes",
+        "level": 2
+      },
+      {
+        "id": "a-middleware-execution-order-matters-for-private-network-access-pna",
+        "text": "A. Middleware Execution Order Matters for Private Network Access (PNA)",
+        "level": 3
+      },
+      {
+        "id": "b-non-blocking-healthready-under-duckdb-writes-stopped-ollama",
+        "text": "B. Non-Blocking /health/ready Under DuckDB Writes & Stopped Ollama",
+        "level": 3
+      },
+      {
+        "id": "c-decoupling-health-reachability-from-healthready-telemetry",
+        "text": "C. Decoupling /health Reachability from /health/ready Telemetry",
+        "level": 3
+      },
+      {
+        "id": "4-zero-mock-live-data-hydration-fixing-the-1-point-crypto-3-asset-universe-bugs",
+        "text": "4. Zero-Mock Live Data Hydration: Fixing the 1-Point Crypto & 3-Asset Universe Bugs",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "ML Walk-Forward Local e Resiliência Loopback PNA: Por Dentro da Bancada Quantitativa Zero-Mock do SwanGo",
+        "description": "Como projetamos a bancada de Machine Learning do SwanGo em scikit-learn e TypeScript puro, eliminamos vazamento de escala cronológica, corrigimos preflights…",
+        "excerpt": "A maioria dos produtos financeiros trata \"recursos de IA\" como o envio de carteiras para uma API remota ou gráficos ilustrativos sem validação fora da amostra. No SwanGo (aldeon.app/swango), o laboratório de Engenharia de Dados, Visualização, IA & ML oper…",
+        "tldr": [
+          "1. Machine Learning Local em Duas Frentes Sem Computação na Nuvem — A maioria dos produtos financeiros trata \"recursos de IA\" como o envio de carteiras para uma API remota…",
+          "2. Eliminando Vazamento Cronológico em Séries Temporais Financeiras — Um erro frequente em protótipos de séries temporais é normalizar toda a série…",
+          "3. Depurando o Loopback Real: CORS, Preflights PNA e Health Probes Bloqueantes — Conectar origens HTTPS (https://aldeon.app) ou portas dinâmicas do Vite…",
+          "A. A Ordem dos Middlewares Define a Segurança no Private Network Access (PNA) — A especificação Private Network Access envia um preflight OPTIONS com…"
+        ],
+        "headings": [
+          {
+            "id": "1-machine-learning-local-em-duas-frentes-sem-computacao-na-nuvem",
+            "text": "1. Machine Learning Local em Duas Frentes Sem Computação na Nuvem",
+            "level": 2
+          },
+          {
+            "id": "2-eliminando-vazamento-cronologico-em-series-temporais-financeiras",
+            "text": "2. Eliminando Vazamento Cronológico em Séries Temporais Financeiras",
+            "level": 2
+          },
+          {
+            "id": "3-depurando-o-loopback-real-cors-preflights-pna-e-health-probes-bloqueantes",
+            "text": "3. Depurando o Loopback Real: CORS, Preflights PNA e Health Probes Bloqueantes",
+            "level": 2
+          },
+          {
+            "id": "a-a-ordem-dos-middlewares-define-a-seguranca-no-private-network-access-pna",
+            "text": "A. A Ordem dos Middlewares Define a Segurança no Private Network Access (PNA)",
+            "level": 3
+          },
+          {
+            "id": "b-healthready-sem-trava-de-escrita-no-duckdb-e-probe-curto-no-ollama",
+            "text": "B. /health/ready Sem Trava de Escrita no DuckDB e Probe Curto no Ollama",
+            "level": 3
+          },
+          {
+            "id": "c-desacoplando-health-de-healthready-na-ui-do-cockpit",
+            "text": "C. Desacoplando /health de /health/ready na UI do Cockpit",
+            "level": 3
+          },
+          {
+            "id": "4-hidratacao-real-zero-mock-corrigindo-historico-de-1-ponto-e-universo-de-3-ativos",
+            "text": "4. Hidratação Real Zero-Mock: Corrigindo Histórico de 1 Ponto e Universo de 3 Ativos",
+            "level": 2
+          }
+        ],
+        "wordCount": 891,
+        "readTimeMinutes": 5
       }
     }
   },

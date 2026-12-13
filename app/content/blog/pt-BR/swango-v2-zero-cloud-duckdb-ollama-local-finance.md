@@ -10,7 +10,7 @@ tldr:
   - "Migramos todos os 20 modelos do data warehouse B3/CVM/BCB do BigQuery para dbt-duckdb embarcado (swango.duckdb) + cache quente SQLite WAL, passando 49/49 testes dbt e 9/9 SLAs de frescor localmente."
   - "Substituímos chamadas pagas do Gemini por Ollama local ciente de VRAM com dossiês multi-etapa, simulador NL-para-Monte-Carlo, RAG BM25+3-gramas e Vision OCR CLIP — caindo de 136,9s para 7,40s na RTX 3070 8 GB com nota 100/100 no Crítico Numérico."
   - "Aposentamos todas as 18 rotas /api/swango/* na Vercel, Supabase Auth, Stripe, RevenueCat e TTS/voz em favor de loopback 127.0.0.1:8020 + Modo Navegador Independente (IndexedDB, WebGPU, XLSX/PDF em TS puro e links #v1= sem servidor)."
-  - "Atualizamos o SwanGo Mobile v2.0.0 para operação 100% independente com feeds HTTPS diretos (BCB/Binance/Yahoo), leitura local de XLSX/PDF via fflate, 4 tiers GGUF Apache-2.0 + SmolVLM2 Vision OCR + sideloading .gguf e JSON estrito GBNF."
+  - "Projetamos o SwanGo Mobile 1.0.0 (Expo SDK 58 ainda não publicado) para operação 100% independente com feeds HTTPS diretos (BCB/Binance/Yahoo), leitura local de XLSX/PDF via fflate, 4 tiers GGUF Apache-2.0 + SmolVLM2 Vision OCR + sideloading .gguf e JSON estrito GBNF."
 ---
 
 ## Por Que Finanças Pessoais Pertencem 100% ao Hardware Local
@@ -83,7 +83,7 @@ No `aldeon/app`, removemos todas as **18 rotas `/api/swango/*` + 2 webhooks `/ap
 
 ---
 
-## 4. SwanGo Mobile v2.0.0 Independente (Expo SDK 58 + `llama.rn` GBNF)
+## 4. SwanGo Mobile 1.0.0 Independente (Expo SDK 58 + `llama.rn` GBNF)
 
 No iOS e Android (`swango/mobile`), removemos `@supabase/supabase-js`, login Google/Apple, `react-native-purchases` e `expo-speech`, elevando o aplicativo para autonomia local completa:
 
