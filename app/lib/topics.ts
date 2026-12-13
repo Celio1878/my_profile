@@ -94,6 +94,11 @@ export const TOPICS: TopicHub[] = [
       "llama.rn",
       "speakon",
       "voice",
+      "posthub",
+      "local-first",
+      "editorial critic",
+      "diffusers",
+      "smolvlm2",
     ],
     aboutEntities: [
       { name: "Artificial Intelligence", sameAs: "https://www.wikidata.org/wiki/Q11660" },
@@ -104,7 +109,15 @@ export const TOPICS: TopicHub[] = [
       { name: "Large Language Model", sameAs: "https://www.wikidata.org/wiki/Q115305900" },
       { name: "Computer Vision", sameAs: "https://www.wikidata.org/wiki/Q844240" },
     ],
-    relatedVentureSlugs: ["speakon", "ragon", "memon", "handspeak", "pack", "tatu-design"],
+    relatedVentureSlugs: [
+      "speakon",
+      "posthub",
+      "ragon",
+      "memon",
+      "handspeak",
+      "pack",
+      "tatu-design",
+    ],
     relatedTrackIds: ["local-ai", "fullstack-ventures"],
   },
   {
@@ -189,12 +202,12 @@ export const TOPICS: TopicHub[] = [
     tldr: {
       en: [
         "AWS Step Functions Wait-for-Task-Token pauses workflows durably for 1-click approvals with cryptographic KMS tenant isolation.",
-        "Aldeon's domain-sliced Edge SSR portal unifies 8 autonomous products under gru1 routing and strict bundle gzip budgets.",
+        "Aldeon's domain-sliced Edge SSR portal unifies 9 autonomous products under gru1 routing and strict bundle gzip budgets.",
         "Infrastructure-as-code modules (@celio1878/cdk-factory, Terraform) standardize multi-account security and cloud FinOps baselines.",
       ],
       "pt-BR": [
         "AWS Step Functions Wait-for-Task-Token pausa execuções serverless com aprovação em 1 clique e isolamento criptográfico via KMS.",
-        "O portal Edge SSR fatiado por domínio da Aldeon unifica 8 produtos autônomos sob roteamento gru1 e orçamento estrito de bundle.",
+        "O portal Edge SSR fatiado por domínio da Aldeon unifica 9 produtos autônomos sob roteamento gru1 e orçamento estrito de bundle.",
         "Módulos de infraestrutura como código (@celio1878/cdk-factory, Terraform) padronizam segurança multi-conta e FinOps.",
       ],
     },
@@ -242,9 +255,9 @@ export const TOPICS: TopicHub[] = [
       "pt-BR": "Produtos Multiplataforma, Mobile Offline-First & Web/AR 60 FPS",
     },
     subtitle: {
-      en: "Shipping Expo SDK 57 iOS/Android apps, Legend-State local-first sync, Three.js WebGL, and AR projection.",
+      en: "Shipping Expo SDK 57/58 iOS/Android apps, SQLite WAL & Legend-State local-first sync, on-device llama.rn, WebGL, and AR projection.",
       "pt-BR":
-        "Entrega de apps Expo SDK 57 para iOS/Android, sincronização Legend-State offline-first, WebGL e AR.",
+        "Entrega de apps Expo SDK 57/58 para iOS/Android, SQLite WAL e Legend-State offline-first, llama.rn on-device, WebGL e AR.",
     },
     description: {
       en: "Full-stack product execution lessons from shipping Be Your Stories, Pack, TATU Design, and HandSpeak across Web, Apple App Store, and Google Play: offline-first sync (Legend-State v3), sub-15ms Meilisearch discovery, 60 FPS AR/WebGL rendering, and AST-verified bilingual i18n.",
@@ -294,6 +307,9 @@ export const TOPICS: TopicHub[] = [
       "whisper",
       "neural tts",
       "speakon",
+      "posthub",
+      "local-first",
+      "smolvlm2",
     ],
     aboutEntities: [
       { name: "Mobile App Development", sameAs: "https://www.wikidata.org/wiki/Q638608" },
@@ -304,6 +320,7 @@ export const TOPICS: TopicHub[] = [
     relatedVentureSlugs: [
       "speakon",
       "swango",
+      "posthub",
       "be-your-stories",
       "pack",
       "tatu-design",

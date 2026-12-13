@@ -289,6 +289,10 @@ const PROTECTED_SLUGS = new Set([
   "speakon-mobile-standalone-on-device-ai-neural-tts",
   "swango-mobile-expo-skia-sqlite-finance-cockpit",
   "swango-mobile-local-ai-llama-skia-data-science",
+  "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
+  "on-device-content-intelligence-rag-critic-mobile-vlm",
+  "zero-cloud-secret-isolation-five-channel-publishing-hardening",
+  "aldeon-local-first-ai-playbook-desktop-web-mobile",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {

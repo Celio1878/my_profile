@@ -417,7 +417,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "TypeScript 7 • Biome",
         "AWS • GCP • Supabase • BigQuery",
         "dbt-core & Terraform IaC",
-        "SpeakOn, MemOn & RagOn OSS",
+        "SpeakOn, PostHub, MemOn & RagOn OSS",
       ],
       visitAldeon: "Visit aldeon.app",
       architectureDeepDive: "Architecture Deep-Dive",
@@ -427,7 +427,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       consumerBadge: "Live Consumer App",
       logisticsBadge: "Logistics & PropTech",
       creativeBadge: "Creative AI & AR Studio",
-      marketingBadge: "Marketing Automation & AI",
+      marketingBadge: "Local-First Publishing & AI",
       accessibilityBadge: "Accessibility & 3D Vision AI",
       governanceBadge: "AI Engineering & Dev Governance",
       ragBadge: "Air-Gapped AI RAG",
@@ -544,16 +544,17 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       ],
       postsTitle: "PostHub",
       postsTagline:
-        "Autonomous 5-platform content pipeline, 8-topic curation & 3x/day publishing engine.",
+        "100% free Apache-2.0 zero-cloud 5-network publishing studio across Desktop, Web & Mobile.",
       postsDescription:
-        "Serverless distribution pipeline automating content syndication across LinkedIn, X, Substack, Facebook, and Instagram with AWS Step Functions, 1-click Publish Now & retry controls, live credential health checks, and live iOS App Store & Android Beta apps.",
-      postsMeta: "iOS • Android Beta • Web",
+        "Apache-2.0 open-source publishing studio uniting a loopback FastAPI + SQLite WAL Desktop Orchestrator (OS Keyring Fernet vault, two-lane Ollama, FLUX.1-schnell covers, Local RAG & 0–100 Editorial Critic) with Standalone Web Draft Mode (zero IndexedDB secrets) and Expo SDK 58 Mobile (Qwen3-4B & SmolVLM2-500M) for LinkedIn, X, Substack, Facebook, and Instagram.",
+      postsMeta: "Apache-2.0 OSS • Desktop + Mobile",
       postsChips: [
-        "AWS Step Functions",
+        "100% Free Apache-2.0",
+        "FastAPI + Ollama + Diffusers",
+        "Expo SDK 58 (Qwen3-4B + SmolVLM2)",
+        "Local RAG & Editorial Critic",
+        "OS Keyring Fernet Vault",
         "5 Social Networks",
-        "8-Topic / 3x Daily",
-        "1-Click Publish Now",
-        "Live Credential Health",
       ],
       handspeakTitle: "HandSpeak",
       handspeakTagline:
@@ -704,7 +705,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
-        "This external Substack article is displayed in its original English edition. All 14 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+        "This external Substack article is displayed in its original English edition. All 29 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
       tldrTitle: "Key Takeaways (TL;DR)",
       tldrBadge: "Summary",
       exploreTopicsTitle: "Explore Engineering Pillars",
@@ -714,7 +715,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       badge: "Aldeon Venture Architecture",
       title: "Aldeon Venture Case Studies",
       subtitle:
-        "Production architecture deep-dives, stack decisions, and operating metrics across all 8 software products built by Célio Vieira under aldeon.app.",
+        "Production architecture deep-dives, stack decisions, and operating metrics across all 9 software products built by Célio Vieira under aldeon.app.",
       backToVentures: "All Ventures",
       backToHome: "Back to Home",
       problemHeading: "Problem Solved",
@@ -815,7 +816,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Scaling HandSpeak (aldeon.app/handspeak) with 60 FPS 3D Libras vision, A–Z & 0–10 WebGL tutor, Practice Mode scoring, Gemini 3.8 Flash translation, persistent history, P2P WebRTC & Libras Academy.",
         "Growing Be Your Stories (aldeon.app/bys) across Web, iOS App Store, and Android Beta with sub-15ms Meilisearch discovery, built-in chapter translation, AWS Polly audiobooks & instant PIX Pro checkout.",
         "Operating Pack (aldeon.app/pack) & TATU Design (aldeon.app/tatu) live on Apple App Store & Google Play Beta with Gemini 3.8 Flash OCR/vision, Legend-State v3 & 60 FPS AR skin-lock.",
-        "Powering PostHub (aldeon.app/postshub, iOS App Store & Android Beta) 5-network AWS Step Functions publishing with KMS isolation alongside local AI coding stacks (Ollama, OpenCode, Qwen 3.5 & Qwen3-Coder).",
+        "Operating PostHub (aldeon.app/postshub, Apache-2.0) as a zero-cloud local-first 5-network publishing studio across Desktop (FastAPI + SQLite WAL + OS Keyring + Ollama + FLUX.1-schnell), Web Draft Mode, and Expo SDK 58 Mobile (Qwen3-4B, SmolVLM2, Local RAG & Editorial Critic).",
       ],
       principlesTitle: "Operating Principles",
       principles: [
@@ -859,7 +860,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "What technical blueprints and Academy courses does Célio Vieira publish?",
           answer:
-            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 93 technical articles (including 25 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, SwanGo Mobile & dbt-core Medallion warehouses, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP serverless architectures.",
+            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 97 technical articles (including 29 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, PostHub v2 zero-cloud publishing & local RAG/Critic, SwanGo Mobile & dbt-core Medallion warehouses, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
       socialsTitle: "Connect & Inquire",
@@ -975,7 +976,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "TypeScript 7 • Biome",
         "AWS • GCP • Supabase • BigQuery",
         "dbt-core & Terraform IaC",
-        "SpeakOn, MemOn & RagOn OSS",
+        "SpeakOn, PostHub, MemOn & RagOn OSS",
       ],
       visitAldeon: "Acessar aldeon.app",
       architectureDeepDive: "Arquitetura em Detalhes",
@@ -985,7 +986,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       consumerBadge: "App de Consumo no Ar",
       logisticsBadge: "Logística & PropTech",
       creativeBadge: "Estúdio de IA Criativa & AR",
-      marketingBadge: "Automação de Marketing & IA",
+      marketingBadge: "Publicação Local-First & IA",
       accessibilityBadge: "Acessibilidade & IA de Visão 3D",
       governanceBadge: "Engenharia de IA & Governança Dev",
       ragBadge: "IA RAG Air-Gapped",
@@ -1103,16 +1104,17 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       ],
       postsTitle: "PostHub",
       postsTagline:
-        "Pipeline autônomo para 5 redes sociais, curadoria em 8 tópicos e 3 ondas diárias.",
+        "Estúdio zero-cloud Apache-2.0 100% gratuito para 5 redes no Desktop, Web e Mobile.",
       postsDescription:
-        "Esteira serverless automatizando a distribuição no LinkedIn, X, Substack, Facebook e Instagram com AWS Step Functions, publicação e retentativa em 1 clique, monitoramento de validade de credenciais e apps na App Store (iOS) e Android Beta.",
-      postsMeta: "iOS • Android Beta • Web",
+        "Estúdio open-source Apache-2.0 unindo Orquestrador Desktop FastAPI + SQLite WAL via loopback (cofre OS Keyring Fernet, Ollama em duas vias, capas FLUX.1-schnell, RAG Local e Crítico Editorial 0–100) ao Modo Rascunho Web (zero segredos no IndexedDB) e Mobile Expo SDK 58 (Qwen3-4B e SmolVLM2-500M) para LinkedIn, X, Substack, Facebook e Instagram.",
+      postsMeta: "Apache-2.0 OSS • Desktop + Mobile",
       postsChips: [
-        "AWS Step Functions",
+        "100% Gratuito Apache-2.0",
+        "FastAPI + Ollama + Diffusers",
+        "Expo SDK 58 (Qwen3-4B + SmolVLM2)",
+        "RAG Local & Crítico Editorial",
+        "Cofre OS Keyring Fernet",
         "5 Redes Sociais",
-        "8 Tópicos / 3x ao Dia",
-        "Publicar em 1 Clique",
-        "Saúde de Credenciais ao Vivo",
       ],
       handspeakTitle: "HandSpeak",
       handspeakTagline:
@@ -1262,7 +1264,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
-        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 14 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 29 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
       tldrTitle: "Pontos-Chave (TL;DR)",
       tldrBadge: "Resumo",
       exploreTopicsTitle: "Explorar Pilares de Engenharia",
@@ -1272,7 +1274,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       badge: "Arquitetura de Ventures Aldeon",
       title: "Estudos de Caso dos Ventures Aldeon",
       subtitle:
-        "Detalhamento arquitetural de produção, escolhas de stack e métricas operacionais dos 8 produtos de software criados por Célio Vieira em aldeon.app.",
+        "Detalhamento arquitetural de produção, escolhas de stack e métricas operacionais dos 9 produtos de software criados por Célio Vieira em aldeon.app.",
       backToVentures: "Todos os Ventures",
       backToHome: "Voltar ao Início",
       problemHeading: "Problema Resolvido",
@@ -1373,7 +1375,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Aprimorando o HandSpeak (aldeon.app/handspeak) com visão 3D de Libras a 60 FPS, tutor WebGL A–Z e 0–10, Modo Prática, tradução Gemini 3.8 Flash, histórico persistente, WebRTC P2P e Academia de Libras.",
         "Escalando o Be Your Stories (aldeon.app/bys) na Web, App Store (iOS) e Android Beta com busca Meilisearch em sub-15ms, tradução de capítulos, audiolivros AWS Polly e checkout instantâneo via PIX.",
         "Operando o Pack (aldeon.app/pack) e o TATU Design (aldeon.app/tatu) no ar na Apple App Store e Google Play Beta com OCR/visão Gemini 3.8 Flash, Legend-State v3 e AR skin-lock a 60 FPS.",
-        "Alavancando o PostHub (aldeon.app/postshub, App Store iOS e Android Beta, Step Functions + KMS) ao lado de stacks de IA local para código (Ollama, OpenCode, Qwen 3.5 e Qwen3-Coder).",
+        "Operando o PostHub (aldeon.app/postshub, Apache-2.0) como estúdio de publicação local-first zero-cloud para 5 redes no Desktop (FastAPI + SQLite WAL + OS Keyring + Ollama + FLUX.1-schnell), Modo Rascunho Web e Mobile Expo SDK 58 (Qwen3-4B, SmolVLM2, RAG Local e Crítico Editorial).",
       ],
       principlesTitle: "Princípios de Atuação",
       principles: [
@@ -1417,7 +1419,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
-            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 93 artigos técnicos (incluindo 25 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), SwanGo Mobile e Medallion warehouses com dbt-core + BigQuery, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 97 artigos técnicos (incluindo 29 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), publicação zero-cloud PostHub v2 com RAG e Crítico local, SwanGo Mobile e Medallion warehouses com dbt-core + BigQuery, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
         },
       ],
       socialsTitle: "Conexão & Contato",

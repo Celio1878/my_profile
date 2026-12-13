@@ -10,6 +10,8 @@ author: "Célio Vieira"
 
 ## The Omnichannel Distribution Complexity
 
+> **Architecture Evolution (December 2026 — PostHub v2 Zero-Cloud Local-First):** This blueprint documents PostHub's original v1 AWS serverless architecture (`Step Functions` + `DynamoDB` + `KMS`). In December 2026, PostHub evolved into a **100% free, Apache-2.0 open-source, zero-cloud local-first studio** — decommissioning all AWS resources and Vercel relays in favor of a loopback Desktop Orchestrator (`127.0.0.1:8010`), Standalone Web Draft Mode, and Expo SDK 58 Mobile (`Qwen3-4B` + `SmolVLM2`). Read the v2 architecture series: [PostHub v2 Desktop & Web Orchestrator](/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator), [On-Device Content Intelligence (RAG, Critic & SmolVLM2)](/blog/on-device-content-intelligence-rag-critic-mobile-vlm), and [Zero-Cloud Secret Isolation & 5-Channel Hardening](/blog/zero-cloud-secret-isolation-five-channel-publishing-hardening).
+
 Maintaining a coherent multi-platform technical presence across LinkedIn, X (Twitter), Substack, Facebook, and Instagram is a significant operational burden. Each platform enforces distinct constraints:
 - **Payload & Media Formats**: X restricts text length to 280 characters and requires strict media uploading chunk sequences. LinkedIn requires specific author URNs and PDF carousel formats. Instagram mandates exact aspect ratios (1:1 or 4:5) and public CDN URLs for container rendering.
 - **Rate Limits & Backoff**: Exponential backoff and jitter algorithms are required to prevent IP bans or API quota blacklists.

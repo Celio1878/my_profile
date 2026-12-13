@@ -1,5 +1,434 @@
 [
   {
+    "slug": "on-device-content-intelligence-rag-critic-mobile-vlm",
+    "title": "On-Device Content Intelligence: Per-Platform JSON-Schema Passes, Voice Memory RAG, Editorial Critic & SmolVLM2 on Expo SDK 58",
+    "description": "Inside PostHub's local AI pipeline: per-platform token budgets, BM25 + 3-gram Creator Voice Memory RAG, a 0–100 Editorial Critic, Qwen3-4B, and…",
+    "excerpt": "Early local LLM experiments in PostHub crammed five social networks—LinkedIn, X, Facebook, Instagram, and a full Substack HTML essay—into a single n_predict=900 JSON completion using only an article headline. The failure modes were immediate and predictable:",
+    "tldr": [
+      "Why Single-Shot Multi-Platform Prompting Fails — Early local LLM experiments in PostHub crammed five social networks—LinkedIn, X, Facebook, Instagram, and a full Substack…",
+      "1. Per-Platform JSON-Schema Passes & Grounded Budgets — Instead of one monolithic JSON object, OnDeviceLlmEngine (mobile llama.rn) and OllamaLLMProvider (desktop) serialize…",
+      "2. Zero-Dependency Local RAG (BM25 + 3-Gram Hybrid) — Borrowing directly from RagOn, posts/services/app/ai/rag.py and posts/mobile/src/engine/localRag.ts execute local…",
+      "3. Hybrid Editorial Critic (0–100 Scorecard) & A/B Hook Variants — Before any draft hits the approval queue, editorial_critic.py (and its TypeScript mirror…"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Local AI",
+      "Content Intelligence",
+      "Editorial Critic",
+      "Mobile",
+      "Expo",
+      "RagOn"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 798,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-single-shot-multi-platform-prompting-fails",
+        "text": "Why Single-Shot Multi-Platform Prompting Fails",
+        "level": 2
+      },
+      {
+        "id": "1-per-platform-json-schema-passes-grounded-budgets",
+        "text": "1. Per-Platform JSON-Schema Passes & Grounded Budgets",
+        "level": 2
+      },
+      {
+        "id": "2-zero-dependency-local-rag-bm25-3-gram-hybrid",
+        "text": "2. Zero-Dependency Local RAG (BM25 + 3-Gram Hybrid)",
+        "level": 2
+      },
+      {
+        "id": "3-hybrid-editorial-critic-0100-scorecard-ab-hook-variants",
+        "text": "3. Hybrid Editorial Critic (0–100 Scorecard) & A/B Hook Variants",
+        "level": 2
+      },
+      {
+        "id": "4-standalone-expo-sdk-58-mobile-qwen3-4b-smolvlm2-500m",
+        "text": "4. Standalone Expo SDK 58 Mobile: Qwen3-4B & SmolVLM2-500M",
+        "level": 2
+      },
+      {
+        "id": "verification-quality-gates",
+        "text": "Verification & Quality Gates",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Inteligência de Conteúdo On-Device: Passes por Plataforma, RAG na Voz do Criador, Crítico Editorial & SmolVLM2 no Expo SDK 58",
+        "description": "Por dentro da IA local do PostHub: orçamentos de tokens por canal, RAG BM25 + 3-gramas na Voz do Criador, Crítico Editorial 0–100, Qwen3-4B e SmolVLM2-500M…",
+        "excerpt": "Os primeiros experimentos com LLMs locais no PostHub tentavam gerar cinco redes sociais — LinkedIn, X, Facebook, Instagram e um artigo completo em HTML para Substack — dentro de uma única chamada JSON de n_predict=900, passando apenas o título do artigo.…",
+        "tldr": [
+          "Por Que Prompts Únicos Multicanal Falham — Os primeiros experimentos com LLMs locais no PostHub tentavam gerar cinco redes sociais — LinkedIn, X, Facebook, Instagram e um…",
+          "1. Passes JSON-Schema por Plataforma e Orçamentos Dedicados — Em vez de um único JSON monolítico, OnDeviceLlmEngine (mobile llama.rn) e OllamaLLMProvider (desktop) executam…",
+          "2. RAG Local Sem Dependências (BM25 + 3-Gramas Híbrido) — Reaproveitando o núcleo do RagOn, posts/services/app/ai/rag.py e posts/mobile/src/engine/localRag.ts realizam…",
+          "3. Crítico Editorial Híbrido (Scorecard 0–100) e Ganchos A/B — Antes que qualquer rascunho entre na fila de aprovação, editorial_critic.py (e seu espelho TypeScript…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-prompts-unicos-multicanal-falham",
+            "text": "Por Que Prompts Únicos Multicanal Falham",
+            "level": 2
+          },
+          {
+            "id": "1-passes-json-schema-por-plataforma-e-orcamentos-dedicados",
+            "text": "1. Passes JSON-Schema por Plataforma e Orçamentos Dedicados",
+            "level": 2
+          },
+          {
+            "id": "2-rag-local-sem-dependencias-bm25-3-gramas-hibrido",
+            "text": "2. RAG Local Sem Dependências (BM25 + 3-Gramas Híbrido)",
+            "level": 2
+          },
+          {
+            "id": "3-critico-editorial-hibrido-scorecard-0100-e-ganchos-ab",
+            "text": "3. Crítico Editorial Híbrido (Scorecard 0–100) e Ganchos A/B",
+            "level": 2
+          },
+          {
+            "id": "4-mobile-autonomo-expo-sdk-58-qwen3-4b-smolvlm2-500m",
+            "text": "4. Mobile Autônomo Expo SDK 58: Qwen3-4B & SmolVLM2-500M",
+            "level": 2
+          },
+          {
+            "id": "verificacao-e-portoes-de-qualidade",
+            "text": "Verificação e Portões de Qualidade",
+            "level": 2
+          }
+        ],
+        "wordCount": 839,
+        "readTimeMinutes": 5
+      }
+    }
+  },
+  {
+    "slug": "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
+    "title": "PostHub v2: Rebuilding a 5-Network Publishing Studio as a Zero-Cloud Local-First Desktop Orchestrator",
+    "description": "How we retired 77 AWS resources and Vercel relays to rebuild PostHub as an Apache-2.0 zero-cloud FastAPI + SQLite WAL desktop orchestrator with Ollama…",
+    "excerpt": "In October 2026, PostHub (aldeon.app/postshub) launched as an AWS serverless pipeline built on Step Functions, DynamoDB, KMS, and EventBridge. By December 2026, real-world usage exposed two structural friction points for an open creator tool:",
+    "tldr": [
+      "Why We Decommissioned the Cloud Stack — In October 2026, PostHub (aldeon.app/postshub) launched as an AWS serverless pipeline built on Step Functions, DynamoDB, KMS, and…",
+      "1. Strict Loopback Gateway (127.0.0.1:8010) & Zero-Relay Web Console — Rather than exposing a LAN server or proxying social API calls through Vercel SSR, the web UI…",
+      "2. Two-Lane Ollama Routing Inside 8 GB VRAM — Running multiple large local models back-to-back on an 8 GB NVIDIA RTX 3070 taught us three hard operational rules:",
+      "3. Local AI Cover Studio & VRAM Handoff (FLUX.1-schnell NF4 & Sana_Sprint) — To preserve strict Apache-2.0 license purity, PostHub explicitly rejects non-commercial image…"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Local AI",
+      "Architecture",
+      "Open Source",
+      "Local-First",
+      "Ollama",
+      "Diffusers"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 741,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-we-decommissioned-the-cloud-stack",
+        "text": "Why We Decommissioned the Cloud Stack",
+        "level": 2
+      },
+      {
+        "id": "1-strict-loopback-gateway-1270018010-zero-relay-web-console",
+        "text": "1. Strict Loopback Gateway (127.0.0.1:8010) & Zero-Relay Web Console",
+        "level": 2
+      },
+      {
+        "id": "2-two-lane-ollama-routing-inside-8-gb-vram",
+        "text": "2. Two-Lane Ollama Routing Inside 8 GB VRAM",
+        "level": 2
+      },
+      {
+        "id": "3-local-ai-cover-studio-vram-handoff-flux1-schnell-nf4-sana_sprint",
+        "text": "3. Local AI Cover Studio & VRAM Handoff (FLUX.1-schnell NF4 & Sana_Sprint)",
+        "level": 2
+      },
+      {
+        "id": "4-apscheduler-cron-with-human-safe-approval-defaults",
+        "text": "4. APScheduler Cron With Human-Safe Approval Defaults",
+        "level": 2
+      },
+      {
+        "id": "verification-quality-gates",
+        "text": "Verification & Quality Gates",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "PostHub v2: Reconstruindo um Estúdio Social para 5 Redes como Orquestrador Desktop Zero-Cloud",
+        "description": "Como aposentamos 77 recursos AWS e relays na Vercel para reconstruir o PostHub em Apache-2.0 como orquestrador local FastAPI + SQLite WAL com Ollama…",
+        "excerpt": "Em outubro de 2026, o PostHub (aldeon.app/postshub) nasceu como um pipeline serverless na AWS com Step Functions, DynamoDB, KMS e EventBridge. Em dezembro de 2026, o uso real evidenciou dois atritos estruturais para uma ferramenta aberta de publicação:",
+        "tldr": [
+          "Por Que Descomissionamos a Arquitetura em Nuvem — Em outubro de 2026, o PostHub (aldeon.app/postshub) nasceu como um pipeline serverless na AWS com Step Functions, DynamoDB…",
+          "1. Gateway Loopback Estrito (127.0.0.1:8010) e Console Sem Relays — Em vez de expor servidores na rede local ou intermediar chamadas sociais pela Vercel, a interface web…",
+          "2. Roteamento Ollama em Duas Vias Dentro de 8 GB de VRAM — Rodar modelos locais em sequência dentro de uma RTX 3070 de 8 GB revelou três regras operacionais críticas:",
+          "3. Estúdio Local de Capas e Troca Limpa de VRAM (FLUX.1-schnell NF4 & Sana_Sprint) — Para manter pureza absoluta de licença Apache-2.0, o PostHub rejeita pesos não…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-descomissionamos-a-arquitetura-em-nuvem",
+            "text": "Por Que Descomissionamos a Arquitetura em Nuvem",
+            "level": 2
+          },
+          {
+            "id": "1-gateway-loopback-estrito-1270018010-e-console-sem-relays",
+            "text": "1. Gateway Loopback Estrito (127.0.0.1:8010) e Console Sem Relays",
+            "level": 2
+          },
+          {
+            "id": "2-roteamento-ollama-em-duas-vias-dentro-de-8-gb-de-vram",
+            "text": "2. Roteamento Ollama em Duas Vias Dentro de 8 GB de VRAM",
+            "level": 2
+          },
+          {
+            "id": "3-estudio-local-de-capas-e-troca-limpa-de-vram-flux1-schnell-nf4-sana_sprint",
+            "text": "3. Estúdio Local de Capas e Troca Limpa de VRAM (FLUX.1-schnell NF4 & Sana_Sprint)",
+            "level": 2
+          },
+          {
+            "id": "4-cron-local-com-apscheduler-e-aprovacao-segura",
+            "text": "4. Cron Local com APScheduler e Aprovação Segura",
+            "level": 2
+          },
+          {
+            "id": "verificacao-e-portoes-de-qualidade",
+            "text": "Verificação e Portões de Qualidade",
+            "level": 2
+          }
+        ],
+        "wordCount": 784,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
+    "slug": "aldeon-local-first-ai-playbook-desktop-web-mobile",
+    "title": "The Aldeon Local-First AI Playbook: Unifying RTX 3070 Desktops, Loopback Web Consoles & Expo SDK 58 Mobile",
+    "description": "Architectural playbook distilled from SpeakOn, SwanGo Mobile, and PostHub v2: loopback PNA web consoles, 8 GB VRAM orchestration, Apache-2.0 GGUF/Diffusers…",
+    "excerpt": "Across November and December 2026, three flagship products in the Aldeon ecosystem—SpeakOn, SwanGo Mobile, and PostHub v2—independently converged on a single Local-First AI Architecture:",
+    "tldr": [
+      "Three Products, One Convergent Architecture — Across November and December 2026, three flagship products in the Aldeon ecosystem—SpeakOn, SwanGo Mobile, and PostHub…",
+      "1. When to Keep a Cloud Medallion Layer vs. Go 100% Zero-Cloud — Not every workload belongs offline.",
+      "2. The 8 GB VRAM Envelope (NVIDIA RTX 3070 Playbook) — An 8 GB consumer GPU can run impressive local AI pipelines—provided workloads never fight over VRAM simultaneously:",
+      "3. Apache-2.0 License & Weight Curation Discipline — Open-source local AI requires auditing every transitive weight and binary license, not just your own LICENSE file:"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Architecture",
+      "Local AI",
+      "Local-First",
+      "Expo",
+      "Ollama",
+      "FinOps"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 694,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "three-products-one-convergent-architecture",
+        "text": "Three Products, One Convergent Architecture",
+        "level": 2
+      },
+      {
+        "id": "1-when-to-keep-a-cloud-medallion-layer-vs-go-100-zero-cloud",
+        "text": "1. When to Keep a Cloud Medallion Layer vs. Go 100% Zero-Cloud",
+        "level": 2
+      },
+      {
+        "id": "2-the-8-gb-vram-envelope-nvidia-rtx-3070-playbook",
+        "text": "2. The 8 GB VRAM Envelope (NVIDIA RTX 3070 Playbook)",
+        "level": 2
+      },
+      {
+        "id": "3-apache-20-license-weight-curation-discipline",
+        "text": "3. Apache-2.0 License & Weight Curation Discipline",
+        "level": 2
+      },
+      {
+        "id": "4-expo-sdk-58-mobile-runtime-standard",
+        "text": "4. Expo SDK 58 Mobile Runtime Standard",
+        "level": 2
+      },
+      {
+        "id": "5-the-0mo-ai-finops-ledger",
+        "text": "5. The $0/mo AI FinOps Ledger",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "O Playbook de IA Local-First da Aldeon: Unificando Desktops RTX 3070, Consoles Web Loopback & Mobile Expo SDK 58",
+        "description": "Playbook arquitetural extraído do SpeakOn, SwanGo Mobile e PostHub v2: consoles web via loopback PNA, orçamento de 8 GB VRAM, curadoria Apache-2.0 e Expo…",
+        "excerpt": "Entre novembro e dezembro de 2026, três produtos centrais do ecossistema Aldeon — SpeakOn, SwanGo Mobile e PostHub v2 — convergiram para uma mesma Arquitetura de IA Local-First:",
+        "tldr": [
+          "Três Produtos, Uma Arquitetura Convergente — Entre novembro e dezembro de 2026, três produtos centrais do ecossistema Aldeon — SpeakOn, SwanGo Mobile e PostHub v2…",
+          "1. Quando Manter um Warehouse Medallion na Nuvem vs. Ir 100% Zero-Cloud — Nem toda carga pertence ao modo offline.",
+          "2. O Envelope de 8 GB de VRAM (Playbook NVIDIA RTX 3070) — Uma GPU de 8 GB executa pipelines completos de IA local — desde que os modelos nunca disputem VRAM simultaneamente:",
+          "3. Disciplina de Licenças Apache-2.0 e Curadoria de Pesos — IA local open-source exige auditar cada peso e binário transitivo, não apenas o arquivo LICENSE raiz:"
+        ],
+        "headings": [
+          {
+            "id": "tres-produtos-uma-arquitetura-convergente",
+            "text": "Três Produtos, Uma Arquitetura Convergente",
+            "level": 2
+          },
+          {
+            "id": "1-quando-manter-um-warehouse-medallion-na-nuvem-vs-ir-100-zero-cloud",
+            "text": "1. Quando Manter um Warehouse Medallion na Nuvem vs. Ir 100% Zero-Cloud",
+            "level": 2
+          },
+          {
+            "id": "2-o-envelope-de-8-gb-de-vram-playbook-nvidia-rtx-3070",
+            "text": "2. O Envelope de 8 GB de VRAM (Playbook NVIDIA RTX 3070)",
+            "level": 2
+          },
+          {
+            "id": "3-disciplina-de-licencas-apache-20-e-curadoria-de-pesos",
+            "text": "3. Disciplina de Licenças Apache-2.0 e Curadoria de Pesos",
+            "level": 2
+          },
+          {
+            "id": "4-padrao-de-runtime-mobile-em-expo-sdk-58",
+            "text": "4. Padrão de Runtime Mobile em Expo SDK 58",
+            "level": 2
+          },
+          {
+            "id": "5-o-balanco-finops-de-r-0mes-em-tokens-de-ia",
+            "text": "5. O Balanço FinOps de R$ 0/mês em Tokens de IA",
+            "level": 2
+          }
+        ],
+        "wordCount": 755,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
+    "slug": "zero-cloud-secret-isolation-five-channel-publishing-hardening",
+    "title": "Zero-Cloud Secret Isolation & 5-Channel Publishing Hardening: OS Keyring Vaults, Substack ProseMirror & Loopback OAuth PKCE",
+    "description": "Hardening local-first social publishing: OS Keyring Fernet vaults, zero IndexedDB secrets, PBKDF2 backups, Substack ProseMirror JSON serialization, and…",
+    "excerpt": "Moving away from cloud databases does not automatically make an application secure. In early local-first web prototypes, storing OAuth tokens inside browser IndexedDB left credentials exposed to browser extensions or same-origin scripts, while forwarding…",
+    "tldr": [
+      "Why Local-First Still Requires Defense-in-Depth — Moving away from cloud databases does not automatically make an application secure.",
+      "1. Zero IndexedDB Secrets, OS Keyring Vault & PBKDF2 Backups — First, we drew a hard security boundary in the browser: IndexedDB stores drafts and schedules only—never…",
+      "2. Substack draft_body Serialization & Masked-Cookie ASCII Guards — Integrating directly with Substack's publishing APIs surfaced three production failure signatures that…",
+      "3. Hardening Loopback OAuth PKCE & All 5 Social Channels — Without a central OAuth backend, PostHub runs BYO OAuth 2.0 PKCE directly against loopback (/api/oauth/callback/)…"
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "Security",
+      "Local-First",
+      "OAuth",
+      "Privacy",
+      "Architecture"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 594,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-local-first-still-requires-defense-in-depth",
+        "text": "Why Local-First Still Requires Defense-in-Depth",
+        "level": 2
+      },
+      {
+        "id": "1-zero-indexeddb-secrets-os-keyring-vault-pbkdf2-backups",
+        "text": "1. Zero IndexedDB Secrets, OS Keyring Vault & PBKDF2 Backups",
+        "level": 2
+      },
+      {
+        "id": "2-substack-draft_body-serialization-masked-cookie-ascii-guards",
+        "text": "2. Substack draft_body Serialization & Masked-Cookie ASCII Guards",
+        "level": 2
+      },
+      {
+        "id": "3-hardening-loopback-oauth-pkce-all-5-social-channels",
+        "text": "3. Hardening Loopback OAuth PKCE & All 5 Social Channels",
+        "level": 2
+      },
+      {
+        "id": "verification-quality-gates",
+        "text": "Verification & Quality Gates",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Isolamento de Segredos Zero-Cloud & Endurecimento em 5 Canais: OS Keyring, Substack ProseMirror & OAuth PKCE Loopback",
+        "description": "Segurança local-first na prática: cofres OS Keyring Fernet, zero segredos no IndexedDB, backups PBKDF2, ProseMirror JSON no Substack e guardas ASCII em…",
+        "excerpt": "Abandonar bancos de dados na nuvem não torna uma aplicação segura por si só. Em protótipos web local-first iniciais, gravar tokens OAuth no IndexedDB do navegador deixava credenciais expostas a extensões ou scripts na mesma origem, enquanto formulários re…",
+        "tldr": [
+          "Por Que Local-First Ainda Exige Defesa em Profundidade — Abandonar bancos de dados na nuvem não torna uma aplicação segura por si só.",
+          "1. Zero Segredos no IndexedDB, Cofre OS Keyring & Backups PBKDF2 — A primeira regra arquitetural no navegador é absoluta: o IndexedDB armazena apenas rascunhos e…",
+          "2. Serialização draft_body no Substack & Guardas ASCII para Cookies — Integrar diretamente com as APIs do Substack revelou três falhas reais de produção que clientes HTTP…",
+          "3. OAuth PKCE Loopback e Endurecimento dos 5 Canais Sociais — Sem servidor central de OAuth, o PostHub executa BYO OAuth 2.0 PKCE diretamente via loopback…"
+        ],
+        "headings": [
+          {
+            "id": "por-que-local-first-ainda-exige-defesa-em-profundidade",
+            "text": "Por Que Local-First Ainda Exige Defesa em Profundidade",
+            "level": 2
+          },
+          {
+            "id": "1-zero-segredos-no-indexeddb-cofre-os-keyring-backups-pbkdf2",
+            "text": "1. Zero Segredos no IndexedDB, Cofre OS Keyring & Backups PBKDF2",
+            "level": 2
+          },
+          {
+            "id": "2-serializacao-draft_body-no-substack-guardas-ascii-para-cookies",
+            "text": "2. Serialização draft_body no Substack & Guardas ASCII para Cookies",
+            "level": 2
+          },
+          {
+            "id": "3-oauth-pkce-loopback-e-endurecimento-dos-5-canais-sociais",
+            "text": "3. OAuth PKCE Loopback e Endurecimento dos 5 Canais Sociais",
+            "level": 2
+          },
+          {
+            "id": "verificacao-e-portoes-de-qualidade",
+            "text": "Verificação e Portões de Qualidade",
+            "level": 2
+          }
+        ],
+        "wordCount": 625,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "speakon-mobile-standalone-on-device-ai-neural-tts",
     "title": "SpeakOn Mobile: Standalone On-Device llama.rn, whisper.rn & Sherpa-ONNX Neural TTS",
     "description": "How SpeakOn Mobile pivoted to 100% standalone on-device voice AI on Expo SDK 58 with SHA-256 GGUF/Whisper tiers, Sherpa-ONNX Kokoro-82M & Piper neural voice…",
@@ -2321,7 +2750,7 @@
       "FinOps"
     ],
     "readTimeMinutes": 6,
-    "wordCount": 1063,
+    "wordCount": 1094,
     "indexable": true,
     "headings": [
       {
@@ -2435,7 +2864,7 @@
             "level": 2
           }
         ],
-        "wordCount": 1263,
+        "wordCount": 1302,
         "readTimeMinutes": 7
       }
     }
@@ -2791,7 +3220,7 @@
       "Cloud Architecture"
     ],
     "readTimeMinutes": 4,
-    "wordCount": 621,
+    "wordCount": 713,
     "indexable": true,
     "headings": [
       {
@@ -2885,8 +3314,8 @@
             "level": 2
           }
         ],
-        "wordCount": 777,
-        "readTimeMinutes": 4
+        "wordCount": 882,
+        "readTimeMinutes": 5
       }
     }
   },

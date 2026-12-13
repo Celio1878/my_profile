@@ -164,6 +164,8 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     relatedBlogSlugs: [
       "local-ai-coding-stack-ollama-opencode-qwen3",
       "speakon-mobile-standalone-on-device-ai-neural-tts",
+      "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
+      "aldeon-local-first-ai-playbook-desktop-web-mobile",
     ],
   },
   {
@@ -211,6 +213,7 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     relatedBlogSlugs: [
       "ragon-air-gapped-zero-leak-rag-studio",
       "on-memory-deterministic-ai-engineering-governance",
+      "on-device-content-intelligence-rag-critic-mobile-vlm",
       "mastering-gemini-models-in-antigravity-agy",
       "antigravity-agy-commands-complete-guide",
       "enterprise-rag-with-local-llms",
@@ -350,7 +353,10 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       ],
     },
     tags: ["AWS Step Functions", "KMS", "Serverless", "DynamoDB", "PostHub"],
-    relatedBlogSlugs: ["autonomous-publishing-posthub-step-functions"],
+    relatedBlogSlugs: [
+      "autonomous-publishing-posthub-step-functions",
+      "zero-cloud-secret-isolation-five-channel-publishing-hardening",
+    ],
   },
   {
     slug: "edge-ssr-multi-cloud-aldeon-architecture",
@@ -381,20 +387,23 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     },
     chapters: {
       en: [
-        "01. Domain-Sliced Routing Across 8 Independent Products",
+        "01. Domain-Sliced Routing Across 9 Independent Products",
         "02. Edge SSR Execution in gru1 & Multi-Cloud Backend Boundaries",
         "03. TypeScript 7, Biome & AST-Verified Zero-Hardcode Bilingual i18n",
         "04. Automated verify:ssr & perf:budget:strict Gates",
       ],
       "pt-BR": [
-        "01. Roteamento Fatiado por Domínio para 8 Produtos Independentes",
+        "01. Roteamento Fatiado por Domínio para 9 Produtos Independentes",
         "02. Edge SSR em gru1 & Fronteiras de Backend Multi-Cloud",
         "03. TypeScript 7, Biome & i18n Bilíngue Verificado por AST",
         "04. Portões Automatizados verify:ssr & perf:budget:strict",
       ],
     },
     tags: ["Edge SSR", "React Router", "Multi-Cloud", "Architecture", "Aldeon"],
-    relatedBlogSlugs: ["aldeon-unified-edge-ssr-multi-cloud-ecosystem"],
+    relatedBlogSlugs: [
+      "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
+      "aldeon-local-first-ai-playbook-desktop-web-mobile",
+    ],
   },
   {
     slug: "realtime-3d-vision-handspeak-mediapipe-webgl",
@@ -487,6 +496,7 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       "building-be-your-stories",
       "speakon-mobile-standalone-on-device-ai-neural-tts",
       "swango-mobile-local-ai-llama-skia-data-science",
+      "on-device-content-intelligence-rag-critic-mobile-vlm",
     ],
   },
 ];

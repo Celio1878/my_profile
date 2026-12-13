@@ -246,4 +246,10 @@ This file logs hard-won debugging insights, breaking changes, and operational pa
 - **`PROTECTED_SLUGS` expansion in `scripts/sync-substack.ts`:** Expanded `PROTECTED_SLUGS` from 14 to 25 native blueprints so `sync-substack` never overwrites newly authored/updated bilingual blueprints (`speakon-mobile-standalone-on-device-ai-neural-tts` and `pt-BR` counterpart, plus all 25 compiled native blueprints across 93 total articles).
 - **Dynamic venture count in OG card generator (`scripts/build-assets.ts`):** Switched `scripts/build-assets.ts` from a hardcoded product count string to `${VENTURES.length} live products` so `public/og.png` (`9 live products`) stays synchronized whenever `app/lib/ventures.ts` grows, alongside `92` indexable blog OG cards, `9` venture cards, and `4` topic cards.
 
+---
+
+## 15. Phase 25 — PostHub v2 Zero-Cloud Local-First Sync & 4 New Bilingual Blueprints
+- **`audit-content.ts` `RAW_HTML` inline-code rule:** `scripts/audit-content.ts` checks `RAW_HTML` regex on text outside fenced code blocks (`\`\`\``), so inline backtick mentions like `` `<script>` `` or `` `<iframe>` `` trigger `raw HTML tag outside code fence`. Refer to element names without angle brackets in inline prose (e.g., `` `script` `` / `` `iframe` `` elements) or place examples inside fenced blocks.
+- **Bilingual 29-blueprint corpus (`97` total / `96` blog OG cards):** Protected all 4 new PostHub v2 & Aldeon Local-First AI Playbook blueprints in `PROTECTED_SLUGS` (`25` → `29`) and kept `autonomous-publishing-posthub-step-functions` intact with a reciprocal v1→v2 callout linking to the new zero-cloud series.
+
 

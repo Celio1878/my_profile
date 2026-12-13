@@ -177,6 +177,42 @@ const checks: Check[] = [
     includes: ['<html lang="pt-BR"', "TTS Neural", "Kokoro-82M"],
   },
   {
+    name: "PostHub v2 zero-cloud desktop orchestrator blueprint renders in EN and PT-BR",
+    path: "/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator",
+    status: 200,
+    includes: ["127.0.0.1:8010", "FLUX.1-schnell", "PrivateNetworkAccessMiddleware"],
+  },
+  {
+    name: "Portuguese PostHub v2 blueprint renders cleanly",
+    path: "/pt/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "Orquestrador Desktop", "FLUX.1-schnell"],
+  },
+  {
+    name: "On-Device Content Intelligence blueprint renders in EN",
+    path: "/blog/on-device-content-intelligence-rag-critic-mobile-vlm",
+    status: 200,
+    includes: ["SmolVLM2", "Qwen3-4B", "Editorial Critic"],
+  },
+  {
+    name: "Zero-Cloud Secret Isolation blueprint renders in EN",
+    path: "/blog/zero-cloud-secret-isolation-five-channel-publishing-hardening",
+    status: 200,
+    includes: ["LocalSecretVault", "assert_valid_ascii_secret", "ProseMirror"],
+  },
+  {
+    name: "Aldeon Local-First AI Playbook renders in EN and PT-BR",
+    path: "/pt/blog/aldeon-local-first-ai-playbook-desktop-web-mobile",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "RTX 3070", "Expo SDK 58"],
+  },
+  {
+    name: "PostHub Venture case study reflects zero-cloud local-first architecture",
+    path: "/ventures/posthub",
+    status: 200,
+    includes: ['"SoftwareApplication"', "PostHub", "OS Keyring"],
+  },
+  {
     name: "SwanGo Mobile local AI blueprint reflects clean Dual Local AI stack",
     path: "/blog/swango-mobile-local-ai-llama-skia-data-science",
     status: 200,

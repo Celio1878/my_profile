@@ -34,11 +34,12 @@ Para superar esse dilema, projetamos a **Arquitetura do Ecossistema Aldeon** (`a
         │                               │               │
         ▼                               ▼               ▼
 ┌───────────────────────┐ ┌──────────────────────┐ ┌───────────────────────┐
-│ Serviços SwanGo       │ │ Serviços BYS & Pack  │ │ TATU, Posts & HandSpk │
-│ GCP Cloud Run FastAPI │ │ Supabase + Meilisrch │ │ GCP Cloud Run / AWS   │
-│ BigQuery dbt Medallion│ │ AWS Lambda, DynamoDB │ │ Step Functions + KMS  │
-│ Supabase RLS Dedicado │ │ EventBridge + Firebs │ │ Firestore + Storage   │
-└───────────────────────┘ └──────────────────────┘ └───────────────────────┘
+│ Serviços SwanGo       │ │ Serviços BYS & Pack  │ │ TATU & HandSpeak      │
+│ GCP Cloud Run FastAPI │ │ Supabase + Meilisrch │ │ GCP Cloud Run         │
+│ BigQuery dbt Medallion│ │ AWS Lambda, DynamoDB │ │ Firestore + Storage   │
+│ Supabase RLS Dedicado │ │ EventBridge + Firebs │ │ (SpeakOn/PostHub:     │
+└───────────────────────┘ └──────────────────────┘ │  Loopback Local)      │
+                                                   └───────────────────────┘
 ```
 
 ---
@@ -94,7 +95,7 @@ Cada aplicação filha opera dentro de seu próprio projeto em nuvem dedicado:
 - **BYS**: Persistência relacional e Auth no Supabase, indexação full-text de livros no Meilisearch da Railway e narradores em Python Lambda na AWS S3.
 - **Pack**: Arquitetura dual-cloud com Cloud Firestore para feeds mobile em tempo real e Amazon DynamoDB para trilhas de auditoria, orquestrados via AWS EventBridge.
 - **TATU Design**: Infraestrutura Google Cloud e Firebase (`southamerica-east1`) com Firebase AI Logic e Cloud Storage seguro.
-- **PostHub**: Microsserviços serverless em AWS Step Functions, repositórios single-table no DynamoDB, contexto de criptografia KMS (`user_id`) e despachantes cron no EventBridge.
+- **PostHub**: Estúdio local-first zero-cloud 100% gratuito e open-source (Apache-2.0) para 5 redes sociais: console web sem relays (`aldeon/app/src/routes/postshub/`) integrado a um Orquestrador Desktop FastAPI + SQLite WAL via loopback (`127.0.0.1:8010`, cofre OS Keyring Fernet, Ollama em duas vias, capas `FLUX.1-schnell` NF4 / `Sana_Sprint`, RAG Local e Crítico Editorial) e app mobile autônomo em Expo SDK 58 (`llama.rn` `Qwen3-4B` + `SmolVLM2-500M`).
 - **HandSpeak**: Microsserviços FastAPI de alta vazão conteinerizados no GCP Cloud Run combinados com rastreamento de mãos local no cliente em WebAssembly e uma Academia Bilíngue de Libras com 5 trilhas.
 
 ### Garantias de Segurança

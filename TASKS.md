@@ -232,6 +232,12 @@
 - [x] Integrated **SpeakOn** across `app/lib/ventures.ts` (9 ventures), `app/components/sections/ventures.tsx` (featured full-width SpeakOn + 4×2 grid), `app/routes/ventures-index.tsx` (`Mic` icon), `app/routes/about.tsx` (3×3 grid), `app/lib/profile-translations.ts`, `app/lib/topics.ts`, `app/lib/academy.ts`, `app/lib/tags.ts`, `app/lib/seo.ts`, and `app/routes/{llms,llms-full}.tsx`.
 - [x] Updated `scripts/build-assets.ts` (`${VENTURES.length} live products`), `tests/{seo,academy}.test.ts`, and `scripts/smoke-ssr.ts`; compiled `93` articles (`25` native EN+pt-BR / `68` Substack), generated `92` blog + `9` venture + `4` topic OG cards, and passed `lint`, `typecheck`, `format:check`, `47/47` Vitest + `2/2` Python tests, `audit:content`, `build`, `audit:seo` (`171` sitemap URLs, `107` images), `smoke`, and `seo:indexnow --dry-run` (`175` URLs).
 
+### Phase 25: PostHub v2 Zero-Cloud Ecosystem Sync & 4 New Bilingual Blueprints
+- [x] Authored 4 new bilingual (`en` + `pt-BR`, 8 files) Engineering Blueprints (`posthub-v2-zero-cloud-local-first-desktop-orchestrator`, `on-device-content-intelligence-rag-critic-mobile-vlm`, `zero-cloud-secret-isolation-five-channel-publishing-hardening`, `aldeon-local-first-ai-playbook-desktop-web-mobile`) and expanded `PROTECTED_SLUGS` in `scripts/sync-substack.ts` (`25` -> `29`).
+- [x] Updated `aldeon-unified-edge-ssr-multi-cloud-ecosystem` (`en` + `pt-BR`) to PostHub v2 zero-cloud loopback and added a v1->v2 evolution callout to `autonomous-publishing-posthub-step-functions` (`en` + `pt-BR`).
+- [x] Synced PostHub v2 across `app/lib/ventures.ts`, `app/lib/profile-translations.ts` (`97` articles / `29` native blueprints / `9` ventures), `app/lib/topics.ts`, `app/lib/academy.ts`, `app/lib/tags.ts`, and governance docs (`CONTEXT.md`, `MEMORY.md`, `SUMMARY.md`, `TASKS.md`).
+- [x] Compiled `97` articles (`29` native EN+pt-BR / `68` Substack), generated `96` blog + `9` venture + `4` topic OG cards, extended `scripts/smoke-ssr.ts` (`45` checks), and passed `lint`, `typecheck`, `format:check`, `47/47` Vitest + `2/2` Python tests, `audit:content`, `build`, `audit:seo` (`179` sitemap URLs, `111` images), `smoke` (`45/45`), and `seo:indexnow --dry-run` (`183` URLs).
+
 ---
 
 ## Future Roadmap & Backlog

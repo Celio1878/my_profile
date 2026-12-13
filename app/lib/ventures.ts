@@ -96,6 +96,7 @@ export const VENTURES: VentureSpec[] = [
     },
     relatedBlueprintSlugs: [
       "speakon-mobile-standalone-on-device-ai-neural-tts",
+      "aldeon-local-first-ai-playbook-desktop-web-mobile",
       "speakon-phase-1-modular-local-ai-pipeline",
       "speakon-phase-5-mandarin-studio-backend-fsrs-offline-packs",
       "speakon-phase-7-reliability-drills-security-hardening-aldeon-gates",
@@ -152,6 +153,7 @@ export const VENTURES: VentureSpec[] = [
       "architecting-swango-dbt-bigquery-medallion-b3-finance",
       "swango-mobile-local-ai-llama-skia-data-science",
       "swango-mobile-expo-skia-sqlite-finance-cockpit",
+      "aldeon-local-first-ai-playbook-desktop-web-mobile",
       "scaling-lakehouses-spark-iceberg",
       "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
     ],
@@ -467,7 +469,7 @@ export const VENTURES: VentureSpec[] = [
   {
     slug: "posthub",
     name: "PostHub",
-    accent: "emerald",
+    accent: "amber",
     badge: { en: EN_ECO.marketingBadge, "pt-BR": PT_ECO.marketingBadge },
     meta: { en: EN_ECO.postsMeta, "pt-BR": PT_ECO.postsMeta },
     tagline: { en: EN_ECO.postsTagline, "pt-BR": PT_ECO.postsTagline },
@@ -475,7 +477,7 @@ export const VENTURES: VentureSpec[] = [
     chips: { en: EN_ECO.postsChips, "pt-BR": PT_ECO.postsChips },
     liveUrl: "https://aldeon.app/postshub",
     applicationCategory: "BusinessApplication",
-    operatingSystem: "Web, iOS, Android",
+    operatingSystem: "Web, iOS, Android, Linux/Desktop",
     sameAs: [
       "https://aldeon.app/postshub",
       "https://apps.apple.com/us/app/postshub/id6813979346",
@@ -497,28 +499,32 @@ export const VENTURES: VentureSpec[] = [
       },
     ],
     problemSolved: {
-      en: "Eliminates repetitive multi-network social formatting and fragile cron scripts with deterministic human-in-the-loop Step Functions pipelines and per-tenant KMS credential isolation.",
+      en: "Eliminates cloud SaaS subscriptions, Vercel credential relays, and shallow single-shot AI social slop by running a 100% free Apache-2.0, zero-login 5-network studio locally with OS Keyring secret isolation, Voice Memory RAG, and a 0–100 Editorial Critic.",
       "pt-BR":
-        "Elimina a formatação manual em múltiplas redes sociais e crons frágeis por meio de workflows Step Functions determinísticos com aprovação humana e isolamento criptográfico KMS.",
+        "Elimina assinaturas SaaS, relays de credenciais na nuvem e textos genéricos de IA ao operar um estúdio Apache-2.0 100% gratuito e sem login para 5 redes, com isolamento em OS Keyring, RAG na Voz do Criador e Crítico Editorial 0–100.",
     },
     architectureHighlights: {
       en: [
-        "AWS Step Functions Wait-for-Task-Token state machines orchestrating 3x daily publishing across LinkedIn, X, Substack, Facebook, and Instagram.",
-        "Envelope encryption with AWS KMS isolating OAuth credentials per tenant plus live token health probes.",
-        "Automated ProseMirror AST conversion for rich Substack dispatches and WebSocket state sync via DynamoDB Streams.",
+        "Zero-cloud FastAPI + SQLite WAL Desktop Orchestrator (127.0.0.1:8010) with OS Keyring Fernet vault, PBKDF2-Fernet backups, two-lane Ollama (llama3.1 / qwen3.5:9b + CLIP vision), and optional Apache-2.0 FLUX.1-schnell NF4 / Sana_Sprint Cover Studio.",
+        "Zero-relay React Router 7 web console with Standalone Draft Mode (zero tokens in IndexedDB), lazy WebGPU, BM25 + 3-gram Voice Memory RAG, and 0–100 Hybrid Editorial Critic with 3 A/B hooks.",
+        "Standalone Expo SDK 58 mobile app (RN 0.88.1, expo-sqlite WAL, expo-secure-store, 4 GGUF tiers up to Qwen3-4B + SmolVLM2-500M vision, Skia Cover Studio) and hardened 5-channel publishers (Substack ProseMirror + silent reauth, loopback OAuth PKCE, ASCII secret guards).",
       ],
       "pt-BR": [
-        "Máquinas de estado AWS Step Functions Wait-for-Task-Token orquestrando 3 ondas diárias no LinkedIn, X, Substack, Facebook e Instagram.",
-        "Criptografia envelope com AWS KMS isolando credenciais OAuth por tenant e diagnóstico de validade ao vivo.",
-        "Conversão ProseMirror AST para artigos ricos no Substack e atualizações WebSocket via DynamoDB Streams.",
+        "Orquestrador Desktop FastAPI + SQLite WAL zero-cloud (127.0.0.1:8010) com cofre OS Keyring Fernet, backups PBKDF2-Fernet, Ollama em duas vias (llama3.1 / qwen3.5:9b + visão CLIP) e Estúdio de Capas FLUX.1-schnell NF4 / Sana_Sprint Apache-2.0.",
+        "Console web React Router 7 sem relays com Modo Rascunho offline (zero tokens no IndexedDB), WebGPU sob demanda, RAG BM25 + 3-gramas na Voz do Criador e Crítico Editorial 0–100 com 3 ganchos A/B.",
+        "App mobile autônomo Expo SDK 58 (RN 0.88.1, expo-sqlite WAL, expo-secure-store, 4 níveis GGUF até Qwen3-4B + visão SmolVLM2-500M, Capas Skia) e publicadores endurecidos em 5 canais (Substack ProseMirror, OAuth PKCE loopback e guardas ASCII).",
       ],
     },
     relatedBlueprintSlugs: [
+      "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
+      "on-device-content-intelligence-rag-critic-mobile-vlm",
+      "zero-cloud-secret-isolation-five-channel-publishing-hardening",
+      "aldeon-local-first-ai-playbook-desktop-web-mobile",
       "autonomous-publishing-posthub-step-functions",
       "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
     ],
-    relatedTopicSlugs: ["cloud-systems-devops", "mobile-cross-platform"],
-    relatedTrackIds: ["distributed-cloud"],
+    relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform", "cloud-systems-devops"],
+    relatedTrackIds: ["local-ai", "fullstack-ventures"],
   },
 ];
 

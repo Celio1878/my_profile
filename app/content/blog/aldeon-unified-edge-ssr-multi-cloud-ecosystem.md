@@ -34,11 +34,12 @@ To overcome this dilemma, we designed the **Aldeon Ecosystem Architecture** (`al
         │                               │               │
         ▼                               ▼               ▼
 ┌───────────────────────┐ ┌──────────────────────┐ ┌───────────────────────┐
-│ SwanGo Services       │ │ BYS & Pack Services  │ │ TATU, Posts & HandSpk │
-│ GCP Cloud Run FastAPI │ │ Supabase + Meilisrch │ │ GCP Cloud Run / AWS   │
-│ BigQuery dbt Medallion│ │ AWS Lambda, DynamoDB │ │ Step Functions + KMS  │
-│ Dedicated Supabase RLS│ │ EventBridge + Firebs │ │ Firestore + Storage   │
-└───────────────────────┘ └──────────────────────┘ └───────────────────────┘
+│ SwanGo Services       │ │ BYS & Pack Services  │ │ TATU & HandSpeak      │
+│ GCP Cloud Run FastAPI │ │ Supabase + Meilisrch │ │ GCP Cloud Run         │
+│ BigQuery dbt Medallion│ │ AWS Lambda, DynamoDB │ │ Firestore + Storage   │
+│ Dedicated Supabase RLS│ │ EventBridge + Firebs │ │ (SpeakOn/PostHub:     │
+└───────────────────────┘ └──────────────────────┘ │  Local Loopback)      │
+                                                   └───────────────────────┘
 ```
 
 ---
@@ -94,7 +95,7 @@ Each child application operates within its own dedicated cloud project:
 - **BYS**: Relational persistence and Auth in Supabase, full-text book indexing in Railway Meilisearch, and Python Lambda narrators on AWS S3.
 - **Pack**: Dual-cloud architecture with Cloud Firestore for real-time mobile feeds and Amazon DynamoDB for audit trails, orchestrated via AWS EventBridge.
 - **TATU Design**: Google Cloud and Firebase infrastructure (`southamerica-east1`) with Firebase AI Logic and secure Cloud Storage.
-- **PostHub**: Serverless microservices on AWS Step Functions, DynamoDB single-table repositories, KMS cryptographic encryption context (`user_id`), and EventBridge cron dispatchers.
+- **PostHub**: 100% free, Apache-2.0 open-source, zero-cloud local-first 5-network studio: zero-relay web console (`aldeon/app/src/routes/postshub/`) pairing with a loopback Desktop FastAPI + SQLite WAL Orchestrator (`127.0.0.1:8010`, OS Keyring Fernet vault, two-lane Ollama, `FLUX.1-schnell` NF4 / `Sana_Sprint` covers, Local RAG & Editorial Critic) and standalone Expo SDK 58 Mobile (`llama.rn` `Qwen3-4B` + `SmolVLM2-500M`).
 - **HandSpeak**: High-throughput FastAPI microservices containerized on GCP Cloud Run paired with local client WebAssembly hand tracking and a 5-track Bilingual Libras Academy.
 
 ### Security Guarantees
@@ -119,6 +120,6 @@ To eliminate build bottlenecks while capping cloud spending under $5.00/month, w
 
 ## Conclusion
 
-By enforcing a strict Zero-Backend web perimeter, regional edge proximity in `gru1`, AST-verified i18n and SSR CI gates, and absolute multi-cloud tenant isolation, the Aldeon platform demonstrates how an agile venture studio can operate **8 sophisticated commercial products** with minimal overhead and rock-solid architectural rigor.
+By enforcing a strict Zero-Backend web perimeter, regional edge proximity in `gru1`, AST-verified i18n and SSR CI gates, and absolute multi-cloud tenant isolation, the Aldeon platform demonstrates how an agile venture studio can operate **9 live software products** with minimal overhead and rock-solid architectural rigor.
 
 *Explore the ecosystem live at [aldeon.app](https://aldeon.app).*
