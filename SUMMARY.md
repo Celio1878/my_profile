@@ -375,7 +375,14 @@
 
 ---
 
-### Session 31 (Current) — Phase 26: Six Public Apache-2.0 Repos, PostHub Credentials Manual & Expo SDK 58 Hardening Blueprints
+### Session 31 — Phase 26: Six Public Apache-2.0 Repos, PostHub Credentials Manual & Expo SDK 58 Hardening Blueprints
 
 - [x] **Ventures & translations sync (`app/lib/ventures.ts`, `app/lib/profile-translations.ts`):** Connected `postshub-services`, `posts-mobile`, `swango-services`, `swango-mobile`, `speakon-services`, `speakon-mobile`, and `https://aldeon.app/postshub/guide` across Venture case studies, JSON-LD `sameAs`, About (`3×3` grid), and FAQ counts (`102` articles / `34` bilingual blueprints).
 - [x] **2 new bilingual Engineering Blueprints (`4` files in `app/content/blog/` + `pt-BR/`):** Authored `open-sourcing-six-local-ai-repos-zero-leak-security-audit` and `hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub` (EN + PT-BR), added both to `PROTECTED_SLUGS` (`32` → `34`), compiled `102` articles (`101` blog OG cards), and passed full lint, typecheck, format, Vitest, content audit, build, SEO audit, and SSR smoke suites.
+
+---
+
+### Session 32 (Current) — Phase 27: Open-Source Discovery, Copyable Quickstarts & `nodejs_appbuilder` Fix
+
+- [x] **Homepage, `/ventures` & Footer/About (`ventures.tsx`, `ventures-index.tsx`, `footer.tsx`, `about.tsx`):** Fixed broken 404 `express-app-builder` GitHub link → `https://github.com/Celio1878/nodejs_appbuilder`; added `Mobile Repo` / `Services Repo` buttons on SwanGo & PostHub cards, PostHub `Credentials Manual` button, SwanGo v2 Deep-Dive link, and `https://aldeon.app/open-source` CTAs; added 9-repo **Open-Source Repositories & Clone Quickstarts** grid with 1-click `git clone` copy on `/ventures`, plus subtle `my_profile` (MIT) links in `footer.tsx` and `about.tsx`.
+- [x] **SEO, GEO & Smoke Parity (`app/lib/seo.ts`, `llms.tsx`, `llms-full.tsx`, `tests/seo.test.ts`, `scripts/smoke-ssr.ts`):** Updated `ALDEON_SAME_AS`, `codeRepository`, `12`-item `buildVenturesItemListNode`, `llms.txt`, `llms-full.txt`, EN/PT-BR dictionaries, and SSR smoke assertions; all format, lint, typecheck, test, content audit, build, SEO audit, and smoke gates pass.

@@ -242,6 +242,10 @@
 - [x] Synced all 6 public Apache-2.0 repositories (`postshub-services`, `posts-mobile`, `swango-services`, `swango-mobile`, `speakon-services`, `speakon-mobile`) and PostHub's bilingual Credentials Manual (`https://aldeon.app/postshub/guide`) across `app/lib/ventures.ts` and `app/lib/profile-translations.ts`.
 - [x] Authored 2 new bilingual Engineering Blueprints (`open-sourcing-six-local-ai-repos-zero-leak-security-audit` and `hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub`, EN + PT-BR), added both to `PROTECTED_SLUGS` (`32` -> `34`), compiled `102` articles (`101` blog OG cards), and verified all CI/SEO/SSR gates.
 
+### Phase 27: Open-Source Discovery, Copyable Quickstarts & `nodejs_appbuilder` Fix
+- [x] Fixed broken 404 `express-app-builder` GitHub link -> `https://github.com/Celio1878/nodejs_appbuilder` in `ventures.tsx` and `seo.ts`; upgraded SwanGo & PostHub homepage cards with Mobile/Services Repo buttons, PostHub Credentials Manual link, and SwanGo v2 Deep-Dive link.
+- [x] Added bilingual 9-repo **Open-Source Repositories & Clone Quickstarts** section + card repo pills on `/ventures` (`ventures-index.tsx`), subtle `my_profile` (MIT) & `aldeon.app/open-source` links in `footer.tsx` and `about.tsx`, and enriched `seo.ts` (`ALDEON_SAME_AS`, `codeRepository`, `12`-item `ItemList`), `llms.tsx`, `llms-full.tsx`, and `smoke-ssr.ts`.
+
 ---
 
 ## Future Roadmap & Backlog

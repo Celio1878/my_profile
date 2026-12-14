@@ -258,4 +258,9 @@ This file logs hard-won debugging insights, breaking changes, and operational pa
 - **Public Venture & Credentials Sync:** Linked all 6 public Apache-2.0 repositories (`postshub-services`, `posts-mobile`, `swango-services`, `swango-mobile`, `speakon-services`, `speakon-mobile`) and PostHub's bilingual Credentials Manual (`https://aldeon.app/postshub/guide`) in `app/lib/ventures.ts` and `app/lib/profile-translations.ts`.
 - **Bilingual 34-blueprint corpus (`102` total / `101` blog OG cards):** Authored `open-sourcing-six-local-ai-repos-zero-leak-security-audit` and `hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub` (EN + PT-BR), registered both in `PROTECTED_SLUGS` (`32` → `34`), and verified `lint`, `typecheck`, `format:check`, `test`, `audit:content`, `build`, `audit:seo`, and `smoke`.
 
+---
+
+## 17. Phase 27 — Open-Source Discovery, Copyable Quickstarts & `nodejs_appbuilder` Fix
+- **404 Repo Fix & Curated 9-Repo Surface:** Fixed broken `github.com/Celio1878/express-app-builder` 404 → `https://github.com/Celio1878/nodejs_appbuilder` in `app/components/sections/ventures.tsx` and `app/lib/seo.ts`; added Mobile/Services Repo buttons to SwanGo & PostHub cards, PostHub Credentials Manual link, SwanGo v2 Deep-Dive link, and `/open-source` Hub CTAs; added 9-repo copyable `git clone` section on `/ventures`, subtle `my_profile` MIT source attribution in `footer.tsx`/`about.tsx`, and `codeRepository` + `llms*.txt` GEO enrichment (`buildVenturesItemListNode` now `12` items).
+
 

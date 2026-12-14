@@ -363,6 +363,33 @@ export default function AboutRoute() {
                   );
                 })}
               </div>
+
+              <div className="mt-6 pt-5 border-t border-gray-200/80 dark:border-gray-800/80 flex flex-wrap items-center gap-4 text-xs font-mono text-muted-foreground">
+                <a
+                  href="https://aldeon.app/open-source"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() =>
+                    trackOutbound("https://aldeon.app/open-source", "about_open_source")
+                  }
+                  className="inline-flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 hover:underline font-semibold"
+                >
+                  <span>{dict.ecosystem.openSourceHubCta}</span>
+                  <SquareArrowOutUpRight size={12} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/my_profile"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() =>
+                    trackOutbound("https://github.com/Celio1878/my_profile", "about_site_source")
+                  }
+                  className="inline-flex items-center gap-1.5 hover:text-primary transition-colors"
+                >
+                  <span>{dict.footer.siteSource}</span>
+                  <SquareArrowOutUpRight size={12} aria-hidden="true" />
+                </a>
+              </div>
             </div>
           </Reveal>
         </section>

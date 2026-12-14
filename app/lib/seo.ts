@@ -40,6 +40,7 @@ export const OFFICIAL_SAME_AS = [
 export const ALDEON_SAME_AS = [
   "https://aldeon.app",
   "https://aldeon.app/apps",
+  "https://aldeon.app/open-source",
   "https://aldeon.app/celio-vieira",
   "https://celiovieira.com/#ecosystem",
   "https://github.com/BeYourStories",
@@ -49,6 +50,10 @@ export const ALDEON_SAME_AS = [
   "https://apps.apple.com/us/app/postshub/id6813979346",
   "https://github.com/Celio1878/speakon-mobile",
   "https://github.com/Celio1878/speakon-services",
+  "https://github.com/Celio1878/postshub-services",
+  "https://github.com/Celio1878/posts-mobile",
+  "https://github.com/Celio1878/swango-services",
+  "https://github.com/Celio1878/swango-mobile",
 ] as const;
 
 export const ROBOTS_INDEX =
@@ -481,7 +486,7 @@ export function buildVenturesItemListNode(locale: SupportedLocale) {
       "@type": "SoftwareSourceCode",
       name: "@celio1878/express-app-builder",
       url: "https://www.npmjs.com/package/@celio1878/express-app-builder",
-      codeRepository: "https://github.com/Celio1878/express-app-builder",
+      codeRepository: "https://github.com/Celio1878/nodejs_appbuilder",
       programmingLanguage: "TypeScript",
       author: { "@id": PERSON_ID },
     },
@@ -493,28 +498,41 @@ export function buildVenturesItemListNode(locale: SupportedLocale) {
       programmingLanguage: "TypeScript",
       author: { "@id": PERSON_ID },
     },
+    {
+      "@type": "SoftwareSourceCode",
+      name: "celiovieira.com (my_profile)",
+      url: SITE_URL,
+      codeRepository: "https://github.com/Celio1878/my_profile",
+      license: "https://opensource.org/licenses/MIT",
+      programmingLanguage: "TypeScript",
+      author: { "@id": PERSON_ID },
+    },
   ];
 
   return {
     "@type": "ItemList",
     name: isPt ? "Produtos do Ecossistema Aldeon" : "Aldeon Ecosystem Products & Tools",
     itemListElement: [
-      ...apps.map((app, idx) => ({
-        "@type": "ListItem",
-        position: idx + 1,
-        item: {
-          "@type": "SoftwareApplication",
-          name: app.name,
-          url: app.liveUrl,
-          mainEntityOfPage: toAbsoluteUrl(localizePath(`/ventures/${app.slug}`, locale)),
-          applicationCategory: app.applicationCategory,
-          operatingSystem: app.operatingSystem,
-          description: app.tagline[locale],
-          author: { "@id": PERSON_ID },
-          publisher: { "@id": ALDEON_ID },
-          ...(app.sameAs.length > 0 ? { sameAs: app.sameAs } : {}),
-        },
-      })),
+      ...apps.map((app, idx) => {
+        const repos = app.sameAs.filter((u) => u.startsWith("https://github.com/"));
+        return {
+          "@type": "ListItem",
+          position: idx + 1,
+          item: {
+            "@type": "SoftwareApplication",
+            name: app.name,
+            url: app.liveUrl,
+            mainEntityOfPage: toAbsoluteUrl(localizePath(`/ventures/${app.slug}`, locale)),
+            applicationCategory: app.applicationCategory,
+            operatingSystem: app.operatingSystem,
+            description: app.tagline[locale],
+            author: { "@id": PERSON_ID },
+            publisher: { "@id": ALDEON_ID },
+            ...(repos.length > 0 ? { codeRepository: repos } : {}),
+            ...(app.sameAs.length > 0 ? { sameAs: app.sameAs } : {}),
+          },
+        };
+      }),
       ...tools.map((tool, idx) => ({
         "@type": "ListItem",
         position: apps.length + idx + 1,

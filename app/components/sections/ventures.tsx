@@ -92,6 +92,15 @@ export function Ventures() {
                 <span>{dict.ecosystem.visitAldeon}</span>
                 <SquareArrowOutUpRight size={13} aria-hidden="true" />
               </a>
+              <a
+                href="https://aldeon.app/open-source"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold border border-cyan-500/30 bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 hover:border-cyan-500 transition-all"
+              >
+                <span>{dict.ecosystem.openSourceHubCta}</span>
+                <SquareArrowOutUpRight size={13} aria-hidden="true" />
+              </a>
               <Link
                 to={localizedPath("/ventures")}
                 className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-mono font-bold border border-emerald-500/30 bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:border-emerald-500 transition-all"
@@ -298,8 +307,26 @@ export function Ventures() {
                   <span>{dict.ecosystem.academyApp}</span>
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
+                <a
+                  href="https://github.com/Celio1878/swango-mobile"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubMobileRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/swango-services"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubServicesRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
                 <Link
-                  to={localizedPath("/blog/architecting-swango-dbt-bigquery-medallion-b3-finance")}
+                  to={localizedPath("/blog/swango-v2-zero-cloud-duckdb-ollama-local-finance")}
                   className="text-xs font-mono text-emerald-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -829,8 +856,35 @@ export function Ventures() {
                   <span>{dict.ecosystem.androidBetaApp}</span>
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
+                <a
+                  href="https://aldeon.app/postshub/guide"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.credentialsGuide}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/posts-mobile"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubMobileRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/postshub-services"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-emerald-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubServicesRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
                 <Link
-                  to={localizedPath("/blog/autonomous-publishing-posthub-step-functions")}
+                  to={localizedPath("/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator")}
                   className="text-xs font-mono text-emerald-500 hover:underline inline-flex items-center gap-1 ml-auto"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -880,7 +934,7 @@ export function Ventures() {
                   <ExternalLink size={12} aria-hidden="true" />
                 </a>
                 <a
-                  href="https://github.com/Celio1878/express-app-builder"
+                  href="https://github.com/Celio1878/nodejs_appbuilder"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1 text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-primary transition-colors"

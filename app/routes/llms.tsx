@@ -56,7 +56,15 @@ export function loader({}: Route.LoaderArgs) {
       (v) =>
         `- **${v.name}** ([Case Study](${SITE_URL}/ventures/${v.slug}) · [PT-BR](${SITE_URL}/pt/ventures/${v.slug}) · [Live](${v.liveUrl})): ${v.description.en}`,
     ),
-    "- **Open-Source npm Tooling:** `@celio1878/express-app-builder` and `@celio1878/cdk-factory`.",
+    "- **Open-Source npm Tooling:** `@celio1878/express-app-builder` (https://github.com/Celio1878/nodejs_appbuilder) and `@celio1878/cdk-factory` (https://github.com/Celio1878/cdk-factory).",
+    "",
+    "## Open-Source Repositories (Apache-2.0 & MIT)",
+    "- **Aldeon Open-Source Hub:** https://aldeon.app/open-source",
+    "- **PostHub (Apache-2.0):** https://github.com/Celio1878/postshub-services | https://github.com/Celio1878/posts-mobile",
+    "- **SwanGo (Apache-2.0):** https://github.com/Celio1878/swango-services | https://github.com/Celio1878/swango-mobile",
+    "- **SpeakOn (Apache-2.0):** https://github.com/Celio1878/speakon-services | https://github.com/Celio1878/speakon-mobile",
+    "- **npm Tooling:** https://github.com/Celio1878/cdk-factory | https://github.com/Celio1878/nodejs_appbuilder",
+    "- **Personal Site Source (MIT):** https://github.com/Celio1878/my_profile",
     "",
     `## Engineering Pillar Topic Hubs (${topics.length} Curated Domains)`,
     ...topics.map(

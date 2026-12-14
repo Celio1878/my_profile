@@ -62,6 +62,7 @@ export type Dictionary = {
     aldeonDescription: string;
     aldeonChips: string[];
     visitAldeon: string;
+    openSourceHubCta: string;
     architectureDeepDive: string;
     productsHeading: string;
     platformBadge: string;
@@ -228,6 +229,13 @@ export type Dictionary = {
     caseStudyCta: string;
     liveProductCta: string;
     authorLabel: string;
+    openSourceTitle: string;
+    openSourceSubtitle: string;
+    openSourceHubLink: string;
+    copyClone: string;
+    copied: string;
+    servicesRepoShort: string;
+    mobileRepoShort: string;
   };
   topicsPage: {
     badge: string;
@@ -330,6 +338,8 @@ export type Dictionary = {
   footer: {
     rights: string;
     aldeonProfile: string;
+    openSourceHub: string;
+    siteSource: string;
   };
   errors: {
     notFoundTitle: string;
@@ -421,6 +431,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "SpeakOn, PostHub & SwanGo Apache-2.0",
       ],
       visitAldeon: "Visit aldeon.app",
+      openSourceHubCta: "Open-Source Hub",
       architectureDeepDive: "Architecture Deep-Dive",
       productsHeading: "Active Ventures & Child Applications",
       platformBadge: "Platform",
@@ -730,6 +741,14 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       caseStudyCta: "Read Case Study",
       liveProductCta: "Open Live App",
       authorLabel: "Architected by Célio Vieira (Aldeon Studio)",
+      openSourceTitle: "Open-Source Repositories & Clone Quickstarts",
+      openSourceSubtitle:
+        "Inspect, clone, and run the 6 Apache-2.0 Aldeon repositories (Services & Expo SDK 58 Mobile), npm tooling packages, and this site's MIT source code.",
+      openSourceHubLink: "Explore aldeon.app/open-source",
+      copyClone: "Copy git clone",
+      copied: "Copied",
+      servicesRepoShort: "Services",
+      mobileRepoShort: "Mobile",
     },
     topicsPage: {
       badge: "Curated Knowledge Pillars",
@@ -887,6 +906,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     footer: {
       rights: "All rights reserved.",
       aldeonProfile: "Aldeon Founder Profile",
+      openSourceHub: "Open Source",
+      siteSource: "Source (MIT)",
     },
     errors: {
       notFoundTitle: "Page Not Found",
@@ -981,6 +1002,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "SpeakOn, PostHub & SwanGo Apache-2.0",
       ],
       visitAldeon: "Acessar aldeon.app",
+      openSourceHubCta: "Hub Open-Source",
       architectureDeepDive: "Arquitetura em Detalhes",
       productsHeading: "Projetos Ativos & Aplicativos do Ecossistema",
       platformBadge: "Plataforma",
@@ -1290,6 +1312,14 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       caseStudyCta: "Ver Estudo de Caso",
       liveProductCta: "Acessar App ao Vivo",
       authorLabel: "Arquitetado por Célio Vieira (Aldeon Studio)",
+      openSourceTitle: "Repositórios Open-Source & Comandos Git Clone",
+      openSourceSubtitle:
+        "Inspecione, clone e execute localmente os 6 repositórios Apache-2.0 da Aldeon (Serviços & Mobile Expo SDK 58), pacotes npm e o código MIT deste site.",
+      openSourceHubLink: "Explorar aldeon.app/open-source",
+      copyClone: "Copiar git clone",
+      copied: "Copiado",
+      servicesRepoShort: "Serviços",
+      mobileRepoShort: "Mobile",
     },
     topicsPage: {
       badge: "Pilares Curados de Conhecimento",
@@ -1447,6 +1477,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     footer: {
       rights: "Todos os direitos reservados.",
       aldeonProfile: "Perfil Fundador na Aldeon",
+      openSourceHub: "Código Aberto",
+      siteSource: "Código (MIT)",
     },
     errors: {
       notFoundTitle: "Página Não Encontrada",

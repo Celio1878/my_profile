@@ -173,15 +173,35 @@ export function Footer() {
 
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between font-mono text-xs text-muted-foreground gap-2">
           <p>{copyright}</p>
-          <a
-            href="https://aldeon.app/celio-vieira"
-            target="_blank"
-            rel="me noreferrer"
-            onClick={() => trackOutbound("aldeon_founder_profile", "footer")}
-            className="hover:text-emerald-500 transition-colors"
-          >
-            {dict.footer.aldeonProfile}
-          </a>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="https://aldeon.app/open-source"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackOutbound("aldeon_open_source", "footer")}
+              className="hover:text-emerald-500 transition-colors"
+            >
+              {dict.footer.openSourceHub}
+            </a>
+            <a
+              href="https://github.com/Celio1878/my_profile"
+              target="_blank"
+              rel="noreferrer"
+              onClick={() => trackOutbound("my_profile_source", "footer")}
+              className="hover:text-emerald-500 transition-colors"
+            >
+              {dict.footer.siteSource}
+            </a>
+            <a
+              href="https://aldeon.app/celio-vieira"
+              target="_blank"
+              rel="me noreferrer"
+              onClick={() => trackOutbound("aldeon_founder_profile", "footer")}
+              className="hover:text-emerald-500 transition-colors"
+            >
+              {dict.footer.aldeonProfile}
+            </a>
+          </div>
         </div>
       </div>
     </footer>
