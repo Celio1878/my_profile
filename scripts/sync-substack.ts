@@ -296,6 +296,8 @@ const PROTECTED_SLUGS = new Set([
   "swango-v2-zero-cloud-duckdb-ollama-local-finance",
   "swango-local-ml-workbench-loopback-pna-zero-mock",
   "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
+  "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
+  "hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {

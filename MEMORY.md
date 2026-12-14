@@ -252,4 +252,10 @@ This file logs hard-won debugging insights, breaking changes, and operational pa
 - **`audit-content.ts` `RAW_HTML` inline-code rule:** `scripts/audit-content.ts` checks `RAW_HTML` regex on text outside fenced code blocks (`\`\`\``), so inline backtick mentions like `` `<script>` `` or `` `<iframe>` `` trigger `raw HTML tag outside code fence`. Refer to element names without angle brackets in inline prose (e.g., `` `script` `` / `` `iframe` `` elements) or place examples inside fenced blocks.
 - **Bilingual 29-blueprint corpus (`97` total / `96` blog OG cards):** Protected all 4 new PostHub v2 & Aldeon Local-First AI Playbook blueprints in `PROTECTED_SLUGS` (`25` → `29`) and kept `autonomous-publishing-posthub-step-functions` intact with a reciprocal v1→v2 callout linking to the new zero-cloud series.
 
+---
+
+## 16. Phase 26 — Six Public Apache-2.0 Repos, PostHub Credentials Manual & Expo SDK 58 Hardening
+- **Public Venture & Credentials Sync:** Linked all 6 public Apache-2.0 repositories (`postshub-services`, `posts-mobile`, `swango-services`, `swango-mobile`, `speakon-services`, `speakon-mobile`) and PostHub's bilingual Credentials Manual (`https://aldeon.app/postshub/guide`) in `app/lib/ventures.ts` and `app/lib/profile-translations.ts`.
+- **Bilingual 34-blueprint corpus (`102` total / `101` blog OG cards):** Authored `open-sourcing-six-local-ai-repos-zero-leak-security-audit` and `hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub` (EN + PT-BR), registered both in `PROTECTED_SLUGS` (`32` → `34`), and verified `lint`, `typecheck`, `format:check`, `test`, `audit:content`, `build`, `audit:seo`, and `smoke`.
+
 

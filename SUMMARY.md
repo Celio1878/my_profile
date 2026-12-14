@@ -367,8 +367,15 @@
 
 ---
 
-### Session 30 (Current) — Phase 25: PostHub v2 Zero-Cloud Ecosystem Sync & 4 Bilingual Engineering Blueprints
+### Session 30 — Phase 25: PostHub v2 Zero-Cloud Ecosystem Sync & 4 Bilingual Engineering Blueprints
 
 - [x] **Ecosystem & Venture sync (`app/lib/ventures.ts`, `app/lib/profile-translations.ts`, `app/lib/topics.ts`, `app/lib/academy.ts`, `app/lib/tags.ts`):** Updated PostHub across Ventures, About (`3×3` grid), Topics (`applied-ai-rag`, `mobile-cross-platform`, `cloud-systems-devops`), Academy tracks, and EN/PT-BR translations to reflect PostHub v2 (Apache-2.0 zero-cloud loopback Desktop Orchestrator `127.0.0.1:8010`, OS Keyring Fernet vault, two-lane Ollama, `FLUX.1-schnell` NF4 / `Sana_Sprint`, BM25 + 3-gram Voice Memory RAG, `0–100` Editorial Critic, and Expo SDK 58 Mobile with `Qwen3-4B` & `SmolVLM2-500M`), plus fixed `8` → `9` product references in `topics.ts`, `academy.ts`, and `venturesPage.subtitle`.
 - [x] **4 new bilingual Engineering Blueprints (`8` files in `app/content/blog/` + `pt-BR/`) & existing blueprint updates:** Authored `posthub-v2-zero-cloud-local-first-desktop-orchestrator`, `on-device-content-intelligence-rag-critic-mobile-vlm`, `zero-cloud-secret-isolation-five-channel-publishing-hardening`, and `aldeon-local-first-ai-playbook-desktop-web-mobile` (EN + PT-BR); updated `aldeon-unified-edge-ssr-multi-cloud-ecosystem` in-place; added reciprocal v1→v2 callout to `autonomous-publishing-posthub-step-functions`; expanded `PROTECTED_SLUGS` in `scripts/sync-substack.ts` (`25` → `29`).
 - [x] **Pipeline, OG assets & full verification (`scripts/smoke-ssr.ts`, `scripts/build-assets.ts`):** Compiled `97` articles (`29` native EN+pt-BR / `68` Substack), generated `96` blog + `9` venture + `4` topic OG cards, and passed `format:check`, `lint`, `typecheck`, `47/47` Vitest + `2/2` Python tests, `audit:content`, `build`, `audit:seo` (`179` sitemap URLs, `111` sitemap images), `smoke` (`45/45` checks), and `seo:indexnow --dry-run` (`183` URLs).
+
+---
+
+### Session 31 (Current) — Phase 26: Six Public Apache-2.0 Repos, PostHub Credentials Manual & Expo SDK 58 Hardening Blueprints
+
+- [x] **Ventures & translations sync (`app/lib/ventures.ts`, `app/lib/profile-translations.ts`):** Connected `postshub-services`, `posts-mobile`, `swango-services`, `swango-mobile`, `speakon-services`, `speakon-mobile`, and `https://aldeon.app/postshub/guide` across Venture case studies, JSON-LD `sameAs`, About (`3×3` grid), and FAQ counts (`102` articles / `34` bilingual blueprints).
+- [x] **2 new bilingual Engineering Blueprints (`4` files in `app/content/blog/` + `pt-BR/`):** Authored `open-sourcing-six-local-ai-repos-zero-leak-security-audit` and `hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub` (EN + PT-BR), added both to `PROTECTED_SLUGS` (`32` → `34`), compiled `102` articles (`101` blog OG cards), and passed full lint, typecheck, format, Vitest, content audit, build, SEO audit, and SSR smoke suites.

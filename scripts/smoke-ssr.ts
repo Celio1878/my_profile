@@ -207,10 +207,56 @@ const checks: Check[] = [
     includes: ['<html lang="pt-BR"', "RTX 3070", "Expo SDK 58"],
   },
   {
-    name: "PostHub Venture case study reflects zero-cloud local-first architecture",
+    name: "PostHub Venture case study reflects zero-cloud local-first architecture & public repos",
     path: "/ventures/posthub",
     status: 200,
-    includes: ['"SoftwareApplication"', "PostHub", "OS Keyring"],
+    includes: [
+      '"SoftwareApplication"',
+      "PostHub",
+      "OS Keyring",
+      "https://aldeon.app/postshub/guide",
+      "https://github.com/Celio1878/postshub-services",
+      "https://github.com/Celio1878/posts-mobile",
+    ],
+  },
+  {
+    name: "SwanGo Venture case study links public Apache-2.0 GitHub repositories",
+    path: "/ventures/swango",
+    status: 200,
+    includes: [
+      '"FinanceApplication"',
+      "SwanGo",
+      "https://github.com/Celio1878/swango-services",
+      "https://github.com/Celio1878/swango-mobile",
+    ],
+  },
+  {
+    name: "Zero-leak open-sourcing blueprint renders in EN and PT-BR",
+    path: "/blog/open-sourcing-six-local-ai-repos-zero-leak-security-audit",
+    status: 200,
+    includes: ["gitleaks", "postshub-services", "swango-services"],
+  },
+  {
+    name: "Portuguese zero-leak open-sourcing blueprint renders in pt-BR",
+    path: "/pt/blog/open-sourcing-six-local-ai-repos-zero-leak-security-audit",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "gitleaks", "postshub-services", "swango-services"],
+  },
+  {
+    name: "Expo SDK 58 hardening & BYO OAuth blueprint renders in EN",
+    path: "/blog/hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
+    status: 200,
+    includes: [
+      "CoverStudioModal",
+      "KeyboardProvider",
+      "https://aldeon.app/postshub/oauth/callback",
+    ],
+  },
+  {
+    name: "Portuguese Expo SDK 58 hardening & BYO OAuth blueprint renders in pt-BR",
+    path: "/pt/blog/hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "CoverStudioModal", "KeyboardProvider"],
   },
   {
     name: "SwanGo Mobile local AI blueprint reflects clean Dual Local AI stack",

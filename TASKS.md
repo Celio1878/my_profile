@@ -238,6 +238,10 @@
 - [x] Synced PostHub v2 across `app/lib/ventures.ts`, `app/lib/profile-translations.ts` (`97` articles / `29` native blueprints / `9` ventures), `app/lib/topics.ts`, `app/lib/academy.ts`, `app/lib/tags.ts`, and governance docs (`CONTEXT.md`, `MEMORY.md`, `SUMMARY.md`, `TASKS.md`).
 - [x] Compiled `97` articles (`29` native EN+pt-BR / `68` Substack), generated `96` blog + `9` venture + `4` topic OG cards, extended `scripts/smoke-ssr.ts` (`45` checks), and passed `lint`, `typecheck`, `format:check`, `47/47` Vitest + `2/2` Python tests, `audit:content`, `build`, `audit:seo` (`179` sitemap URLs, `111` images), `smoke` (`45/45`), and `seo:indexnow --dry-run` (`183` URLs).
 
+### Phase 26: Six Public Apache-2.0 Repos, PostHub Credentials Manual & Expo SDK 58 Hardening
+- [x] Synced all 6 public Apache-2.0 repositories (`postshub-services`, `posts-mobile`, `swango-services`, `swango-mobile`, `speakon-services`, `speakon-mobile`) and PostHub's bilingual Credentials Manual (`https://aldeon.app/postshub/guide`) across `app/lib/ventures.ts` and `app/lib/profile-translations.ts`.
+- [x] Authored 2 new bilingual Engineering Blueprints (`open-sourcing-six-local-ai-repos-zero-leak-security-audit` and `hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub`, EN + PT-BR), added both to `PROTECTED_SLUGS` (`32` -> `34`), compiled `102` articles (`101` blog OG cards), and verified all CI/SEO/SSR gates.
+
 ---
 
 ## Future Roadmap & Backlog

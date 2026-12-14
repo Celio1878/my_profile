@@ -1,5 +1,206 @@
 [
   {
+    "slug": "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
+    "title": "Open-Sourcing Six Local-AI Repositories Without Leaking a Single Secret: Forensic Audits, Orphan Baselines, and CI Parity",
+    "description": "Engineering playbook for auditing, sanitizing, and publishing six Apache-2.0 service and mobile repositories (SpeakOn, PostHub, and SwanGo) with zero…",
+    "excerpt": "When local-first AI products evolve from cloud-backed prototypes into 100% free, Apache-2.0 open-source software, making the repositories public feels like a single button click in GitHub settings. In practice, flipping an existing private repository to p…",
+    "tldr": [
+      "1. Why Flipping a Private Repository to Public Is a Security Trap — When local-first AI products evolve from cloud-backed prototypes into 100% free, Apache-2.0 open-source…",
+      "2. What Forensic Scanning Actually Found Across Six Repositories — Relying solely on a single secret scanner creates blind spots.",
+      "3. Clean Orphan Baselines & The *-legacy-private Cutover — For repositories that already have external contributors, stars, or forks, surgical history rewriting…",
+      "4. Supply-Chain CI & GitHub Governance Parity — Opening source code is only half the contract; keeping it clean over time requires uniform automated guardrails across every…"
+    ],
+    "date": "2026-12-14",
+    "tags": [
+      "Security",
+      "Open Source",
+      "DevOps",
+      "CI/CD",
+      "Local AI",
+      "Architecture"
+    ],
+    "readTimeMinutes": 6,
+    "wordCount": 1074,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-why-flipping-a-private-repository-to-public-is-a-security-trap",
+        "text": "1. Why Flipping a Private Repository to Public Is a Security Trap",
+        "level": 2
+      },
+      {
+        "id": "2-what-forensic-scanning-actually-found-across-six-repositories",
+        "text": "2. What Forensic Scanning Actually Found Across Six Repositories",
+        "level": 2
+      },
+      {
+        "id": "3-clean-orphan-baselines-the--legacy-private-cutover",
+        "text": "3. Clean Orphan Baselines & The *-legacy-private Cutover",
+        "level": 2
+      },
+      {
+        "id": "4-supply-chain-ci-github-governance-parity",
+        "text": "4. Supply-Chain CI & GitHub Governance Parity",
+        "level": 2
+      },
+      {
+        "id": "5-key-rotation-pre-release-checklist",
+        "text": "5. Key Rotation & Pre-Release Checklist",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Abrindo Seis Repositórios de IA Local Sem Vazar Nenhum Segredo: Auditoria Forense, Baselines Órfãos e Paridade de CI",
+        "description": "Playbook de engenharia para auditar, sanitizar e publicar seis repositórios Apache-2.0 de serviços e mobile (SpeakOn, PostHub e SwanGo) com zero vazamentos…",
+        "excerpt": "Quando produtos de IA local-first evoluem de protótipos em nuvem para software 100% gratuito, open-source e Apache-2.0, abrir o código parece exigir apenas um clique nas configurações do GitHub. Na prática, converter diretamente um repositório privado em…",
+        "tldr": [
+          "1. Por Que Tornar Público um Repositório Privado É uma Armadilha de Segurança — Quando produtos de IA local-first evoluem de protótipos em nuvem para software 100% gratuito…",
+          "2. O Que a Varredura Forense Encontrou nos Seis Repositórios — Confiar em uma única ferramenta de varredura deixa pontos cegos.",
+          "3. Baselines Órfãos Limpos e Virada com *-legacy-private — Em repositórios com histórico de contribuidores externos, a reescrita cirúrgica com git-filter-repo preserva o…",
+          "4. CI com Privilégio Mínimo e Governança Remota no GitHub — Abrir o código exige manter o repositório protegido contra regressões futuras:"
+        ],
+        "headings": [
+          {
+            "id": "1-por-que-tornar-publico-um-repositorio-privado-e-uma-armadilha-de-seguranca",
+            "text": "1. Por Que Tornar Público um Repositório Privado É uma Armadilha de Segurança",
+            "level": 2
+          },
+          {
+            "id": "2-o-que-a-varredura-forense-encontrou-nos-seis-repositorios",
+            "text": "2. O Que a Varredura Forense Encontrou nos Seis Repositórios",
+            "level": 2
+          },
+          {
+            "id": "3-baselines-orfaos-limpos-e-virada-com--legacy-private",
+            "text": "3. Baselines Órfãos Limpos e Virada com *-legacy-private",
+            "level": 2
+          },
+          {
+            "id": "4-ci-com-privilegio-minimo-e-governanca-remota-no-github",
+            "text": "4. CI com Privilégio Mínimo e Governança Remota no GitHub",
+            "level": 2
+          },
+          {
+            "id": "5-rotacao-de-chaves-e-checklist-reutilizavel",
+            "text": "5. Rotação de Chaves e Checklist Reutilizável",
+            "level": 2
+          }
+        ],
+        "wordCount": 1059,
+        "readTimeMinutes": 6
+      }
+    }
+  },
+  {
+    "slug": "hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
+    "title": "Hardening Expo SDK 58 Mobile UI & BYO OAuth: Fixing Skia Crashes, Modal KeyboardProvider Isolation, and Self-Serve Credentials",
+    "description": "Deep dive into eliminating silent Skia/Reanimated crashes, react-native-keyboard-controller modal freezes, tab-bar overlaps, and BYO OAuth callback breaks…",
+    "excerpt": "TypeScript strict mode and unit tests validate business logic, but they rarely catch native rendering traps across Expo SDK 58 (react-native 0.88.1), Reanimated 4 worklets, Skia Canvas, and Android Edge-to-Edge keyboards. During a full screen-by-screen au…",
+    "tldr": [
+      "1. Why Native Crashes and Layout Overlaps Hide Until Real Devices — TypeScript strict mode and unit tests validate business logic, but they rarely catch native rendering…",
+      "2. Eliminating Silent Startup, Splash, and Skia Canvas Crashes — Three runtime crash patterns stood out across startup and visual editing:",
+      "3. Solving KeyboardProvider Isolation, Modal Scrolls, and Tab-Bar Overlaps — react-native-keyboard-controller transforms form ergonomics on Edge-to-Edge Android and iOS, but…",
+      "4. Zero-Cloud Mobile BYO OAuth Without a Backend Relay — Social OAuth providers (LinkedIn and X) reject custom URL schemes (posthub://) in developer portal redirect…"
+    ],
+    "date": "2026-12-14",
+    "tags": [
+      "React Native",
+      "Expo",
+      "Mobile",
+      "Skia",
+      "OAuth",
+      "PostHub",
+      "Local-First"
+    ],
+    "readTimeMinutes": 5,
+    "wordCount": 806,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-why-native-crashes-and-layout-overlaps-hide-until-real-devices",
+        "text": "1. Why Native Crashes and Layout Overlaps Hide Until Real Devices",
+        "level": 2
+      },
+      {
+        "id": "2-eliminating-silent-startup-splash-and-skia-canvas-crashes",
+        "text": "2. Eliminating Silent Startup, Splash, and Skia Canvas Crashes",
+        "level": 2
+      },
+      {
+        "id": "3-solving-keyboardprovider-isolation-modal-scrolls-and-tab-bar-overlaps",
+        "text": "3. Solving KeyboardProvider Isolation, Modal Scrolls, and Tab-Bar Overlaps",
+        "level": 2
+      },
+      {
+        "id": "4-zero-cloud-mobile-byo-oauth-without-a-backend-relay",
+        "text": "4. Zero-Cloud Mobile BYO OAuth Without a Backend Relay",
+        "level": 2
+      },
+      {
+        "id": "5-self-serve-bilingual-credentials-manuals-web-mobile",
+        "text": "5. Self-Serve Bilingual Credentials Manuals (Web + Mobile)",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Endurecendo UI Mobile em Expo SDK 58 e BYO OAuth: Corrigindo Crashes Skia, Isolamento de KeyboardProvider em Modais e Credenciais Self-Serve",
+        "description": "Análise técnica detalhada sobre como eliminamos crashes silenciosos de Skia/Reanimated, travamentos de KeyboardAwareScrollView em Modais, sobreposições de…",
+        "excerpt": "Tipagem TypeScript estrita e testes unitários validam regras de negócio, mas raramente capturam armadilhas de renderização nativa entre Expo SDK 58 (react-native 0.88.1), worklets do Reanimated 4, Skia Canvas e teclados Edge-to-Edge no Android. Durante um…",
+        "tldr": [
+          "1. Por Que Crashes Nativos e Sobreposições Só Aparecem no Dispositivo Real — Tipagem TypeScript estrita e testes unitários validam regras de negócio, mas raramente capturam…",
+          "2. Eliminando Crashes Silenciosos na Splash, Inicialização e Skia Canvas — Três padrões de falha silenciosa foram corrigidos entre a inicialização e o estúdio visual:",
+          "3. Resolvendo Isolamento de KeyboardProvider, Scroll em Modais e Tab Bar — O react-native-keyboard-controller melhora muito formulários no Android Edge-to-Edge e iOS, mas…",
+          "4. BYO OAuth Mobile Zero-Cloud Sem Relay de Backend — Provedores OAuth sociais (LinkedIn e X) rejeitam esquemas customizados (posthub://) na lista de Redirect URIs, exigindo…"
+        ],
+        "headings": [
+          {
+            "id": "1-por-que-crashes-nativos-e-sobreposicoes-so-aparecem-no-dispositivo-real",
+            "text": "1. Por Que Crashes Nativos e Sobreposições Só Aparecem no Dispositivo Real",
+            "level": 2
+          },
+          {
+            "id": "2-eliminando-crashes-silenciosos-na-splash-inicializacao-e-skia-canvas",
+            "text": "2. Eliminando Crashes Silenciosos na Splash, Inicialização e Skia Canvas",
+            "level": 2
+          },
+          {
+            "id": "3-resolvendo-isolamento-de-keyboardprovider-scroll-em-modais-e-tab-bar",
+            "text": "3. Resolvendo Isolamento de KeyboardProvider, Scroll em Modais e Tab Bar",
+            "level": 2
+          },
+          {
+            "id": "4-byo-oauth-mobile-zero-cloud-sem-relay-de-backend",
+            "text": "4. BYO OAuth Mobile Zero-Cloud Sem Relay de Backend",
+            "level": 2
+          },
+          {
+            "id": "5-manuais-bilingues-self-serve-web-mobile",
+            "text": "5. Manuais Bilíngues Self-Serve (Web + Mobile)",
+            "level": 2
+          }
+        ],
+        "wordCount": 797,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "swango-v2-zero-cloud-duckdb-ollama-local-finance",
     "title": "SwanGo v2: Replacing Paid Cloud AI and BigQuery with Embedded dbt-duckdb, Ollama, and On-Device GBNF Finance",
     "description": "How we replaced Gemini, Cloud Run, BigQuery, Supabase, Stripe, and 18 Vercel API routes across SwanGo Desktop, Web, and Mobile with an Apache-2.0 zero-cloud…",
