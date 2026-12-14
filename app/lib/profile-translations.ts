@@ -82,6 +82,7 @@ export type Dictionary = {
     speakonMeta: string;
     speakonChips: string[];
     desktopSetupApp: string;
+    credentialsGuide: string;
     githubMobileRepo: string;
     githubServicesRepo: string;
     swangoTitle: string;
@@ -449,20 +450,21 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "$0 / 100% Local AI",
       ],
       desktopSetupApp: "Desktop Setup",
+      credentialsGuide: "Credentials Manual",
       githubMobileRepo: "Mobile Repo",
       githubServicesRepo: "Services Repo",
       swangoTitle: "SwanGo",
       swangoTagline:
         "Zero-cloud Apache-2.0 dbt-duckdb Medallion warehouse, Ollama/WebGPU AI & local ML Workbench.",
       swangoDescription:
-        '100% free zero-cloud financial data engineering, interactive dashboards, local AI & ML workbench across Web, Desktop Loopback (127.0.0.1:8020), and Expo SDK 58 Mobile 1.0.0: embedded 20-model dbt-duckdb warehouse (49/49 tests) + read-only SQL Workbench, Ollama (100/100 Numeric & CVM Res. 20 Critic) & WebGPU copilots, scikit-learn & Browser-TS ML Lab, "Can I Buy?" CDI NPV, DARF 6015, and stateless #v1= share links.',
-      swangoMeta: "Apache-2.0 • dbt-duckdb + Local ML",
+        '100% free zero-cloud financial data engineering, interactive dashboards, local AI & ML workbench across Web, Desktop Loopback (127.0.0.1:8020), and Expo SDK 58 Mobile 1.0.0 (public Apache-2.0 swango-services & swango-mobile repos with gitleaks & zero-PII CI): embedded 20-model dbt-duckdb warehouse (49/49 tests) + read-only SQL Workbench, Ollama (100/100 Numeric & CVM Res. 20 Critic) & WebGPU copilots, scikit-learn & Browser-TS ML Lab, "Can I Buy?" CDI NPV, DARF 6015, and stateless #v1= share links.',
+      swangoMeta: "Apache-2.0 Public OSS • dbt-duckdb + ML",
       swangoChips: [
         "100% Free Apache-2.0",
         "dbt-duckdb (49/49 Tests)",
         "scikit-learn + Browser ML",
         "Ollama & WebGPU (100/100 Critic)",
-        "Expo SDK 58 Mobile 1.0.0",
+        "Zero-Leak Public Repos",
         "#v1= Stateless Share Links",
       ],
       ragonTitle: "RagOn (rag-on)",
@@ -546,14 +548,14 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       postsTagline:
         "100% free Apache-2.0 zero-cloud 5-network publishing studio across Desktop, Web & Mobile.",
       postsDescription:
-        "Apache-2.0 open-source publishing studio uniting a loopback FastAPI + SQLite WAL Desktop Orchestrator (OS Keyring Fernet vault, two-lane Ollama, FLUX.1-schnell covers, Local RAG & 0–100 Editorial Critic) with Standalone Web Draft Mode (zero IndexedDB secrets) and Expo SDK 58 Mobile (Qwen3-4B & SmolVLM2-500M) for LinkedIn, X, Substack, Facebook, and Instagram.",
-      postsMeta: "Apache-2.0 OSS • Desktop + Mobile",
+        "Apache-2.0 open-source publishing studio (public postshub-services & posts-mobile repos) uniting a loopback FastAPI + SQLite WAL Desktop Orchestrator (OS Keyring Fernet vault, two-lane Ollama, FLUX.1-schnell covers, Local RAG & 0–100 Editorial Critic) with Standalone Web Draft Mode (/postshub/guide Credentials Manual) and hardened Expo SDK 58 Mobile (Qwen3-4B, SmolVLM2-500M & BYO OAuth HTTPS bridge) for LinkedIn, X, Substack, Facebook, and Instagram.",
+      postsMeta: "Apache-2.0 Public OSS • Desktop + Mobile",
       postsChips: [
         "100% Free Apache-2.0",
         "FastAPI + Ollama + Diffusers",
         "Expo SDK 58 (Qwen3-4B + SmolVLM2)",
-        "Local RAG & Editorial Critic",
-        "OS Keyring Fernet Vault",
+        "Bilingual Credentials Manual",
+        "OS Keyring + Zero-Leak CI",
         "5 Social Networks",
       ],
       handspeakTitle: "HandSpeak",
@@ -705,7 +707,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
-        "This external Substack article is displayed in its original English edition. All 32 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+        "This external Substack article is displayed in its original English edition. All 34 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
       tldrTitle: "Key Takeaways (TL;DR)",
       tldrBadge: "Summary",
       exploreTopicsTitle: "Explore Engineering Pillars",
@@ -810,13 +812,13 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       buildingList: [
         "Expanding Aldeon (aldeon.app) as a consolidated 9-product Edge SSR platform in gru1 using TypeScript 7, Biome, bun:test, AST-verified bilingual i18n, and strict route bundle budgets.",
         "Building SpeakOn (aldeon.app/speakon) as a 100% free Apache-2.0 voice AI tutor & Mandarin Studio across desktop GPU (faster-whisper, Ollama, Kokoro-82M) and standalone Expo SDK 58 mobile (llama.rn, whisper.rn, Sherpa-ONNX neural TTS).",
-        "Operating SwanGo (aldeon.app/swango, Apache-2.0) across Desktop (127.0.0.1:8020 dbt-duckdb 20-model Medallion warehouse, SQLite WAL, VRAM-aware Ollama, scikit-learn ML), Web (WebGPU, pure-TS ML Lab, #v1= share links), and unreleased Expo SDK 58 Mobile 1.0.0.",
+        "Operating SwanGo (aldeon.app/swango, Apache-2.0 public repos) across Desktop (127.0.0.1:8020 dbt-duckdb 20-model Medallion warehouse, SQLite WAL, VRAM-aware Ollama, scikit-learn ML), Web (WebGPU, pure-TS ML Lab, #v1= share links), and Expo SDK 58 Mobile 1.0.0.",
         "Launching RagOn (aldeon.app/rag-on) as a 100% free air-gapped zero-leak RAG studio featuring a live 6-stage BM25 + 3-gram X-Ray (<2ms, $0), client-side corpus auditor & 7-file CLI (init-rag-on.mjs).",
         "Advancing MemOn (aldeon.app/mem-on, formerly OnMemory) as a reusable 3-phase AI agent memory governance protocol with an interactive stack composer, <20KB client linter & init-mem-on.mjs CLI.",
         "Scaling HandSpeak (aldeon.app/handspeak) with 60 FPS 3D Libras vision, A–Z & 0–10 WebGL tutor, Practice Mode scoring, Gemini 3.8 Flash translation, persistent history, P2P WebRTC & Libras Academy.",
         "Growing Be Your Stories (aldeon.app/bys) across Web, iOS App Store, and Android Beta with sub-15ms Meilisearch discovery, built-in chapter translation, AWS Polly audiobooks & instant PIX Pro checkout.",
         "Operating Pack (aldeon.app/pack) & TATU Design (aldeon.app/tatu) live on Apple App Store & Google Play Beta with Gemini 3.8 Flash OCR/vision, Legend-State v3 & 60 FPS AR skin-lock.",
-        "Operating PostHub (aldeon.app/postshub, Apache-2.0) as a zero-cloud local-first 5-network publishing studio across Desktop (FastAPI + SQLite WAL + OS Keyring + Ollama + FLUX.1-schnell), Web Draft Mode, and Expo SDK 58 Mobile (Qwen3-4B, SmolVLM2, Local RAG & Editorial Critic).",
+        "Operating PostHub (aldeon.app/postshub, Apache-2.0 public repos) as a zero-cloud local-first 5-network publishing studio with bilingual Credentials Manuals (/postshub/guide & Mobile /credentials-manual), Desktop FastAPI + Ollama + FLUX.1-schnell, Web Draft Mode, and hardened Expo SDK 58 Mobile (Qwen3-4B, SmolVLM2 & BYO OAuth HTTPS bridge).",
       ],
       principlesTitle: "Operating Principles",
       principles: [
@@ -860,7 +862,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "What technical blueprints and Academy courses does Célio Vieira publish?",
           answer:
-            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 100 technical articles (including 32 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, PostHub v2 zero-cloud publishing & local RAG/Critic, SwanGo dbt-duckdb Medallion + local ML workbench, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
+            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 102 technical articles (including 34 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 6 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
       socialsTitle: "Connect & Inquire",
@@ -1008,20 +1010,21 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "R$ 0 / IA 100% Local",
       ],
       desktopSetupApp: "Guia Desktop",
+      credentialsGuide: "Manual de Credenciais",
       githubMobileRepo: "Repo Mobile",
       githubServicesRepo: "Repo Serviços",
       swangoTitle: "SwanGo",
       swangoTagline:
         "Warehouse Medallion dbt-duckdb Apache-2.0 zero-cloud, IA Ollama/WebGPU & Bancada de ML Local.",
       swangoDescription:
-        'Engenharia de dados financeiros zero-cloud 100% gratuita, dashboards interativos, IA & ML local na Web, Desktop Loopback (127.0.0.1:8020) e Mobile Expo SDK 58 (1.0.0): warehouse dbt-duckdb de 20 modelos (49/49 testes) + SQL Workbench read-only, Ollama (Crítico CVM Res. 20 nota 100/100) & WebGPU, Lab ML em scikit-learn e TypeScript puro, "Posso Comprar?" no CDI, DARF 6015 e links #v1= sem servidor.',
-      swangoMeta: "Apache-2.0 • dbt-duckdb + ML Local",
+        'Engenharia de dados financeiros zero-cloud 100% gratuita, dashboards interativos, IA & ML local na Web, Desktop Loopback (127.0.0.1:8020) e Mobile Expo SDK 58 1.0.0 (repositórios públicos Apache-2.0 swango-services e swango-mobile com CI gitleaks e zero-PII): warehouse dbt-duckdb de 20 modelos (49/49 testes) + SQL Workbench read-only, Ollama (Crítico CVM Res. 20 nota 100/100) & WebGPU, Lab ML em scikit-learn e TypeScript puro, "Posso Comprar?" no CDI, DARF 6015 e links #v1= sem servidor.',
+      swangoMeta: "Apache-2.0 OSS Público • dbt-duckdb + ML",
       swangoChips: [
         "100% Gratuito Apache-2.0",
         "dbt-duckdb (49/49 Testes)",
         "scikit-learn + ML Browser",
         "Ollama & WebGPU (100/100 Crítico)",
-        "Mobile Expo SDK 58 (1.0.0)",
+        "Repos Públicos Zero-Leak",
         "Links #v1= Sem Servidor",
       ],
       ragonTitle: "RagOn (rag-on)",
@@ -1106,14 +1109,14 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       postsTagline:
         "Estúdio zero-cloud Apache-2.0 100% gratuito para 5 redes no Desktop, Web e Mobile.",
       postsDescription:
-        "Estúdio open-source Apache-2.0 unindo Orquestrador Desktop FastAPI + SQLite WAL via loopback (cofre OS Keyring Fernet, Ollama em duas vias, capas FLUX.1-schnell, RAG Local e Crítico Editorial 0–100) ao Modo Rascunho Web (zero segredos no IndexedDB) e Mobile Expo SDK 58 (Qwen3-4B e SmolVLM2-500M) para LinkedIn, X, Substack, Facebook e Instagram.",
-      postsMeta: "Apache-2.0 OSS • Desktop + Mobile",
+        "Estúdio open-source Apache-2.0 (repositórios públicos postshub-services e posts-mobile) unindo Orquestrador Desktop FastAPI + SQLite WAL via loopback (cofre OS Keyring Fernet, Ollama em duas vias, capas FLUX.1-schnell, RAG Local e Crítico Editorial 0–100) ao Modo Rascunho Web (Manual de Credenciais /postshub/guide) e Mobile Expo SDK 58 endurecido (Qwen3-4B, SmolVLM2-500M e bridge HTTPS BYO OAuth) para LinkedIn, X, Substack, Facebook e Instagram.",
+      postsMeta: "Apache-2.0 OSS Público • Desktop + Mobile",
       postsChips: [
         "100% Gratuito Apache-2.0",
         "FastAPI + Ollama + Diffusers",
         "Expo SDK 58 (Qwen3-4B + SmolVLM2)",
-        "RAG Local & Crítico Editorial",
-        "Cofre OS Keyring Fernet",
+        "Manual Bilíngue de Credenciais",
+        "OS Keyring + CI Zero-Leak",
         "5 Redes Sociais",
       ],
       handspeakTitle: "HandSpeak",
@@ -1264,7 +1267,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
-        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 32 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 34 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
       tldrTitle: "Pontos-Chave (TL;DR)",
       tldrBadge: "Resumo",
       exploreTopicsTitle: "Explorar Pilares de Engenharia",
@@ -1369,13 +1372,13 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       buildingList: [
         "Expandindo a Aldeon (aldeon.app) como plataforma Edge SSR consolidada para 9 produtos em gru1 com TypeScript 7, Biome, bun:test, i18n verificado via AST e orçamentos estritos de bundle.",
         "Construindo o SpeakOn (aldeon.app/speakon) como tutor de voz IA e Estúdio de Mandarim Apache-2.0 100% gratuito no desktop GPU (faster-whisper, Ollama, Kokoro-82M) e mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, Sherpa-ONNX TTS neural).",
-        "Operando o SwanGo (aldeon.app/swango, Apache-2.0) no Desktop (127.0.0.1:8020 warehouse Medallion dbt-duckdb de 20 modelos, SQLite WAL, Ollama ciente de VRAM, scikit-learn ML), na Web (WebGPU, Lab ML em TS puro, links #v1=) e no app Mobile 1.0.0 em Expo SDK 58.",
+        "Operando o SwanGo (aldeon.app/swango, repositórios públicos Apache-2.0) no Desktop (127.0.0.1:8020 warehouse Medallion dbt-duckdb de 20 modelos, SQLite WAL, Ollama ciente de VRAM, scikit-learn ML), na Web (WebGPU, Lab ML em TS puro, links #v1=) e no app Mobile 1.0.0 em Expo SDK 58.",
         "Lançando o RagOn (aldeon.app/rag-on) como estúdio gratuito de RAG air-gapped zero-leak com Raio-X BM25 + 3-gramas em 6 estágios (<2ms, $0), auditor client-side e CLI multi-stack (init-rag-on.mjs).",
         "Evoluindo o MemOn (aldeon.app/mem-on, antigo OnMemory) como protocolo reutilizável de memória em 3 fases para agentes de IA com Stack Composer, linter <20KB e CLI init-mem-on.mjs.",
         "Aprimorando o HandSpeak (aldeon.app/handspeak) com visão 3D de Libras a 60 FPS, tutor WebGL A–Z e 0–10, Modo Prática, tradução Gemini 3.8 Flash, histórico persistente, WebRTC P2P e Academia de Libras.",
         "Escalando o Be Your Stories (aldeon.app/bys) na Web, App Store (iOS) e Android Beta com busca Meilisearch em sub-15ms, tradução de capítulos, audiolivros AWS Polly e checkout instantâneo via PIX.",
         "Operando o Pack (aldeon.app/pack) e o TATU Design (aldeon.app/tatu) no ar na Apple App Store e Google Play Beta com OCR/visão Gemini 3.8 Flash, Legend-State v3 e AR skin-lock a 60 FPS.",
-        "Operando o PostHub (aldeon.app/postshub, Apache-2.0) como estúdio de publicação local-first zero-cloud para 5 redes no Desktop (FastAPI + SQLite WAL + OS Keyring + Ollama + FLUX.1-schnell), Modo Rascunho Web e Mobile Expo SDK 58 (Qwen3-4B, SmolVLM2, RAG Local e Crítico Editorial).",
+        "Operando o PostHub (aldeon.app/postshub, repositórios públicos Apache-2.0) como estúdio de publicação local-first zero-cloud para 5 redes com Manual Bilíngue de Credenciais (/postshub/guide e Mobile /credentials-manual), Desktop FastAPI + Ollama + FLUX.1-schnell, Modo Rascunho Web e Mobile Expo SDK 58 endurecido (Qwen3-4B, SmolVLM2 e bridge HTTPS BYO OAuth).",
       ],
       principlesTitle: "Princípios de Atuação",
       principles: [
@@ -1419,7 +1422,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
-            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 100 artigos técnicos (incluindo 32 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), publicação zero-cloud PostHub v2 com RAG e Crítico local, SwanGo com dbt-duckdb Medallion + bancada de ML local, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 102 artigos técnicos (incluindo 34 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 6 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
         },
       ],
       socialsTitle: "Conexão & Contato",

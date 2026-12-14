@@ -95,6 +95,7 @@ export const VENTURES: VentureSpec[] = [
       ],
     },
     relatedBlueprintSlugs: [
+      "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
       "speakon-mobile-standalone-on-device-ai-neural-tts",
       "aldeon-local-first-ai-playbook-desktop-web-mobile",
       "speakon-phase-1-modular-local-ai-pipeline",
@@ -116,7 +117,11 @@ export const VENTURES: VentureSpec[] = [
     liveUrl: "https://aldeon.app/swango",
     applicationCategory: "FinanceApplication",
     operatingSystem: "Web, Linux/Desktop, iOS, Android",
-    sameAs: ["https://aldeon.app/swango"],
+    sameAs: [
+      "https://aldeon.app/swango",
+      "https://github.com/Celio1878/swango-services",
+      "https://github.com/Celio1878/swango-mobile",
+    ],
     links: [
       {
         label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
@@ -131,6 +136,14 @@ export const VENTURES: VentureSpec[] = [
         label: { en: EN_ECO.academyApp, "pt-BR": PT_ECO.academyApp },
         url: "https://aldeon.app/swango/learn",
       },
+      {
+        label: { en: EN_ECO.githubMobileRepo, "pt-BR": PT_ECO.githubMobileRepo },
+        url: "https://github.com/Celio1878/swango-mobile",
+      },
+      {
+        label: { en: EN_ECO.githubServicesRepo, "pt-BR": PT_ECO.githubServicesRepo },
+        url: "https://github.com/Celio1878/swango-services",
+      },
     ],
     problemSolved: {
       en: "Eliminates cloud databases, paid LLM subscriptions, and mocked market numbers for Brazilian equity, FII, crypto, and global asset investors through embedded dbt-duckdb pipelines, local Ollama/WebGPU + scikit-learn ML, and zero-server SHA-256 verification.",
@@ -141,15 +154,16 @@ export const VENTURES: VentureSpec[] = [
       en: [
         "Embedded 20-model Bronze → Silver → Gold dbt-duckdb warehouse (swango.duckdb, 49/49 dbt assertions) + read-only SQL Workbench and two-tier manual B3/CVM/BCB/Crypto/SEC EDGAR ETL reload (127.0.0.1:8020).",
         "Dual-runtime Local AI & ML Workbench pairing VRAM-aware Ollama (100/100 Numeric & CVM Res. 20 Critic + CLIP Vision OCR) + lazy WebGPU with scikit-learn and pure-TS walk-forward forecasting, K-Means+PCA clustering, IsolationForest anomalies, and factor attribution.",
-        "Zero-cloud React Router 7 Web Console + unreleased 1.0.0 Expo SDK 58 Mobile (GPU Skia, SQLite WAL, fflate binary parsers, 4-tier GGUF/SmolVLM2) connected by stateless #v1= deflate+SHA-256 verifiable share links.",
+        "Zero-cloud React Router 7 Web Console + Expo SDK 58 Mobile 1.0.0 (GPU Skia, SQLite WAL, fflate binary parsers, 4-tier GGUF/SmolVLM2) published as public Apache-2.0 zero-leak repos (36/36 services + 41/41 mobile tests + SHA-256 gitleaks CI).",
       ],
       "pt-BR": [
         "Warehouse Medallion dbt-duckdb embarcado em 20 modelos (swango.duckdb, 49/49 testes dbt) + SQL Workbench read-only e reload manual em 2 níveis (Quick Sync e SSE dbt) para B3, CVM, BCB, Cripto e SEC EDGAR (127.0.0.1:8020).",
         "Bancada dupla de IA & ML local unindo Ollama ciente de VRAM (Crítico Numérico CVM Res. 20 nota 100/100 + CLIP Vision OCR) e WebGPU com scikit-learn e TypeScript puro (previsão walk-forward, K-Means+PCA, IsolationForest e atribuição de fatores).",
-        "Console Web zero-cloud em React Router 7 + app Mobile 1.0.0 em Expo SDK 58 (GPU Skia, SQLite WAL, parsers fflate, 4 tiers GGUF/SmolVLM2) integrados por links verificáveis #v1= deflate+SHA-256 sem servidor.",
+        "Console Web zero-cloud em React Router 7 + app Mobile 1.0.0 em Expo SDK 58 (GPU Skia, SQLite WAL, parsers fflate, 4 tiers GGUF/SmolVLM2) publicados em repositórios Apache-2.0 zero-leak (36/36 serviços + 41/41 mobile + gitleaks SHA-256).",
       ],
     },
     relatedBlueprintSlugs: [
+      "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
       "swango-v2-zero-cloud-duckdb-ollama-local-finance",
       "swango-local-ml-workbench-loopback-pna-zero-mock",
       "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
@@ -481,6 +495,9 @@ export const VENTURES: VentureSpec[] = [
     operatingSystem: "Web, iOS, Android, Linux/Desktop",
     sameAs: [
       "https://aldeon.app/postshub",
+      "https://aldeon.app/postshub/guide",
+      "https://github.com/Celio1878/postshub-services",
+      "https://github.com/Celio1878/posts-mobile",
       "https://apps.apple.com/us/app/postshub/id6813979346",
       "https://play.google.com/apps/testing/com.aldeon.posthub",
     ],
@@ -489,6 +506,18 @@ export const VENTURES: VentureSpec[] = [
         label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
         url: "https://aldeon.app/postshub",
         primary: true,
+      },
+      {
+        label: { en: EN_ECO.credentialsGuide, "pt-BR": PT_ECO.credentialsGuide },
+        url: "https://aldeon.app/postshub/guide",
+      },
+      {
+        label: { en: EN_ECO.githubMobileRepo, "pt-BR": PT_ECO.githubMobileRepo },
+        url: "https://github.com/Celio1878/posts-mobile",
+      },
+      {
+        label: { en: EN_ECO.githubServicesRepo, "pt-BR": PT_ECO.githubServicesRepo },
+        url: "https://github.com/Celio1878/postshub-services",
       },
       {
         label: { en: EN_ECO.iosApp, "pt-BR": PT_ECO.iosApp },
@@ -508,15 +537,17 @@ export const VENTURES: VentureSpec[] = [
       en: [
         "Zero-cloud FastAPI + SQLite WAL Desktop Orchestrator (127.0.0.1:8010) with OS Keyring Fernet vault, PBKDF2-Fernet backups, two-lane Ollama (llama3.1 / qwen3.5:9b + CLIP vision), and optional Apache-2.0 FLUX.1-schnell NF4 / Sana_Sprint Cover Studio.",
         "Zero-relay React Router 7 web console with Standalone Draft Mode (zero tokens in IndexedDB), lazy WebGPU, BM25 + 3-gram Voice Memory RAG, and 0–100 Hybrid Editorial Critic with 3 A/B hooks.",
-        "Standalone Expo SDK 58 mobile app (RN 0.88.1, expo-sqlite WAL, expo-secure-store, 4 GGUF tiers up to Qwen3-4B + SmolVLM2-500M vision, Skia Cover Studio) and hardened 5-channel publishers (Substack ProseMirror + silent reauth, loopback OAuth PKCE, ASCII secret guards).",
+        "Hardened Expo SDK 58 mobile app (RN 0.88.1, expo-sqlite WAL, expo-secure-store, 4 GGUF tiers + SmolVLM2, Skia Cover Studio, KeyboardProvider modal fixes, BYO OAuth HTTPS bridge) and bilingual Credentials Manuals (/postshub/guide & /credentials-manual) across public Apache-2.0 repos (28/28 services + 52/52 mobile tests + SHA-256 gitleaks CI).",
       ],
       "pt-BR": [
         "Orquestrador Desktop FastAPI + SQLite WAL zero-cloud (127.0.0.1:8010) com cofre OS Keyring Fernet, backups PBKDF2-Fernet, Ollama em duas vias (llama3.1 / qwen3.5:9b + visão CLIP) e Estúdio de Capas FLUX.1-schnell NF4 / Sana_Sprint Apache-2.0.",
         "Console web React Router 7 sem relays com Modo Rascunho offline (zero tokens no IndexedDB), WebGPU sob demanda, RAG BM25 + 3-gramas na Voz do Criador e Crítico Editorial 0–100 com 3 ganchos A/B.",
-        "App mobile autônomo Expo SDK 58 (RN 0.88.1, expo-sqlite WAL, expo-secure-store, 4 níveis GGUF até Qwen3-4B + visão SmolVLM2-500M, Capas Skia) e publicadores endurecidos em 5 canais (Substack ProseMirror, OAuth PKCE loopback e guardas ASCII).",
+        "App mobile Expo SDK 58 endurecido (RN 0.88.1, expo-sqlite WAL, expo-secure-store, 4 níveis GGUF + SmolVLM2, Skia Cover Studio, ajustes KeyboardProvider e bridge HTTPS BYO OAuth) e Manuais Bilíngues de Credenciais (/postshub/guide e /credentials-manual) em repositórios públicos Apache-2.0 (28/28 serviços + 52/52 mobile + gitleaks SHA-256).",
       ],
     },
     relatedBlueprintSlugs: [
+      "hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
+      "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
       "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
       "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
       "on-device-content-intelligence-rag-critic-mobile-vlm",
