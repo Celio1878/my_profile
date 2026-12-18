@@ -893,6 +893,89 @@ export function Ventures() {
             </CardContent>
           </Card>
         </Reveal>
+
+        {/* VideOn */}
+        <Reveal delay={275}>
+          <Card className="card-hover h-full flex flex-col border border-slate-200/90 dark:border-[#212836] bg-white/70 dark:bg-[#0f141c]/70 backdrop-blur-md">
+            <CardHeader className="pb-3 flex-1">
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <Badge
+                  variant="outline"
+                  className="text-xs font-mono border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-400"
+                >
+                  {dict.ecosystem.videoProductionBadge}
+                </Badge>
+                <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
+                  {dict.ecosystem.videonMeta}
+                </span>
+              </div>
+              <CardTitle className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span className="w-2.5 h-2.5 rounded-full bg-rose-500" aria-hidden="true" />
+                <Link
+                  to={localizedPath("/ventures/videon")}
+                  className="hover:text-rose-500 transition-colors"
+                >
+                  {dict.ecosystem.videonTitle}
+                </Link>
+              </CardTitle>
+              <p className="text-xs font-mono text-rose-600 dark:text-rose-400 pt-0.5">
+                {dict.ecosystem.videonTagline}
+              </p>
+              <CardDescription className="text-sm leading-relaxed text-slate-600 dark:text-slate-400 pt-1">
+                {dict.ecosystem.videonDescription}
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="pt-0 space-y-4">
+              <div className="flex flex-wrap gap-1.5">
+                {dict.ecosystem.videonChips.map((c) => (
+                  <span
+                    key={c}
+                    className="px-2 py-0.5 text-xs font-mono rounded-md border border-slate-200 dark:border-[#212836] bg-slate-50/80 dark:bg-[#080a0f]/70 text-slate-600 dark:text-slate-400"
+                  >
+                    {c}
+                  </span>
+                ))}
+              </div>
+              <div className="pt-1 border-t border-slate-200/70 dark:border-[#212836]/70 flex flex-wrap items-center gap-2">
+                <a
+                  href="https://aldeon.app/videon"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackOutbound("https://aldeon.app/videon", "videon-web")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono bg-rose-500/10 text-rose-700 dark:text-rose-400 border border-rose-500/30 hover:bg-rose-500 hover:text-white transition-colors"
+                >
+                  <span>{dict.ecosystem.webApp}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://aldeon.app/videon/guide"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => trackOutbound("https://aldeon.app/videon/guide", "videon-guide")}
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-rose-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.videoGuideApp}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <a
+                  href="https://github.com/Celio1878/videon-services"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-mono border border-slate-200 dark:border-[#212836] text-slate-700 dark:text-slate-300 hover:border-rose-500 transition-colors"
+                >
+                  <span>{dict.ecosystem.githubServicesRepo}</span>
+                  <SquareArrowOutUpRight size={11} aria-hidden="true" />
+                </a>
+                <Link
+                  to={localizedPath("/blog/videon-local-first-ai-video-editing-rtx3070-studio")}
+                  className="text-xs font-mono text-rose-500 hover:underline inline-flex items-center gap-1 ml-auto"
+                >
+                  <span>{dict.ecosystem.deepDive}</span>
+                </Link>
+              </div>
+            </CardContent>
+          </Card>
+        </Reveal>
       </div>
 
       {/* Developer Tooling Grid */}

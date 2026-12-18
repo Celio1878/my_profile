@@ -182,6 +182,36 @@ const checks: Check[] = [
     includes: ['<html lang="pt-BR"', "TTS Neural", "Kokoro-82M"],
   },
   {
+    name: "VideOn venture case study renders cleanly",
+    path: "/ventures/videon",
+    status: 200,
+    includes: ["VideOn", "videon-services", "1080p60", "AI Thumbnail Studio"],
+  },
+  {
+    name: "VideOn local-first RTX 3070 blueprint renders in EN and PT-BR",
+    path: "/blog/videon-local-first-ai-video-editing-rtx3070-studio",
+    status: 200,
+    includes: ["RTX 3070", "faster-whisper", "OpenTimelineIO", "Gym Workout"],
+  },
+  {
+    name: "Portuguese VideOn blueprint renders cleanly",
+    path: "/pt/blog/videon-local-first-ai-video-editing-rtx3070-studio",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "RTX 3070", "OpenTimelineIO"],
+  },
+  {
+    name: "VideOn FFmpeg Deliver & AI Thumbnail blueprint renders in EN and PT-BR",
+    path: "/blog/hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
+    status: 200,
+    includes: ["1080p60", "AI Thumbnail Studio", "Sana Sprint"],
+  },
+  {
+    name: "Portuguese VideOn FFmpeg Deliver blueprint renders cleanly",
+    path: "/pt/blog/hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "1080p60", "Sana Sprint"],
+  },
+  {
     name: "PostHub v2 zero-cloud desktop orchestrator blueprint renders in EN and PT-BR",
     path: "/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator",
     status: 200,

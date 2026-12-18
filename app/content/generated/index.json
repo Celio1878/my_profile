@@ -1,5 +1,236 @@
 [
   {
+    "slug": "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
+    "title": "Hardening Local FFmpeg Delivery Pipelines: Spline Scaling, Overlay Deadlocks, Remapped Captions, and Open NLE Export",
+    "description": "Production debugging lessons from building VideOn's FFmpeg Deliver compiler: replacing invalid spline36 flags, fixing -loop 1 overlay deadlocks, remapping…",
+    "excerpt": "Unit tests that assert CLI strings (\"scale=1920:1080:flags=spline36\" in cmd) give false confidence when libswscale, libass, or concat behave differently in a real FFmpeg binary. Hardening VideOn's Deliver pipeline surfaced four subtle FFmpeg failure modes…",
+    "tldr": [
+      "1. Why Mocked FFmpeg Tests Hide Real Filtergraph Failures — Unit tests that assert CLI strings (\"scale=1920:1080:flags=spline36\" in cmd) give false confidence when…",
+      "Pitfall A: sws_flags \"spline36\" Exit 234 — Running code-screen renders against FFmpeg failed immediately with:",
+      "Pitfall B: -loop 1 + overlay=...:shortest=1 Deadlock — Overlay cards (SET 01, code cards, concept cards) originally fed PNGs with -loop 1 -i overlay.png and…",
+      "Pitfall C: Unshifted Subtitles & 1080p60 Safe Zones — Two subtitle bugs compound when switching from 1440p to 1080p60 defaults and EDL cuts:"
+    ],
+    "date": "2026-12-18",
+    "tags": [
+      "FFmpeg",
+      "Video Engineering",
+      "DaVinci Resolve",
+      "OpenTimelineIO",
+      "Local AI",
+      "Testing"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 607,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-why-mocked-ffmpeg-tests-hide-real-filtergraph-failures",
+        "text": "1. Why Mocked FFmpeg Tests Hide Real Filtergraph Failures",
+        "level": 2
+      },
+      {
+        "id": "2-four-real-ffmpeg-pitfalls-and-their-verified-fixes",
+        "text": "2. Four Real FFmpeg Pitfalls and Their Verified Fixes",
+        "level": 2
+      },
+      {
+        "id": "pitfall-a-sws_flags-spline36-exit-234",
+        "text": "Pitfall A: sws_flags \"spline36\" Exit 234",
+        "level": 3
+      },
+      {
+        "id": "pitfall-b--loop-1-overlayshortest1-deadlock",
+        "text": "Pitfall B: -loop 1 + overlay=...:shortest=1 Deadlock",
+        "level": 3
+      },
+      {
+        "id": "pitfall-c-unshifted-subtitles-1080p60-safe-zones",
+        "text": "Pitfall C: Unshifted Subtitles & 1080p60 Safe Zones",
+        "level": 3
+      },
+      {
+        "id": "pitfall-d-multi-track-obs-audio-inside-edl-graphs",
+        "text": "Pitfall D: Multi-Track OBS Audio Inside EDL Graphs",
+        "level": 3
+      },
+      {
+        "id": "3-non-destructive-custom-save-folders-open-nle-exports",
+        "text": "3. Non-Destructive Custom Save Folders & Open NLE Exports",
+        "level": 2
+      },
+      {
+        "id": "4-hybrid-local-ai-thumbnail-studio-1280x720",
+        "text": "4. Hybrid Local AI Thumbnail Studio (1280x720)",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Endurecendo Pipelines Locais de Entrega FFmpeg: Escala Spline, Deadlocks de Overlay, Legendas Remapeadas e NLE Aberto",
+        "description": "Lições de depuração em produção no compilador Deliver do VideOn: substituição de spline36 inválido, eliminação de deadlocks em overlays -loop 1…",
+        "excerpt": "Testes unitários que apenas verificam strings de CLI (\"scale=1920:1080:flags=spline36\" in cmd) geram falsa segurança quando libswscale, libass ou concat se comportam de forma distinta no binário real do FFmpeg. Ao endurecer o pipeline Deliver do VideOn, i…",
+        "tldr": [
+          "1. Por Que Testes Mockados Escondem Falhas Reais de Filtergraph — Testes unitários que apenas verificam strings de CLI (\"scale=1920:1080:flags=spline36\" in cmd) geram falsa…",
+          "Armadilha A: Erro 234 com sws_flags \"spline36\" — Exportações code-screen no FFmpeg real falhavam imediatamente com:",
+          "Armadilha B: Deadlock entre -loop 1 e overlay=...:shortest=1 — Cartões de overlay (SET 01, cards de código) recebiam -loop 1 -i overlay.png com…",
+          "Armadilha C: Legendas Deslocadas e Zona Segura em 1080p60 — Dois bugs afetavam legendas ao alternar para 1080p60 e aplicar cortes EDL:"
+        ],
+        "headings": [
+          {
+            "id": "1-por-que-testes-mockados-escondem-falhas-reais-de-filtergraph",
+            "text": "1. Por Que Testes Mockados Escondem Falhas Reais de Filtergraph",
+            "level": 2
+          },
+          {
+            "id": "2-quatro-armadilhas-reais-do-ffmpeg-e-suas-solucoes",
+            "text": "2. Quatro Armadilhas Reais do FFmpeg e Suas Soluções",
+            "level": 2
+          },
+          {
+            "id": "armadilha-a-erro-234-com-sws_flags-spline36",
+            "text": "Armadilha A: Erro 234 com sws_flags \"spline36\"",
+            "level": 3
+          },
+          {
+            "id": "armadilha-b-deadlock-entre--loop-1-e-overlayshortest1",
+            "text": "Armadilha B: Deadlock entre -loop 1 e overlay=...:shortest=1",
+            "level": 3
+          },
+          {
+            "id": "armadilha-c-legendas-deslocadas-e-zona-segura-em-1080p60",
+            "text": "Armadilha C: Legendas Deslocadas e Zona Segura em 1080p60",
+            "level": 3
+          },
+          {
+            "id": "armadilha-d-audio-multipista-do-obs-dentro-de-grafos-edl",
+            "text": "Armadilha D: Áudio Multipista do OBS Dentro de Grafos EDL",
+            "level": 3
+          },
+          {
+            "id": "3-pastas-customizadas-nao-destrutivas-e-nle-aberto",
+            "text": "3. Pastas Customizadas Não Destrutivas e NLE Aberto",
+            "level": 2
+          },
+          {
+            "id": "4-estudio-hibrido-de-thumbnails-por-ia-local-1280x720",
+            "text": "4. Estúdio Híbrido de Thumbnails por IA Local (1280x720)",
+            "level": 2
+          }
+        ],
+        "wordCount": 565,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
+    "slug": "videon-local-first-ai-video-editing-rtx3070-studio",
+    "title": "Building VideOn: Local-First AI Video Editing, Five Recipes, and < 6.8 GB Sequential RTX 3070 Mastering",
+    "description": "Architecture blueprint for VideOn, a 100% free Apache-2.0 local AI video editor combining read-only ingest, NumPy FFT audio sync, five edit recipes…",
+    "excerpt": "Cloud video editors charge recurring subscriptions, upload gigabytes of raw 1080p footage, and lock timelines inside proprietary formats. Yet running local AI video pipelines on a consumer 8 GB RTX 3070 GPU introduces a different engineering constraint: l…",
+    "tldr": [
+      "1. Why Local-First Video Post-Production Needs Strict Resource Governance — Cloud video editors charge recurring subscriptions, upload gigabytes of raw 1080p footage, and…",
+      "2. Read-Only Ingest, Rotation Metadata & Pure-NumPy FFT Sync — Every project begins with non-destructive media indexing (POST /api/projects/{id}/scan):",
+      "3. Sequential RTX 3070 VRAM Stage Barrier (< 6.8 GB) — All GPU-bound stages in POST /api/projects/{id}/direct and /export run through RTX3070VRAMStageManager, backed by an…",
+      "4. Five Purpose-Built Edit Recipes & 1080p60 Default — Rather than a generic silence cutter, VideOn tailors EDL assembly (buildarchetyperough_cut), color .cube LUTs, audio…"
+    ],
+    "date": "2026-12-18",
+    "tags": [
+      "Local AI",
+      "Video Editing",
+      "FastAPI",
+      "FFmpeg",
+      "RTX 3070",
+      "Architecture",
+      "Open Source"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 616,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-why-local-first-video-post-production-needs-strict-resource-governance",
+        "text": "1. Why Local-First Video Post-Production Needs Strict Resource Governance",
+        "level": 2
+      },
+      {
+        "id": "2-read-only-ingest-rotation-metadata-pure-numpy-fft-sync",
+        "text": "2. Read-Only Ingest, Rotation Metadata & Pure-NumPy FFT Sync",
+        "level": 2
+      },
+      {
+        "id": "3-sequential-rtx-3070-vram-stage-barrier-68-gb",
+        "text": "3. Sequential RTX 3070 VRAM Stage Barrier (< 6.8 GB)",
+        "level": 2
+      },
+      {
+        "id": "4-five-purpose-built-edit-recipes-1080p60-default",
+        "text": "4. Five Purpose-Built Edit Recipes & 1080p60 Default",
+        "level": 2
+      },
+      {
+        "id": "5-browser-studio-ux-live-telemetry-route-safety",
+        "text": "5. Browser Studio UX: Live Telemetry & Route Safety",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Construindo o VideOn: Edição de Vídeo com IA Local-First, Cinco Receitas e Masterização Sequencial < 6,8 GB na RTX 3070",
+        "description": "Blueprint arquitetural do VideOn, editor de vídeo com IA 100% gratuito Apache-2.0 unindo ingestão somente leitura, sincronia FFT em NumPy, cinco receitas de…",
+        "excerpt": "Editores em nuvem cobram assinaturas recorrentes, exigem upload de gigabytes em 1080p e aprisionam timelines em formatos fechados. Porém, executar pipelines locais de IA em uma GPU de 8 GB (RTX 3070) traz outro desafio: manter transcrição, visão computaci…",
+        "tldr": [
+          "1. Por Que Pós-Produção Local Exige Governança Rígida de Recursos — Editores em nuvem cobram assinaturas recorrentes, exigem upload de gigabytes em 1080p e aprisionam…",
+          "2. Ingestão Somente Leitura, Rotação e Sincronia FFT em NumPy Puro — Todo projeto começa pela indexação não destrutiva (POST /api/projects/{id}/scan):",
+          "3. Barreira Sequencial de VRAM na RTX 3070 (< 6,8 GB) — Todas as etapas pesadas de POST /api/projects/{id}/direct e /export executam dentro do RTX3070VRAMStageManager…",
+          "4. Cinco Receitas de Edição e Padrão Rápido 1080p60 — Em vez de cortes genéricos por silêncio, o VideOn adapta montagem EDL, LUTs .cube, áudio e Shorts 9:16 para cinco…"
+        ],
+        "headings": [
+          {
+            "id": "1-por-que-pos-producao-local-exige-governanca-rigida-de-recursos",
+            "text": "1. Por Que Pós-Produção Local Exige Governança Rígida de Recursos",
+            "level": 2
+          },
+          {
+            "id": "2-ingestao-somente-leitura-rotacao-e-sincronia-fft-em-numpy-puro",
+            "text": "2. Ingestão Somente Leitura, Rotação e Sincronia FFT em NumPy Puro",
+            "level": 2
+          },
+          {
+            "id": "3-barreira-sequencial-de-vram-na-rtx-3070-68-gb",
+            "text": "3. Barreira Sequencial de VRAM na RTX 3070 (< 6,8 GB)",
+            "level": 2
+          },
+          {
+            "id": "4-cinco-receitas-de-edicao-e-padrao-rapido-1080p60",
+            "text": "4. Cinco Receitas de Edição e Padrão Rápido 1080p60",
+            "level": 2
+          },
+          {
+            "id": "5-ux-na-ilha-de-edicao-telemetria-ao-vivo-e-protecao-de-rota",
+            "text": "5. UX na Ilha de Edição: Telemetria ao Vivo e Proteção de Rota",
+            "level": 2
+          }
+        ],
+        "wordCount": 645,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
     "title": "Open-Sourcing Six Local-AI Repositories Without Leaking a Single Secret: Forensic Audits, Orphan Baselines, and CI Parity",
     "description": "Engineering playbook for auditing, sanitizing, and publishing six Apache-2.0 service and mobile repositories (SpeakOn, PostHub, and SwanGo) with zero…",

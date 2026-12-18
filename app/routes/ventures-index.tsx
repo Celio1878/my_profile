@@ -73,6 +73,8 @@ const VentureIcon: FC<{ slug: VentureSpec["slug"] }> = ({ slug }) => {
       return <PackageCheck size={18} className="text-amber-500" aria-hidden="true" />;
     case "tatu-design":
       return <Paintbrush size={18} className="text-purple-500" aria-hidden="true" />;
+    case "videon":
+      return <Sparkles size={18} className="text-rose-500" aria-hidden="true" />;
     default:
       return <Share2 size={18} className="text-emerald-500" aria-hidden="true" />;
   }
@@ -158,6 +160,18 @@ const PUBLIC_REPOS: OpenSourceRepoItem[] = [
       en: "Expo SDK 58 finance cockpit (GPU Skia charts, SQLite WAL, fflate XLSX/PDF parsers, 4 GGUF tiers, SmolVLM2).",
       "pt-BR":
         "Cockpit financeiro Expo SDK 58 (gráficos GPU Skia, SQLite WAL, parsers XLSX/PDF fflate, 4 tiers GGUF, SmolVLM2).",
+    },
+  },
+  {
+    id: "videon-services",
+    name: "videon-services",
+    license: "Apache-2.0",
+    url: "https://github.com/Celio1878/videon-services",
+    cloneCmd: "git clone https://github.com/Celio1878/videon-services.git",
+    summary: {
+      en: "FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager video editor (faster-whisper, Ollama, FFmpeg 1080p60/1440p60, AI Thumbnails, OpenTimelineIO).",
+      "pt-BR":
+        "Editor de vídeo FastAPI + SQLite WAL + Stage Manager de VRAM RTX 3070 8GB (faster-whisper, Ollama, FFmpeg 1080p60/1440p60, Thumbnails IA, OpenTimelineIO).",
     },
   },
   {

@@ -298,6 +298,8 @@ const PROTECTED_SLUGS = new Set([
   "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
   "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
   "hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
+  "videon-local-first-ai-video-editing-rtx3070-studio",
+  "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {

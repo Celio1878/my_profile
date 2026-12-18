@@ -559,6 +559,62 @@ export const VENTURES: VentureSpec[] = [
     relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform", "cloud-systems-devops"],
     relatedTrackIds: ["local-ai", "fullstack-ventures"],
   },
+  {
+    slug: "videon",
+    name: "VideOn",
+    accent: "indigo",
+    badge: { en: EN_ECO.videoProductionBadge, "pt-BR": PT_ECO.videoProductionBadge },
+    meta: { en: EN_ECO.videonMeta, "pt-BR": PT_ECO.videonMeta },
+    tagline: { en: EN_ECO.videonTagline, "pt-BR": PT_ECO.videonTagline },
+    description: { en: EN_ECO.videonDescription, "pt-BR": PT_ECO.videonDescription },
+    chips: { en: EN_ECO.videonChips, "pt-BR": PT_ECO.videonChips },
+    liveUrl: "https://aldeon.app/videon",
+    applicationCategory: "MultimediaApplication",
+    operatingSystem: "Web, Linux, Windows, macOS",
+    sameAs: [
+      "https://aldeon.app/videon",
+      "https://aldeon.app/videon/guide",
+      "https://github.com/Celio1878/videon-services",
+    ],
+    links: [
+      {
+        label: { en: EN_ECO.webApp, "pt-BR": PT_ECO.webApp },
+        url: "https://aldeon.app/videon",
+        primary: true,
+      },
+      {
+        label: { en: EN_ECO.videoGuideApp, "pt-BR": PT_ECO.videoGuideApp },
+        url: "https://aldeon.app/videon/guide",
+      },
+      {
+        label: { en: EN_ECO.githubServicesRepo, "pt-BR": PT_ECO.githubServicesRepo },
+        url: "https://github.com/Celio1878/videon-services",
+      },
+    ],
+    problemSolved: {
+      en: "Creator video editors force a bad tradeoff: either hand raw screen recordings, voiceovers, and gym footage to expensive cloud SaaS tools with subscription lock-in, or manually scrub hours of timeline silence and export renders by hand. VideOn keeps 100% of transcription, AI director planning, cutlists, 1080p60/1440p60 FFmpeg Deliver, and 1280x720 AI thumbnail generation running locally on an 8 GB consumer GPU under Apache-2.0.",
+      "pt-BR":
+        "Editores de vídeo tradicionais impõem um dilema ruim: enviar gravações de tela, voz e treinos para SaaS caros na nuvem com lock-in de assinatura, ou decupar horas de silêncio e renderizar tudo manualmente. O VideOn executa 100% da transcrição, planejamento do AI Director, cutlists, entrega FFmpeg 1080p60/1440p60 e geração de thumbnails IA 1280x720 localmente em uma GPU de 8 GB sob licença Apache-2.0.",
+    },
+    architectureHighlights: {
+      en: [
+        "Loopback FastAPI + SQLite WAL local orchestrator with RTX 3070 8 GB sequential VRAM Stage Manager (faster-whisper large-v3, Ollama Qwen3-8B, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
+        "5 specialized editing recipes (Gaming Highlights, Code & Screen, Talking Head, Idea Pitch, Gym Workout with peak-effort detection + beat sync) and hardened FFmpeg Deliver defaulting to 1080p60 (optional 1440p60) with custom save folders.",
+        "AI Thumbnail Studio generating 1280x720 covers with graceful fallback plus OpenTimelineIO (.otio), FCPXML, DaVinci Resolve, and Kdenlive exports alongside /videon/guide.",
+      ],
+      "pt-BR": [
+        "Orquestrador local FastAPI + SQLite WAL via loopback com Stage Manager sequencial de VRAM para RTX 3070 8 GB (faster-whisper large-v3, Ollama Qwen3-8B, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
+        "5 receitas especializadas (Gaming Highlights, Code & Screen, Talking Head, Idea Pitch e Gym Workout com detecção de pico de esforço + sincronia por batida) e FFmpeg Deliver padrão 1080p60 (1440p60 opcional) com seletor de pasta de saída.",
+        "Estúdio de Thumbnail IA gerando capas 1280x720 com fallback elegante, exportação OpenTimelineIO (.otio), FCPXML, DaVinci Resolve e Kdenlive e Guia Web (/videon/guide).",
+      ],
+    },
+    relatedBlueprintSlugs: [
+      "videon-local-first-ai-video-editing-rtx3070-studio",
+      "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
+    ],
+    relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform", "cloud-systems-devops"],
+    relatedTrackIds: ["local-ai", "fullstack-ventures"],
+  },
 ];
 
 export function getAllVentures(): VentureSpec[] {

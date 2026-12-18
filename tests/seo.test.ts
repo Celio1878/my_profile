@@ -139,7 +139,7 @@ describe("Schema.org Entity Graph & GEO JSON-LD", () => {
       "header h1",
       "#hero-summary",
     ]);
-    expect((itemList?.itemListElement as unknown[]).length).toBe(12);
+    expect((itemList?.itemListElement as unknown[]).length).toBe(13);
   });
 
   it("clamps SERP metadata cleanly on word boundaries and resolves per-blueprint OG images", () => {
