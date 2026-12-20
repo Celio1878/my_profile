@@ -23,7 +23,7 @@
     "format:check": "prettier --check ."
   },
   "dependencies": {
-    "@radix-ui/react-slot": "^1.4.0",
+    "@radix-ui/react-slot": "^1.5.3",
     "@react-router/node": "^8.4.0",
     "@react-router/serve": "^8.4.0",
     "@vercel/analytics": "^2.0.1",
