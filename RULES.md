@@ -16,7 +16,7 @@ This file establishes the non-negotiable coding, architectural, and design rules
    - Emphasize Applied AI and Lakehouses/Data, backed by Distributed Architecture and Full-Stack Product Engineering.
    - Umbrella project is **Aldeon** (`aldeon.app`) and all **10 live products** (VideOn, SpeakOn, SwanGo v2, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, PostHub v2).
    - **Security is the Law:** Zero committed secrets or private keys; enforce SHA-256 verified Gitleaks v8.30.1, `actionlint` v1.7.12, `bun audit`, `permissions: contents: read`, and `persist-credentials: false`.
-   - **Push to `main` Deploys Production:** Vercel deploys `origin/main` automatically; never run `vercel --prod` manually. CI runs $0 5-pillar validation (Security, Code-Review, Tests, Quality, Performance).
+   - **Strict `develop` → `main` Release Flow:** Create Conventional Commits on `develop` → push `origin develop` → merge `develop` into `main` → push `origin main` (Vercel deploys `origin/main` automatically; never run `vercel --prod`). CI runs $0 5-pillar validation (Security, Code-Review, Tests, Quality, Performance).
    - **DO NOT** convert this project into an employee CV or resume site. Do not re-add job history, certifications, or degree lists.
    - **DO NOT** add job-seeking badges or availability indicators (e.g., "Available for Hire", "Available for Advisory", "Online for Hire").
    - Do not display personal location metadata ("Minas Gerais, Brazil...").

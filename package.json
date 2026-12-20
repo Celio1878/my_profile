@@ -60,7 +60,11 @@
     "tailwindcss": "^4.3.3",
     "ts-prune": "^0.10.3",
     "typescript": "~6.0.3",
-    "vite": "^8.3.4",
+    "vite": "^8.3.7",
     "vitest": "^5.1.1"
+  },
+  "overrides": {
+    "cross-spawn": ">=7.1.1",
+    "vite": ">=8.3.7"
   }
 }
