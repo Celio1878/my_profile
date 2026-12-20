@@ -341,7 +341,7 @@ describe("Phase 22 Ventures, Topics, Entity URIs & Indexability Gate", () => {
 
   it("builds valid Venture and Topic Pillar JSON-LD graphs across all entries", () => {
     const ventures = getAllVentures();
-    expect(ventures.length).toBe(9);
+    expect(ventures.length).toBe(10);
     expect(buildVenturesIndexGraph("en")["@graph"].length).toBeGreaterThanOrEqual(5);
 
     for (const venture of ventures) {

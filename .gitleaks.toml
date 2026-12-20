@@ -1,0 +1,19 @@
+title = "professional_profile Gitleaks config"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Public IndexNow verification key served at /a8f4c2e91b7d40369c5e2a18f3b7d904.txt"
+commits = ["2834c2c92e660a1ab7b938fa3b06a2f24720056c"]
+paths = ['''scripts/submit-indexnow\.ts$''']
+regexes = ['''a8f4c2e91b7d40369c5e2a18f3b7d904''']
+
+[[allowlists]]
+description = "Public GitHub repo name zhongerxin/Cowart in Substack article frontmatter"
+commits = [
+  "360fd89842a6ee32bba98496e2ae3e3b0b37dfad",
+  "04ef0328c52c725d5bcac24268eac84fc75ad5a3",
+]
+paths = ['''app/content/blog/open-sources-relentless-drive-unpacking\.md$''']
+regexes = ['''zhongerxin/Cowart''']

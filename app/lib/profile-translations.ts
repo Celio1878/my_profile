@@ -400,7 +400,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Engineering video courses on YouTube (@celio_vieira) covering local AI, Medallion lakehouses, distributed cloud & Aldeon by Célio Vieira.",
       venturesTitle: "Aldeon Ventures & Case Studies",
       venturesDescription:
-        "Production architecture case studies for all 10 Aldeon products by Célio Vieira: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU Design, PostHub, and VideOn.",
+        "Architecture case studies for all 10 Aldeon products by Célio Vieira: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU, PostHub, and VideOn.",
       topicsTitle: "Engineering Pillar Topics",
       topicsDescription:
         "Curated technical pillars by Célio Vieira covering Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.",
@@ -988,7 +988,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Cursos em vídeo no YouTube (@celio_vieira) sobre IA local, lakehouses Medallion, nuvem distribuída e produtos Aldeon por Célio Vieira.",
       venturesTitle: "Ventures & Estudos de Caso Aldeon",
       venturesDescription:
-        "Estudos de caso de arquitetura em produção dos 10 produtos Aldeon por Célio Vieira: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU Design, PostHub e VideOn.",
+        "Estudos de caso dos 10 produtos Aldeon por Célio Vieira: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, BYS, Pack, TATU, PostHub e VideOn.",
       topicsTitle: "Pilares Técnicos de Engenharia",
       topicsDescription:
         "Pilares técnicos selecionados por Célio Vieira cobrindo IA Aplicada & RAG, Data Lakehouses, Nuvem Distribuída e Produtos Multiplataforma.",
