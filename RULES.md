@@ -14,7 +14,9 @@ This file establishes the non-negotiable coding, architectural, and design rules
 2. **Founder & Commercial Vision (Zero Job-Seeking Tone):**
    - Identity is strictly **Founder, AI & Data Engineer**.
    - Emphasize Applied AI and Lakehouses/Data, backed by Distributed Architecture and Full-Stack Product Engineering.
-   - Umbrella project is **Aldeon** (`aldeon.app`) and its child apps (Be Your Stories, Pack, TATU Design, PostHub).
+   - Umbrella project is **Aldeon** (`aldeon.app`) and all **10 live products** (VideOn, SpeakOn, SwanGo v2, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, PostHub v2).
+   - **Security is the Law:** Zero committed secrets or private keys; enforce SHA-256 verified Gitleaks v8.30.1, `actionlint` v1.7.12, `bun audit`, `permissions: contents: read`, and `persist-credentials: false`.
+   - **Push to `main` Deploys Production:** Vercel deploys `origin/main` automatically; never run `vercel --prod` manually. CI runs $0 5-pillar validation (Security, Code-Review, Tests, Quality, Performance).
    - **DO NOT** convert this project into an employee CV or resume site. Do not re-add job history, certifications, or degree lists.
    - **DO NOT** add job-seeking badges or availability indicators (e.g., "Available for Hire", "Available for Advisory", "Online for Hire").
    - Do not display personal location metadata ("Minas Gerais, Brazil...").
@@ -80,14 +82,19 @@ This file establishes the non-negotiable coding, architectural, and design rules
    - Always run commands with `bun`. Never use `npm`, `npx`, or `yarn`.
 3. **Icons:**
    - `Github`, `Linkedin`, and `Youtube` do NOT exist in `lucide-react`. Use `app/components/brand-icons.tsx` (canonical 24×24 SVGs) for all brand marks.
-4. **Mandatory Verification Gates:**
-   - `bun run lint` must exit code 0 (`--max-warnings=0`).
-   - `bun run typecheck` must exit code 0.
-   - `bun run format:check` must exit code 0 (Prettier config in `.prettierrc.json`).
-   - `bun run test` (Vitest content-pipeline suite) must exit code 0.
-   - `bun run audit:content` must exit code 0 (corpus + compiled index integrity).
-   - `bun run build` must build client and server bundles with exit code 0.
-   - `bun run smoke` must pass all SSR smoke checks after a build.
+4. **Mandatory Verification Gates (All Must Exit 0):**
+   - `gitleaks detect --source . --verbose --redact --config .gitleaks.toml` (zero secrets).
+   - `actionlint` (zero workflow lint/injection errors) & `bun audit --audit-level=critical`.
+   - `bun run lint` (`--max-warnings=0`).
+   - `bun run typecheck`.
+   - `bun run format:check` (Prettier config in `.prettierrc.json`).
+   - `bun run test` (Vitest suite; update venture count in `tests/seo.test.ts` when adding products).
+   - `bun run audit:content` (corpus + compiled index integrity; avoid angle-bracket HTML tags in inline prose backticks).
+   - `bun run build` (client and SSR bundles).
+   - `bun run perf:budget` (gzipped JS/CSS bundle ceilings).
+   - `bun run audit:seo` (meta descriptions `<= 165` chars EN/pt-BR, sitemap, JSON-LD, OG images).
+   - `HTTP_PROXY="" http_proxy="" NO_PROXY="localhost,127.0.0.1" bun run smoke` (rendered body tokens, real 404s, feeds).
+   - `MEMORY.md` must stay strictly `< 20,000` bytes (archive old narratives to `docs/ADR_ARCHIVE.md`).
 5. **SEO, GEO & Errors:**
    - Every page route owns its unique `<title>`, `robots` meta (`ROBOTS_INDEX` / `ROBOTS_NOINDEX_FOLLOW` / `ROBOTS_NOINDEX`), `canonical` link, `hreflang` alternates, and interconnected `@graph` JSON-LD (`app/lib/seo.ts`). Never duplicate `<title>` or `<meta name="robots">` in `app/root.tsx` (except `routeError` boundaries).
    - Missing articles/routes must return real HTTP 404 (`throw data(..., { status: 404 })`) rendered as branded HTML by `root.tsx` ErrorBoundary (with `not-found.tsx` exporting a default UI component), never soft-200 or raw JSON.

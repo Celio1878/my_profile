@@ -7,7 +7,9 @@ This document defines the strict engineering guidelines, workflows, and quality 
 ## 1. Project Identity & Positioning
 
 - **Core Vision:** Commercial & entrepreneurial showcase for Célio Vieira (**Founder, AI & Data Engineer**).
-- **Primary Goal:** Showcase the **Aldeon** umbrella venture ecosystem (`aldeon.app`), 9 live products (SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories on Web/iOS/Android, Pack, TATU Design, PostHub), developer tooling (NodeJS App Builder, AWS CDK Factory), deep technical blueprints (AI, Lakehouses, Cloud), and commercial advisory capabilities.
+- **Primary Goal:** Showcase the **Aldeon** umbrella venture ecosystem (`aldeon.app`), **10 live products** (VideOn, SpeakOn, SwanGo v2, RagOn, MemOn, HandSpeak, Be Your Stories on Web/iOS/Android, Pack, TATU Design, PostHub v2), developer tooling (`nodejs_appbuilder`, AWS CDK Factory), deep technical blueprints (AI, Lakehouses, Cloud), and commercial advisory capabilities.
+- **Security is the Law (Non-Negotiable):** Zero raw secrets, tokens, or account IDs committed or logged; SHA-256 verified Gitleaks v8.30.1 + `actionlint` v1.7.12 + `bun audit` run on every push/PR; `permissions: contents: read`; `persist-credentials: false`; zero paid GitHub Actions.
+- **Push to `main` = Production Deploy ($0 CI/CD):** Merging/pushing into `main` triggers automatic Vercel production deployment; never run `vercel --prod` manually. CI validates all 5 pillars (Security, Code-Review, Tests, Quality, Performance).
 - **Strict Prohibition:** **DO NOT** convert this project back into an employee CV or resume site. Do not re-add exhaustive job bullets, university degrees, certification badges, or embedded CV PDF viewers unless explicitly instructed.
 - **Target Audience:** Potential venture partners, technical co-founders, enterprise clients seeking AI/Lakehouse advisory, and the broader builder community.
 
@@ -55,9 +57,14 @@ Always inspect:
 - Follow single-responsibility principles for React components.
 - When adding or changing translation strings, update **both locales** (`en` and `pt-BR`) synchronously in `app/lib/profile-translations.ts`.
 
-### Step 4: Verification Protocol (Mandatory Gate)
+### Step 4: Verification Protocol (Mandatory 9-Gate + Security Chain)
 Before marking any task as complete, execute and confirm exit code `0` on:
 ```bash
+# 0. Security: Gitleaks, actionlint & dependency audit
+gitleaks detect --source . --verbose --redact --config .gitleaks.toml
+actionlint
+bun audit --audit-level=critical
+
 # 1. Zero ESLint errors or warnings
 bun run lint
 
@@ -74,12 +81,23 @@ bun run audit:content
 # 5. Complete production bundle build (Client + SSR)
 bun run build
 
-# 6. SSR smoke suite against the production server
-bun run smoke
+# 6. Performance gzip bundle budgets
+bun run perf:budget
+
+# 7. SEO & GEO bundle audit
+bun run audit:seo
+
+# 8. SSR smoke suite against the production server
+HTTP_PROXY="" http_proxy="" NO_PROXY="localhost,127.0.0.1" bun run smoke
 ```
 
+**Mandatory 3-File Sync When Adding/Removing Products or Posts:**
+1. Update venture count assertions in `tests/seo.test.ts`.
+2. Keep `venturesDescription` `<= 165` chars in **both** `en` and `pt-BR` in `app/lib/profile-translations.ts`.
+3. Add `scripts/smoke-ssr.ts` checks using distinctive **rendered body tokens** (not YAML frontmatter-only `tldr` strings).
+
 ### Step 5: Post-Execution Documentation
-- Record any new bug, gotcha, or workaround in `MEMORY.md`.
+- Record any new bug, gotcha, or workaround in `MEMORY.md` (keep strictly `< 20,000` bytes; archive history to `docs/ADR_ARCHIVE.md`).
 - Summarize work completed in `SUMMARY.md`.
 - Update `TASKS.md` milestones.
 
