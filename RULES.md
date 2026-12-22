@@ -27,8 +27,9 @@ This file establishes the non-negotiable coding, architectural, and design rules
    - `scripts/build-blog.ts` compiles `app/content/blog/*.md` into `app/content/generated/index.json` (metadata only) + per-slug sanitized HTML JSON (lazy-loaded). It runs automatically before `dev` and `build`.
    - Markdown is rendered with marked v18 using `this.parser.parseInline(tokens)` (never raw `token.text`), highlighted with Shiki dual themes, and sanitized with `sanitize-html`. **Never** render unsanitized HTML or parse markdown at runtime.
    - Generated JSON is committed so `typecheck` works on fresh clones; never edit generated files by hand.
-5. **Zero Missing Images / Vector-First Cards:**
-   - Use `/me.jpeg` as brand logo, favicon, and author avatar; `/og.png` for Open Graph/Twitter cards; `/icon-192.png` & `/icon-512.png` for the manifest (regenerate via `scripts/build-assets.ts`).
+5. **Zero Missing Images / Vector-First Brand Icons & Cards:**
+   - Use the bespoke geometric **CV** vector monogram + amber terminal spark (`scripts/build-assets.ts`) strictly for browser tabs, PWA manifest, and feeds (`/favicon.svg`, `/favicon.ico`, `/favicon-32x32.png`, `/icon-192.png`, `/icon-512.png`, `/icon-512-maskable.png`, `/apple-touch-icon.png`). Do NOT place the favicon inside the top Navbar.
+   - Use `/me.jpeg` strictly as the human portrait (Hero, `/about`, Footer, Blog author box) and inside `/og.png` / `/og/{blog,ventures,topics}/*.png`.
    - Do NOT reference deleted PNG screenshots from `/public`. Orphan/legacy files (`favicon.png`, `working.JPEG`) are removed; `resume.pdf` lives in gitignored `private/` and is never served.
    - All venture cards use styled vector cards, badge indicators, and the canonical `app/components/brand-icons.tsx` SVGs (single source of truth for X/Substack/LinkedIn/GitHub/YouTube).
 6. **No External Runtime CMS:**

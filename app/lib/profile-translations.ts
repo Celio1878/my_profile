@@ -309,10 +309,49 @@ export type Dictionary = {
   };
   about: {
     heading: string;
+    roleBadge: string;
     identityHandles: string;
     missionParagraphs: string[];
+    heroCtas: {
+      ventures: string;
+      blog: string;
+      academy: string;
+    };
+    stats: {
+      liveProducts: string;
+      liveProductsSub: string;
+      openSourceRepos: string;
+      openSourceReposSub: string;
+      technicalArticles: string;
+      technicalArticlesSub: string;
+      academyTracks: string;
+      academyTracksSub: string;
+    };
+    thesisBadge: string;
+    thesisTitle: string;
+    thesisSubtitle: string;
+    thesisPillars: Array<{
+      badge: string;
+      title: string;
+      desc: string;
+      tags: string[];
+    }>;
     buildingTitle: string;
-    buildingList: string[];
+    buildingSubtitle: string;
+    aldeonLead: {
+      badge: string;
+      title: string;
+      summary: string;
+      exploreVentures: string;
+      visitAldeon: string;
+    };
+    buildingVentures: Array<{
+      slug: string;
+      badge: string;
+      name: string;
+      summary: string;
+    }>;
+    viewCaseStudy: string;
     principlesTitle: string;
     principles: Array<{
       title: string;
@@ -324,6 +363,11 @@ export type Dictionary = {
     faqItems: Array<{
       question: string;
       answer: string;
+    }>;
+    collaborateTitle: string;
+    collaborateItems: Array<{
+      title: string;
+      desc: string;
     }>;
     socialsTitle: string;
     socialsText: string;
@@ -843,26 +887,142 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     },
     about: {
       heading: "About Célio Vieira",
+      roleBadge: "Founder · AI & Data Engineer",
       identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       missionParagraphs: [
-        "I build at the intersection of applied artificial intelligence, petabyte-scale data engineering, and commercial venture creation. As a Founder, AI & Data Engineer, my focus is turning deep technical systems into resilient, high-impact digital products. Rather than treating emerging technology as speculative demos, I approach engineering from first principles—crafting architectures that scale seamlessly under production workloads while driving real business momentum.",
-        "My engineering foundation is rooted in formal computer engineering and a postgraduate specialization in Cloud Computing Process & Architecture. Over years of hands-on architecture, I have engineered mission-critical distributed systems—from event-driven hexagonal microservices running on AWS serverless backends (Lambda, SQS, EventBridge, DynamoDB) to petabyte-scale lakehouse platforms leveraging Apache Spark, Apache Iceberg, Glue, EMR, and Airflow. I specialize in designing streaming and batch data engines that guarantee ACID transactions, partition evolution, and FinOps cost efficiency without compromising throughput.",
-        "In the AI domain, my work centers on high-precision Applied AI and private, zero-leakage infrastructure. I design retrieval-augmented generation (RAG) pipelines with hybrid vector search, prompt graph reasoning topologies, and autonomous task-oriented agents. On self-hosted servers, I actively experiment with model quantizations, fine-tuning, and inference pipelines utilizing Ollama, HuggingFace, and ComfyUI—delivering secure, local intelligence that protects data sovereignty while maximizing speed and accuracy.",
-        "Bridging systems architecture with modern full-stack product engineering (TypeScript, React 19, React Native Expo, Node.js, Go, Python), I take complete end-to-end ownership from system design to production scale. This multi-disciplinary capability is the engine behind Aldeon (aldeon.app)—my venture umbrella operating 10 live products: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, PostHub, and VideOn, alongside open-source developer tooling.",
+        "I build at the intersection of applied artificial intelligence, petabyte-scale data engineering, and commercial venture creation. As a Founder, AI & Data Engineer, I turn deep technical systems into resilient, production-grade digital products—approaching architecture from first principles so every system holds up under real workloads while driving business momentum.",
+        "Across distributed cloud and local-first AI, my work focuses on private zero-leakage infrastructure: air-gapped RAG pipelines (BM25 + 3-gram), deterministic agent memory governance (<20KB), quantized local inference (Ollama, OpenCode, faster-whisper, Kokoro-82M/Piper, llama.rn, FFmpeg NVENC), and ACID lakehouse platforms (Apache Spark, Apache Iceberg, dbt-duckdb, BigQuery Medallion) engineered for FinOps efficiency.",
+        "With end-to-end product ownership across TypeScript, React 19, React Router 7/8, Expo SDK 58, Python, and Go, I run Aldeon (aldeon.app)—an autonomous venture studio operating 10 live software products spanning local-first AI studios, fintech intelligence, accessibility, publishing, and developer protocols.",
+      ],
+      heroCtas: {
+        ventures: "Explore Ventures",
+        blog: "Read Blueprints",
+        academy: "Watch Academy",
+      },
+      stats: {
+        liveProducts: "Live Products",
+        liveProductsSub: "Under aldeon.app",
+        openSourceRepos: "Apache-2.0 Repos",
+        openSourceReposSub: "Public & reproducible",
+        technicalArticles: "Technical Articles",
+        technicalArticlesSub: "{native} bilingual blueprints",
+        academyTracks: "Academy Tracks",
+        academyTracksSub: "Structured video guides",
+      },
+      thesisBadge: "Architectural Thesis",
+      thesisTitle: "How I Engineer Production Systems",
+      thesisSubtitle:
+        "Four non-negotiable engineering pillars repeated across Aldeon products, open-source repositories, and client architectures.",
+      thesisPillars: [
+        {
+          badge: "01 · LOCAL-FIRST AI",
+          title: "Local-First & Zero-Cloud AI",
+          desc: "Delivering voice, video, vision, and finance AI directly on consumer 8 GB GPUs (RTX 3070 < 6.8 GB sequential VRAM), loopback PNA web consoles, and standalone Expo SDK 58 mobile apps with zero cloud fees.",
+          tags: ["Ollama", "llama.rn", "faster-whisper", "FFmpeg NVENC"],
+        },
+        {
+          badge: "02 · GOVERNANCE & RAG",
+          title: "Air-Gapped RAG & Deterministic CI",
+          desc: "Replacing opaque cloud wrappers with verifiable retrieval (<2 ms BM25 + 3-gram grounding), <20KB persistent memory governance, zero-leak security gates, and 5-pillar $0 CI/CD across every repository.",
+          tags: ["RagOn", "MemOn", "Gitleaks v8.30", "actionlint"],
+        },
+        {
+          badge: "03 · DATA & LAKEHOUSES",
+          title: "Petabyte Lakehouses & Medallion Data",
+          desc: "Architecting ACID open table formats, zero-mock Bronze-Silver-Gold pipelines, and deterministic quantitative engines that balance throughput, auditability, and strict FinOps cost discipline.",
+          tags: ["Apache Spark", "Apache Iceberg", "dbt-duckdb", "BigQuery"],
+        },
+        {
+          badge: "04 · EDGE SSR & PRODUCTS",
+          title: "Domain-Sliced Edge SSR & Delivery",
+          desc: "Unifying 10 isolated products inside a zero-backend React Router Edge SSR portal pinned to gru1 with strict gzip bundle budgets, AST-verified EN/PT-BR parity, and autonomous child backends.",
+          tags: ["React 19", "React Router 7/8", "TypeScript", "Expo SDK 58"],
+        },
       ],
       buildingTitle: "What I'm Building Now",
-      buildingList: [
-        "Expanding Aldeon (aldeon.app) as a consolidated 10-product Edge SSR platform in gru1 using TypeScript 7, Biome, bun:test, AST-verified bilingual i18n, and strict route bundle budgets.",
-        "Building SpeakOn (aldeon.app/speakon) as a 100% free Apache-2.0 voice AI tutor & Mandarin Studio across desktop GPU (faster-whisper, Ollama, Kokoro-82M) and standalone Expo SDK 58 mobile (llama.rn, whisper.rn, Sherpa-ONNX neural TTS).",
-        "Operating SwanGo (aldeon.app/swango, Apache-2.0 public repos) across Desktop (127.0.0.1:8020 dbt-duckdb 20-model Medallion warehouse, SQLite WAL, VRAM-aware Ollama, scikit-learn ML), Web (WebGPU, pure-TS ML Lab, #v1= share links), and Expo SDK 58 Mobile 1.0.0.",
-        "Launching RagOn (aldeon.app/rag-on) as a 100% free air-gapped zero-leak RAG studio featuring a live 6-stage BM25 + 3-gram X-Ray (<2ms, $0), client-side corpus auditor & 7-file CLI (init-rag-on.mjs).",
-        "Advancing MemOn (aldeon.app/mem-on, formerly OnMemory) as a reusable 3-phase AI agent memory governance protocol with an interactive stack composer, <20KB client linter & init-mem-on.mjs CLI.",
-        "Scaling HandSpeak (aldeon.app/handspeak) with 60 FPS 3D Libras vision, A–Z & 0–10 WebGL tutor, Practice Mode scoring, Gemini 3.8 Flash translation, persistent history, P2P WebRTC & Libras Academy.",
-        "Growing Be Your Stories (aldeon.app/bys) across Web, iOS App Store, and Android Beta with sub-15ms Meilisearch discovery, built-in chapter translation, AWS Polly audiobooks & instant PIX Pro checkout.",
-        "Operating Pack (aldeon.app/pack) & TATU Design (aldeon.app/tatu) live on Apple App Store & Google Play Beta with Gemini 3.8 Flash OCR/vision, Legend-State v3 & 60 FPS AR skin-lock.",
-        "Operating PostHub (aldeon.app/postshub, Apache-2.0 public repos) as a zero-cloud local-first 5-network publishing studio with bilingual Credentials Manuals (/postshub/guide & Mobile /credentials-manual), Desktop FastAPI + Ollama + FLUX.1-schnell, Web Draft Mode, and hardened Expo SDK 58 Mobile (Qwen3-4B, SmolVLM2 & BYO OAuth HTTPS bridge).",
-        "Operating VideOn (aldeon.app/videon, Apache-2.0 videon-services repo) as a local-first AI video editing & post-production studio on 8 GB RTX 3070 GPUs (faster-whisper large-v3-turbo, multimodal qwen3.5:9b vision, real NLE EDL editing, native .MOV HDR, 0-VRAM libvidstab, 7-platform Social Thumbnail Studio, 8 recipes via RECIPE_REGISTRY, and OpenTimelineIO/Resolve/Kdenlive exports).",
+      buildingSubtitle:
+        "One unified Edge SSR umbrella platform plus 10 autonomous software products engineered for isolation, speed, and longevity.",
+      aldeonLead: {
+        badge: "UMBRELLA VENTURE STUDIO · ALDEON.APP",
+        title: "Aldeon Platform",
+        summary:
+          "Consolidated zero-backend React Router 7 Edge SSR gateway in gru1 uniting 10 tenant-isolated products under TypeScript 7, Biome, bun:test, AST-verified bilingual i18n, and strict route bundle budgets.",
+        exploreVentures: "View All Ventures",
+        visitAldeon: "Visit aldeon.app",
+      },
+      buildingVentures: [
+        {
+          slug: "speakon",
+          badge: "Local Voice AI",
+          name: "SpeakOn",
+          summary:
+            "100% free Apache-2.0 voice tutor & Mandarin Studio across desktop GPU (faster-whisper, Ollama, Kokoro-82M) and standalone Expo SDK 58 mobile (llama.rn, whisper.rn, Sherpa-ONNX).",
+        },
+        {
+          slug: "videon",
+          badge: "Local Video AI",
+          name: "VideOn",
+          summary:
+            "Apache-2.0 AI video editor v0.2 with 8 declarative Edit Recipes (RECIPE_REGISTRY), real browser NLE EDL, .MOV HDR, multimodal qwen3.5:9b vision, 0-VRAM libvidstab & 7-platform Social Thumbnails.",
+        },
+        {
+          slug: "swango",
+          badge: "Zero-Cloud FinTech",
+          name: "SwanGo",
+          summary:
+            "Local-first B3/Crypto/US intelligence across dbt-duckdb (20 Medallion models, 49 tests), SQLite WAL, VRAM-aware Ollama, WebGPU ML Lab, #v1= share links, and Expo SDK 58 mobile.",
+        },
+        {
+          slug: "posthub",
+          badge: "Local Publishing",
+          name: "PostHub",
+          summary:
+            "Zero-cloud 5-network publishing studio with OS Keyring Fernet vault, two-lane Ollama, FLUX.1-schnell covers, Voice Memory RAG, Editorial Critic, and Expo SDK 58 mobile.",
+        },
+        {
+          slug: "ragon",
+          badge: "Dev Protocol",
+          name: "RagOn",
+          summary:
+            "100% free air-gapped zero-leak RAG studio featuring a live 6-stage BM25 + 3-gram X-Ray (<2 ms, $0), client-side corpus auditor, and 7-file cross-stack CLI (init-rag-on.mjs).",
+        },
+        {
+          slug: "memon",
+          badge: "Agent Governance",
+          name: "MemOn",
+          summary:
+            "Reusable 3-phase AI agent memory governance protocol with interactive stack composer, <20KB client linter, 5-field anti-patterns, and portable init-mem-on.mjs CLI.",
+        },
+        {
+          slug: "handspeak",
+          badge: "3D Accessibility",
+          name: "HandSpeak",
+          summary:
+            "60 FPS 3D Libras vision with MediaPipe WASM, A–Z & 0–10 WebGL anatomical tutor, Practice Mode scoring, Gemini 3.8 Flash translation, P2P WebRTC & Libras Academy.",
+        },
+        {
+          slug: "be-your-stories",
+          badge: "Literature & Audio",
+          name: "Be Your Stories",
+          summary:
+            "Cross-platform reading & authoring across Web, iOS, and Android Beta with sub-15 ms Meilisearch discovery, chapter translation, AWS Polly audiobooks & instant PIX Pro checkout.",
+        },
+        {
+          slug: "pack",
+          badge: "PropTech & OCR",
+          name: "Pack",
+          summary:
+            "Autonomous condominium mailroom platform live on iOS & Android Beta with sub-1.2s Gemini 3.8 Flash multimodal OCR, Legend-State v3 local-first sync & QR/PIN pickup.",
+        },
+        {
+          slug: "tatu-design",
+          badge: "Creative AI & AR",
+          name: "TATU Design",
+          summary:
+            "Precision tattoo stencil studio live on iOS & Android Beta combining Sobel/Bayer decimation, Gemini 3.8 Flash refinement, 60 FPS AR skin-lock & 4K thermal exports.",
+        },
       ],
+      viewCaseStudy: "Architecture & Case Study",
       principlesTitle: "Operating Principles",
       principles: [
         {
@@ -871,7 +1031,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         },
         {
           title: "Speed with Architectural Rigor",
-          desc: "Iterate with startup agility while enforcing robust typing, modular domain boundaries, and thorough automated testing.",
+          desc: "Iterate with startup agility while enforcing strict typing, modular domain boundaries, and automated testing.",
         },
         {
           title: "First-Principles Problem Solving",
@@ -908,9 +1068,24 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
             "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 106 technical articles (including 38 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, VideOn v0.2 local-first AI video editing (8 recipes, NLE EDL, .MOV HDR, 7-platform Social Thumbnail Studio), PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 7 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
+      collaborateTitle: "Collaboration Focus",
+      collaborateItems: [
+        {
+          title: "Venture Co-Building",
+          desc: "Zero-to-one product architecture across web, mobile, local-first AI, and multi-cloud foundations.",
+        },
+        {
+          title: "AI & Data Architecture",
+          desc: "Air-gapped RAG, local GPU/Ollama pipelines, lakehouse modernization, and FinOps system design.",
+        },
+        {
+          title: "Open-Source & Publishing",
+          desc: "Reproducible Apache-2.0 engineering, technical blueprints, podcasts, and architecture exchanges.",
+        },
+      ],
       socialsTitle: "Connect & Inquire",
       socialsText:
-        "Open for venture collaborations, technical exchanges, and building innovative software.",
+        "Open for venture collaborations, technical exchanges, and building ambitious software.",
       aldeonProfileLabel: "Aldeon Profile (aldeon.app)",
     },
     contact: {
@@ -1431,26 +1606,142 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
     },
     about: {
       heading: "Sobre Célio Vieira",
+      roleBadge: "Fundador · Engenheiro de IA & Dados",
       identityHandles: "celiovieira · celio_vieira · aldeon.app/celio-vieira · @celio1878",
       missionParagraphs: [
-        "Atuo na convergência entre inteligência artificial aplicada, engenharia de dados em larga escala e criação de novos negócios. Como Founder e Engenheiro de IA & Dados, meu foco é transformar sistemas técnicos complexos em produtos digitais resilientes e de alto impacto. Em vez de tratar tecnologias emergentes como demonstrações conceituais, abordo a engenharia a partir de princípios fundamentais — projetando arquiteturas que escalam sob altas cargas de produção enquanto impulsionam valor de negócio tangível.",
-        "Minha base técnica é fundamentada em engenharia de computação e pós-graduação lato sensu em Processos e Arquitetura de Nuvem (Cloud Computing). Ao longo de anos de atuação arquitetural, desenvolvi sistemas distribuídos de missão crítica — desde microsserviços orientados a eventos com arquitetura hexagonal sobre infraestruturas serverless AWS (Lambda, SQS, EventBridge, DynamoDB) até plataformas de lakehouse em escala de petabytes utilizando Apache Spark, Apache Iceberg, Glue, EMR e Airflow. Especializo-me no desenho de motores de dados streaming e batch que asseguram transações ACID, evolução de partições e eficiência FinOps sem abrir mão de alta vazão.",
-        "No universo de IA, minha atuação concentra-se em IA aplicada de alta precisão e infraestruturas privadas sem vazamento de dados. Desenvolvo pipelines de RAG (Geração Aumentada por Recuperação) com busca vetorial híbrida, topologias de raciocínio em grafos de prompts e agentes autônomos orientados a tarefas. Em servidores locais dedicados, atuo no ajuste fino, quantização e esteiras de inferência utilizando Ollama, HuggingFace e ComfyUI — entregando inteligência soberana, rápida e segura.",
-        "Integrando arquitetura de sistemas com engenharia de produtos fullstack moderna (TypeScript, React 19, React Native Expo, Node.js, Go, Python), assumo responsabilidade de ponta a ponta: do desenho técnico à escala em produção. Essa capacidade multidisciplinar é o motor propulsor da Aldeon (aldeon.app) — meu ecossistema de ventures que opera 10 produtos ativos: SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, PostHub e VideOn, ao lado de ferramentas de código aberto para desenvolvedores.",
+        "Atuo na convergência entre inteligência artificial aplicada, engenharia de dados em escala e criação de novos produtos. Como Fundador e Engenheiro de IA & Dados, transformo sistemas técnicos complexos em software resiliente de produção — projetando arquiteturas a partir de primeiros princípios para sustentar cargas reais e gerar valor concreto.",
+        "Entre nuvem distribuída e IA local-first, meu foco está em infraestrutura privada zero-leak: pipelines RAG air-gapped (BM25 + 3-gramas), governança determinística de memória para agentes (<20KB), inferência local quantizada (Ollama, OpenCode, faster-whisper, Kokoro-82M/Piper, llama.rn, FFmpeg NVENC) e plataformas lakehouse ACID (Apache Spark, Apache Iceberg, dbt-duckdb, BigQuery Medallion) orientadas a FinOps.",
+        "Com responsabilidade de ponta a ponta em TypeScript, React 19, React Router 7/8, Expo SDK 58, Python e Go, lidero a Aldeon (aldeon.app) — um estúdio de ventures autônomo operando 10 produtos ativos entre estúdios de IA local-first, inteligência financeira, acessibilidade, publicação e protocolos de engenharia.",
+      ],
+      heroCtas: {
+        ventures: "Explorar Ventures",
+        blog: "Ler Blueprints",
+        academy: "Ver Academy",
+      },
+      stats: {
+        liveProducts: "Produtos Ativos",
+        liveProductsSub: "Sob aldeon.app",
+        openSourceRepos: "Repos Apache-2.0",
+        openSourceReposSub: "Públicos e replicáveis",
+        technicalArticles: "Artigos Técnicos",
+        technicalArticlesSub: "{native} blueprints bilíngues",
+        academyTracks: "Trilhas na Academy",
+        academyTracksSub: "Guias em vídeo",
+      },
+      thesisBadge: "Tese Arquitetural",
+      thesisTitle: "Como Projeto Sistemas em Produção",
+      thesisSubtitle:
+        "Quatro pilares inegociáveis aplicados de forma consistente nos produtos Aldeon, repositórios open-source e arquiteturas de clientes.",
+      thesisPillars: [
+        {
+          badge: "01 · IA LOCAL-FIRST",
+          title: "IA Local-First & Zero-Cloud",
+          desc: "Executando voz, vídeo, visão e finanças diretamente em GPUs de 8 GB (RTX 3070 < 6,8 GB VRAM sequencial), consoles web loopback PNA e apps mobile Expo SDK 58 autônomos sem custo de nuvem.",
+          tags: ["Ollama", "llama.rn", "faster-whisper", "FFmpeg NVENC"],
+        },
+        {
+          badge: "02 · GOVERNANÇA & RAG",
+          title: "RAG Air-Gapped & CI Determinístico",
+          desc: "Substituindo wrappers opacos por recuperação verificável (BM25 + 3-gramas em <2 ms), governança de memória <20KB, travas zero-leak e CI de 5 pilares a $0 em todo repositório.",
+          tags: ["RagOn", "MemOn", "Gitleaks v8.30", "actionlint"],
+        },
+        {
+          badge: "03 · DADOS & LAKEHOUSES",
+          title: "Lakehouses ACID & Medallion",
+          desc: "Desenhando tabelas abertas transacionais, pipelines Bronze-Silver-Gold sem dados fictícios e motores quantitativos auditáveis com rigorosa disciplina FinOps.",
+          tags: ["Apache Spark", "Apache Iceberg", "dbt-duckdb", "BigQuery"],
+        },
+        {
+          badge: "04 · EDGE SSR & PRODUTOS",
+          title: "Edge SSR Fatiado & Entrega Completa",
+          desc: "Unificando 10 produtos isolados em um portal React Router Edge SSR zero-backend em gru1 com orçamentos estritos de bundle gzip, paridade EN/PT-BR via AST e backends autônomos.",
+          tags: ["React 19", "React Router 7/8", "TypeScript", "Expo SDK 58"],
+        },
       ],
       buildingTitle: "O Que Estou Construindo Agora",
-      buildingList: [
-        "Expandindo a Aldeon (aldeon.app) como plataforma Edge SSR consolidada para 10 produtos em gru1 com TypeScript 7, Biome, bun:test, i18n verificado via AST e orçamentos estritos de bundle.",
-        "Construindo o SpeakOn (aldeon.app/speakon) como tutor de voz IA e Estúdio de Mandarim Apache-2.0 100% gratuito no desktop GPU (faster-whisper, Ollama, Kokoro-82M) e mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, Sherpa-ONNX TTS neural).",
-        "Operando o SwanGo (aldeon.app/swango, repositórios públicos Apache-2.0) no Desktop (127.0.0.1:8020 warehouse Medallion dbt-duckdb de 20 modelos, SQLite WAL, Ollama ciente de VRAM, scikit-learn ML), na Web (WebGPU, Lab ML em TS puro, links #v1=) e no app Mobile 1.0.0 em Expo SDK 58.",
-        "Lançando o RagOn (aldeon.app/rag-on) como estúdio gratuito de RAG air-gapped zero-leak com Raio-X BM25 + 3-gramas em 6 estágios (<2ms, $0), auditor client-side e CLI multi-stack (init-rag-on.mjs).",
-        "Evoluindo o MemOn (aldeon.app/mem-on, antigo OnMemory) como protocolo reutilizável de memória em 3 fases para agentes de IA com Stack Composer, linter <20KB e CLI init-mem-on.mjs.",
-        "Aprimorando o HandSpeak (aldeon.app/handspeak) com visão 3D de Libras a 60 FPS, tutor WebGL A–Z e 0–10, Modo Prática, tradução Gemini 3.8 Flash, histórico persistente, WebRTC P2P e Academia de Libras.",
-        "Escalando o Be Your Stories (aldeon.app/bys) na Web, App Store (iOS) e Android Beta com busca Meilisearch em sub-15ms, tradução de capítulos, audiolivros AWS Polly e checkout instantâneo via PIX.",
-        "Operando o Pack (aldeon.app/pack) e o TATU Design (aldeon.app/tatu) no ar na Apple App Store e Google Play Beta com OCR/visão Gemini 3.8 Flash, Legend-State v3 e AR skin-lock a 60 FPS.",
-        "Operando o PostHub (aldeon.app/postshub, repositórios públicos Apache-2.0) como estúdio de publicação local-first zero-cloud para 5 redes com Manual Bilíngue de Credenciais (/postshub/guide e Mobile /credentials-manual), Desktop FastAPI + Ollama + FLUX.1-schnell, Modo Rascunho Web e Mobile Expo SDK 58 endurecido (Qwen3-4B, SmolVLM2 e bridge HTTPS BYO OAuth).",
-        "Operando o VideOn (aldeon.app/videon, repositório Apache-2.0 videon-services) como estúdio local-first de edição e pós-produção de vídeo com IA em GPUs RTX 3070 8GB (faster-whisper large-v3-turbo, visão multimodal qwen3.5:9b, edição NLE EDL real, .MOV HDR nativo, libvidstab 0-VRAM, Estúdio Social de Thumbnails para 7 plataformas, 8 receitas via RECIPE_REGISTRY e exportações OpenTimelineIO/Resolve/Kdenlive).",
+      buildingSubtitle:
+        "Uma plataforma Edge SSR unificada mais 10 produtos autônomos projetados para isolamento, velocidade e longevidade.",
+      aldeonLead: {
+        badge: "ESTÚDIO DE VENTURES · ALDEON.APP",
+        title: "Plataforma Aldeon",
+        summary:
+          "Gateway consolidado zero-backend em React Router 7 Edge SSR (gru1) unindo 10 produtos isolados com TypeScript 7, Biome, bun:test, i18n bilíngue verificado por AST e orçamento estrito de bundle.",
+        exploreVentures: "Ver Todas as Ventures",
+        visitAldeon: "Acessar aldeon.app",
+      },
+      buildingVentures: [
+        {
+          slug: "speakon",
+          badge: "IA de Voz Local",
+          name: "SpeakOn",
+          summary:
+            "Tutor de voz e Estúdio de Mandarim Apache-2.0 100% gratuito no desktop GPU (faster-whisper, Ollama, Kokoro-82M) e mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, Sherpa-ONNX).",
+        },
+        {
+          slug: "videon",
+          badge: "IA de Vídeo Local",
+          name: "VideOn",
+          summary:
+            "Editor de vídeo IA Apache-2.0 v0.2 com 8 Receitas declarativas (RECIPE_REGISTRY), NLE EDL real no navegador, .MOV HDR, visão multimodal qwen3.5:9b, libvidstab 0-VRAM e Thumbnails para 7 plataformas.",
+        },
+        {
+          slug: "swango",
+          badge: "FinTech Zero-Cloud",
+          name: "SwanGo",
+          summary:
+            "Inteligência local-first B3/Cripto/EUA com dbt-duckdb (20 modelos Medallion, 49 testes), SQLite WAL, Ollama ciente de VRAM, Lab ML WebGPU, links #v1= e app Expo SDK 58.",
+        },
+        {
+          slug: "posthub",
+          badge: "Publicação Local",
+          name: "PostHub",
+          summary:
+            "Estúdio zero-cloud para 5 redes com cofre OS Keyring Fernet, Ollama em duas vias, capas FLUX.1-schnell, Voice Memory RAG, Crítico Editorial e app Expo SDK 58.",
+        },
+        {
+          slug: "ragon",
+          badge: "Protocolo Dev",
+          name: "RagOn",
+          summary:
+            "Estúdio RAG air-gapped zero-leak 100% gratuito com Raio-X BM25 + 3-gramas em 6 estágios (<2 ms, $0), auditor client-side e CLI multi-stack em 7 arquivos (init-rag-on.mjs).",
+        },
+        {
+          slug: "memon",
+          badge: "Governança Agentes",
+          name: "MemOn",
+          summary:
+            "Protocolo reutilizável de memória em 3 fases para agentes de IA com Stack Composer, linter <20KB no navegador, anti-padrões em 5 campos e CLI init-mem-on.mjs.",
+        },
+        {
+          slug: "handspeak",
+          badge: "Acessibilidade 3D",
+          name: "HandSpeak",
+          summary:
+            "Visão 3D de Libras a 60 FPS com MediaPipe WASM, tutor anatômico WebGL A–Z e 0–10, Modo Prática, tradução Gemini 3.8 Flash, WebRTC P2P e Academia de Libras.",
+        },
+        {
+          slug: "be-your-stories",
+          badge: "Literatura & Áudio",
+          name: "Be Your Stories",
+          summary:
+            "Leitura e escrita multiplataforma na Web, iOS e Android Beta com busca Meilisearch em sub-15 ms, tradução de capítulos, audiolivros AWS Polly e PIX Pro instantâneo.",
+        },
+        {
+          slug: "pack",
+          badge: "PropTech & OCR",
+          name: "Pack",
+          summary:
+            "Automação autônoma de portaria condominial no ar em iOS e Android Beta com OCR multimodal Gemini 3.8 Flash (<1,2 s), sincronização Legend-State v3 e retirada por QR/PIN.",
+        },
+        {
+          slug: "tatu-design",
+          badge: "IA Criativa & RA",
+          name: "TATU Design",
+          summary:
+            "Estúdio de decalques de tatuagem no ar em iOS e Android Beta unindo decimação Sobel/Bayer, refinamento Gemini 3.8 Flash, RA skin-lock a 60 FPS e exportação térmica 4K.",
+        },
       ],
+      viewCaseStudy: "Arquitetura & Estudo de Caso",
       principlesTitle: "Princípios de Atuação",
       principles: [
         {
@@ -1494,6 +1785,21 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
             "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 106 artigos técnicos (incluindo 38 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), edição e pós-produção local de vídeo no VideOn v0.2 (8 receitas, NLE EDL, .MOV HDR, Estúdio Social de Thumbnails para 7 plataformas), publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 7 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+        },
+      ],
+      collaborateTitle: "Frentes de Colaboração",
+      collaborateItems: [
+        {
+          title: "Co-Criação de Ventures",
+          desc: "Arquitetura de produtos do zero à escala em web, mobile, IA local-first e nuvem isolada.",
+        },
+        {
+          title: "Arquitetura de IA & Dados",
+          desc: "RAG air-gapped, pipelines locais GPU/Ollama, modernização de lakehouses e FinOps.",
+        },
+        {
+          title: "Open-Source & Conteúdo",
+          desc: "Engenharia Apache-2.0 reprodutível, blueprints técnicos, trocas e colaborações.",
         },
       ],
       socialsTitle: "Conexão & Contato",

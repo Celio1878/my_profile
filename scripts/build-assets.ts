@@ -1,12 +1,12 @@
 /**
- * Brand asset generator (run after changing /public/me.jpeg or adding native blueprints):
+ * Brand asset generator:
  *
  *   bun run scripts/build-assets.ts
  *
- * Emits PWA icons (192/512), apple-touch-icon (180), main 1200×630 Open Graph
- * card (/og.png), and per-entry 1200×630 OG cards for indexable articles
- * (/og/blog/<slug>.png), ventures (/og/ventures/<slug>.png), and topic pillar
- * hubs (/og/topics/<slug>.png).
+ * Emits bespoke geometric CV vector favicon & icons (favicon.svg, favicon.ico,
+ * favicon-32x32.png, apple-touch-icon.png, icon-192.png, icon-512.png,
+ * icon-512-maskable.png), main 1200×630 Open Graph card (/og.png using /me.jpeg),
+ * and per-entry 1200×630 OG cards for indexable articles, ventures, and topic hubs.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -71,15 +71,142 @@ async function createCircleAvatar(size: number): Promise<Buffer> {
     .toBuffer();
 }
 
-async function buildIcons() {
-  for (const size of [192, 512, 180]) {
-    const name = size === 180 ? "apple-touch-icon.png" : `icon-${size}.png`;
-    await sharp(AVATAR)
-      .resize(size, size, { fit: "cover", position: "centre" })
-      .png()
-      .toFile(path.join(PUBLIC_DIR, name));
-    console.log(`✓ ${name} (${size}×${size})`);
+/**
+ * Generate the canonical geometric "CV" monogram + amber terminal spark SVG.
+ * Uses pure geometric <path> primitives (zero system font dependencies) so
+ * browsers, iOS, Android, and desktop OSes render identical crisp edges down to 16×16.
+ */
+function createBrandIconSvg(opts: { maskable?: boolean; apple?: boolean } = {}): string {
+  const fullBleed = Boolean(opts.maskable || opts.apple);
+  const scale = opts.maskable ? 0.72 : 1;
+  const tx = Math.round((512 * (1 - scale)) / 2);
+  const ty = Math.round((512 * (1 - scale)) / 2);
+
+  const bgShape = fullBleed
+    ? `<rect width="512" height="512" fill="${CARBON}"/>`
+    : `<rect x="12" y="12" width="488" height="488" rx="112" fill="${CARBON}" stroke="${TITANIUM}" stroke-width="18"/>`;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Célio Vieira CV Monogram">
+  <defs>
+    <radialGradient id="cv-glow" cx="0.28" cy="0.22" r="0.78">
+      <stop offset="0" stop-color="${EMERALD}" stop-opacity="0.20"/>
+      <stop offset="0.58" stop-color="${EMERALD}" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="${CARBON}" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cv-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="${EMERALD}"/>
+    </linearGradient>
+  </defs>
+  ${bgShape}
+  ${
+    fullBleed
+      ? `<rect width="512" height="512" fill="url(#cv-glow)"/>`
+      : `<rect x="12" y="12" width="488" height="488" rx="112" fill="url(#cv-glow)"/>`
   }
+  <g transform="translate(${tx} ${ty}) scale(${scale})">
+    <!-- Crisp geometric C -->
+    <path
+      d="M226 176 A92 92 0 1 0 226 336"
+      fill="none"
+      stroke="url(#cv-emerald)"
+      stroke-width="46"
+      stroke-linecap="round"
+    />
+    <!-- Crisp geometric V -->
+    <path
+      d="M266 156 L332 346 L398 156"
+      fill="none"
+      stroke="url(#cv-emerald)"
+      stroke-width="46"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <!-- Amber terminal cursor spark -->
+    <rect x="378" y="330" width="56" height="32" rx="10" fill="${AMBER}"/>
+  </g>
+</svg>
+`;
+}
+
+/** Encode multiple PNG buffers into a standard multi-frame .ico file (PNG-in-ICO). */
+function encodePngIco(frames: Array<{ size: number; png: Buffer }>): Buffer {
+  const headerSize = 6;
+  const entrySize = 16;
+  const header = Buffer.alloc(headerSize + entrySize * frames.length);
+  header.writeUInt16LE(0, 0); // reserved
+  header.writeUInt16LE(1, 2); // type: 1 = icon
+  header.writeUInt16LE(frames.length, 4);
+
+  let offset = header.length;
+  for (let i = 0; i < frames.length; i++) {
+    const { size, png } = frames[i];
+    const base = headerSize + i * entrySize;
+    header.writeUInt8(size >= 256 ? 0 : size, base + 0); // width
+    header.writeUInt8(size >= 256 ? 0 : size, base + 1); // height
+    header.writeUInt8(0, base + 2); // palette count
+    header.writeUInt8(0, base + 3); // reserved
+    header.writeUInt16LE(1, base + 4); // color planes
+    header.writeUInt16LE(32, base + 6); // bits per pixel
+    header.writeUInt32LE(png.length, base + 8);
+    header.writeUInt32LE(offset, base + 12);
+    offset += png.length;
+  }
+
+  return Buffer.concat([header, ...frames.map((f) => f.png)]);
+}
+
+async function buildIcons() {
+  const standardSvg = createBrandIconSvg();
+  const appleSvg = createBrandIconSvg({ apple: true });
+  const maskableSvg = createBrandIconSvg({ maskable: true });
+
+  const standardBuf = Buffer.from(standardSvg);
+  const appleBuf = Buffer.from(appleSvg);
+  const maskableBuf = Buffer.from(maskableSvg);
+
+  // 1. Crisp vector favicon
+  fs.writeFileSync(path.join(PUBLIC_DIR, "favicon.svg"), standardSvg, "utf-8");
+  console.log("✓ favicon.svg (vector)");
+
+  // 2. Multi-frame favicon.ico (16, 32, 48 PNG-in-ICO)
+  const icoFrames = await Promise.all(
+    [16, 32, 48].map(async (size) => ({
+      size,
+      png: await sharp(standardBuf, { density: 144 }).resize(size, size).png().toBuffer(),
+    })),
+  );
+  fs.writeFileSync(path.join(PUBLIC_DIR, "favicon.ico"), encodePngIco(icoFrames));
+  console.log("✓ favicon.ico (16/32/48 multi-frame)");
+
+  // 3. PNG favicon 32×32 + PWA icons (192, 512)
+  await sharp(standardBuf, { density: 144 })
+    .resize(32, 32)
+    .png()
+    .toFile(path.join(PUBLIC_DIR, "favicon-32x32.png"));
+  console.log("✓ favicon-32x32.png (32×32)");
+
+  for (const size of [192, 512]) {
+    await sharp(standardBuf, { density: 144 })
+      .resize(size, size)
+      .png()
+      .toFile(path.join(PUBLIC_DIR, `icon-${size}.png`));
+    console.log(`✓ icon-${size}.png (${size}×${size})`);
+  }
+
+  // 4. Full-bleed Apple Touch Icon (180×180, no transparent corners)
+  await sharp(appleBuf, { density: 144 })
+    .resize(180, 180)
+    .png()
+    .toFile(path.join(PUBLIC_DIR, "apple-touch-icon.png"));
+  console.log("✓ apple-touch-icon.png (180×180 full-bleed)");
+
+  // 5. Maskable PWA Icon (512×512, safe-zone inset)
+  await sharp(maskableBuf, { density: 144 })
+    .resize(512, 512)
+    .png()
+    .toFile(path.join(PUBLIC_DIR, "icon-512-maskable.png"));
+  console.log("✓ icon-512-maskable.png (512×512 maskable)");
 }
 
 async function buildOgImage(avatar280: Buffer, totalArticles: number) {

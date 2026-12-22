@@ -51,6 +51,7 @@ const checks: Check[] = [
       "disambiguatingDescription",
       'rel="me noreferrer"',
       'hrefLang="pt-BR"',
+      'rel="icon" type="image/svg+xml" href="/favicon.svg"',
     ],
     custom: (body) => {
       const titles = body.match(/<title>/g) || [];
@@ -349,6 +350,27 @@ const checks: Check[] = [
   },
   { name: "unknown route returns real 404", path: "/no-such-page", status: 404 },
   {
+    name: "favicon.svg serves bespoke CV vector monogram",
+    path: "/favicon.svg",
+    status: 200,
+    includes: ["<svg", "CV Monogram", "#10b981"],
+  },
+  {
+    name: "favicon.ico serves multi-frame icon",
+    path: "/favicon.ico",
+    status: 200,
+  },
+  {
+    name: "favicon-32x32.png serves PNG favicon",
+    path: "/favicon-32x32.png",
+    status: 200,
+  },
+  {
+    name: "icon-512-maskable.png serves maskable PWA icon",
+    path: "/icon-512-maskable.png",
+    status: 200,
+  },
+  {
     name: "about renders with Twitch, Medium, ProfilePage, and FAQPage",
     path: "/about",
     status: 200,
@@ -360,6 +382,10 @@ const checks: Check[] = [
       "FAQPage",
       "celio_vieira",
       "celiovieira",
+      "/ventures/videon",
+      "/ventures/pack",
+      "/ventures/tatu-design",
+      "Local-First",
     ],
   },
   {
@@ -372,6 +398,9 @@ const checks: Check[] = [
       "Resumo da Entidade",
       "FAQPage",
       "ProfilePage",
+      "/pt/ventures/videon",
+      "/pt/ventures/pack",
+      "/pt/ventures/tatu-design",
       'rel="canonical" href="https://celiovieira.com/pt/about"',
     ],
   },

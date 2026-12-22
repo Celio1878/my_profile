@@ -26,7 +26,7 @@ export function loader({ request }: Route.LoaderArgs) {
       ? "Blueprints práticos de engenharia, IA aplicada, lakehouses e arquitetura de sistemas por Célio Vieira (aldeon.app)."
       : "Engineering blueprints, applied AI architectures, and lakehouse lessons from Célio Vieira and Aldeon (aldeon.app).",
     icon: `${SITE_URL}/icon-512.png`,
-    favicon: `${SITE_URL}/me.jpeg`,
+    favicon: `${SITE_URL}/favicon-32x32.png`,
     language: isPt ? "pt-BR" : "en-US",
     authors: [
       {

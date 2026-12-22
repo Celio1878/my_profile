@@ -252,6 +252,11 @@
 - [x] Elevated **VideOn** to a dual full-width flagship card alongside **SpeakOn** on Homepage (`ventures.tsx`, balanced 4×2 grid for the remaining 8 products), switched `/about` `buildingList` to a balanced 5×2 grid, unified Lucide `Film` icon + `rose` accent across `ventures.ts`/`ventures.tsx`/`ventures-index.tsx`, and fixed `my_profile` description to React Router 8 SSR.
 - [x] Synced `topics.ts` (`videon` bidirectional links, 9->10 products, Expo SDK 57/58), `academy.ts` (9->10 products, VideOn & SwanGo v2 links), `tags.ts` (PT-BR tags), `smoke-ssr.ts`, `MEMORY.md`, and root docs (`CONTEXT.md`, `README.md`, `SUMMARY.md`, `TASKS.md`).
 
+### Phase 29: Bespoke `CV` Vector Favicon/Icons & `/about` Founder Manifesto Redesign (2026-12-22)
+- [x] Built geometric **CV** monogram + amber terminal spark SVG templates and pure-Node multi-frame PNG-in-ICO writer in `scripts/build-assets.ts` emitting `/favicon.svg`, `/favicon.ico` (16/32/48), `/favicon-32x32.png`, `/apple-touch-icon.png` (180×180 full-bleed), `/icon-192.png`, `/icon-512.png`, and `/icon-512-maskable.png`.
+- [x] Wired favicon & icon links across `app/root.tsx`, `public/manifest.json`, `app/routes/feed-json.tsx`, and `vercel.json` cache headers (leaving `nav.tsx` untouched and keeping `/me.jpeg` strictly for portraits & OG cards).
+- [x] Redesigned `/about` & `/pt/about` (`app/routes/about.tsx` + `app/lib/profile-translations.ts`) with role badge + terminal handles, 3-paragraph 2026 bio (replacing legacy `ComfyUI`), dynamic 4-card Impact Snapshot, 4-pillar Local-First Architecture Thesis, Aldeon umbrella lead card + 10 individual product cards in a 5×2 grid (splitting Pack & TATU Design), and Collaboration Focus tracks above official channels.
+
 ---
 
 ## Future Roadmap & Backlog

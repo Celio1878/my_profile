@@ -31,7 +31,7 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 - `/topics` & `/topics/:slug` (+ `/pt/*`) — **Topic Pillar Hubs:** Curated hubs for Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.
 - `/blog` & `/blog/:slug` (+ `/pt/*`) — **Knowledge Hub & Article Reader:** 106 compiled articles (38 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with Shiki syntax highlighting, `#tldr`, JSON-LD, and real 404s.
 - `/academy` & `/academy/:slug` (+ `/pt/*`) — **YouTube Video Academy:** 4 curriculum tracks and 8 bilingual lessons with click-to-play privacy-first facade.
-- `/about` & `/pt/about` — **Founder Profile & GEO Hub:** Personal mission, balanced 5×2 current builds grid, operating principles, FAQPage quick answers, and direct contact channels.
+- `/about` & `/pt/about` — **Founder Manifesto & Architecture Hub:** Terminal identity & live impact snapshot, 4-pillar Local-First Architecture Thesis, Aldeon lead card + 10 individual product cards (5×2 grid), operating principles, FAQPage quick answers, collaboration focus, and direct contact channels.
 - `/sitemap.xml`, `/rss.xml` (`/pt/rss.xml`), `/feed.json` (`/pt/feed.json`), `/llms.txt` (`/.well-known/llms.txt`), `/llms-full.txt` — Bilingual SEO & GEO discovery endpoints.
 - `*` — Branded 404/error page (no stack traces in production).
 

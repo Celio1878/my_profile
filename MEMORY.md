@@ -15,7 +15,7 @@
 | **Framework & TS** | React 19 + React Router 8 SSR + Vite 8 + TypeScript `~6.0.3` | Keep TS `~6.0.3` until `@typescript-eslint` supports TS 7; no `baseUrl` |
 | **Locales** | Strictly `en` (`/*`) and `pt-BR` (`/pt/*` SSR) | `de`/`es` removed; 1:1 parity in `app/lib/profile-translations.ts` |
 | **Content Pipeline** | Build-time `marked` v18 + Shiki + `sanitize-html` | Outputs `app/content/generated/index.json` (`106` posts: `38` native bilingual + `68` Substack) |
-| **Brand Assets** | `/me.jpeg`, `/og.png`, `/og/{blog,ventures,topics}/*.png` | Generated via `scripts/build-assets.ts` (`sharp`); no deleted PNG screenshots |
+| **Brand Assets** | Bespoke `CV` vector `/favicon.svg`, `/favicon.ico`, `/favicon-32x32.png`, `/icon-{192,512}.png`, `/icon-512-maskable.png`, `/apple-touch-icon.png`; `/me.jpeg` portrait; `/og.png` & `/og/{blog,ventures,topics}/*.png` | Generated via `scripts/build-assets.ts` (`sharp`, zero font deps) |
 | **Deployment** | Push to `main` = Vercel auto prod deploy (gated by 5-pillar CI) | Zero manual `vercel --prod`; zero host redirects in `vercel.json` |
 | **Security Law** | SHA-256 Gitleaks v8.30.1 + `actionlint` v1.7.12 + `bun audit` | `permissions: contents: read`, `persist-credentials: false`, zero paid actions |
 | **Performance Budget** | `bun run perf:budget` (gzipped JS/CSS ceilings) | Enforced in CI after `bun run build` |
@@ -100,8 +100,8 @@
 
 ## 4. Recent Executions (Last 5)
 
+- **2026-12-22:** `feat(brand,about)`: Generated bespoke geometric **CV** vector favicon/icons (`/favicon.svg`, multi-frame `/favicon.ico`, `32`, `180`, `192`, `512`, `512-maskable`; `nav.tsx` untouched) and redesigned `/about` + `/pt/about` with dynamic Impact Snapshot, 4-pillar Local-First Thesis, Aldeon lead + 10 individual product cards (5×2), and Collaboration Focus.
 - **2026-12-22:** `feat(blog,ventures)`: Added multiline YAML sequence support to `parseFrontmatter()`, published 2 bilingual VideOn v0.2 blueprints (`106` total / `38` native), refreshed ecosystem post to 10 products + SwanGo v2/PostHub v2, balanced dual flagship Homepage (`SpeakOn` + `VideOn` + 4×2) & 5×2 `/about` grids, synced `topics.ts`/`academy.ts`/`tags.ts`/docs.
 - **2026-12-20:** `chore(ci,docs)`: Added `bun run perf:budget` gzip bundle gate, SHA-256 `actionlint` v1.7.12, `bun audit`, deterministic Code-Review/Security-Law gate, `.github/dependabot.yml` (`bun`), synced docs to 10 products (VideOn + SwanGo v2 DuckDB), and compacted `MEMORY.md` (`28.7 KB -> <16 KB`, history archived to `docs/ADR_ARCHIVE.md`).
 - **2026-12-19:** `fix(ci)`: Synced `tests/seo.test.ts` (9→10 ventures), shortened EN/PT `venturesDescription` (`<=160` chars), aligned `smoke-ssr.ts` body tokens, hardened `ci.yml`, added SHA-256 Gitleaks v8.30.1 workflow + `.gitleaks.toml`.
 - **2026-12-18:** `feat(videon)`: Added VideOn across ventures, translations, 2 bilingual blueprints (`102` → `104` total posts), OG cards, `llms*.txt`, and smoke tests.
-- **2026-12-14:** `feat(oss)`: Added 9-repo copyable quickstarts, fixed `nodejs_appbuilder` URL, synced 6 public Apache-2.0 repos + PostHub Credentials Manual (`102` total posts).
