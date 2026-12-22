@@ -593,16 +593,16 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       ],
       videonTitle: "VideOn",
       videonTagline:
-        "100% free Apache-2.0 zero-cloud AI video editing & post-production studio for 1080p60/1440p60.",
+        "100% free Apache-2.0 zero-cloud AI video editing & post-production studio (8 recipes, NLE, 1080p60/1440p60).",
       videonDescription:
-        "Apache-2.0 local-first post-production studio (public videon-services repo) uniting a FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager backend (faster-whisper large-v3, Ollama Qwen3-8B, Librosa audio beat/RMS cuts, FFmpeg NVENC/libx264 Deliver with custom output folders, Sana Sprint / FLUX.1-schnell AI Thumbnail Studio, OpenTimelineIO .otio / FCPXML / DaVinci Resolve / Kdenlive exports) with 5 editing recipes (Gaming, Code & Screen, Talking Head, Idea Pitch, Gym Workout) and a full Web Operator Guide (/videon/guide).",
+        "Apache-2.0 local-first post-production studio (public videon-services repo) uniting a FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager (faster-whisper large-v3-turbo, multimodal qwen3.5:9b CLIP vision, Alembic 0001–0004, real NLE EDL clip/Shorts editing, native QuickTime .MOV HDR-to-SDR, 0-VRAM libvidstab finishing, 7-platform × 8-style Social Thumbnail Studio, OpenTimelineIO .otio / FCPXML / DaVinci Resolve / Kdenlive exports) with 8 declarative Edit Recipes (Coding, Gaming, Talking, Idea, Workout, React PiP, Full-Spectrum Music, 4x Maintenance) and /videon/guide.",
       videonMeta: "Apache-2.0 Public OSS • Local GPU Studio",
       videonChips: [
         "100% Free Apache-2.0",
-        "FastAPI + FFmpeg + NVENC",
-        "5 Recipes (incl. Gym)",
+        "8 Recipes & 8 LUTs",
+        "Browser NLE + .MOV HDR",
         "1080p60 / 1440p60",
-        "AI Thumbnail Studio",
+        "7-Platform Thumbnails",
         "OTIO / Resolve / Kdenlive",
       ],
       videoGuideApp: "Operator Guide",
@@ -627,7 +627,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           title: "Applied AI & Private LLM Systems",
           description:
-            "Architecting zero-leakage air-gapped RAG pipelines (RagOn, <2ms BM25 + 3-gram), local quantized inference (Ollama, OpenCode, Qwen 3.5, Qwen3-Coder), deterministic agent memory governance (MemOn, <20KB), and autonomous multi-step workflows.",
+            "Architecting zero-leakage air-gapped RAG pipelines (RagOn, <2ms BM25 + 3-gram), local quantized inference (Ollama, OpenCode, Qwen 3.5, Qwen3-Coder), local voice & video AI studios (SpeakOn, VideOn with faster-whisper & FFmpeg), deterministic agent memory governance (MemOn, <20KB), and autonomous multi-step workflows.",
           tags: [
             "RagOn (<2ms RAG)",
             "MemOn (<20KB)",
@@ -676,7 +676,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           tags: [
             "React 19",
             "React Router SSR",
-            "React Native (Expo 57)",
+            "React Native (Expo 57/58)",
             "TypeScript 7 & Biome",
             "Three.js / WebGL",
             "WebRTC P2P",
@@ -741,7 +741,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
-        "This external Substack article is displayed in its original English edition. All 36 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+        "This external Substack article is displayed in its original English edition. All 38 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
       tldrTitle: "Key Takeaways (TL;DR)",
       tldrBadge: "Summary",
       exploreTopicsTitle: "Explore Engineering Pillars",
@@ -861,7 +861,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Growing Be Your Stories (aldeon.app/bys) across Web, iOS App Store, and Android Beta with sub-15ms Meilisearch discovery, built-in chapter translation, AWS Polly audiobooks & instant PIX Pro checkout.",
         "Operating Pack (aldeon.app/pack) & TATU Design (aldeon.app/tatu) live on Apple App Store & Google Play Beta with Gemini 3.8 Flash OCR/vision, Legend-State v3 & 60 FPS AR skin-lock.",
         "Operating PostHub (aldeon.app/postshub, Apache-2.0 public repos) as a zero-cloud local-first 5-network publishing studio with bilingual Credentials Manuals (/postshub/guide & Mobile /credentials-manual), Desktop FastAPI + Ollama + FLUX.1-schnell, Web Draft Mode, and hardened Expo SDK 58 Mobile (Qwen3-4B, SmolVLM2 & BYO OAuth HTTPS bridge).",
-        "Operating VideOn (aldeon.app/videon, Apache-2.0 videon-services repo) as a local-first AI video editing & post-production studio on 8 GB RTX 3070 GPUs (faster-whisper, Ollama Qwen3-8B, Librosa beat/RMS cuts, FFmpeg NVENC 1080p60/1440p60 Deliver with custom save folders, Sana Sprint/FLUX.1-schnell AI Thumbnail Studio, 5 recipes incl. Gym Workout, and OpenTimelineIO/Resolve/Kdenlive exports).",
+        "Operating VideOn (aldeon.app/videon, Apache-2.0 videon-services repo) as a local-first AI video editing & post-production studio on 8 GB RTX 3070 GPUs (faster-whisper large-v3-turbo, multimodal qwen3.5:9b vision, real NLE EDL editing, native .MOV HDR, 0-VRAM libvidstab, 7-platform Social Thumbnail Studio, 8 recipes via RECIPE_REGISTRY, and OpenTimelineIO/Resolve/Kdenlive exports).",
       ],
       principlesTitle: "Operating Principles",
       principles: [
@@ -905,7 +905,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "What technical blueprints and Academy courses does Célio Vieira publish?",
           answer:
-            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 104 technical articles (including 36 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, VideOn local-first AI video editing & FFmpeg Deliver + AI Thumbnail Studio, PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 7 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
+            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 106 technical articles (including 38 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, VideOn v0.2 local-first AI video editing (8 recipes, NLE EDL, .MOV HDR, 7-platform Social Thumbnail Studio), PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 7 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
       socialsTitle: "Connect & Inquire",
@@ -1182,16 +1182,16 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       ],
       videonTitle: "VideOn",
       videonTagline:
-        "Estúdio zero-cloud Apache-2.0 100% gratuito de edição e pós-produção de vídeo em 1080p60/1440p60.",
+        "Estúdio zero-cloud Apache-2.0 100% gratuito de edição e pós-produção de vídeo (8 receitas, NLE, 1080p60/1440p60).",
       videonDescription:
-        "Estúdio de pós-produção local-first Apache-2.0 (repositório público videon-services) unindo backend FastAPI + SQLite WAL + Stage Manager de VRAM para RTX 3070 8GB (faster-whisper large-v3, Ollama Qwen3-8B, cortes de áudio Librosa beat/RMS, render FFmpeg NVENC/libx264 com seleção de pasta de saída, Estúdio de Thumbnail IA Sana Sprint / FLUX.1-schnell e exportação OpenTimelineIO .otio / FCPXML / DaVinci Resolve / Kdenlive) a 5 receitas (Gaming, Code & Screen, Talking Head, Idea Pitch, Gym Workout) e Guia Web completo (/videon/guide).",
+        "Estúdio de pós-produção local-first Apache-2.0 (repositório público videon-services) unindo FastAPI + SQLite WAL + Stage Manager de VRAM para RTX 3070 8GB (faster-whisper large-v3-turbo, visão CLIP multimodal qwen3.5:9b, Alembic 0001–0004, edição NLE EDL real de clipes/Shorts, ingestão nativa QuickTime .MOV HDR para SDR, acabamento 0-VRAM libvidstab, Estúdio Social de Thumbnails 7 plataformas × 8 estilos e exportações .otio / FCPXML / DaVinci Resolve / Kdenlive) a 8 Receitas declarativas (Código, Gameplay, Conversa, Ideia, Treino, React PiP, Música full-spectrum e Manutenção 4x) e /videon/guide.",
       videonMeta: "Apache-2.0 OSS Público • Estúdio GPU Local",
       videonChips: [
         "100% Gratuito Apache-2.0",
-        "FastAPI + FFmpeg + NVENC",
-        "5 Receitas (incl. Gym)",
+        "8 Receitas & 8 LUTs",
+        "NLE Web + .MOV HDR",
         "1080p60 / 1440p60",
-        "Estúdio Thumbnail IA",
+        "Thumbnails 7 Plataformas",
         "OTIO / Resolve / Kdenlive",
       ],
       videoGuideApp: "Guia do Operador",
@@ -1216,7 +1216,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           title: "IA Aplicada & Modelos LLM Privados",
           description:
-            "Arquitetura de pipelines RAG air-gapped zero-leak (RagOn, BM25 + 3-gramas em <2ms), inferência local quantizada (Ollama, OpenCode, Qwen 3.5, Qwen3-Coder), governança determinística de memória (MemOn, <20KB) e agentes autônomos.",
+            "Arquitetura de pipelines RAG air-gapped zero-leak (RagOn, BM25 + 3-gramas em <2ms), inferência local quantizada (Ollama, OpenCode, Qwen 3.5, Qwen3-Coder), estúdios locais de voz e vídeo (SpeakOn, VideOn com faster-whisper e FFmpeg), governança determinística de memória (MemOn, <20KB) e agentes autônomos.",
           tags: [
             "RagOn (<2ms RAG)",
             "MemOn (<20KB)",
@@ -1265,7 +1265,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           tags: [
             "React 19",
             "React Router SSR",
-            "React Native (Expo 57)",
+            "React Native (Expo 57/58)",
             "TypeScript 7 & Biome",
             "Three.js / WebGL",
             "WebRTC P2P",
@@ -1329,7 +1329,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
-        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 36 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 38 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
       tldrTitle: "Pontos-Chave (TL;DR)",
       tldrBadge: "Resumo",
       exploreTopicsTitle: "Explorar Pilares de Engenharia",
@@ -1449,7 +1449,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         "Escalando o Be Your Stories (aldeon.app/bys) na Web, App Store (iOS) e Android Beta com busca Meilisearch em sub-15ms, tradução de capítulos, audiolivros AWS Polly e checkout instantâneo via PIX.",
         "Operando o Pack (aldeon.app/pack) e o TATU Design (aldeon.app/tatu) no ar na Apple App Store e Google Play Beta com OCR/visão Gemini 3.8 Flash, Legend-State v3 e AR skin-lock a 60 FPS.",
         "Operando o PostHub (aldeon.app/postshub, repositórios públicos Apache-2.0) como estúdio de publicação local-first zero-cloud para 5 redes com Manual Bilíngue de Credenciais (/postshub/guide e Mobile /credentials-manual), Desktop FastAPI + Ollama + FLUX.1-schnell, Modo Rascunho Web e Mobile Expo SDK 58 endurecido (Qwen3-4B, SmolVLM2 e bridge HTTPS BYO OAuth).",
-        "Operando o VideOn (aldeon.app/videon, repositório Apache-2.0 videon-services) como estúdio local-first de edição e pós-produção de vídeo com IA em GPUs RTX 3070 8GB (faster-whisper, Ollama Qwen3-8B, cortes Librosa beat/RMS, FFmpeg NVENC 1080p60/1440p60 com seleção de pasta de saída, Estúdio de Thumbnail IA Sana Sprint/FLUX.1-schnell, 5 receitas incl. Gym Workout e exportações OpenTimelineIO/Resolve/Kdenlive).",
+        "Operando o VideOn (aldeon.app/videon, repositório Apache-2.0 videon-services) como estúdio local-first de edição e pós-produção de vídeo com IA em GPUs RTX 3070 8GB (faster-whisper large-v3-turbo, visão multimodal qwen3.5:9b, edição NLE EDL real, .MOV HDR nativo, libvidstab 0-VRAM, Estúdio Social de Thumbnails para 7 plataformas, 8 receitas via RECIPE_REGISTRY e exportações OpenTimelineIO/Resolve/Kdenlive).",
       ],
       principlesTitle: "Princípios de Atuação",
       principles: [
@@ -1493,7 +1493,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
-            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 104 artigos técnicos (incluindo 36 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), edição e pós-produção local de vídeo com IA e FFmpeg Deliver + Estúdio de Thumbnail IA (VideOn), publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 7 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 106 artigos técnicos (incluindo 38 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), edição e pós-produção local de vídeo no VideOn v0.2 (8 receitas, NLE EDL, .MOV HDR, Estúdio Social de Thumbnails para 7 plataformas), publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 7 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
         },
       ],
       socialsTitle: "Conexão & Contato",

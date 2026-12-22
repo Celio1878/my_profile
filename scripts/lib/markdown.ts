@@ -68,12 +68,34 @@ export function parseFrontmatter(raw: string): FrontmatterResult {
   if (end === -1) return { data: {}, content: raw };
 
   const data: Record<string, unknown> = {};
+  let activeListKey: string | null = null;
   for (const line of lines.slice(1, end)) {
+    const listMatch = line.match(/^\s+-\s+(.+)$/);
+    if (listMatch && activeListKey) {
+      let item = listMatch[1].trim();
+      if (
+        (item.startsWith('"') && item.endsWith('"')) ||
+        (item.startsWith("'") && item.endsWith("'"))
+      ) {
+        item = unescapeScalar(item.slice(1, -1));
+      }
+      (data[activeListKey] as string[]).push(item);
+      continue;
+    }
+
     const colonIndex = line.indexOf(":");
     if (colonIndex === -1) continue;
     const key = line.slice(0, colonIndex).trim();
     if (!key) continue;
     let val = line.slice(colonIndex + 1).trim();
+
+    if (val === "") {
+      data[key] = [];
+      activeListKey = key;
+      continue;
+    }
+
+    activeListKey = null;
 
     if (val.startsWith("[") && val.endsWith("]")) {
       try {

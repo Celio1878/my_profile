@@ -300,6 +300,8 @@ const PROTECTED_SLUGS = new Set([
   "hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
   "videon-local-first-ai-video-editing-rtx3070-studio",
   "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
+  "videon-browser-nle-mov-hdr-social-thumbnail-studio",
+  "videon-eight-declarative-recipes-react-music-maintenance",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {

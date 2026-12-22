@@ -8,7 +8,8 @@
 import type { AcademyTrackId } from "./academy";
 import { dictionaries, type SupportedLocale } from "./profile-translations";
 
-export type VentureAccent = "emerald" | "cyan" | "indigo" | "teal" | "sky" | "amber" | "purple";
+export type VentureAccent =
+  "emerald" | "cyan" | "indigo" | "teal" | "sky" | "amber" | "purple" | "rose";
 
 export interface VentureExternalLink {
   label: Record<SupportedLocale, string>;
@@ -562,7 +563,7 @@ export const VENTURES: VentureSpec[] = [
   {
     slug: "videon",
     name: "VideOn",
-    accent: "indigo",
+    accent: "rose",
     badge: { en: EN_ECO.videoProductionBadge, "pt-BR": PT_ECO.videoProductionBadge },
     meta: { en: EN_ECO.videonMeta, "pt-BR": PT_ECO.videonMeta },
     tagline: { en: EN_ECO.videonTagline, "pt-BR": PT_ECO.videonTagline },
@@ -592,25 +593,27 @@ export const VENTURES: VentureSpec[] = [
       },
     ],
     problemSolved: {
-      en: "Creator video editors force a bad tradeoff: either hand raw screen recordings, voiceovers, and gym footage to expensive cloud SaaS tools with subscription lock-in, or manually scrub hours of timeline silence and export renders by hand. VideOn keeps 100% of transcription, AI director planning, cutlists, 1080p60/1440p60 FFmpeg Deliver, and 1280x720 AI thumbnail generation running locally on an 8 GB consumer GPU under Apache-2.0.",
+      en: "Creator video editors force a bad tradeoff: either hand raw screen recordings, voiceovers, camera .MOV clips, and gym footage to expensive cloud SaaS tools with subscription lock-in, or manually scrub hours of timeline silence and render by hand. VideOn v0.2 keeps 100% of transcription, multimodal AI planning, real NLE clip editing, 1080p60/1440p60 FFmpeg Deliver, and 7-platform Social Thumbnail generation running locally on an 8 GB consumer GPU under Apache-2.0.",
       "pt-BR":
-        "Editores de vídeo tradicionais impõem um dilema ruim: enviar gravações de tela, voz e treinos para SaaS caros na nuvem com lock-in de assinatura, ou decupar horas de silêncio e renderizar tudo manualmente. O VideOn executa 100% da transcrição, planejamento do AI Director, cutlists, entrega FFmpeg 1080p60/1440p60 e geração de thumbnails IA 1280x720 localmente em uma GPU de 8 GB sob licença Apache-2.0.",
+        "Editores de vídeo tradicionais impõem um dilema ruim: enviar gravações de tela, voz, arquivos .MOV e treinos para SaaS caros na nuvem com lock-in de assinatura, ou decupar horas de silêncio manualmente. O VideOn v0.2 executa 100% da transcrição, planejamento multimodal com IA, edição NLE real, entrega FFmpeg 1080p60/1440p60 e geração de thumbnails para 7 plataformas localmente em uma GPU de 8 GB sob licença Apache-2.0.",
     },
     architectureHighlights: {
       en: [
-        "Loopback FastAPI + SQLite WAL local orchestrator with RTX 3070 8 GB sequential VRAM Stage Manager (faster-whisper large-v3, Ollama Qwen3-8B, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
-        "5 specialized editing recipes (Gaming Highlights, Code & Screen, Talking Head, Idea Pitch, Gym Workout with peak-effort detection + beat sync) and hardened FFmpeg Deliver defaulting to 1080p60 (optional 1440p60) with custom save folders.",
-        "AI Thumbnail Studio generating 1280x720 covers with graceful fallback plus OpenTimelineIO (.otio), FCPXML, DaVinci Resolve, and Kdenlive exports alongside /videon/guide.",
+        "Loopback FastAPI + SQLite WAL orchestrator (Alembic 0001–0004) with RTX 3070 8 GB sequential VRAM Stage Manager (faster-whisper large-v3-turbo, multimodal qwen3.5:9b CLIP vision, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
+        "8 declarative Edit Recipes via RECIPE_REGISTRY (Coding, Gaming, Talking, Idea, Workout, React PiP, Full-Spectrum Music with 30 Hz HPF & zero afftdn, and Maintenance with 2x–4x chained-atempo timelapses) plus 8 .cube LUTs and native QuickTime .MOV HDR-to-SDR ingestion.",
+        "Real browser NLE EDL engine (split, trim, reorder, speed, transitions, overlays, Shorts CRUD), 0-VRAM finishing (afftdn/adeclick, 2-pass libvidstab), 7-platform × 8-style Social Thumbnail Studio with Smart Keyframe Picker, and OpenTimelineIO (.otio), FCPXML, & Kdenlive (.mlt) exports (64 pytest cases).",
       ],
       "pt-BR": [
-        "Orquestrador local FastAPI + SQLite WAL via loopback com Stage Manager sequencial de VRAM para RTX 3070 8 GB (faster-whisper large-v3, Ollama Qwen3-8B, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
-        "5 receitas especializadas (Gaming Highlights, Code & Screen, Talking Head, Idea Pitch e Gym Workout com detecção de pico de esforço + sincronia por batida) e FFmpeg Deliver padrão 1080p60 (1440p60 opcional) com seletor de pasta de saída.",
-        "Estúdio de Thumbnail IA gerando capas 1280x720 com fallback elegante, exportação OpenTimelineIO (.otio), FCPXML, DaVinci Resolve e Kdenlive e Guia Web (/videon/guide).",
+        "Orquestrador local FastAPI + SQLite WAL via loopback (Alembic 0001–0004) com Stage Manager sequencial de VRAM para RTX 3070 8 GB (faster-whisper large-v3-turbo, visão CLIP multimodal qwen3.5:9b, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
+        "8 Receitas declarativas via RECIPE_REGISTRY (Código, Gameplay, Conversa, Ideia, Treino, React PiP, Música full-spectrum com HPF 30 Hz e zero afftdn, e Manutenção com timelapses atempo 2x–4x), 8 LUTs .cube e ingestão nativa QuickTime .MOV HDR para SDR.",
+        "Motor NLE EDL real no navegador (split, trim, reordenação, velocidade, transições, overlays e CRUD de Shorts), acabamento 0-VRAM (afftdn/adeclick, libvidstab 2-pass), Estúdio Social de Thumbnails (7 plataformas × 8 estilos) com Smart Keyframe Picker e exports .otio, FCPXML e .mlt (64 testes pytest).",
       ],
     },
     relatedBlueprintSlugs: [
-      "videon-local-first-ai-video-editing-rtx3070-studio",
+      "videon-eight-declarative-recipes-react-music-maintenance",
+      "videon-browser-nle-mov-hdr-social-thumbnail-studio",
       "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
+      "videon-local-first-ai-video-editing-rtx3070-studio",
     ],
     relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform", "cloud-systems-devops"],
     relatedTrackIds: ["local-ai", "fullstack-ventures"],

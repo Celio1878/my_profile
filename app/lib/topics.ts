@@ -99,6 +99,12 @@ export const TOPICS: TopicHub[] = [
       "editorial critic",
       "diffusers",
       "smolvlm2",
+      "videon",
+      "video",
+      "ffmpeg",
+      "nle",
+      "opentimelineio",
+      "rtx 3070",
     ],
     aboutEntities: [
       { name: "Artificial Intelligence", sameAs: "https://www.wikidata.org/wiki/Q11660" },
@@ -111,6 +117,7 @@ export const TOPICS: TopicHub[] = [
     ],
     relatedVentureSlugs: [
       "speakon",
+      "videon",
       "posthub",
       "ragon",
       "memon",
@@ -195,19 +202,19 @@ export const TOPICS: TopicHub[] = [
         "Orquestração com AWS Step Functions, isolamento multi-tenant via KMS, Edge SSR e fronteiras zero-trust.",
     },
     description: {
-      en: "Architectural guides and deep-dives on event-driven serverless workflows (AWS Step Functions, EventBridge), KMS envelope encryption, Terraform/AWS CDK infrastructure-as-code, multi-cloud Edge SSR unifying 9 products under Aldeon, and high-integrity security hardening.",
+      en: "Architectural guides and deep-dives on event-driven serverless workflows (AWS Step Functions, EventBridge), KMS envelope encryption, Terraform/AWS CDK infrastructure-as-code, multi-cloud Edge SSR unifying 10 products under Aldeon, and high-integrity security hardening.",
       "pt-BR":
-        "Guias arquiteturais sobre workflows serverless orientados a eventos (AWS Step Functions, EventBridge), criptografia envelope KMS, infraestrutura como código com Terraform/AWS CDK, Edge SSR multi-cloud unificando 9 produtos na Aldeon e segurança.",
+        "Guias arquiteturais sobre workflows serverless orientados a eventos (AWS Step Functions, EventBridge), criptografia envelope KMS, infraestrutura como código com Terraform/AWS CDK, Edge SSR multi-cloud unificando 10 produtos na Aldeon e segurança.",
     },
     tldr: {
       en: [
         "AWS Step Functions Wait-for-Task-Token pauses workflows durably for 1-click approvals with cryptographic KMS tenant isolation.",
-        "Aldeon's domain-sliced Edge SSR portal unifies 9 autonomous products under gru1 routing and strict bundle gzip budgets.",
+        "Aldeon's domain-sliced Edge SSR portal unifies 10 autonomous products under gru1 routing and strict bundle gzip budgets.",
         "Infrastructure-as-code modules (@celio1878/cdk-factory, Terraform) standardize multi-account security and cloud FinOps baselines.",
       ],
       "pt-BR": [
         "AWS Step Functions Wait-for-Task-Token pausa execuções serverless com aprovação em 1 clique e isolamento criptográfico via KMS.",
-        "O portal Edge SSR fatiado por domínio da Aldeon unifica 9 produtos autônomos sob roteamento gru1 e orçamento estrito de bundle.",
+        "O portal Edge SSR fatiado por domínio da Aldeon unifica 10 produtos autônomos sob roteamento gru1 e orçamento estrito de bundle.",
         "Módulos de infraestrutura como código (@celio1878/cdk-factory, Terraform) padronizam segurança multi-conta e FinOps.",
       ],
     },
@@ -245,7 +252,7 @@ export const TOPICS: TopicHub[] = [
       { name: "Cloud Computing", sameAs: "https://www.wikidata.org/wiki/Q483639" },
       { name: "Software Architecture", sameAs: "https://www.wikidata.org/wiki/Q846636" },
     ],
-    relatedVentureSlugs: ["posthub", "swango", "ragon", "memon"],
+    relatedVentureSlugs: ["videon", "posthub", "swango", "ragon", "memon"],
     relatedTrackIds: ["distributed-cloud"],
   },
   {
@@ -266,18 +273,18 @@ export const TOPICS: TopicHub[] = [
     },
     tldr: {
       en: [
-        "Offline-first mobile architectures pair Legend-State v3 optimistic queues with Expo SDK 57 native releases on iOS & Android.",
+        "Offline-first mobile architectures pair Legend-State v3 optimistic queues with Expo SDK 57/58 native releases on iOS & Android.",
         "On-device WASM computer vision and AR camera shaders achieve 60 FPS skin-lock & hand tracking with zero server inference cost.",
         "Shared strict TypeScript + build-time AST i18n parity prevents UI regressions across bilingual web and mobile surfaces.",
       ],
       "pt-BR": [
-        "Arquiteturas mobile offline-first combinam filas otimistas no Legend-State v3 com builds Expo SDK 57 em iOS e Android.",
+        "Arquiteturas mobile offline-first combinam filas otimistas no Legend-State v3 com builds Expo SDK 57/58 em iOS e Android.",
         "Visão computacional em WASM e shaders de câmera AR entregam 60 FPS locais sem custo de servidor de inferência.",
         "TypeScript estrito e validação AST bilíngue garantem paridade EN/PT-BR contínua entre Web e mobile.",
       ],
     },
     keywords: [
-      "Expo SDK 57",
+      "Expo SDK 57/58",
       "React Native",
       "Offline-First",
       "Three.js WebGL",
@@ -319,6 +326,7 @@ export const TOPICS: TopicHub[] = [
     ],
     relatedVentureSlugs: [
       "speakon",
+      "videon",
       "swango",
       "posthub",
       "be-your-stories",

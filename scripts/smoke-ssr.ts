@@ -212,6 +212,30 @@ const checks: Check[] = [
     includes: ['<html lang="pt-BR"', "1080p60", "Sana_Sprint_0.6B"],
   },
   {
+    name: "VideOn v0.2 Browser NLE & Social Thumbnail Studio blueprint renders in EN and PT-BR",
+    path: "/blog/videon-browser-nle-mov-hdr-social-thumbnail-studio",
+    status: 200,
+    includes: ["libvidstab", "large-v3-turbo", "youtube_bold_impact", "Display Matrix"],
+  },
+  {
+    name: "Portuguese VideOn v0.2 Browser NLE blueprint renders cleanly",
+    path: "/pt/blog/videon-browser-nle-mov-hdr-social-thumbnail-studio",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "libvidstab", "large-v3-turbo", "youtube_bold_impact"],
+  },
+  {
+    name: "VideOn v0.2 8 Declarative Recipes blueprint renders in EN and PT-BR",
+    path: "/blog/videon-eight-declarative-recipes-react-music-maintenance",
+    status: 200,
+    includes: ["RECIPE_REGISTRY", "build_atempo_filter", "stage_warm", "bench_crisp"],
+  },
+  {
+    name: "Portuguese VideOn v0.2 8 Declarative Recipes blueprint renders cleanly",
+    path: "/pt/blog/videon-eight-declarative-recipes-react-music-maintenance",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "RECIPE_REGISTRY", "build_atempo_filter", "stage_warm"],
+  },
+  {
     name: "PostHub v2 zero-cloud desktop orchestrator blueprint renders in EN and PT-BR",
     path: "/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator",
     status: 200,

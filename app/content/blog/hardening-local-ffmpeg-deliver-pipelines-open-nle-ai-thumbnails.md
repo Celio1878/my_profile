@@ -76,3 +76,5 @@ When optional diffusion packages aren't installed, the backend falls back seamle
 ---
 
 *Verified end-to-end with 43 pytest cases including a 6-case real-FFmpeg 5-archetype Deliver matrix. Read more at [aldeon.app/videon/guide](https://aldeon.app/videon/guide).*
+
+*Follow-up (VideOn v0.2): Continue with [VideOn v0.2: Browser NLE Engine & Social Thumbnail Studio](/blog/videon-browser-nle-mov-hdr-social-thumbnail-studio) and [Scaling VideOn to 8 Declarative AI Edit Recipes](/blog/videon-eight-declarative-recipes-react-music-maintenance).*

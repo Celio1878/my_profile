@@ -44,6 +44,26 @@ describe("parseFrontmatter", () => {
     expect(content).toBe("Real body");
   });
 
+  it("parses multiline YAML sequence blocks into string arrays", () => {
+    const { data, content } = parseFrontmatter(
+      [
+        "---",
+        'title: "VideOn Post"',
+        "tldr:",
+        '  - "First bullet"',
+        "  - 'Second bullet'",
+        "  - Third plain bullet",
+        'tags: ["Local AI", "FFmpeg"]',
+        "---",
+        "",
+        "Body",
+      ].join("\n"),
+    );
+    expect(data.tldr).toEqual(["First bullet", "Second bullet", "Third plain bullet"]);
+    expect(data.tags).toEqual(["Local AI", "FFmpeg"]);
+    expect(content).toBe("Body");
+  });
+
   it("returns raw content when frontmatter is absent", () => {
     const { data, content } = parseFrontmatter("Just prose");
     expect(data).toEqual({});

@@ -1,14 +1,236 @@
 [
   {
+    "slug": "videon-eight-declarative-recipes-react-music-maintenance",
+    "title": "Scaling VideOn to 8 Declarative AI Edit Recipes: React PiP, Full-Spectrum Music Mastering, and 4x Bench Timelapses",
+    "description": "How VideOn expanded from 5 to 8 declarative recipes with RECIPE_REGISTRY, Alembic 0004 multi-clip isolation, full-spectrum music mastering, and 4x bench…",
+    "excerpt": "Every creator format breaks generic editing defaults in a different way. Voice-denoise filters that make a coding tutorial crisp will hollow out an acoustic guitar take. Silence trimmers that tighten a vlog will chop off a dramatic pause inside a song. An…",
+    "tldr": [
+      "A centralized RECIPE_REGISTRY in app/recipes/registry.py serves GET /api/recipes so defaults, LUTs, audio chains, and OpenAPI TypeScript types never drift.",
+      "Alembic 0004 adds CutDecision.mediaassetid with FK nullify on delete, isolating multi-clip STT and cut restoration inside multi-camera projects.",
+      "Three new recipes ship bespoke pipelines: React (dual-cam PiP + sidechain ducking), Music (30 Hz HPF, zero afftdn, stagewarm LUT), and Maintenance (2x-4x chained atempo…",
+      "Cross-pipeline fixes align speed-synced subtitles, universal BGM ducking, Shorts HDR/HEVC parity, and .otio/.fcpxml/.mlt speed metadata across 64/64 backend tests."
+    ],
+    "date": "2026-12-22",
+    "tags": [
+      "Local AI",
+      "Video Engineering",
+      "Architecture",
+      "Audio Engineering",
+      "FFmpeg",
+      "Open Source",
+      "Reliability"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 745,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-centralized-recipe_registry-openapi-parity",
+        "text": "1. Centralized RECIPE_REGISTRY & OpenAPI Parity",
+        "level": 2
+      },
+      {
+        "id": "2-multi-clip-isolation-with-alembic-0004",
+        "text": "2. Multi-Clip Isolation with Alembic 0004",
+        "level": 2
+      },
+      {
+        "id": "3-three-new-recipes-bespoke-luts-appcolorgradingpy",
+        "text": "3. Three New Recipes & Bespoke LUTs (app/color/grading.py)",
+        "level": 2
+      },
+      {
+        "id": "react-dual-cam-pip-split-screen-reactions-react_pop-lut",
+        "text": "react — Dual-Cam PiP & Split-Screen Reactions (react_pop LUT)",
+        "level": 3
+      },
+      {
+        "id": "music-full-spectrum-acoustic-stage-mastering-stage_warm-lut",
+        "text": "music — Full-Spectrum Acoustic & Stage Mastering (stage_warm LUT)",
+        "level": 3
+      },
+      {
+        "id": "maintenance-hybrid-1x-speech-2x4x-bench-timelapses-bench_crisp-lut",
+        "text": "maintenance — Hybrid 1x Speech & 2x–4x Bench Timelapses (bench_crisp LUT)",
+        "level": 3
+      },
+      {
+        "id": "4-cross-pipeline-invariants-browser-studio-polish",
+        "text": "4. Cross-Pipeline Invariants & Browser Studio Polish",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Escalando o VideOn para 8 Receitas Declarativas de IA: PiP em React, Masterização Musical Full-Spectrum e Timelapses 4x",
+        "description": "Como o VideOn escalou de 5 para 8 receitas declarativas com RECIPE_REGISTRY, isolamento Alembic 0004, masterização musical full-spectrum e timelapses 4x.",
+        "excerpt": "Cada formato de vídeo quebra padrões genéricos de edição de uma maneira diferente. Filtros de remoção de ruído que deixam um tutorial de código cristalino destroem o timbre de um violão. Cortadores de silêncio perfeitos para vlogs decepam pausas dramática…",
+        "tldr": [
+          "Um RECIPE_REGISTRY centralizado em app/recipes/registry.py alimenta GET /api/recipes para que defaults, LUTs, cadeias de áudio e tipos TypeScript nunca divirjam.",
+          "A migração Alembic 0004 adiciona CutDecision.mediaassetid com FK nullify ao excluir mídia, isolando STT e cortes em projetos com múltiplas câmeras.",
+          "Três novas receitas entregam pipelines dedicados: React (PiP duplo + sidechain ducking), Music (HPF 30 Hz, zero afftdn, LUT stagewarm) e Maintenance (timelapse 2x-4x via atempo…",
+          "Correções transversais sincronizam legendas por velocidade, ducking universal de BGM, paridade HDR/HEVC em Shorts e metadados de speed em .otio/.fcpxml/.mlt com 64/64 testes…"
+        ],
+        "headings": [
+          {
+            "id": "1-recipe_registry-centralizado-e-paridade-openapi",
+            "text": "1. RECIPE_REGISTRY Centralizado e Paridade OpenAPI",
+            "level": 2
+          },
+          {
+            "id": "2-isolamento-multi-clipe-com-alembic-0004",
+            "text": "2. Isolamento Multi-Clipe com Alembic 0004",
+            "level": 2
+          },
+          {
+            "id": "3-tres-novas-receitas-e-luts-dedicadas-appcolorgradingpy",
+            "text": "3. Três Novas Receitas e LUTs Dedicadas (app/color/grading.py)",
+            "level": 2
+          },
+          {
+            "id": "react-pip-com-duas-cameras-e-split-screen-react_pop",
+            "text": "react — PiP com Duas Câmeras e Split-Screen (react_pop)",
+            "level": 3
+          },
+          {
+            "id": "music-masterizacao-full-spectrum-de-palco-e-violao-stage_warm",
+            "text": "music — Masterização Full-Spectrum de Palco e Violão (stage_warm)",
+            "level": 3
+          },
+          {
+            "id": "maintenance-fala-em-1x-e-timelapse-de-bancada-2x4x-bench_crisp",
+            "text": "maintenance — Fala em 1x e Timelapse de Bancada 2x–4x (bench_crisp)",
+            "level": 3
+          },
+          {
+            "id": "4-invariantes-transversais-e-polimento-no-studio",
+            "text": "4. Invariantes Transversais e Polimento no Studio",
+            "level": 2
+          }
+        ],
+        "wordCount": 733,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
+    "slug": "videon-browser-nle-mov-hdr-social-thumbnail-studio",
+    "title": "VideOn v0.2: Browser NLE Engine, Native .MOV HDR Ingestion, Multimodal Vision, and the 7-Platform Social Thumbnail Studio",
+    "description": "Inside VideOn v0.2: real NLE EDL editing, native QuickTime .MOV HDR-to-SDR tonemapping, qwen3.5:9b CLIP vision, libvidstab finishing, and a 7-platform…",
+    "excerpt": "Shipping an initial AI video pipeline is easy compared to making it behave like a real editing bay on real camera footage. As soon as iPhone QuickTime .MOV recordings, multi-clip gym sets, HDR color transfers, and hands-on timeline tweaks hit VideOn v0.1,…",
+    "tldr": [
+      "VideOn v0.2 turns the browser timeline into a real non-destructive NLE with clip split, trim, reorder, speed, transitions, overlays, and Shorts CRUD backed by Alembic 0003.",
+      "Native QuickTime .MOV ingestion adds HDR-to-SDR tonemapping, VFR-to-CFR normalization, OpenCV Display Matrix auto-rotation, and fast segmented multi-clip concatenation.",
+      "Multimodal qwen3.5:9b CLIP vision, faster-whisper large-v3-turbo, and 0-VRAM FFmpeg finishing (afftdn, adeclick, xfade, 2-pass libvidstab) run locally on an RTX 3070.",
+      "A 7-platform, 8-style Social Thumbnail Studio adds Smart Keyframe picking and <2 MB exports alongside 409 active-job guarded delete endpoints."
+    ],
+    "date": "2026-12-22",
+    "tags": [
+      "Local AI",
+      "Video Editing",
+      "Architecture",
+      "FFmpeg",
+      "Computer Vision",
+      "Open Source",
+      "Security"
+    ],
+    "readTimeMinutes": 5,
+    "wordCount": 807,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-real-browser-nle-edl-engine",
+        "text": "1. Real Browser NLE EDL Engine",
+        "level": 2
+      },
+      {
+        "id": "2-native-quicktime-mov-hdr-vfr-ingestion",
+        "text": "2. Native QuickTime .MOV HDR & VFR Ingestion",
+        "level": 2
+      },
+      {
+        "id": "3-multimodal-vision-0-vram-finishing",
+        "text": "3. Multimodal Vision & 0-VRAM Finishing",
+        "level": 2
+      },
+      {
+        "id": "4-dynamic-7-platform-social-thumbnail-studio",
+        "text": "4. Dynamic 7-Platform Social Thumbnail Studio",
+        "level": 2
+      },
+      {
+        "id": "5-security-reliability-guardrails",
+        "text": "5. Security & Reliability Guardrails",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "VideOn v0.2: Motor NLE no Navegador, Ingestão Nativa .MOV HDR, Visão Multimodal e Estúdio de Thumbnails para 7 Plataformas",
+        "description": "Por dentro do VideOn v0.2: edição NLE real, ingestão QuickTime .MOV HDR para SDR, visão CLIP no qwen3.5:9b, libvidstab e estúdio de thumbnails para 7…",
+        "excerpt": "Colocar um pipeline inicial de vídeo com IA de pé é simples perto de fazê-lo se comportar como uma ilha de edição real diante de gravações de câmera de verdade. Assim que arquivos QuickTime .MOV de smartphone, múltiplos clipes de treino, curvas HDR e ajus…",
+        "tldr": [
+          "O VideOn v0.2 transforma a timeline do navegador em um NLE não destrutivo real com split, trim, reordenação, velocidade, transições, overlays e CRUD de Shorts via Alembic 0003.",
+          "A ingestão nativa de arquivos QuickTime .MOV adiciona tonemapping HDR para SDR, normalização VFR para CFR, auto-rotação por Display Matrix no OpenCV e concatenação segmentada…",
+          "Visão CLIP multimodal no qwen3.5:9b, faster-whisper large-v3-turbo e acabamento FFmpeg 0-VRAM (afftdn, adeclick, xfade, libvidstab em 2 passadas) rodam localmente em uma RTX 3070.",
+          "O Estúdio de Thumbnails para 7 plataformas e 8 estilos traz seletor inteligente de keyframes, exports <2 MB e endpoints DELETE protegidos por trava 409."
+        ],
+        "headings": [
+          {
+            "id": "1-motor-nle-edl-real-no-navegador",
+            "text": "1. Motor NLE EDL Real no Navegador",
+            "level": 2
+          },
+          {
+            "id": "2-ingestao-nativa-quicktime-mov-hdr-e-vfr",
+            "text": "2. Ingestão Nativa QuickTime .MOV HDR e VFR",
+            "level": 2
+          },
+          {
+            "id": "3-visao-multimodal-e-acabamento-0-vram",
+            "text": "3. Visão Multimodal e Acabamento 0-VRAM",
+            "level": 2
+          },
+          {
+            "id": "4-estudio-dinamico-de-thumbnails-para-7-plataformas",
+            "text": "4. Estúdio Dinâmico de Thumbnails para 7 Plataformas",
+            "level": 2
+          },
+          {
+            "id": "5-guardrails-de-seguranca-e-confiabilidade",
+            "text": "5. Guardrails de Segurança e Confiabilidade",
+            "level": 2
+          }
+        ],
+        "wordCount": 852,
+        "readTimeMinutes": 5
+      }
+    }
+  },
+  {
     "slug": "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
     "title": "Hardening Local FFmpeg Delivery Pipelines: Spline Scaling, Overlay Deadlocks, Remapped Captions, and Open NLE Export",
     "description": "Production debugging lessons from building VideOn's FFmpeg Deliver compiler: replacing invalid spline36 flags, fixing -loop 1 overlay deadlocks, remapping…",
     "excerpt": "Unit tests that assert CLI strings (\"scale=1920:1080:flags=spline36\" in cmd) give false confidence when libswscale, libass, or concat behave differently in a real FFmpeg binary. Hardening VideOn's Deliver pipeline surfaced four subtle FFmpeg failure modes…",
     "tldr": [
-      "1. Why Mocked FFmpeg Tests Hide Real Filtergraph Failures — Unit tests that assert CLI strings (\"scale=1920:1080:flags=spline36\" in cmd) give false confidence when…",
-      "Pitfall A: sws_flags \"spline36\" Exit 234 — Running code-screen renders against FFmpeg failed immediately with:",
-      "Pitfall B: -loop 1 + overlay=...:shortest=1 Deadlock — Overlay cards (SET 01, code cards, concept cards) originally fed PNGs with -loop 1 -i overlay.png and…",
-      "Pitfall C: Unshifted Subtitles & 1080p60 Safe Zones — Two subtitle bugs compound when switching from 1440p to 1080p60 defaults and EDL cuts:"
+      "FFmpeg's libswscale rejects flags=spline36 with exit code 234—use spline for razor-sharp code text or lanczos for general footage, and verify filtergraphs against a real FFmpeg…",
+      "Passing -loop 1 -i overlay.png with overlay=...:shortest=1 deadlocks indefinitely when a trimmed clip yields zero frames; single-frame input with overlay=0:0:eof_action=repeat…",
+      "Burned .ass captions and .srt/.vtt tracks must be remapped across EDL cuts and shifted by -start_ms for -ss trimmed 9:16 Shorts.",
+      "Allowlisted custom export directories require non-destructive manifest generation so existing user files are never deleted or hashed into project manifests."
     ],
     "date": "2026-12-18",
     "tags": [
@@ -20,7 +242,7 @@
       "Testing"
     ],
     "readTimeMinutes": 4,
-    "wordCount": 607,
+    "wordCount": 630,
     "indexable": true,
     "headings": [
       {
@@ -77,10 +299,10 @@
         "description": "Lições de depuração em produção no compilador Deliver do VideOn: substituição de spline36 inválido, eliminação de deadlocks em overlays -loop 1…",
         "excerpt": "Testes unitários que apenas verificam strings de CLI (\"scale=1920:1080:flags=spline36\" in cmd) geram falsa segurança quando libswscale, libass ou concat se comportam de forma distinta no binário real do FFmpeg. Ao endurecer o pipeline Deliver do VideOn, i…",
         "tldr": [
-          "1. Por Que Testes Mockados Escondem Falhas Reais de Filtergraph — Testes unitários que apenas verificam strings de CLI (\"scale=1920:1080:flags=spline36\" in cmd) geram falsa…",
-          "Armadilha A: Erro 234 com sws_flags \"spline36\" — Exportações code-screen no FFmpeg real falhavam imediatamente com:",
-          "Armadilha B: Deadlock entre -loop 1 e overlay=...:shortest=1 — Cartões de overlay (SET 01, cards de código) recebiam -loop 1 -i overlay.png com…",
-          "Armadilha C: Legendas Deslocadas e Zona Segura em 1080p60 — Dois bugs afetavam legendas ao alternar para 1080p60 e aplicar cortes EDL:"
+          "A biblioteca libswscale do FFmpeg rejeita flags=spline36 com código 234—use spline para texto de código nítido ou lanczos para vídeo geral e valide filtergraphs contra um binário…",
+          "Passar -loop 1 -i overlay.png com overlay=...:shortest=1 trava indefinidamente quando um clipe cortado gera zero frames; entrada de frame único com overlay=0:0:eof_action=repeat…",
+          "Legendas queimadas .ass e trilhas .srt/.vtt devem ser remapeadas após cortes EDL e deslocadas por -start_ms nos Shorts 9:16 cortados com -ss.",
+          "Pastas de destino customizadas exigem geração não destrutiva de manifesto para que arquivos existentes do usuário jamais sejam apagados ou misturados."
         ],
         "headings": [
           {
@@ -124,7 +346,7 @@
             "level": 2
           }
         ],
-        "wordCount": 565,
+        "wordCount": 590,
         "readTimeMinutes": 3
       }
     }
@@ -135,10 +357,10 @@
     "description": "Architecture blueprint for VideOn, a 100% free Apache-2.0 local AI video editor combining read-only ingest, NumPy FFT audio sync, five edit recipes…",
     "excerpt": "Cloud video editors charge recurring subscriptions, upload gigabytes of raw 1080p footage, and lock timelines inside proprietary formats. Yet running local AI video pipelines on a consumer 8 GB RTX 3070 GPU introduces a different engineering constraint: l…",
     "tldr": [
-      "1. Why Local-First Video Post-Production Needs Strict Resource Governance — Cloud video editors charge recurring subscriptions, upload gigabytes of raw 1080p footage, and…",
-      "2. Read-Only Ingest, Rotation Metadata & Pure-NumPy FFT Sync — Every project begins with non-destructive media indexing (POST /api/projects/{id}/scan):",
-      "3. Sequential RTX 3070 VRAM Stage Barrier (< 6.8 GB) — All GPU-bound stages in POST /api/projects/{id}/direct and /export run through RTX3070VRAMStageManager, backed by an…",
-      "4. Five Purpose-Built Edit Recipes & 1080p60 Default — Rather than a generic silence cutter, VideOn tailors EDL assembly (buildarchetyperough_cut), color .cube LUTs, audio…"
+      "VideOn turns 1080p OBS recordings and camera clips into fast 1080p 60fps default masters (with optional 1440p 60fps upscaling), 9:16 Shorts, and open NLE timelines 100% locally…",
+      "An explicit RTX3070VRAMStageManager serializes faster-whisper, OpenCV/RapidOCR, Ollama (keep_alive: 0 eviction), Diffusers, and NVENC behind a strict < 6.8 GB VRAM ceiling.",
+      "Five domain edit recipes (gaming, code-screen, talking-head, idea-pitch, gym-workout) assemble non-destructive EDLs with undo/redo revisions and live WebSocket stage telemetry.",
+      "The React Router 7 Browser Editing Bay runs strictly zero-backend over loopback (127.0.0.1:8030) with Chrome PNA headers, tab/route navigation locks during processing, and an…"
     ],
     "date": "2026-12-18",
     "tags": [
@@ -151,7 +373,7 @@
       "Open Source"
     ],
     "readTimeMinutes": 4,
-    "wordCount": 616,
+    "wordCount": 659,
     "indexable": true,
     "headings": [
       {
@@ -193,10 +415,10 @@
         "description": "Blueprint arquitetural do VideOn, editor de vídeo com IA 100% gratuito Apache-2.0 unindo ingestão somente leitura, sincronia FFT em NumPy, cinco receitas de…",
         "excerpt": "Editores em nuvem cobram assinaturas recorrentes, exigem upload de gigabytes em 1080p e aprisionam timelines em formatos fechados. Porém, executar pipelines locais de IA em uma GPU de 8 GB (RTX 3070) traz outro desafio: manter transcrição, visão computaci…",
         "tldr": [
-          "1. Por Que Pós-Produção Local Exige Governança Rígida de Recursos — Editores em nuvem cobram assinaturas recorrentes, exigem upload de gigabytes em 1080p e aprisionam…",
-          "2. Ingestão Somente Leitura, Rotação e Sincronia FFT em NumPy Puro — Todo projeto começa pela indexação não destrutiva (POST /api/projects/{id}/scan):",
-          "3. Barreira Sequencial de VRAM na RTX 3070 (< 6,8 GB) — Todas as etapas pesadas de POST /api/projects/{id}/direct e /export executam dentro do RTX3070VRAMStageManager…",
-          "4. Cinco Receitas de Edição e Padrão Rápido 1080p60 — Em vez de cortes genéricos por silêncio, o VideOn adapta montagem EDL, LUTs .cube, áudio e Shorts 9:16 para cinco…"
+          "O VideOn transforma gravações 1080p do OBS e clipes de câmera em masters padrão rápidos de 1080p 60fps (com upscale opcional para 1440p 60fps), Shorts 9:16 e timelines NLE…",
+          "Um gerenciador RTX3070VRAMStageManager serializa faster-whisper, OpenCV/RapidOCR, Ollama (descarregamento keep_alive: 0), Diffusers e NVENC abaixo de 6,8 GB de VRAM.",
+          "Cinco receitas de edição (gaming, code-screen, talking-head, idea-pitch e gym-workout) montam EDLs não destrutivas com undo/redo e telemetria ao vivo via WebSocket.",
+          "A Ilha de Edição React Router 7 opera sem backend via loopback (127.0.0.1:8030) com headers Chrome PNA, bloqueio de navegação durante o processamento e inspetor .otio offline."
         ],
         "headings": [
           {
@@ -225,7 +447,7 @@
             "level": 2
           }
         ],
-        "wordCount": 645,
+        "wordCount": 689,
         "readTimeMinutes": 4
       }
     }
@@ -236,10 +458,10 @@
     "description": "Engineering playbook for auditing, sanitizing, and publishing six Apache-2.0 service and mobile repositories (SpeakOn, PostHub, and SwanGo) with zero…",
     "excerpt": "When local-first AI products evolve from cloud-backed prototypes into 100% free, Apache-2.0 open-source software, making the repositories public feels like a single button click in GitHub settings. In practice, flipping an existing private repository to p…",
     "tldr": [
-      "1. Why Flipping a Private Repository to Public Is a Security Trap — When local-first AI products evolve from cloud-backed prototypes into 100% free, Apache-2.0 open-source…",
-      "2. What Forensic Scanning Actually Found Across Six Repositories — Relying solely on a single secret scanner creates blind spots.",
-      "3. Clean Orphan Baselines & The *-legacy-private Cutover — For repositories that already have external contributors, stars, or forks, surgical history rewriting…",
-      "4. Supply-Chain CI & GitHub Governance Parity — Opening source code is only half the contract; keeping it clean over time requires uniform automated guardrails across every…"
+      "Flipping a private repository to public exposes every deleted credential, historical Actions log, and dangling packfile object—never trust HEAD-only checks.",
+      "Pairing gitleaks with custom forensic regex audits catches non-provider OAuth tokens, release-script phone numbers, dead admin allowlists, legacy cloud IDs, and truncated LICENSE…",
+      "Archiving legacy private repos (*-legacy-private) and pushing single-commit orphan baselines to fresh public repositories eliminates historical GitHub packfile and Actions-log…",
+      "All six Apache-2.0 repositories enforce SHA-256 verified gitleaks scans, permissions: contents: read, Secret Scanning, Push Protection, Dependabot, and protected main branches."
     ],
     "date": "2026-12-14",
     "tags": [
@@ -293,10 +515,10 @@
         "description": "Playbook de engenharia para auditar, sanitizar e publicar seis repositórios Apache-2.0 de serviços e mobile (SpeakOn, PostHub e SwanGo) com zero vazamentos…",
         "excerpt": "Quando produtos de IA local-first evoluem de protótipos em nuvem para software 100% gratuito, open-source e Apache-2.0, abrir o código parece exigir apenas um clique nas configurações do GitHub. Na prática, converter diretamente um repositório privado em…",
         "tldr": [
-          "1. Por Que Tornar Público um Repositório Privado É uma Armadilha de Segurança — Quando produtos de IA local-first evoluem de protótipos em nuvem para software 100% gratuito…",
-          "2. O Que a Varredura Forense Encontrou nos Seis Repositórios — Confiar em uma única ferramenta de varredura deixa pontos cegos.",
-          "3. Baselines Órfãos Limpos e Virada com *-legacy-private — Em repositórios com histórico de contribuidores externos, a reescrita cirúrgica com git-filter-repo preserva o…",
-          "4. CI com Privilégio Mínimo e Governança Remota no GitHub — Abrir o código exige manter o repositório protegido contra regressões futuras:"
+          "Mudar um repositório privado para público expõe cada credencial apagada no histórico Git, logs antigos de Actions e objetos em packfiles — nunca confie apenas no estado atual do…",
+          "Combinar gitleaks com auditoria forense por regex captura tokens OAuth fora de padrões conhecidos, telefones em scripts de loja, listas admin antigas, IDs de nuvem legados e…",
+          "Arquivar os repositórios privados legados (*-legacy-private) e publicar baselines órfãos de commit único em novos repositórios públicos elimina qualquer exposição residual de…",
+          "Todos os seis repositórios Apache-2.0 aplicam gitleaks verificado por SHA-256, permissions: contents: read, Secret Scanning, Push Protection, Dependabot e proteção da branch main."
         ],
         "headings": [
           {
@@ -336,10 +558,10 @@
     "description": "Deep dive into eliminating silent Skia/Reanimated crashes, react-native-keyboard-controller modal freezes, tab-bar overlaps, and BYO OAuth callback breaks…",
     "excerpt": "TypeScript strict mode and unit tests validate business logic, but they rarely catch native rendering traps across Expo SDK 58 (react-native 0.88.1), Reanimated 4 worklets, Skia Canvas, and Android Edge-to-Edge keyboards. During a full screen-by-screen au…",
     "tldr": [
-      "1. Why Native Crashes and Layout Overlaps Hide Until Real Devices — TypeScript strict mode and unit tests validate business logic, but they rarely catch native rendering…",
-      "2. Eliminating Silent Startup, Splash, and Skia Canvas Crashes — Three runtime crash patterns stood out across startup and visual editing:",
-      "3. Solving KeyboardProvider Isolation, Modal Scrolls, and Tab-Bar Overlaps — react-native-keyboard-controller transforms form ergonomics on Edge-to-Edge Android and iOS, but…",
-      "4. Zero-Cloud Mobile BYO OAuth Without a Backend Relay — Social OAuth providers (LinkedIn and X) reject custom URL schemes (posthub://) in developer portal redirect…"
+      "Mounting Skia CoverStudioModal unconditionally runs matchFont on startup even when closed; conditional rendering plus try/catch font fallback eliminates silent crashes.",
+      "React Native Modal windows detach from root KeyboardProvider, freezing KeyboardAwareScrollView and KeyboardToolbar; modals require KeyboardAvoidingView with safe-area insets…",
+      "Mobile BYO OAuth without a backend relay works reliably via a pure client-side HTTPS callback trampoline (https://aldeon.app/postshub/oauth/callback + m. state prefix ->…",
+      "Pairing a bilingual public manual (/postshub/guide on Web, presentation: 'card' /credentials-manual on Mobile) with inline channel guides eliminates setup guesswork without…"
     ],
     "date": "2026-12-14",
     "tags": [
@@ -394,10 +616,10 @@
         "description": "Análise técnica detalhada sobre como eliminamos crashes silenciosos de Skia/Reanimated, travamentos de KeyboardAwareScrollView em Modais, sobreposições de…",
         "excerpt": "Tipagem TypeScript estrita e testes unitários validam regras de negócio, mas raramente capturam armadilhas de renderização nativa entre Expo SDK 58 (react-native 0.88.1), worklets do Reanimated 4, Skia Canvas e teclados Edge-to-Edge no Android. Durante um…",
         "tldr": [
-          "1. Por Que Crashes Nativos e Sobreposições Só Aparecem no Dispositivo Real — Tipagem TypeScript estrita e testes unitários validam regras de negócio, mas raramente capturam…",
-          "2. Eliminando Crashes Silenciosos na Splash, Inicialização e Skia Canvas — Três padrões de falha silenciosa foram corrigidos entre a inicialização e o estúdio visual:",
-          "3. Resolvendo Isolamento de KeyboardProvider, Scroll em Modais e Tab Bar — O react-native-keyboard-controller melhora muito formulários no Android Edge-to-Edge e iOS, mas…",
-          "4. BYO OAuth Mobile Zero-Cloud Sem Relay de Backend — Provedores OAuth sociais (LinkedIn e X) rejeitam esquemas customizados (posthub://) na lista de Redirect URIs, exigindo…"
+          "Montar o CoverStudioModal do Skia incondicionalmente executa matchFont na inicialização mesmo fechado; renderização condicional mais fallback try/catch elimina crashes silenciosos.",
+          "Modais nativos do React Native se desconectam do KeyboardProvider raiz, travando KeyboardAwareScrollView e KeyboardToolbar; modais exigem KeyboardAvoidingView com safe-area…",
+          "BYO OAuth no Mobile sem relay de backend funciona com segurança via trampolim HTTPS puramente client-side (https://aldeon.app/postshub/oauth/callback + prefixo m. ->…",
+          "Unir um manual público bilíngue (/postshub/guide na Web e /credentials-manual com presentation: 'card' no Mobile) a guias inline por canal elimina dúvidas de configuração sem…"
         ],
         "headings": [
           {
@@ -437,10 +659,10 @@
     "description": "How we replaced Gemini, Cloud Run, BigQuery, Supabase, Stripe, and 18 Vercel API routes across SwanGo Desktop, Web, and Mobile with an Apache-2.0 zero-cloud…",
     "excerpt": "Personal financial statements, brokerage notes, tax ledgers, and household budgets are among the most sensitive datasets an individual owns. While SwanGo (aldeon.app/swango) originally shipped on Google Cloud Run, BigQuery, Supabase RLS, Stripe, RevenueCa…",
     "tldr": [
-      "Why Personal Finance Belongs 100% on Local Hardware — Personal financial statements, brokerage notes, tax ledgers, and household budgets are among the most sensitive…",
-      "1. Embedded dbt-duckdb Medallion Warehouse & The Catalog-Stem Pitfall — Rather than discarding our investment in SQL data quality, we migrated every Bronze, Silver, and Gold…",
-      "2. Outperforming Single-Shot Cloud Models with VRAM-Aware Local AI — Replacing a single cloud LLM prompt with a structured local architecture allowed us to ship four…",
-      "Live RTX 3070 8 GB Benchmark & Numeric Critic Results — On an 8 GB desktop GPU (~6.9 GB free VRAM behind a desktop compositor), routing 3 sequential research passes…"
+      "Migrated SwanGo's entire 20-model B3/CVM/BCB Medallion warehouse from BigQuery to embedded dbt-duckdb (swango.duckdb) + SQLite WAL hot cache, passing 49/49 dbt data quality tests…",
+      "Replaced paid Gemini calls with VRAM-aware local Ollama multi-pass dossiers, NL-to-Monte-Carlo graph compilation, BM25+3-gram RAG, and CLIP Vision OCR — cutting warm 3-pass…",
+      "Retired all 18 /api/swango/* Vercel routes, Supabase Auth, Stripe, RevenueCat, and TTS/speech in favor of loopback 127.0.0.1:8020 + Standalone Browser Mode (IndexedDB, WebGPU…",
+      "Built SwanGo Mobile 1.0.0 (unreleased Expo SDK 58) for 100% standalone operation with direct HTTPS BCB/Binance/Yahoo feeds, on-device fflate XLSX/PDF parsing, 4 Apache-2.0 GGUF…"
     ],
     "date": "2026-12-13",
     "tags": [
@@ -504,10 +726,10 @@
         "description": "Como substituímos Gemini, Cloud Run, BigQuery, Supabase, Stripe e 18 rotas de API na Vercel no SwanGo Desktop, Web e Mobile por uma stack Apache-2.0…",
         "excerpt": "Extratos bancários, notas de corretagem, apuração de DARF e orçamento familiar estão entre os dados mais sensíveis de qualquer pessoa. Embora o SwanGo (aldeon.app/swango) tenha nascido sobre Google Cloud Run, BigQuery, Supabase RLS, Stripe, RevenueCat e G…",
         "tldr": [
-          "Por Que Finanças Pessoais Pertencem 100% ao Hardware Local — Extratos bancários, notas de corretagem, apuração de DARF e orçamento familiar estão entre os dados mais…",
-          "1. Warehouse Medallion dbt-duckdb Embarcado e a Colisão de Catálogo — Em vez de abrir mão da governança de dados em SQL, migramos todos os modelos Bronze, Silver e Gold do…",
-          "2. Superando Modelos em Nuvem de Chamada Única com IA Local Ciente de VRAM — Trocar um prompt único pago na nuvem por uma arquitetura local estruturada permitiu quatro…",
-          "Benchmark Real na RTX 3070 (8 GB) e Auditoria do Crítico Numérico — Em uma GPU desktop de 8 GB (~6,9 GB livres com o compositor gráfico ativo), enviar 3 passagens…"
+          "Migramos todos os 20 modelos do data warehouse B3/CVM/BCB do BigQuery para dbt-duckdb embarcado (swango.duckdb) + cache quente SQLite WAL, passando 49/49 testes dbt e 9/9 SLAs de…",
+          "Substituímos chamadas pagas do Gemini por Ollama local ciente de VRAM com dossiês multi-etapa, simulador NL-para-Monte-Carlo, RAG BM25+3-gramas e Vision OCR CLIP — caindo de…",
+          "Aposentamos todas as 18 rotas /api/swango/* na Vercel, Supabase Auth, Stripe, RevenueCat e TTS/voz em favor de loopback 127.0.0.1:8020 + Modo Navegador Independente (IndexedDB…",
+          "Projetamos o SwanGo Mobile 1.0.0 (Expo SDK 58 ainda não publicado) para operação 100% independente com feeds HTTPS diretos (BCB/Binance/Yahoo), leitura local de XLSX/PDF via…"
         ],
         "headings": [
           {
@@ -557,10 +779,10 @@
     "description": "Inside PostHub's local AI pipeline: per-platform token budgets, BM25 + 3-gram Creator Voice Memory RAG, a 0–100 Editorial Critic, Qwen3-4B, and…",
     "excerpt": "Early local LLM experiments in PostHub crammed five social networks—LinkedIn, X, Facebook, Instagram, and a full Substack HTML essay—into a single n_predict=900 JSON completion using only an article headline. The failure modes were immediate and predictable:",
     "tldr": [
-      "Why Single-Shot Multi-Platform Prompting Fails — Early local LLM experiments in PostHub crammed five social networks—LinkedIn, X, Facebook, Instagram, and a full Substack…",
-      "1. Per-Platform JSON-Schema Passes & Grounded Budgets — Instead of one monolithic JSON object, OnDeviceLlmEngine (mobile llama.rn) and OllamaLLMProvider (desktop) serialize…",
-      "2. Zero-Dependency Local RAG (BM25 + 3-Gram Hybrid) — Borrowing directly from RagOn, posts/services/app/ai/rag.py and posts/mobile/src/engine/localRag.ts execute local…",
-      "3. Hybrid Editorial Critic (0–100 Scorecard) & A/B Hook Variants — Before any draft hits the approval queue, editorial_critic.py (and its TypeScript mirror…"
+      "Replaced single-shot n_predict=900 prompts with dedicated per-platform JSON-Schema passes (LinkedIn 700–800, X 220–240, Substack 1400–2200 tokens) grounded in full…",
+      "Zero-dependency BM25 + 3-gram Local RAG deduplicates repeated RSS/arXiv stories and injects top-3 past posts as Creator Voice Memory exemplars.",
+      "A deterministic 0–100 Editorial Critic enforces EN/PT-BR cliché ban-lists, character ceilings, Substack HTML sanitization, 3 A/B hooks, and 1 targeted repair pass.",
+      "Standalone Expo SDK 58 Mobile runs 4 Apache-2.0 text GGUF tiers up to Qwen3-4B plus SmolVLM2-500M offline Vision-to-Post with streaming SHA-256 verification."
     ],
     "date": "2026-12-13",
     "tags": [
@@ -619,10 +841,10 @@
         "description": "Por dentro da IA local do PostHub: orçamentos de tokens por canal, RAG BM25 + 3-gramas na Voz do Criador, Crítico Editorial 0–100, Qwen3-4B e SmolVLM2-500M…",
         "excerpt": "Os primeiros experimentos com LLMs locais no PostHub tentavam gerar cinco redes sociais — LinkedIn, X, Facebook, Instagram e um artigo completo em HTML para Substack — dentro de uma única chamada JSON de n_predict=900, passando apenas o título do artigo.…",
         "tldr": [
-          "Por Que Prompts Únicos Multicanal Falham — Os primeiros experimentos com LLMs locais no PostHub tentavam gerar cinco redes sociais — LinkedIn, X, Facebook, Instagram e um…",
-          "1. Passes JSON-Schema por Plataforma e Orçamentos Dedicados — Em vez de um único JSON monolítico, OnDeviceLlmEngine (mobile llama.rn) e OllamaLLMProvider (desktop) executam…",
-          "2. RAG Local Sem Dependências (BM25 + 3-Gramas Híbrido) — Reaproveitando o núcleo do RagOn, posts/services/app/ai/rag.py e posts/mobile/src/engine/localRag.ts realizam…",
-          "3. Crítico Editorial Híbrido (Scorecard 0–100) e Ganchos A/B — Antes que qualquer rascunho entre na fila de aprovação, editorial_critic.py (e seu espelho TypeScript…"
+          "Substituímos prompts únicos de n_predict=900 por passes JSON-Schema dedicados por plataforma (LinkedIn 700–800, X 220–240, Substack 1400–2200 tokens) ancorados no article.summary…",
+          "RAG Local BM25 + 3-gramas sem dependências externas deduplica notícias RSS/arXiv e injeta os 3 posts anteriores mais próximos como memória de voz do criador.",
+          "Um Crítico Editorial determinístico de 0–100 aplica listas de clichês banidos em EN/PT-BR, limites de caracteres, sanitização HTML, 3 ganchos A/B e 1 passe de reparo.",
+          "O app autônomo Expo SDK 58 roda 4 níveis GGUF Apache-2.0 até Qwen3-4B além do SmolVLM2-500M offline para Visão-para-Post com validação SHA-256 em streaming."
         ],
         "headings": [
           {
@@ -667,10 +889,10 @@
     "description": "How we retired 77 AWS resources and Vercel relays to rebuild PostHub as an Apache-2.0 zero-cloud FastAPI + SQLite WAL desktop orchestrator with Ollama…",
     "excerpt": "In October 2026, PostHub (aldeon.app/postshub) launched as an AWS serverless pipeline built on Step Functions, DynamoDB, KMS, and EventBridge. By December 2026, real-world usage exposed two structural friction points for an open creator tool:",
     "tldr": [
-      "Why We Decommissioned the Cloud Stack — In October 2026, PostHub (aldeon.app/postshub) launched as an AWS serverless pipeline built on Step Functions, DynamoDB, KMS, and…",
-      "1. Strict Loopback Gateway (127.0.0.1:8010) & Zero-Relay Web Console — Rather than exposing a LAN server or proxying social API calls through Vercel SSR, the web UI…",
-      "2. Two-Lane Ollama Routing Inside 8 GB VRAM — Running multiple large local models back-to-back on an 8 GB NVIDIA RTX 3070 taught us three hard operational rules:",
-      "3. Local AI Cover Studio & VRAM Handoff (FLUX.1-schnell NF4 & Sana_Sprint) — To preserve strict Apache-2.0 license purity, PostHub explicitly rejects non-commercial image…"
+      "Retired all 77 AWS Terraform resources and 3 Vercel /api/postshub/* relays in favor of a strict 127.0.0.1:8010 FastAPI + SQLite WAL orchestrator.",
+      "Two-lane Ollama routing (llama3.1:latest fast vs qwen3.5:9b deep + CLIP vision) runs with trustenv=False, think=false, and numctx=4096 inside an 8 GB VRAM envelope.",
+      "Apache-2.0 Diffusers (FLUX.1-schnell NF4 & SanaSprint) evict Ollama via keepalive=0 before synthesis and flush torch.cuda.empty_cache() afterward.",
+      "The React Router 7 web console connects over allowlisted Private Network Access or drops gracefully into Standalone Draft Mode with IndexedDB drafts and lazy WebGPU."
     ],
     "date": "2026-12-13",
     "tags": [
@@ -729,10 +951,10 @@
         "description": "Como aposentamos 77 recursos AWS e relays na Vercel para reconstruir o PostHub em Apache-2.0 como orquestrador local FastAPI + SQLite WAL com Ollama…",
         "excerpt": "Em outubro de 2026, o PostHub (aldeon.app/postshub) nasceu como um pipeline serverless na AWS com Step Functions, DynamoDB, KMS e EventBridge. Em dezembro de 2026, o uso real evidenciou dois atritos estruturais para uma ferramenta aberta de publicação:",
         "tldr": [
-          "Por Que Descomissionamos a Arquitetura em Nuvem — Em outubro de 2026, o PostHub (aldeon.app/postshub) nasceu como um pipeline serverless na AWS com Step Functions, DynamoDB…",
-          "1. Gateway Loopback Estrito (127.0.0.1:8010) e Console Sem Relays — Em vez de expor servidores na rede local ou intermediar chamadas sociais pela Vercel, a interface web…",
-          "2. Roteamento Ollama em Duas Vias Dentro de 8 GB de VRAM — Rodar modelos locais em sequência dentro de uma RTX 3070 de 8 GB revelou três regras operacionais críticas:",
-          "3. Estúdio Local de Capas e Troca Limpa de VRAM (FLUX.1-schnell NF4 & Sana_Sprint) — Para manter pureza absoluta de licença Apache-2.0, o PostHub rejeita pesos não…"
+          "Aposentamos 77 recursos Terraform na AWS e os 3 relays /api/postshub/* na Vercel em favor de um orquestrador estrito 127.0.0.1:8010 em FastAPI + SQLite WAL.",
+          "O roteamento Ollama em duas vias (llama3.1:latest rápido vs qwen3.5:9b profundo + visão CLIP) roda com trustenv=False, think=false e numctx=4096 em 8 GB de VRAM.",
+          "Modelos Diffusers Apache-2.0 (FLUX.1-schnell NF4 e SanaSprint) liberam o Ollama via keepalive=0 antes da geração e limpam torch.cuda.empty_cache() ao concluir.",
+          "O console web React Router 7 conecta por Private Network Access em allowlist ou entra em Modo Rascunho Offline com rascunhos em IndexedDB e WebGPU sob demanda."
         ],
         "headings": [
           {
@@ -777,10 +999,10 @@
     "description": "Architectural playbook distilled from SpeakOn, SwanGo Mobile, and PostHub v2: loopback PNA web consoles, 8 GB VRAM orchestration, Apache-2.0 GGUF/Diffusers…",
     "excerpt": "Across November and December 2026, three flagship products in the Aldeon ecosystem—SpeakOn, SwanGo Mobile, and PostHub v2—independently converged on a single Local-First AI Architecture:",
     "tldr": [
-      "Three Products, One Convergent Architecture — Across November and December 2026, three flagship products in the Aldeon ecosystem—SpeakOn, SwanGo Mobile, and PostHub…",
-      "1. When to Keep a Cloud Medallion Layer vs. Go 100% Zero-Cloud — Not every workload belongs offline.",
-      "2. The 8 GB VRAM Envelope (NVIDIA RTX 3070 Playbook) — An 8 GB consumer GPU can run impressive local AI pipelines—provided workloads never fight over VRAM simultaneously:",
-      "3. Apache-2.0 License & Weight Curation Discipline — Open-source local AI requires auditing every transitive weight and binary license, not just your own LICENSE file:"
+      "Three production Aldeon products (SpeakOn, SwanGo Mobile, PostHub v2) converge on one local-first pattern: zero-backend Vercel UI + loopback Desktop FastAPI + standalone Expo SDK…",
+      "Fitting STT, LLM, TTS, Vision, and Diffusion inside an 8 GB RTX 3070 requires keepalive=0 VRAM handoffs, q80 KV caching, and avoiding mid-batch model swaps.",
+      "Apache-2.0 license purity demands checking every upstream weight and TTS fork (rejecting GPL piper-tts>=1.3 and non-commercial SDXL-Turbo or Qwen2.5-3B).",
+      "Mobile clients stream-verify multi-GB GGUFs in 4 MiB SHA-256 chunks via @noble/hashes and guard local data with SQLite WAL, Privacy Veil, or expo-secure-store."
     ],
     "date": "2026-12-13",
     "tags": [
@@ -839,10 +1061,10 @@
         "description": "Playbook arquitetural extraído do SpeakOn, SwanGo Mobile e PostHub v2: consoles web via loopback PNA, orçamento de 8 GB VRAM, curadoria Apache-2.0 e Expo…",
         "excerpt": "Entre novembro e dezembro de 2026, três produtos centrais do ecossistema Aldeon — SpeakOn, SwanGo Mobile e PostHub v2 — convergiram para uma mesma Arquitetura de IA Local-First:",
         "tldr": [
-          "Três Produtos, Uma Arquitetura Convergente — Entre novembro e dezembro de 2026, três produtos centrais do ecossistema Aldeon — SpeakOn, SwanGo Mobile e PostHub v2…",
-          "1. Quando Manter um Warehouse Medallion na Nuvem vs. Ir 100% Zero-Cloud — Nem toda carga pertence ao modo offline.",
-          "2. O Envelope de 8 GB de VRAM (Playbook NVIDIA RTX 3070) — Uma GPU de 8 GB executa pipelines completos de IA local — desde que os modelos nunca disputem VRAM simultaneamente:",
-          "3. Disciplina de Licenças Apache-2.0 e Curadoria de Pesos — IA local open-source exige auditar cada peso e binário transitivo, não apenas o arquivo LICENSE raiz:"
+          "Três produtos da Aldeon (SpeakOn, SwanGo Mobile e PostHub v2) convergem para o mesmo padrão local-first: Web Vercel zero-backend + FastAPI Desktop loopback + Expo SDK 58 autônomo.",
+          "Encaixar STT, LLM, TTS, Visão e Difusão em uma RTX 3070 de 8 GB exige handoff com keepalive=0, cache KV q80 e zero troca de modelo no meio do lote.",
+          "A pureza Apache-2.0 exige auditar cada peso e dependência (rejeitando piper-tts>=1.3 GPL, SDXL-Turbo não comercial e Qwen2.5-3B).",
+          "Clientes mobile validam arquivos GGUF em blocos SHA-256 de 4 MiB via @noble/hashes e isolam dados com SQLite WAL, Privacy Veil ou expo-secure-store."
         ],
         "headings": [
           {
@@ -887,10 +1109,10 @@
     "description": "Architectural retrospective comparing how SpeakOn (voice AI), PostHub (multimodal publishing), and SwanGo (Medallion DuckDB & ML) converged on a zero-cloud…",
     "excerpt": "Operating nine specialized software applications inside Aldeon (aldeon.app) forced an honest architectural split that textbook system design diagrams rarely discuss: which workloads gain security and precision from leaving the cloud entirely, and which ge…",
     "tldr": [
-      "1. Not Every Product Belongs in the Cloud—and Not Every Product Belongs Only Offline — Operating nine specialized software applications inside Aldeon (aldeon.app) forced an…",
-      "2. Why SpeakOn, PostHub, and SwanGo Converged on the Same Loopback Blueprint — Even though audio tutoring, social publishing, and quantitative finance share almost no domain…",
-      "1. Port-Scoped FastAPI Desktop Orchestrators with PNA + StrictOrigin — Each product runs a self-contained uv-managed Python FastAPI backend bound strictly to loopback…",
-      "3. VRAM-Aware Two-Lane Local Inference + Deterministic Critics — On an 8 GB desktop GPU (~6.9 GB free VRAM), naively dispatching multi-pass calls or audio pipelines…"
+      "Standardized three radically different AI domains—real-time voice tutoring (SpeakOn), 5-network editorial publishing (PostHub), and B3/personal financial data science…",
+      "Quantified when 100% zero-cloud local-first beats managed serverless cloud (sensitive voice audio, social OAuth tokens, tax/bank ledgers) versus where cloud serverless still wins…",
+      "Eliminated single-point model lock-in by building deterministic critic layers: Numeric & CVM Res. 20 Critic (100/100 score), Hybrid Editorial Critic (0–100 score), and adaptive…",
+      "Updated ecosystem cloud services in parallel: BYS v2.0.2 Edge auth proxy resilience, Pack v1.0.1 & TATU v1.0.1 Gemini 3.8 Flash multimodal upgrades, and HandSpeak Libras…"
     ],
     "date": "2026-12-13",
     "tags": [
@@ -959,10 +1181,10 @@
         "description": "Retrospectiva arquitetural comparando como SpeakOn (IA de voz), PostHub (publicação multimodal) e SwanGo (DuckDB Medallion & ML) convergiram para um padrão…",
         "excerpt": "Operar nove produtos especializados dentro da Aldeon (aldeon.app) impôs uma separação arquitetural prática que raramente aparece em diagramas teóricos: quais cargas ganham segurança e precisão saindo totalmente da nuvem, e quais precisam de coordenação mu…",
         "tldr": [
-          "1. Nem Todo Sistema Pertence à Nuvem — e Nem Todo Produto Deve Ser Apenas Offline — Operar nove produtos especializados dentro da Aldeon (aldeon.app) impôs uma separação…",
-          "2. Por Que SpeakOn, PostHub e SwanGo Convergiram para o Mesmo Padrão Loopback — Embora tutoria de idiomas por voz, publicação social e finanças quantitativas quase não…",
-          "1. Orquestradores FastAPI por Porta Fixa com PNA + StrictOrigin — Cada serviço sobe um backend Python FastAPI isolado em 127.0.0.1 nas portas 8000, 8010 e 8020.",
-          "3. Inferência Local Ciente de VRAM + Críticos Determinísticos — Em GPUs desktop de 8 GB (~6,9 GB livres), disparar várias etapas LLM em sequência junto de modelos pesados…"
+          "Padronizamos três domínios distintos — tutoria de idiomas por voz (SpeakOn), publicação editorial em 5 redes (PostHub) e ciência de dados financeiros (SwanGo) — sobre uma…",
+          "Definimos com precisão onde o zero-cloud local supera serverless gerenciado (áudio privado, tokens OAuth pessoais, extratos bancários e DARF) e onde a nuvem permanece essencial…",
+          "Eliminamos dependência de prompts únicos ao combinar modelos quantizados locais com camadas determinísticas: Crítico Numérico CVM Res. 20 (100/100), Crítico Editorial 0–100 e…",
+          "Atualizamos os serviços conectados em paralelo: fallback resiliente de proxy no BYS v2.0.2, upgrade para Gemini 3.8 Flash no Pack v1.0.1 e TATU v1.0.1, e persistência de…"
         ],
         "headings": [
           {
@@ -1017,10 +1239,10 @@
     "description": "Hardening local-first social publishing: OS Keyring Fernet vaults, zero IndexedDB secrets, PBKDF2 backups, Substack ProseMirror JSON serialization, and…",
     "excerpt": "Moving away from cloud databases does not automatically make an application secure. In early local-first web prototypes, storing OAuth tokens inside browser IndexedDB left credentials exposed to browser extensions or same-origin scripts, while forwarding…",
     "tldr": [
-      "Why Local-First Still Requires Defense-in-Depth — Moving away from cloud databases does not automatically make an application secure.",
-      "1. Zero IndexedDB Secrets, OS Keyring Vault & PBKDF2 Backups — First, we drew a hard security boundary in the browser: IndexedDB stores drafts and schedules only—never…",
-      "2. Substack draft_body Serialization & Masked-Cookie ASCII Guards — Integrating directly with Substack's publishing APIs surfaced three production failure signatures that…",
-      "3. Hardening Loopback OAuth PKCE & All 5 Social Channels — Without a central OAuth backend, PostHub runs BYO OAuth 2.0 PKCE directly against loopback (/api/oauth/callback/)…"
+      "Eliminated browser IndexedDB secret storage completely; live social credentials reside exclusively in Desktop OS Keyring + 0600 Fernet vaults or Mobile expo-secure-store.",
+      "Fixed Substack 400 draftbody errors by serializing ProseMirror AST documents as JSON strings alongside draftbylines and silent publication-host /reauthenticate/start calls.",
+      "Prevented masked UI placeholders (U+25CF bullets) from breaking HTTP ASCII headers via resolveoverridesecret and assertvalidasciisecret across all 5 channels.",
+      "Added local BYO OAuth 2.0 PKCE loopback callbacks, CLI connect/doctor diagnostics, Meta permanent Page tokens, Instagram FINISHED polling, and PBKDF2-Fernet backups."
     ],
     "date": "2026-12-13",
     "tags": [
@@ -1073,10 +1295,10 @@
         "description": "Segurança local-first na prática: cofres OS Keyring Fernet, zero segredos no IndexedDB, backups PBKDF2, ProseMirror JSON no Substack e guardas ASCII em…",
         "excerpt": "Abandonar bancos de dados na nuvem não torna uma aplicação segura por si só. Em protótipos web local-first iniciais, gravar tokens OAuth no IndexedDB do navegador deixava credenciais expostas a extensões ou scripts na mesma origem, enquanto formulários re…",
         "tldr": [
-          "Por Que Local-First Ainda Exige Defesa em Profundidade — Abandonar bancos de dados na nuvem não torna uma aplicação segura por si só.",
-          "1. Zero Segredos no IndexedDB, Cofre OS Keyring & Backups PBKDF2 — A primeira regra arquitetural no navegador é absoluta: o IndexedDB armazena apenas rascunhos e…",
-          "2. Serialização draft_body no Substack & Guardas ASCII para Cookies — Integrar diretamente com as APIs do Substack revelou três falhas reais de produção que clientes HTTP…",
-          "3. OAuth PKCE Loopback e Endurecimento dos 5 Canais Sociais — Sem servidor central de OAuth, o PostHub executa BYO OAuth 2.0 PKCE diretamente via loopback…"
+          "Eliminamos completamente segredos do IndexedDB no navegador; credenciais ativas vivem apenas no OS Keyring + Fernet 0600 no Desktop ou expo-secure-store no Mobile.",
+          "Corrigimos erros 400 draftbody do Substack serializando o ProseMirror AST como string JSON com draftbylines e chamadas silenciosas a /reauthenticate/start.",
+          "Impedimos que máscaras de UI (bolinhas U+25CF) quebrem headers HTTP ASCII via resolveoverridesecret e assertvalidasciisecret nos 5 canais.",
+          "Adicionamos OAuth 2.0 PKCE local via loopback, CLI posthub connect/doctor, tokens permanentes de Página Meta, polling FINISHED no Instagram e backups PBKDF2-Fernet."
         ],
         "headings": [
           {
@@ -1116,10 +1338,10 @@
     "description": "How we engineered SwanGo's scikit-learn and pure-TypeScript ML Workbench, eliminated chronological scaler leakage, fixed dynamic localhost CORS/Private…",
     "excerpt": "Most consumer fintech products confuse \"AI features\" with sending user portfolio data to a cloud endpoint or returning decorative forecasts with zero out-of-sample evaluation. Inside SwanGo (aldeon.app/swango), our Data Engineering, Visualization, Local A…",
     "tldr": [
-      "1. Dual-Runtime Local Machine Learning Without Cloud Compute — Most consumer fintech products confuse \"AI features\" with sending user portfolio data to a cloud endpoint or…",
-      "2. Eliminating Look-Ahead Leakage in Financial Time Series — A common bug in quick ML prototypes is normalizing an entire price or return series…",
-      "3. Debugging Real Loopback Pitfalls: CORS, PNA Preflights & Blocking Health Probes — Bridging a public HTTPS origin (https://aldeon.app or local Vite http://localhost:5174)…",
-      "A. Middleware Execution Order Matters for Private Network Access (PNA) — Chrome's Private Network Access specification sends an OPTIONS preflight with…"
+      "Added a dual-runtime Local ML Workbench (scikit-learn over DuckDB + SQLite on Desktop 127.0.0.1:8020, and pure-TypeScript parity in Standalone Browser Mode) covering walk-forward…",
+      "Enforced strict chronological train/test splitting (75%/25%) inside scikit-learn Pipelines BEFORE StandardScaler fitting to eliminate look-ahead leakage in financial time series.",
+      "Resolved subtle browser-to-localhost connection bugs by ordering PrivateNetworkAccessMiddleware outside Starlette CORSMiddleware, adding dynamic localhost/domain origin regex…",
+      "Fixed zero-mock live hydration so Binance daily klines retain all 90 real candles with volatility/drawdown/Sharpe metrics, standalone crypto universes default to 6 assets (BTC…"
     ],
     "date": "2026-12-13",
     "tags": [
@@ -1183,10 +1405,10 @@
         "description": "Como projetamos a bancada de Machine Learning do SwanGo em scikit-learn e TypeScript puro, eliminamos vazamento de escala cronológica, corrigimos preflights…",
         "excerpt": "A maioria dos produtos financeiros trata \"recursos de IA\" como o envio de carteiras para uma API remota ou gráficos ilustrativos sem validação fora da amostra. No SwanGo (aldeon.app/swango), o laboratório de Engenharia de Dados, Visualização, IA & ML oper…",
         "tldr": [
-          "1. Machine Learning Local em Duas Frentes Sem Computação na Nuvem — A maioria dos produtos financeiros trata \"recursos de IA\" como o envio de carteiras para uma API remota…",
-          "2. Eliminando Vazamento Cronológico em Séries Temporais Financeiras — Um erro frequente em protótipos de séries temporais é normalizar toda a série…",
-          "3. Depurando o Loopback Real: CORS, Preflights PNA e Health Probes Bloqueantes — Conectar origens HTTPS (https://aldeon.app) ou portas dinâmicas do Vite…",
-          "A. A Ordem dos Middlewares Define a Segurança no Private Network Access (PNA) — A especificação Private Network Access envia um preflight OPTIONS com…"
+          "Construímos uma bancada dupla de ML local (scikit-learn sobre DuckDB + SQLite no Desktop 127.0.0.1:8020 e paridade em TypeScript puro no Modo Navegador) com previsão…",
+          "Garantimos split cronológico estrito (75%/25%) dentro de Pipelines scikit-learn ANTES do ajuste do StandardScaler para zerar vazamento futuro em séries financeiras.",
+          "Resolvemos falhas sutis entre navegador e localhost colocando PrivateNetworkAccessMiddleware por fora do CORSMiddleware, adicionando regex dinâmica de origens locais/Aldeon e…",
+          "Corrigimos a hidratação real zero-mock preservando 90 candles diários da Binance com métricas reais de volatilidade/drawdown/Sharpe, expandindo o universo standalone para 6…"
         ],
         "headings": [
           {
@@ -1236,10 +1458,10 @@
     "description": "How SpeakOn Mobile pivoted to 100% standalone on-device voice AI on Expo SDK 58 with SHA-256 GGUF/Whisper tiers, Sherpa-ONNX Kokoro-82M & Piper neural voice…",
     "excerpt": "SpeakOn began with a local-first desktop FastAPI orchestrator (faster-whisper + Ollama + Kokoro-82M + Piper) paired to mobile devices over Wi-Fi QR or USB adb reverse. While that architecture thrives on an RTX 3070 workstation, real language learners prac…",
     "tldr": [
-      "Why We Pivoted SpeakOn Mobile to 100% Standalone On-Device AI — SpeakOn began with a local-first desktop FastAPI orchestrator (faster-whisper + Ollama + Kokoro-82M + Piper)…",
-      "1. Three-Tier Pinned Model Catalog & Streaming SHA-256 Verification — To fit devices ranging from 3 GB budget Android handsets to 8 GB+ flagships while preserving strict…",
-      "Zero-OOM Streaming Verification (streamingSha256.ts & modelManager.ts) — Loading a 1.8 GB GGUF file into JavaScript RAM to hash it triggers immediate out-of-memory crashes.",
-      "2. On-Device Neural TTS & Voice Pack Manager (react-native-sherpa-onnx) — OS text-to-speech voices vary wildly across Android OEMs and often sound robotic for Mandarin tones…"
+      "Zero-Server Standalone Pivot: Eliminated desktop LAN/QR pairing, OAuth, and camera permissions on Expo SDK 58 (react-native 0.88.1), storing sessions, 22 roleplays, and FSRS…",
+      "3-Tier SHA-256 Verified Model Catalog: Lite (~500.1 MiB), Balanced (~1.10 GiB), and Pro (~1.89 GiB) Apache-2.0/MIT GGUF + Whisper bundles with streaming SHA-256 verification and…",
+      "On-Device Neural TTS & Voice Packs: Integrated react-native-sherpa-onnx@^0.4.4 with 8 SHA-256-pinned packs (Kokoro-82M Studio + 7 Piper VITS packs), 2-stage sentence…",
+      "Adaptive VAD & Speech Guards: Silero VAD hysteresis (0.50/0.38) with quick/natural/patient presets, 3s post-TTS self-echo suppression, Whisper hallucination filtering, and 44…"
     ],
     "date": "2026-12-07",
     "tags": [
@@ -1300,10 +1522,10 @@
         "description": "Como o SpeakOn Mobile migrou para IA de voz 100% autônoma no Expo SDK 58 com níveis GGUF/Whisper verificados por SHA-256, pacotes de voz neurais Kokoro-82M…",
         "excerpt": "O SpeakOn nasceu com um orquestrador desktop FastAPI local-first (faster-whisper + Ollama + Kokoro-82M + Piper) pareado ao celular via QR Wi-Fi ou USB adb reverse. Embora essa arquitetura brilhe em uma workstation RTX 3070, estudantes de idiomas praticam…",
         "tldr": [
-          "Por Que Migramos o SpeakOn Mobile para IA 100% Autônoma no Dispositivo — O SpeakOn nasceu com um orquestrador desktop FastAPI local-first (faster-whisper + Ollama +…",
-          "1. Catálogo em 3 Níveis & Verificação SHA-256 em Streaming — Para atender desde aparelhos Android de 3 GB até flagships de 8 GB+ mantendo integridade criptográfica de ponta…",
-          "Hashing sem OOM (streamingSha256.ts & modelManager.ts) — Carregar um GGUF de 1,8 GB na RAM do JavaScript para calcular hash causa OOM imediato.",
-          "2. TTS Neural On-Device & Gerenciador de Pacotes de Voz (react-native-sherpa-onnx) — Vozes nativas do sistema variam drasticamente entre fabricantes Android e frequentemente…"
+          "Pivot Autônomo Zero-Servidor: Eliminamos pareamento LAN/QR, OAuth e permissões de câmera no Expo SDK 58 (react-native 0.88.1), persistindo sessões, 22 roleplays e cartões FSRS…",
+          "Catálogo em 3 Níveis com SHA-256: Pacotes Apache-2.0/MIT Lite (~500,1 MiB), Balanced (~1,10 GiB) e Pro (~1,89 GiB) com verificação SHA-256 em streaming e promoção atômica .part.",
+          "TTS Neural On-Device: Integração do react-native-sherpa-onnx@^0.4.4 com 8 pacotes de voz fixados por SHA-256 (Kokoro-82M Studio + 7 Piper VITS), pré-síntese em 2 estágios e…",
+          "VAD Adaptativo & Guardrails de Fala: Histerese Silero VAD (0,50/0,38) com presets quick/natural/patient, supressão de eco pós-TTS em 3s, filtro de alucinações curtas e 44 testes…"
         ],
         "headings": [
           {
@@ -3533,14 +3755,14 @@
   },
   {
     "slug": "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
-    "title": "The Aldeon Architecture: Orchestrating an Autonomous 9-Product Multi-Cloud Ecosystem",
-    "description": "Architectural blueprint of the Aldeon platform: Consolidating 9 autonomous applications under domain-sliced React Router 7 Edge SSR (TypeScript 7 + Biome)…",
-    "excerpt": "As an engineering founder operating multiple consumer, fintech, developer, education, and B2B products—SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub—traditional architecture choices present a false dichotomy:",
+    "title": "The Aldeon Architecture: Orchestrating an Autonomous 10-Product Ecosystem",
+    "description": "Architectural blueprint of the Aldeon platform: Consolidating 10 autonomous applications under domain-sliced React Router 7 Edge SSR, zero-backend portal…",
+    "excerpt": "As an engineering founder operating multiple consumer, fintech, developer, education, creator, and B2B products—SpeakOn, VideOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design, and PostHub—traditional architecture choices present a fa…",
     "tldr": [
       "SpeakOn: 100% free, Apache-2.0 open-source local-first Voice AI tutor & Mandarin Studio: zero-backend web UI (aldeon/app/src/routes/speakon/) connecting over loopback…",
-      "SwanGo: Dedicated Supabase PostgreSQL (RLS in sa-east-1, including migration 003), BigQuery swango_market (dbt-core 20-table Medallion warehouse), Python 3.12 FastAPI…",
-      "MemOn (mem-on, formerly OnMemory): Air-gapped compile-time datasets (onMemoryData.ts) powering the client-side <20KB memory linter and interactive stack composer, verified…",
-      "RagOn (rag-on): Free air-gapped RAG studio powering the live 6-stage BM25 + 3-gram X-Ray playground, client-side corpus auditor, and 7-file starter kit, protected by FNV-1a…"
+      "VideOn: 100% free, Apache-2.0 open-source, login-free local-first AI Video Editing & Post-Production Studio (127.0.0.1:8030): zero-backend React Router 7 web studio…",
+      "SwanGo: 100% free, Apache-2.0 open-source, zero-cloud local-first Brazilian B3/Crypto/US Market Intelligence (127.0.0.1:8020): embedded dbt-duckdb 20-model Medallion…",
+      "MemOn (mem-on, formerly OnMemory): Air-gapped compile-time datasets (onMemoryData.ts) powering the client-side <20KB memory linter and interactive stack composer, verified…"
     ],
     "date": "2026-10-16",
     "tags": [
@@ -3552,7 +3774,7 @@
       "FinOps"
     ],
     "readTimeMinutes": 6,
-    "wordCount": 1094,
+    "wordCount": 1151,
     "indexable": true,
     "headings": [
       {
@@ -3610,14 +3832,14 @@
     ],
     "translations": {
       "pt-BR": {
-        "title": "A Arquitetura Aldeon: Orquestrando um Ecossistema Multi-Cloud Autônomo de 9 Produtos",
-        "description": "Blueprint arquitetural da plataforma Aldeon: consolidando 9 aplicações autônomas sob React Router 7 Edge SSR fatiado por domínio (TypeScript 7 + Biome)…",
-        "excerpt": "Como fundador e engenheiro operando múltiplos produtos de consumo, fintech, educação, ferramentas para desenvolvedores e B2B — SpeakOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub —, escolhas tradicionais de arquitetura a…",
+        "title": "A Arquitetura Aldeon: Orquestrando um Ecossistema Autônomo de 10 Produtos",
+        "description": "Blueprint arquitetural da plataforma Aldeon: consolidando 10 aplicações autônomas sob React Router 7 Edge SSR, isolamento zero-backend e serviços…",
+        "excerpt": "Como fundador e engenheiro operando múltiplos produtos de consumo, fintech, educação, criação de conteúdo, ferramentas para desenvolvedores e B2B — SpeakOn, VideOn, SwanGo, RagOn, MemOn, HandSpeak, Be Your Stories, Pack, TATU Design e PostHub —, escolhas…",
         "tldr": [
           "SpeakOn: Tutor de voz IA local-first e Estúdio de Mandarim 100% gratuito e open-source (Apache-2.0): interface web zero-backend (aldeon/app/src/routes/speakon/) conectada…",
-          "SwanGo: PostgreSQL dedicado no Supabase (RLS em sa-east-1, incluindo migração 003), BigQuery swango_market (data warehouse Medallion de 20 tabelas em dbt-core)…",
-          "MemOn (mem-on, antigo OnMemory): Conjuntos de dados air-gapped em tempo de compilação (onMemoryData.ts) que alimentam o linter de memória client-side <20KB e o compositor…",
-          "RagOn (rag-on): Estúdio RAG gratuito e air-gapped que alimenta o playground ao vivo de 6 estágios Raio-X BM25 + 3-gram, auditor de corpus client-side e kit inicial de 7…"
+          "VideOn: Estúdio de Edição de Vídeo & Pós-Produção com IA local-first 100% gratuito e open-source (Apache-2.0, sem login, 127.0.0.1:8030): interface web zero-backend em React…",
+          "SwanGo: Inteligência de Mercado B3/Cripto/EUA local-first zero-cloud 100% gratuita e Apache-2.0 (127.0.0.1:8020): warehouse Medallion embarcado dbt-duckdb de 20 modelos (49…",
+          "MemOn (mem-on, antigo OnMemory): Conjuntos de dados air-gapped em tempo de compilação (onMemoryData.ts) que alimentam o linter de memória client-side <20KB e o compositor…"
         ],
         "headings": [
           {
@@ -3666,7 +3888,7 @@
             "level": 2
           }
         ],
-        "wordCount": 1302,
+        "wordCount": 1373,
         "readTimeMinutes": 7
       }
     }

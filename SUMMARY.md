@@ -6,9 +6,10 @@
 - **Identity & Role:** Founder, AI & Data Engineer.
 - **Primary Focus:** Applied AI & Data/Lakehouses, backed by Distributed Architecture and Full-Stack Product Engineering.
 - **Umbrella Venture:** **Aldeon** (`aldeon.app`), an autonomous venture studio and multi-product technology ecosystem.
-- **Ventures & Products:**
+- **Ventures & Products (10 Live):**
+  - **VideOn:** 100% free Apache-2.0 local-first AI video editing & post-production studio (`127.0.0.1:8030`, 8 declarative recipes via `RECIPE_REGISTRY`, real browser NLE EDL engine, `.MOV` HDR→SDR, multimodal `qwen3.5:9b`, `faster-whisper large-v3-turbo`, 0-VRAM `libvidstab`, 7-platform Social Thumbnail Studio, `64` pytest cases) on [aldeon.app/videon](https://aldeon.app/videon).
   - **SpeakOn:** 100% free open-source (Apache-2.0) private English fluency tutor (`aldeon.app/speakon`) + standalone on-device Expo SDK 58 mobile app (`llama.rn`, `whisper.rn`, `react-native-sherpa-onnx` 8 neural voice packs, adaptive Silero VAD).
-  - **SwanGo:** B3-first financial control & market intelligence (`49/49` dbt tests, risk & stress engines) on [aldeon.app/swango](https://aldeon.app/swango) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
+  - **SwanGo v2:** 100% free Apache-2.0 zero-cloud local-first financial control & market intelligence (`dbt-duckdb` 20-model warehouse, `49/49` dbt tests, SQLite WAL, Ollama) on [aldeon.app/swango](https://aldeon.app/swango) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
   - **RagOn:** 100% free air-gapped zero-leak RAG studio (`<2ms` BM25 + 3-gram X-Ray, corpus auditor, 7-file CLI) on [aldeon.app/rag-on](https://aldeon.app/rag-on).
   - **MemOn (formerly OnMemory):** AI engineering memory governance protocol (`<20KB`, `init-mem-on.mjs`) on [aldeon.app/mem-on](https://aldeon.app/mem-on).
   - **HandSpeak:** 3D Libras translation, A–Z & 0–10 WebGL tutor, Gemini 3.8 Flash & P2P video on [aldeon.app/handspeak](https://aldeon.app/handspeak).
@@ -33,7 +34,7 @@
 - **Interactive Background:** HTML5 Canvas dot-matrix vector grid with mouse flashlight effect.
 - **Brand Imagery:** Pure vector icons with `/me.jpeg` as brand logo, favicon, and author avatar. Zero external screenshot image dependencies.
 - **Framework:** React Router 8 multi-page architecture with React 19 and Tailwind CSS v4.
-- **Blog Engine:** In-repository Markdown articles parsed with `marked` (v18) via Vite's eager raw glob.
+- **Blog Engine:** Build-time pipeline (`scripts/build-blog.ts` + `scripts/lib/markdown.ts`): `marked` v18 + Shiki (dual themes) + `sanitize-html` → `app/content/generated/index.json` + lazy per-slug HTML JSONs (`106` posts: `38` native bilingual + `68` Substack).
 - **Internationalization:** Strictly English (`en`) and Brazilian Portuguese (`pt-BR`) with binary toggle.
 - **Package Manager:** **Bun** only.
 

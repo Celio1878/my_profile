@@ -262,6 +262,7 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     },
     tags: ["dbt-core", "BigQuery", "Medallion", "FinTech", "FinOps"],
     relatedBlogSlugs: [
+      "swango-v2-zero-cloud-duckdb-ollama-local-finance",
       "architecting-swango-dbt-bigquery-medallion-b3-finance",
       "swango-mobile-local-ai-llama-skia-data-science",
       "swango-mobile-expo-skia-sqlite-finance-cockpit",
@@ -369,9 +370,9 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       "pt-BR": "Edge SSR Unificado & Arquitetura Multi-Cloud Fatiada por Domínio na Aldeon",
     },
     summary: {
-      en: "How a single React Router SSR portal in gru1 orchestrates 9 autonomous products using TypeScript 7, Biome, AST-verified i18n parity, and strict gzip route budgets.",
+      en: "How a single React Router SSR portal in gru1 orchestrates 10 autonomous products using TypeScript 7, Biome, AST-verified i18n parity, and strict gzip route budgets.",
       "pt-BR":
-        "Como um único portal React Router SSR em gru1 orquestra 9 produtos autônomos com TypeScript 7, Biome, paridade i18n por AST e orçamentos estritos de bundle.",
+        "Como um único portal React Router SSR em gru1 orquestra 10 produtos autônomos com TypeScript 7, Biome, paridade i18n por AST e orçamentos estritos de bundle.",
     },
     outcomes: {
       en: [
@@ -387,13 +388,13 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     },
     chapters: {
       en: [
-        "01. Domain-Sliced Routing Across 9 Independent Products",
+        "01. Domain-Sliced Routing Across 10 Independent Products",
         "02. Edge SSR Execution in gru1 & Multi-Cloud Backend Boundaries",
         "03. TypeScript 7, Biome & AST-Verified Zero-Hardcode Bilingual i18n",
         "04. Automated verify:ssr & perf:budget:strict Gates",
       ],
       "pt-BR": [
-        "01. Roteamento Fatiado por Domínio para 9 Produtos Independentes",
+        "01. Roteamento Fatiado por Domínio para 10 Produtos Independentes",
         "02. Edge SSR em gru1 & Fronteiras de Backend Multi-Cloud",
         "03. TypeScript 7, Biome & i18n Bilíngue Verificado por AST",
         "04. Portões Automatizados verify:ssr & perf:budget:strict",
@@ -403,6 +404,8 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     relatedBlogSlugs: [
       "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
       "aldeon-local-first-ai-playbook-desktop-web-mobile",
+      "videon-eight-declarative-recipes-react-music-maintenance",
+      "videon-browser-nle-mov-hdr-social-thumbnail-studio",
     ],
   },
   {

@@ -6,7 +6,8 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 
 ## 🚀 Vision & Objectives
 
-- **The Aldeon Ecosystem:** Showcase **Aldeon** (`aldeon.app`) as the umbrella venture studio alongside 9 active child products:
+- **The Aldeon Ecosystem:** Showcase **Aldeon** (`aldeon.app`) as the umbrella venture studio alongside 10 active child products:
+  - **VideOn:** 100% free Apache-2.0 local-first AI video editing & post-production studio (`aldeon.app/videon`) — 8 declarative Edit Recipes, NLE EDL clip/Shorts editor, `.MOV` HDR ingestion, multimodal `qwen3.5:9b` vision, 7-platform Social Thumbnail Studio, `1080p60`/`1440p60`, `.otio`/`.fcpxml`/`.mlt`.
   - **SpeakOn:** 100% free open-source private English fluency tutor (`aldeon.app/speakon`) + standalone on-device Expo SDK 58 mobile app.
   - **SwanGo:** B3-first financial control & market intelligence ([aldeon.app/swango](https://aldeon.app/swango)) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
   - **RagOn:** 100% free air-gapped zero-leak RAG studio ([aldeon.app/rag-on](https://aldeon.app/rag-on)).
@@ -26,11 +27,11 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 ## 🧭 Route Architecture
 
 - `/` & `/pt` — **Flagship Showcase:** Value proposition hero, Aldeon Ecosystem vector cards, core capabilities, and latest insights preview.
-- `/ventures` & `/ventures/:slug` (+ `/pt/*`) — **Aldeon Venture Case Studies:** Bilingual production architecture pages for all 9 Aldeon products.
+- `/ventures` & `/ventures/:slug` (+ `/pt/*`) — **Aldeon Venture Case Studies:** Bilingual production architecture pages for all 10 Aldeon products.
 - `/topics` & `/topics/:slug` (+ `/pt/*`) — **Topic Pillar Hubs:** Curated hubs for Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.
-- `/blog` & `/blog/:slug` (+ `/pt/*`) — **Knowledge Hub & Article Reader:** 93 compiled articles (25 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with Shiki syntax highlighting, `#tldr`, JSON-LD, and real 404s.
+- `/blog` & `/blog/:slug` (+ `/pt/*`) — **Knowledge Hub & Article Reader:** 106 compiled articles (38 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with Shiki syntax highlighting, `#tldr`, JSON-LD, and real 404s.
 - `/academy` & `/academy/:slug` (+ `/pt/*`) — **YouTube Video Academy:** 4 curriculum tracks and 8 bilingual lessons with click-to-play privacy-first facade.
-- `/about` & `/pt/about` — **Founder Profile & GEO Hub:** Personal mission, 3×3 current builds grid, operating principles, FAQPage quick answers, and direct contact channels.
+- `/about` & `/pt/about` — **Founder Profile & GEO Hub:** Personal mission, balanced 5×2 current builds grid, operating principles, FAQPage quick answers, and direct contact channels.
 - `/sitemap.xml`, `/rss.xml` (`/pt/rss.xml`), `/feed.json` (`/pt/feed.json`), `/llms.txt` (`/.well-known/llms.txt`), `/llms-full.txt` — Bilingual SEO & GEO discovery endpoints.
 - `*` — Branded 404/error page (no stack traces in production).
 
@@ -80,6 +81,7 @@ bun run format:check  # Prettier
 bun run test          # Vitest suite (47 tests)
 bun run audit:content # Corpus + compiled index integrity
 bun run build         # Production client + SSR bundles
+bun run perf:budget   # Gzipped JS/CSS bundle budgets
 bun run audit:seo     # SEO/GEO & JSON-LD graph audit
 bun run smoke         # SSR smoke tests against the production server
 bun run seo:indexnow --dry-run # IndexNow URL verification

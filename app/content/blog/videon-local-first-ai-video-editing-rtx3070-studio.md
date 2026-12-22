@@ -75,3 +75,5 @@ Long-running local AI encodes can take tens of seconds or minutes. VideOn enforc
 ---
 
 *Explore VideOn live at [aldeon.app/videon](https://aldeon.app/videon) or inspect the Apache-2.0 source at [github.com/Celio1878/videon-services](https://github.com/Celio1878/videon-services).*
+
+*Follow-up (VideOn v0.2): Read about the real browser NLE engine, `.MOV` HDR ingestion, and 7-platform Social Thumbnail Studio in [VideOn v0.2: Browser NLE Engine & Social Thumbnail Studio](/blog/videon-browser-nle-mov-hdr-social-thumbnail-studio), and the 8 declarative Edit Recipes in [Scaling VideOn to 8 Declarative AI Edit Recipes](/blog/videon-eight-declarative-recipes-react-music-maintenance).*

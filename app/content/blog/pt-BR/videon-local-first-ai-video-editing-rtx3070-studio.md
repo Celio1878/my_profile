@@ -75,3 +75,5 @@ Processamentos locais de vídeo e IA podem levar dezenas de segundos. A Ilha de 
 ---
 
 *Explore o VideOn em [aldeon.app/videon](https://aldeon.app/videon) ou consulte o código Apache-2.0 em [github.com/Celio1878/videon-services](https://github.com/Celio1878/videon-services).*
+
+*Continuação (VideOn v0.2): Veja o motor NLE no navegador, ingestão `.MOV` HDR e o Estúdio Social de Thumbnails em [VideOn v0.2: Motor NLE no Navegador e Estúdio de Thumbnails](/pt/blog/videon-browser-nle-mov-hdr-social-thumbnail-studio), e as 8 receitas declarativas em [Escalando o VideOn para 8 Receitas Declarativas de IA](/pt/blog/videon-eight-declarative-recipes-react-music-maintenance).*

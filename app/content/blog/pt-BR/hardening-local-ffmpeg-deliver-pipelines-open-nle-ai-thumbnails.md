@@ -76,3 +76,5 @@ Sem pacotes de difusão instalados, o endpoint realiza fallback limpo para `vide
 ---
 
 *Validado ponta a ponta com 43 testes incluindo matriz real FFmpeg nas 5 receitas. Leia o guia completo em [aldeon.app/videon/guide](https://aldeon.app/videon/guide).*
+
+*Continuação (VideOn v0.2): Continue com [VideOn v0.2: Motor NLE no Navegador e Estúdio de Thumbnails](/pt/blog/videon-browser-nle-mov-hdr-social-thumbnail-studio) e [Escalando o VideOn para 8 Receitas Declarativas de IA](/pt/blog/videon-eight-declarative-recipes-react-music-maintenance).*

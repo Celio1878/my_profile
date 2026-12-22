@@ -246,6 +246,12 @@
 - [x] Fixed broken 404 `express-app-builder` GitHub link -> `https://github.com/Celio1878/nodejs_appbuilder` in `ventures.tsx` and `seo.ts`; upgraded SwanGo & PostHub homepage cards with Mobile/Services Repo buttons, PostHub Credentials Manual link, and SwanGo v2 Deep-Dive link.
 - [x] Added bilingual 9-repo **Open-Source Repositories & Clone Quickstarts** section + card repo pills on `/ventures` (`ventures-index.tsx`), subtle `my_profile` (MIT) & `aldeon.app/open-source` links in `footer.tsx` and `about.tsx`, and enriched `seo.ts` (`ALDEON_SAME_AS`, `codeRepository`, `12`-item `ItemList`), `llms.tsx`, `llms-full.tsx`, and `smoke-ssr.ts`.
 
+### Phase 28: VideOn v0.2 Blueprints, Balanced Flagship Grids & Full Ecosystem Parity (2026-12-22)
+- [x] Extended `parseFrontmatter()` in `scripts/lib/markdown.ts` to support multiline YAML sequence blocks (`tldr:`) with unit tests in `tests/content-pipeline.test.ts`.
+- [x] Authored 2 new bilingual Engineering Blueprints (`videon-browser-nle-mov-hdr-social-thumbnail-studio` and `videon-eight-declarative-recipes-react-music-maintenance`, EN + PT-BR), refreshed `aldeon-unified-edge-ssr-multi-cloud-ecosystem` to 10 products + SwanGo v2/PostHub v2, cross-linked Dec 18 VideOn posts, and expanded `PROTECTED_SLUGS` (`36` -> `38`).
+- [x] Elevated **VideOn** to a dual full-width flagship card alongside **SpeakOn** on Homepage (`ventures.tsx`, balanced 4×2 grid for the remaining 8 products), switched `/about` `buildingList` to a balanced 5×2 grid, unified Lucide `Film` icon + `rose` accent across `ventures.ts`/`ventures.tsx`/`ventures-index.tsx`, and fixed `my_profile` description to React Router 8 SSR.
+- [x] Synced `topics.ts` (`videon` bidirectional links, 9->10 products, Expo SDK 57/58), `academy.ts` (9->10 products, VideOn & SwanGo v2 links), `tags.ts` (PT-BR tags), `smoke-ssr.ts`, `MEMORY.md`, and root docs (`CONTEXT.md`, `README.md`, `SUMMARY.md`, `TASKS.md`).
+
 ---
 
 ## Future Roadmap & Backlog

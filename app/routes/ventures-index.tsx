@@ -5,6 +5,7 @@ import {
   Code2,
   Compass,
   Copy,
+  Film,
   Layers,
   Mic,
   PackageCheck,
@@ -74,7 +75,7 @@ const VentureIcon: FC<{ slug: VentureSpec["slug"] }> = ({ slug }) => {
     case "tatu-design":
       return <Paintbrush size={18} className="text-purple-500" aria-hidden="true" />;
     case "videon":
-      return <Sparkles size={18} className="text-rose-500" aria-hidden="true" />;
+      return <Film size={18} className="text-rose-500" aria-hidden="true" />;
     default:
       return <Share2 size={18} className="text-emerald-500" aria-hidden="true" />;
   }
@@ -169,9 +170,9 @@ const PUBLIC_REPOS: OpenSourceRepoItem[] = [
     url: "https://github.com/Celio1878/videon-services",
     cloneCmd: "git clone https://github.com/Celio1878/videon-services.git",
     summary: {
-      en: "FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager video editor (faster-whisper, Ollama, FFmpeg 1080p60/1440p60, AI Thumbnails, OpenTimelineIO).",
+      en: "FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager video editor (8 recipes, NLE EDL, .MOV HDR, faster-whisper, qwen3.5:9b vision, 7-platform Social Thumbnails, OpenTimelineIO).",
       "pt-BR":
-        "Editor de vídeo FastAPI + SQLite WAL + Stage Manager de VRAM RTX 3070 8GB (faster-whisper, Ollama, FFmpeg 1080p60/1440p60, Thumbnails IA, OpenTimelineIO).",
+        "Editor de vídeo FastAPI + SQLite WAL + Stage Manager de VRAM RTX 3070 8GB (8 receitas, NLE EDL, .MOV HDR, faster-whisper, visão qwen3.5:9b, Thumbnails para 7 plataformas, OpenTimelineIO).",
     },
   },
   {
@@ -205,9 +206,9 @@ const PUBLIC_REPOS: OpenSourceRepoItem[] = [
     url: "https://github.com/Celio1878/my_profile",
     cloneCmd: "git clone https://github.com/Celio1878/my_profile.git",
     summary: {
-      en: "Source repository for celiovieira.com — React Router 7 SSR, bilingual EN/PT-BR SEO/GEO engine & Knowledge Hub.",
+      en: "Source repository for celiovieira.com — React Router 8 SSR, bilingual EN/PT-BR SEO/GEO engine & Knowledge Hub.",
       "pt-BR":
-        "Repositório-fonte do celiovieira.com — React Router 7 SSR, motor SEO/GEO bilíngue EN/PT-BR e Hub de Conhecimento.",
+        "Repositório-fonte do celiovieira.com — React Router 8 SSR, motor SEO/GEO bilíngue EN/PT-BR e Hub de Conhecimento.",
     },
   },
 ];
