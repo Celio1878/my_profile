@@ -1,7 +1,7 @@
 ---
 title: "The Agentic Revolution: How Open Source is Reshaping Developer Workflows with AI"
 slug: "the-agentic-revolution-how-open-source"
-description: "From automated coding to self-learning systems, new GitHub projects signal a profound shift towards intelligent automation and optimized engineering practices."
+description: "From automated coding to self-learning systems, new GitHub projects signal a profound shift towards intelligent automation and optimized engineering…"
 excerpt: "The open-source landscape is abuzz with unprecedented innovation, particularly at the intersection of Artificial Intelligence and developer tooling. We are witnessing a seismic shift, powered by the rapid evolution of AI agents and…"
 date: "2026-06-21"
 tags: ["AI","LLMs","Open Source","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-agentic-revolution-how-open-source"
-headings: ["Introduction: A New Dawn for Open Source Innovation","The Ascent of Agentic AI: Beyond Automation, Towards Autonomy","Spotlight: Groundbreaking Projects Leading the Charge","1. vercel/eve: The Foundation for Custom AI Agents","2. rebel0789/codexpro: Local AI Coding with ChatGPT Developer Mode","3. Forsy-AI/agent-apprenticeship: AI Learning from Real-World Work","The Underpinning Philosophy: Loop Engineering","Broader Implications: Transforming the Developer Landscape","The Evolving Role of the Developer","Unprecedented Productivity Gains","Challenges and Considerations","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

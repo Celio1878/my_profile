@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-models-the-maturing-landscape"
-headings: ["The Shifting Paradigm in AI Development: From Training to Engineering","Ensuring Integrity: The Rise of Typed Answer Contracts in RAG Systems","What are Typed Answer Contracts?","Autonomous Intelligence: The Revolution of AI Agents and the ReAct Loop","The Power of the ReAct Loop","Strategic LLM Deployment: Balancing Context, Cost, and Performance","The Long Context Dilemma","The Era of Specialization: Tailored AI for Targeted Impact","Real-World Specialization in Action","Benchmarking Specialized Agents","The Road Ahead: Forecasting Impactful AI Engineering Patterns","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

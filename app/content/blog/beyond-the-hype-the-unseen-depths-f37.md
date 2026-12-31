@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Hype: The Unseen Depths of AI Engineering and the Road to Production Mastery"
 slug: "beyond-the-hype-the-unseen-depths-f37"
-description: "From intelligent RAG and emergent AI personalities to hyper-optimized inference and seamless LLMOps, we explore the true challenges and innovations driving next-generation autonomous systems."
+description: "From intelligent RAG and emergent AI personalities to hyper-optimized inference and seamless LLMOps, we explore the true challenges and innovations driving…"
 excerpt: "The narrative around Artificial Intelligence often fixates on breakthroughs in model capabilities or the sheer computational power needed to train them. We hear about exabytes of data and fleets of GPUs. However, as AI engineering…"
 date: "2026-07-09"
 tags: ["AI","LLMs","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-hype-the-unseen-depths-f37"
-headings: ["Beyond Brute Force: The Dawn of Intelligent RAG and Loop Engineering","The Enigma of AI \"Personality\": An Uncharted Engineering Frontier","Fueling Autonomous Systems: The Criticality of \"Data for Agents\"","Turbocharging Production: Optimizing Inference and Streamlining LLMOps","Optimizing Inference: The Need for Speed and Efficiency","Streamlining LLMOps: From Notebook to Production in a Click","The Unseen Hurdles: Unveiling Production Bottlenecks","Conclusion","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

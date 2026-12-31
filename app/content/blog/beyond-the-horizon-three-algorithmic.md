@@ -1,17 +1,16 @@
 ---
 title: "Beyond the Horizon: Three Algorithmic Leaps Reshaping Data Science"
 slug: "beyond-the-horizon-three-algorithmic"
-description: "From Unveiling High-Dimensional Manifolds to Synthesizing Calibrated Predictions and Conquering Ambiguous Patterns, New Research Redefines What's Possible with Data."
+description: "From Unveiling High-Dimensional Manifolds to Synthesizing Calibrated Predictions and Conquering Ambiguous Patterns, New Research Redefines What's Possible…"
 excerpt: "In the relentless march of technological progress, the bedrock of innovation often lies in the seemingly abstract realms of data structures and algorithms. These fundamental building blocks are not merely academic curiosities; they are…"
 date: "2026-07-11"
-tags: ["Data Engineering","Algorithms","Substack"]
+tags: ["Data Engineering","Substack"]
 wordCount: 709
 readTime: "4 min read"
 source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-horizon-three-algorithmic"
-headings: ["Unveiling Hidden Structures: UMAP's kNN Graph and Graph Algorithms","The Power of the Internal kNN Graph","Deeper Insights with Graph Algorithms","The Pursuit of Trust: Calibrated Aggregation of Expert Forecasts","Beyond Loss Functions: The Calibration Imperative","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

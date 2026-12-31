@@ -1,7 +1,7 @@
 ---
 title: "From Deep Mastery to AI Frontier: Redefining Engineering Leadership in the Age of Generative Code"
 slug: "from-deep-mastery-to-ai-frontier"
-description: "Kelsey Hightower's legacy lights the path, but a new wave of AI-driven productivity demands a profound shift in how engineering leaders foster quality, trust, and strategic oversight."
+description: "Kelsey Hightower's legacy lights the path, but a new wave of AI-driven productivity demands a profound shift in how engineering leaders foster quality…"
 excerpt: "In the pantheon of modern software engineering, few figures resonate with the impact and integrity of Kelsey Hightower. His remarkable journey, from a self-taught technician to a Google Distinguished Engineer, serves as a powerful…"
 date: "2026-06-07"
 tags: ["AI","LLMs","Leadership","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/from-deep-mastery-to-ai-frontier"
-headings: ["The Kelsey Hightower Paradigm: A Benchmark for Deep Technical Mastery","The AI Tsunami: Unprecedented Productivity and Unforeseen Bottlenecks","Eroding Trust and Escalating Challenges","The New Frontier of Engineering Leadership: Blending Tech Prowess with Critical Soft Skills","Navigating the Path Forward","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

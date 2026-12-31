@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-next-frontier-in-data-engineering"
-headings: ["The Unstoppable Evolution of Data Engineering","The Lakehouse Architecture: The Best of Both Worlds","Batch Remains Vital, But Real-Time is Taking Over","The Modern Data Stack: Orchestrating Complexity with Elegance","Spotlight on Key Technologies","dbt (data build tool): Bringing Software Engineering to Analytics","Apache Spark: The Enduring Powerhouse of Big Data","Building the Future of Data Platforms","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

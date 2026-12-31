@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/navigating-the-evolving-data-landscape"
-headings: ["The Relentless Pace of Data Evolution: From Batch to Real-Time Intelligence","From Monoliths to Lakehouses: A New Paradigm","Real-Time is the New Standard, Not a Luxury","The Heart of the Modern Data Stack: Innovation and Integration","dbt: The Analytics Engineering Revolution","Apache Spark: The Workhorse of Big Data","Defining Principles of the Modern Approach","The Road Ahead: Challenges and Opportunities","Common Hurdles in Data Pipelines Today:","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

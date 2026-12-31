@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/navigating-the-data-deluge-building"
-headings: ["The Escalating Demands on Data Teams: A New Paradigm","The Lakehouse Architecture: Unifying Data's Dual Nature","Bridging the Gap Between Flexibility and Structure","Streaming Architectures: The Pulse of Real-time Decision Making","From Lagging Indicators to Leading Insights","dbt (data build tool): Bringing Software Engineering to Data Transformation","Transforming Data with Developer Best Practices","Apache Spark: The Unifying Workhorse of Big Data","Powering Diverse Workloads Across the Modern Data Stack","The Synergy of the Modern Data Stack: Data You Can Trust","The Road Ahead: Challenges and Opportunities","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

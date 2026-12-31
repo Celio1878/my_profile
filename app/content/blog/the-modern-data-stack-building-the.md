@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-modern-data-stack-building-the"
-headings: ["The Indispensable Role of Robust Data Pipelines","Key Pillars of the Modern Data Stack Revolution","Apache Spark: The Engine of Distributed Processing","dbt (data build tool): Engineering Excellence for Data Transformation","Lakehouses: The Best of Both Worlds","Streaming Architectures: Unlocking Real-Time Intelligence","The Synergy: Accelerating Time-to-Insight","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

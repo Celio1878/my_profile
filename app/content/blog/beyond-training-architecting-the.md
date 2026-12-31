@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-training-architecting-the"
-headings: ["The New AI Engineering Paradigm: Systems, Not Just Models","Evolving Architectures: The Rise of Multi-Agent Pipelines","From Monoliths to Modular Intelligence","RAG Reinvented: Smarter Retrieval for Smarter Generation","Innovative Anchor Detection","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

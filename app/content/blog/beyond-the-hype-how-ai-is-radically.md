@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-hype-how-ai-is-radically"
-headings: ["AI's Breakthrough in the Lab: Cracking Immunology Mysteries","Augmenting the Everyday: Efficiency Gains from Code to Queries","The Rise of Autonomous Agents: Smarter Code, Smarter Solutions","Reframing Retrieval: The Next Generation of Enterprise RAG","Building AI-Native: The Omio Case Study and Beyond","The Imperative of Responsible AI: Building a Shared Future","The AI Frontier: What's Next for You?","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

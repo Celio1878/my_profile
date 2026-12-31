@@ -1,17 +1,16 @@
 ---
 title: "The Architect's Blueprint: How Data Structures Define Software Elegance and Efficiency"
 slug: "the-architects-blueprint-how-data"
-description: "Moving beyond mere storage, we explore how strategic data structure choices, guided by Big O notation, elevate algorithms from functional to fundamentally superior."
+description: "Moving beyond mere storage, we explore how strategic data structure choices, guided by Big O notation, elevate algorithms from functional to fundamentally…"
 excerpt: "In the vast landscape of software development, it's easy to get caught up in the allure of new frameworks, languages, or cutting-edge AI models. Yet, beneath all these layers lies a foundational truth that often goes overlooked in its…"
 date: "2026-08-25"
-tags: ["Data Engineering","AI","LLMs","Algorithms","Substack"]
+tags: ["Data Engineering","Algorithms","Substack"]
 wordCount: 1274
 readTime: "7 min read"
 source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-architects-blueprint-how-data"
-headings: ["The Unseen Architecture: Data Structures as Foundations","Big O Notation: The Language of Efficiency","Deconstructing Common Choices: A Deep Dive","Hash Tables: The Speed Demons of Lookup","Arrays and Lists: Simple Yet Powerful (with caveats)","Trees (e.g., AVL, Red-Black): Balancing Act for Scalable Data","The Art of Engineering: Beyond Just Knowing, Towards Choosing Wisely","Conclusion","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

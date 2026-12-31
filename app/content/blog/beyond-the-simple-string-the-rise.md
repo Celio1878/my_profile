@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Simple String: The Rise of Prompt Graph Engineering, LLM-Guided Agents, and the Imperative for Robust Evaluation"
 slug: "beyond-the-simple-string-the-rise"
-description: "The frontier of AI is no longer about isolated queries but complex reasoning topologies and distilled intelligence, demanding sophisticated new approaches to design and validation."
+description: "The frontier of AI is no longer about isolated queries but complex reasoning topologies and distilled intelligence, demanding sophisticated new approaches…"
 excerpt: "The landscape of Artificial Intelligence is evolving at an unprecedented pace, transforming from a collection of discrete models into interconnected, intelligent systems. Gone are the days when a 'prompt' was merely a single input…"
 date: "2026-08-04"
 tags: ["AI","LLMs","Algorithms","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-simple-string-the-rise"
-headings: ["The Paradigm Shift: From Simple Prompts to Complex Graph Topologies","The Anatomy of a Prompt Graph","Frameworks Embracing the Graph","LLMs as Architects: Distilling Expertise into Agile RL Agents","The LLM-RL Synergy","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

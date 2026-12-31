@@ -14,7 +14,7 @@
 | **Runtime & Package Manager** | Bun (`bun install --frozen-lockfile`, `bun run ...`) | Never use `npm`/`npx`/`yarn`; Dockerfile uses `oven/bun:1` |
 | **Framework & TS** | React 19 + React Router 8 SSR + Vite 8 + TypeScript `~6.0.3` | Keep TS `~6.0.3` until `@typescript-eslint` supports TS 7; no `baseUrl` |
 | **Locales** | Strictly `en` (`/*`) and `pt-BR` (`/pt/*` SSR) | `de`/`es` removed; 1:1 parity in `app/lib/profile-translations.ts` |
-| **Content Pipeline** | Build-time `marked` v18 + Shiki + `sanitize-html` | Outputs `app/content/generated/index.json` (`106` posts: `38` native bilingual + `68` Substack) |
+| **Content Pipeline** | Build-time `marked` v18 + Shiki + `sanitize-html` | Outputs `app/content/generated/index.json` (`111` posts: `41` native bilingual + `70` Substack) |
 | **Brand Assets** | Bespoke `CV` vector `/favicon.svg`, `/favicon.ico`, `/favicon-32x32.png`, `/icon-{192,512}.png`, `/icon-512-maskable.png`, `/apple-touch-icon.png`; `/me.jpeg` portrait; `/og.png` & `/og/{blog,ventures,topics}/*.png` | Generated via `scripts/build-assets.ts` (`sharp`, zero font deps) |
 | **Deployment** | Push to `main` = Vercel auto prod deploy (gated by 5-pillar CI) | Zero manual `vercel --prod`; zero host redirects in `vercel.json` |
 | **Security Law** | SHA-256 Gitleaks v8.30.1 + `actionlint` v1.7.12 + `bun audit` | `permissions: contents: read`, `persist-credentials: false`, zero paid actions |
@@ -27,7 +27,7 @@
 - **Public Repo:** `Celio1878/my_profile` (MIT)
 - **Live Products Showcased (10):** `VideOn`, `SpeakOn`, `SwanGo` (v2 zero-cloud `dbt-duckdb` + SQLite WAL + Ollama), `RagOn`, `MemOn`, `HandSpeak`, `Be Your Stories`, `Pack`, `TATU Design`, `PostHub` (v2 zero-cloud local-first).
 - **Routes:** `/`, `/about`, `/ventures`, `/ventures/:slug`, `/topics`, `/topics/:slug`, `/blog`, `/blog/:slug`, `/academy`, `/academy/:slug` (+ `/pt/*` SSR), `/sitemap.xml`, `/rss.xml`, `/feed.json`, `/llms.txt`, `/.well-known/llms.txt`, `/llms-full.txt`, handle 308 redirects, real 404 catch-all.
-- **9-Gate + Security Verification Chain:** `gitleaks`, `actionlint`, `bun audit`, `lint`, `typecheck`, `format:check`, `test`, `audit:content`, `build`, `perf:budget`, `audit:seo`, `smoke`.
+- **10-Gate + Security Verification Chain:** `gitleaks`, `actionlint`, `bun audit`, `lint`, `typecheck`, `format:check`, `audit:structure` (Laws 7–8), `test`, `audit:content`, `build`, `perf:budget`, `audit:seo`, `smoke`.
 
 ---
 
@@ -96,12 +96,19 @@
 - **Verified Solution:** Maintain multiline sequence parsing in `scripts/lib/markdown.ts` (covered by `tests/content-pipeline.test.ts`) and register every new native slug in `PROTECTED_SLUGS`.
 - **Scope / Tags:** `Content`, `Blog`, `Substack Sync`, `my_profile`.
 
+### 3.10 Substack API Migration from `offset` to `cursor` Pagination
+- **Symptom / Error Signature:** `bun run sync-substack` fails with `Substack API returned 400 at offset 0` (`{"errors":[{"param":"offset","value":"0","msg":"Invalid value"}]}`).
+- **Anti-Pattern (DO NOT REPEAT):** **DO NOT** send `offset=` query parameters to Substack's `/api/v1/posts` endpoint.
+- **Root Cause:** Substack replaced offset pagination with cursor pagination returning `{ posts: SubstackPost[], nextCursor: string | null }`.
+- **Verified Solution:** Loop with `cursor` (`encodeURIComponent(nextCursor)`) while supporting raw array fallback in `scripts/sync-substack.ts`.
+- **Scope / Tags:** `Substack Sync`, `API`, `my_profile`.
+
 ---
 
 ## 4. Recent Executions (Last 5)
 
+- **2026-12-31:** `chore(governance)+feat(blog,ventures)` (Phase 30): Adopted Aldeon Laws 6–8 (`<= 100` LOC new-file cap, functional-first, 6-step lifecycle) with `scripts/validate-structure.ts` + `structure-legacy-caps.json` wired into CI; migrated `sync-substack.ts` from `offset` to `cursor` pagination (synced `70` Substack posts); published 3 bilingual blueprints (`111` total / `41` native); synced VideOn v0.2 (7 bays, 7-lang dubbing, Workout Set Deck, Media Explorer, Alembic `0001–0008`, 59 paths / 66 ops, 99 tests) & docs across `aldeon/{speakon/services,videon/services,docs,app}` and `professional_profile`.
 - **2026-12-22:** `feat(brand,about)`: Generated bespoke geometric **CV** vector favicon/icons (`/favicon.svg`, multi-frame `/favicon.ico`, `32`, `180`, `192`, `512`, `512-maskable`; `nav.tsx` untouched) and redesigned `/about` + `/pt/about` with dynamic Impact Snapshot, 4-pillar Local-First Thesis, Aldeon lead + 10 individual product cards (5×2), and Collaboration Focus.
 - **2026-12-22:** `feat(blog,ventures)`: Added multiline YAML sequence support to `parseFrontmatter()`, published 2 bilingual VideOn v0.2 blueprints (`106` total / `38` native), refreshed ecosystem post to 10 products + SwanGo v2/PostHub v2, balanced dual flagship Homepage (`SpeakOn` + `VideOn` + 4×2) & 5×2 `/about` grids, synced `topics.ts`/`academy.ts`/`tags.ts`/docs.
 - **2026-12-20:** `chore(ci,docs)`: Added `bun run perf:budget` gzip bundle gate, SHA-256 `actionlint` v1.7.12, `bun audit`, deterministic Code-Review/Security-Law gate, `.github/dependabot.yml` (`bun`), synced docs to 10 products (VideOn + SwanGo v2 DuckDB), and compacted `MEMORY.md` (`28.7 KB -> <16 KB`, history archived to `docs/ADR_ARCHIVE.md`).
 - **2026-12-19:** `fix(ci)`: Synced `tests/seo.test.ts` (9→10 ventures), shortened EN/PT `venturesDescription` (`<=160` chars), aligned `smoke-ssr.ts` body tokens, hardened `ci.yml`, added SHA-256 Gitleaks v8.30.1 workflow + `.gitleaks.toml`.
-- **2026-12-18:** `feat(videon)`: Added VideOn across ventures, translations, 2 bilingual blueprints (`102` → `104` total posts), OG cards, `llms*.txt`, and smoke tests.

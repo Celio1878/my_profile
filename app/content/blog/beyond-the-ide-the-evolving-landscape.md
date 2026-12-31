@@ -1,7 +1,7 @@
 ---
 title: "Beyond the IDE: The Evolving Landscape of Engineering Leadership in the AI Era"
 slug: "beyond-the-ide-the-evolving-landscape"
-description: "Technical prowess is just the baseline. Today's influential engineers lead with strategic vision, human judgment, and a mastery of the complex interplay between innovation and business value."
+description: "Technical prowess is just the baseline. Today's influential engineers lead with strategic vision, human judgment, and a mastery of the complex interplay…"
 excerpt: "For decades, the path to engineering excellence was clear: master algorithms, build robust systems, and deliver flawless code. While these fundamentals remain critical, the very definition of an influential engineer, and indeed…"
 date: "2026-05-28"
 tags: ["AI","LLMs","Leadership","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-ide-the-evolving-landscape"
-headings: ["The Great Redefinition: Engineering Leadership in the 21st Century","The AI Imperative: Augmentation, Judgment, and Economics","AI as an Enabler: Supercharging Productivity","The Irreplaceable Human Element: Judgment and Ethics","The New Frontier: AI Tokenomics and Cost Management","Beyond the Code: Strategic Impact and Organizational Influence","From Builder to Strategist","The Principal Engineer: A Paradigm of Influence","Mastering the New Pillars of Engineering Career Growth","Architectural Stewardship: Guiding the Technical North Star","AI Acumen: Navigating the Intelligent Frontier","Cross-Team Alignment: Forging Collaborative Bridges","Strategic Vision: Connecting Bits to Business","The Future is Now: Preparing for What's Next","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

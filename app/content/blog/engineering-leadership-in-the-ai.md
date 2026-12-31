@@ -1,17 +1,16 @@
 ---
 title: "Engineering Leadership in the AI Era: Beyond Velocity to Value, Inspired by Kelsey Hightower"
 slug: "engineering-leadership-in-the-ai"
-description: "As AI promises unprecedented speed, true leaders must embrace deep insight, strategic slowing, and a focus on human-centric impact to navigate the rising tide of complexity and maintain quality."
+description: "As AI promises unprecedented speed, true leaders must embrace deep insight, strategic slowing, and a focus on human-centric impact to navigate the rising…"
 excerpt: "Kelsey Hightower's journey from a self-taught technician to a Google Distinguished Engineer isn't just a remarkable personal narrative; it's a profound blueprint for engineering leadership in any era. His career, marked by a relentless…"
 date: "2026-06-04"
-tags: ["AI","LLMs","Algorithms","Leadership","Substack"]
+tags: ["AI","LLMs","Leadership","Substack"]
 wordCount: 1481
 readTime: "8 min read"
 source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/engineering-leadership-in-the-ai"
-headings: ["The Kelsey Hightower Blueprint Revisited: Timeless Principles for a New Age","The AI Paradox: Busy, Not Freer – Unpacking the Productivity Shift","Increased Code Volume, Decreased Quality","The Bottleneck Shift: From Coding to Review and Integration","Erosion of Trust: When Expectations Fall Short","Navigating the New Complexity: The \"Slow Down to Speed Up\" Imperative","Beyond Hard Skills: The New Leadership Arsenal","Operationalizing Quality and Trust in an AI-Accelerated World","Conclusion","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

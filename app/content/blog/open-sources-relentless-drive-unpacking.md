@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/open-sources-relentless-drive-unpacking"
-headings: ["The Innovation Wave: Trending Repositories Shaping the Future","zhongerxin/Cowart (2.2K★): The Unseen Catalyst of Community Buzz","baidu/Unlimited-OCR (1.3K★): Revolutionizing Document Understanding","lyra81604/zhengxi-views (800★): An AI Agent for Discerning Investors","Forsy-AI/agent-apprenticeship (770★): Building Truly Intelligent AI Agents","aidenybai/cnfast (714★): Supercharging Developer Workflows","The Power of Collective Intelligence and the Road Ahead","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

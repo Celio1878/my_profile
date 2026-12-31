@@ -1,5 +1,298 @@
 [
   {
+    "slug": "videon-multilingual-thumbnails-studio-deterministic-ordering",
+    "title": "VideOn v0.2: Dedicated 7-Language Thumbnails Studio Bay & Deterministic Multi-Video Ordering",
+    "description": "Inside VideOn's 7th Studio bay for multilingual thumbnails (250ms WebP preview, English-leak repair) and Alembic 0008 natural clip ordering.",
+    "excerpt": "When creators moved from single-clip edits to real 10-clip shoots and 7-language publishing, two subtle UX defects surfaced immediately: buried thumbnail controls inside the Deliver tab felt cramped and drifted into English copy, and lexicographic or time…",
+    "tldr": [
+      "Social Thumbnails graduated to a dedicated 7th Studio bay (Thumbnails / Capas), slimming ExportDrawerTab by 410 LOC into 11 cohesive <= 100 LOC React components and 4 focused…",
+      "Modular app/extras/thumbnail/ renderers and app/llm/thumbnail_*.py eliminate silent auto->en fallbacks, adding language-anchored Ollama copy ideas with English-leak auto-repair…",
+      "Alembic 0008mediaandclipordering.py introduces natural filename sorting (1, 2, 10), recordedatms, PATCH /api/projects/{id}/assets/reorder, atomic reorderclips/sortclips, and…",
+      "Deterministic clip order propagates end-to-end across Drag-and-Drop queues, ClipOrderToolbar, subtitle remaps, and OpenTimelineIO (.otio), FCPXML, and Kdenlive (.mlt) exports…"
+    ],
+    "date": "2026-12-31",
+    "tags": [
+      "Local AI",
+      "Multilingual AI",
+      "Video Engineering",
+      "Architecture",
+      "Open Source",
+      "Reliability",
+      "Testing"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 507,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-promoting-thumbnails-to-a-dedicated-7th-studio-bay",
+        "text": "1. Promoting Thumbnails to a Dedicated 7th Studio Bay",
+        "level": 2
+      },
+      {
+        "id": "2-fixing-multilingual-copy-diffusers-backdrops-appextrasthumbnail",
+        "text": "2. Fixing Multilingual Copy & Diffusers Backdrops (app/extras/thumbnail/)",
+        "level": 2
+      },
+      {
+        "id": "3-deterministic-multi-video-ordering-alembic-0008",
+        "text": "3. Deterministic Multi-Video Ordering (Alembic 0008)",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "VideOn v0.2: Baía Dedicada de Thumbnails em 7 Idiomas e Ordenação Determinística Multi-Vídeo",
+        "description": "Por dentro da 7ª baía do VideOn para thumbnails multilíngues (preview WebP 250ms, reparo de vazamento em inglês) e ordenação natural Alembic 0008.",
+        "excerpt": "Quando os fluxos saíram de clipes únicos para gravações reais com 10+ arquivos e publicação em 7 idiomas, dois defeitos sutis de UX ficaram evidentes: controles de thumbnail comprimidos dentro da aba de entrega frequentemente vazavam texto em inglês, e or…",
+        "tldr": [
+          "Thumbnails Sociais ganharam a 7ª baía dedicada do Studio (Thumbnails / Capas), reduzindo ExportDrawerTab em 410 LOC com 11 componentes <= 100 LOC e 4 hooks focados.",
+          "Renderizadores modulares em app/extras/thumbnail/ e app/llm/thumbnail_*.py eliminam fallbacks silenciosos auto->en, adicionam ideias ancoradas no idioma com reparo automático de…",
+          "Alembic 0008mediaandclipordering.py traz ordenação natural de nomes (1, 2, 10), recordedatms, PATCH /api/projects/{id}/assets/reorder, ações atômicas reorderclips/sortclips e…",
+          "A ordem determinística se propaga de ponta a ponta em filas Drag-and-Drop, ClipOrderToolbar, remapeamento de legendas e exports OpenTimelineIO (.otio), FCPXML e Kdenlive (.mlt)…"
+        ],
+        "headings": [
+          {
+            "id": "1-promovendo-thumbnails-para-a-7-baia-dedicada",
+            "text": "1. Promovendo Thumbnails para a 7ª Baía Dedicada",
+            "level": 2
+          },
+          {
+            "id": "2-corrigindo-copy-multilingue-e-fundos-diffusers-appextrasthumbnail",
+            "text": "2. Corrigindo Copy Multilíngue e Fundos Diffusers (app/extras/thumbnail/)",
+            "level": 2
+          },
+          {
+            "id": "3-ordenacao-deterministica-multi-video-alembic-0008",
+            "text": "3. Ordenação Determinística Multi-Vídeo (Alembic 0008)",
+            "level": 2
+          }
+        ],
+        "wordCount": 495,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
+    "slug": "videon-seven-language-local-dubbing-workout-set-deck-explorer",
+    "title": "VideOn v0.2: 7-Language Local TTS Dubbing, Hybrid CLIP Workout Set Deck, and Computer Media Explorer",
+    "description": "How VideOn added 7-language Kokoro-82M/Piper dubbing, hybrid qwen3.5:9b Workout Set Deck, Surgical EDL, and a sandboxed Computer Media Explorer.",
+    "excerpt": "Shipping a local-first AI video studio is easy to demo with a single English talking-head clip inside a hardcoded folder. It gets much harder the moment a creator records a multi-clip gym session in Portuguese, wants dubbed exports in German and Mandarin,…",
+    "tldr": [
+      "Alembic 0005 adds first-class 7-language pipelines (en, pt-BR, es, de, zh, fr, it) with batched 25-cue Ollama translation, NotoSansCJK rendering, and isolated local TTS dubbing…",
+      "Alembic 0006 powers the Workout Set Deck: hybrid qwen3.5:9b CLIP vision + word-token 6-phase classification, Working-Set-only SET 01..N numbering, Dual-Mode Monitor, bounded…",
+      "Alembic 0007 introduces SavedFolder persistence and app/ingest/explorer.py: Quick Places, bounded deep computer search (max_depth=6, 200 results, 4s cap), shell=False native OS…",
+      "Manifest-guided safe DELETE with 409 active-job locks, collapsible StudioCoachDrawer, and an 11-chapter bilingual /videon/guide complete the end-to-end local-first creator…"
+    ],
+    "date": "2026-12-31",
+    "tags": [
+      "Local AI",
+      "Multilingual AI",
+      "Video Engineering",
+      "Neural TTS",
+      "FFmpeg",
+      "Open Source",
+      "Security"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 773,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-7-language-pipeline-isolated-local-tts-dubbing-alembic-0005",
+        "text": "1. 7-Language Pipeline & Isolated Local TTS Dubbing (Alembic 0005)",
+        "level": 2
+      },
+      {
+        "id": "batched-translation-editable-cues",
+        "text": "Batched Translation & Editable Cues",
+        "level": 3
+      },
+      {
+        "id": "two-engine-local-dubbing-apptts",
+        "text": "Two-Engine Local Dubbing (app/tts/)",
+        "level": 3
+      },
+      {
+        "id": "2-workout-set-deck-surgical-edl-alembic-0006",
+        "text": "2. Workout Set Deck & Surgical EDL (Alembic 0006)",
+        "level": 2
+      },
+      {
+        "id": "bounded-inline-video-review-3-way-cut-toolkit",
+        "text": "Bounded Inline Video Review & 3-Way Cut Toolkit",
+        "level": 3
+      },
+      {
+        "id": "3-computer-media-explorer-security-hardening-alembic-0007",
+        "text": "3. Computer Media Explorer & Security Hardening (Alembic 0007)",
+        "level": 2
+      },
+      {
+        "id": "4-safe-manifest-deletion-guided-onboarding",
+        "text": "4. Safe Manifest Deletion & Guided Onboarding",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "VideOn v0.2: Dublagem Local TTS em 7 Idiomas, Set Deck de Treino com CLIP Híbrido e Explorador de Mídia",
+        "description": "Como o VideOn adicionou dublagem Kokoro-82M/Piper em 7 idiomas, Set Deck com qwen3.5:9b CLIP, EDL cirúrgico e Explorador de Mídia seguro.",
+        "excerpt": "Demonstrar um editor de vídeo com IA local usando um único clipe em inglês dentro de uma pasta fixa é simples. O desafio real surge quando o criador grava vários clipes de treino em português, quer versões dubladas em alemão e mandarim, guarda arquivos br…",
+        "tldr": [
+          "Alembic 0005 adiciona pipelines completos em 7 idiomas (en, pt-BR, es, de, zh, fr, it) com tradução Ollama em lotes de 25 legendas, fontes NotoSansCJK e dublagem local isolada…",
+          "Alembic 0006 alimenta o Workout Set Deck: classificação híbrida qwen3.5:9b CLIP + heurísticas em 6 fases, numeração SET 01..N apenas para séries válidas, Monitor Dual-Mode…",
+          "Alembic 0007 traz persistência SavedFolder e app/ingest/explorer.py: Locais Rápidos, busca profunda limitada (max_depth=6, 200 resultados, 4s), seletor nativo shell=False…",
+          "Exclusão segura guiada por manifesto com trava 409 em jobs ativos, StudioCoachDrawer retrátil e guia bilíngue de 11 capítulos em /videon/guide completam o fluxo local-first."
+        ],
+        "headings": [
+          {
+            "id": "1-pipeline-em-7-idiomas-e-dublagem-local-tts-alembic-0005",
+            "text": "1. Pipeline em 7 Idiomas e Dublagem Local TTS (Alembic 0005)",
+            "level": 2
+          },
+          {
+            "id": "traducao-em-lotes-e-edicao-inline",
+            "text": "Tradução em Lotes e Edição Inline",
+            "level": 3
+          },
+          {
+            "id": "dublagem-local-com-dois-motores-apptts",
+            "text": "Dublagem Local com Dois Motores (app/tts/)",
+            "level": 3
+          },
+          {
+            "id": "2-workout-set-deck-e-edl-cirurgico-alembic-0006",
+            "text": "2. Workout Set Deck e EDL Cirúrgico (Alembic 0006)",
+            "level": 2
+          },
+          {
+            "id": "revisao-inline-limitada-e-toolkit-de-corte-em-3-vias",
+            "text": "Revisão Inline Limitada e Toolkit de Corte em 3 Vias",
+            "level": 3
+          },
+          {
+            "id": "3-explorador-de-midia-e-seguranca-alembic-0007",
+            "text": "3. Explorador de Mídia e Segurança (Alembic 0007)",
+            "level": 2
+          },
+          {
+            "id": "4-exclusao-segura-por-manifesto-e-guia-interativo",
+            "text": "4. Exclusão Segura por Manifesto e Guia Interativo",
+            "level": 2
+          }
+        ],
+        "wordCount": 804,
+        "readTimeMinutes": 5
+      }
+    }
+  },
+  {
+    "slug": "aldeon-functional-first-100-loc-ast-governance-22-repos",
+    "title": "Functional-First, <= 100 LOC, and AST Governance: Standardizing 22 Repositories Under Aldeon Laws 6-8",
+    "description": "How Aldeon standardized 22 repos on Laws 6-8: functions-over-classes refactors, <= 100 LOC caps, Python/TS AST validators, and 6-step CI delivery.",
+    "excerpt": "AI coding agents accelerate feature delivery by an order of magnitude—and accelerate structural drift at the exact same speed. Left unchecked, a single sprint quietly turns a clean FastAPI orchestrator or React workspace into 1,500-line god-files wrapped…",
+    "tldr": [
+      "AI-assisted multi-repo ecosystems drift toward god-files and stateful OOP wrappers unless structural boundaries are enforced mechanically in CI.",
+      "Law 7 (Functions Over Classes) drove a 30-file refactor in videon-services converting behavior, middleware, and fake classes into create_* closure factories returning zero-method…",
+      "Law 8 (Max 100 LOC per authored source file) enforces clean single-responsibility modules with legacy ratchets, verified automatically by Python AST (validate_structure.py) and…",
+      "Law 6 locks a 6-step delivery lifecycle (Gitleaks -> tests/AST/budgets -> docs/MEMORY.md -> Conventional Commits -> develop -> main) inside $0 5-pillar CI across all 22 repos."
+    ],
+    "date": "2026-12-31",
+    "tags": [
+      "Architecture",
+      "Functional Programming",
+      "Code Quality",
+      "Governance",
+      "Security",
+      "Automation",
+      "Open Source"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 576,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "1-law-7-functions-over-classes-in-production-videon-services-refactor",
+        "text": "1. Law 7: Functions Over Classes in Production (videon-services Refactor)",
+        "level": 2
+      },
+      {
+        "id": "2-law-8-max-100-lines-per-authored-source-file",
+        "text": "2. Law 8: Max 100 Lines Per Authored Source File",
+        "level": 2
+      },
+      {
+        "id": "3-machine-enforced-ast-structure-gates",
+        "text": "3. Machine-Enforced AST & Structure Gates",
+        "level": 2
+      },
+      {
+        "id": "4-law-6-mandatory-6-step-post-change-lifecycle",
+        "text": "4. Law 6: Mandatory 6-Step Post-Change Lifecycle",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "Functional-First, <= 100 LOC e Governança AST: Padronizando 22 Repositórios nas Leis 6-8 da Aldeon",
+        "description": "Como a Aldeon padronizou 22 repos nas Leis 6-8: refatoração funcional, teto de 100 linhas, validadores AST Python/TS e CI em 6 passos.",
+        "excerpt": "Agentes de IA aceleram a entrega de recursos em uma ordem de grandeza — e aceleram a degradação estrutural na mesma velocidade. Sem travas automáticas, uma única semana transforma um orquestrador FastAPI limpo ou um workspace React em arquivos de 1.500 li…",
+        "tldr": [
+          "Ecossistemas multi-repo assistidos por IA derivam para arquivos gigantes e wrappers OOP com estado se os limites não forem validados automaticamente no CI.",
+          "A Lei 7 (Funções Acima de Classes) guiou a refatoração de 30 arquivos no videon-services convertendo serviços, middlewares e fakes em fábricas create_* com handles @dataclass sem…",
+          "A Lei 8 (Máximo de 100 LOC por arquivo de código) garante módulos coesos com catraca de legado, validados por AST em Python (validate_structure.py) e TypeScript…",
+          "A Lei 6 trava o ciclo de entrega em 6 passos (Gitleaks -> testes/AST/budgets -> docs/MEMORY.md -> Conventional Commits -> develop -> main) no CI $0 de 5 pilares em 22 repositórios."
+        ],
+        "headings": [
+          {
+            "id": "1-lei-7-funcoes-acima-de-classes-em-producao-refatoracao-videon-services",
+            "text": "1. Lei 7: Funções Acima de Classes em Produção (Refatoração videon-services)",
+            "level": 2
+          },
+          {
+            "id": "2-lei-8-maximo-de-100-linhas-por-arquivo-de-codigo",
+            "text": "2. Lei 8: Máximo de 100 Linhas por Arquivo de Código",
+            "level": 2
+          },
+          {
+            "id": "3-validadores-automaticos-de-ast-e-estrutura",
+            "text": "3. Validadores Automáticos de AST e Estrutura",
+            "level": 2
+          },
+          {
+            "id": "4-lei-6-ciclo-obrigatorio-de-entrega-em-6-passos",
+            "text": "4. Lei 6: Ciclo Obrigatório de Entrega em 6 Passos",
+            "level": 2
+          }
+        ],
+        "wordCount": 588,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
     "slug": "videon-eight-declarative-recipes-react-music-maintenance",
     "title": "Scaling VideOn to 8 Declarative AI Edit Recipes: React PiP, Full-Spectrum Music Mastering, and 4x Bench Timelapses",
     "description": "How VideOn expanded from 5 to 8 declarative recipes with RECIPE_REGISTRY, Alembic 0004 multi-clip isolation, full-spectrum music mastering, and 4x bench…",
@@ -884,6 +1177,62 @@
     }
   },
   {
+    "slug": "newsletter-update",
+    "title": "Newsletter Update",
+    "description": "Executive Summary The intersection of Artificial Intelligence (AI) and cybersecurity has transitioned from a theoretical challenge to an operational…",
+    "excerpt": "The intersection of Artificial Intelligence (AI) and cybersecurity has transitioned from a theoretical challenge to an operational imperative. As Large Language Models (LLMs) become ubiquitous, they introduce novel attack vectors…",
+    "tldr": [
+      "Executive Summary — The intersection of Artificial Intelligence (AI) and cybersecurity has transitioned from a theoretical challenge to an operational imperative.",
+      "Defensive Architecture: Mitigating Model Vulnerabilities — Securing an LLM requires a multi-layered approach that addresses both the model's internal logic and its…",
+      "Offensive Capabilities: AI-Driven Threat Detection — The defense side of the equation relies heavily on leveraging AI to detect and respond to threats at machine speed.",
+      "Closing Reflection — The integration of AI into cybersecurity is not merely a technological upgrade but a fundamental restructuring of how we perceive risk and defense."
+    ],
+    "date": "2026-12-13",
+    "tags": [
+      "AI",
+      "LLMs",
+      "Leadership",
+      "Substack"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 542,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "executive-summary",
+        "text": "Executive Summary",
+        "level": 2
+      },
+      {
+        "id": "defensive-architecture-mitigating-model-vulnerabilities",
+        "text": "Defensive Architecture: Mitigating Model Vulnerabilities",
+        "level": 2
+      },
+      {
+        "id": "offensive-capabilities-ai-driven-threat-detection",
+        "text": "Offensive Capabilities: AI-Driven Threat Detection",
+        "level": 2
+      },
+      {
+        "id": "closing-reflection",
+        "text": "Closing Reflection",
+        "level": 2
+      },
+      {
+        "id": "continue-reading-on-substack",
+        "text": "Continue Reading on Substack",
+        "level": 2
+      }
+    ],
+    "source": "substack",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "canonicalUrl": "https://celio1878.substack.com/p/newsletter-update",
+    "availableLocales": [
+      "en"
+    ]
+  },
+  {
     "slug": "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
     "title": "PostHub v2: Rebuilding a 5-Network Publishing Studio as a Zero-Cloud Local-First Desktop Orchestrator",
     "description": "How we retired 77 AWS resources and Vercel relays to rebuild PostHub as an Apache-2.0 zero-cloud FastAPI + SQLite WAL desktop orchestrator with Ollama…",
@@ -1451,6 +1800,66 @@
         "readTimeMinutes": 5
       }
     }
+  },
+  {
+    "slug": "the-quiet-evolution-of-googles-ai",
+    "title": "The Quiet Evolution of Google’s AI Arsenal",
+    "description": "Over the past eighteen months, the public narrative in artificial intelligence has been dominated by parameter counts, context window sizes, and…",
+    "excerpt": "Over the past eighteen months, the public narrative in artificial intelligence has been dominated by parameter counts, context window sizes, and conversational fluency. Yet behind the scenes at Mountain View, engineering teams have been…",
+    "tldr": [
+      "The Quiet Evolution of Google’s AI Arsenal — Over the past eighteen months, the public narrative in artificial intelligence has been dominated by parameter counts, context…",
+      "1. Key Architectural Features: What Makes Argon Different? — At its core, Argon is designed to mitigate the prohibitive latency and energy costs associated with persistent…",
+      "2. Bridging the Gap to Real-World Enterprise Utility — The enterprise adoption curve for generative AI has often hit an impasse around reliability and total cost of…",
+      "3. The Competitive Landscape: Google vs. The Field — Argon arrives at an intensely competitive juncture."
+    ],
+    "date": "2026-12-07",
+    "tags": [
+      "AI",
+      "LLMs",
+      "Substack"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 588,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "the-quiet-evolution-of-googles-ai-arsenal",
+        "text": "The Quiet Evolution of Google’s AI Arsenal",
+        "level": 2
+      },
+      {
+        "id": "1-key-architectural-features-what-makes-argon-different",
+        "text": "1. Key Architectural Features: What Makes Argon Different?",
+        "level": 2
+      },
+      {
+        "id": "2-bridging-the-gap-to-real-world-enterprise-utility",
+        "text": "2. Bridging the Gap to Real-World Enterprise Utility",
+        "level": 2
+      },
+      {
+        "id": "3-the-competitive-landscape-google-vs-the-field",
+        "text": "3. The Competitive Landscape: Google vs. The Field",
+        "level": 2
+      },
+      {
+        "id": "final-takeaway",
+        "text": "Final Takeaway",
+        "level": 2
+      },
+      {
+        "id": "continue-reading-on-substack",
+        "text": "Continue Reading on Substack",
+        "level": 2
+      }
+    ],
+    "source": "substack",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "canonicalUrl": "https://celio1878.substack.com/p/the-quiet-evolution-of-googles-ai",
+    "availableLocales": [
+      "en"
+    ]
   },
   {
     "slug": "speakon-mobile-standalone-on-device-ai-neural-tts",
@@ -4428,8 +4837,6 @@
     "date": "2026-08-25",
     "tags": [
       "Data Engineering",
-      "AI",
-      "LLMs",
       "Algorithms",
       "Substack"
     ],
@@ -5056,8 +5463,6 @@
     ],
     "date": "2026-08-06",
     "tags": [
-      "AI",
-      "LLMs",
       "Creator Economy",
       "Substack"
     ],
@@ -5258,8 +5663,6 @@
     ],
     "date": "2026-07-21",
     "tags": [
-      "AI",
-      "LLMs",
       "Algorithms",
       "Substack"
     ],
@@ -5546,7 +5949,6 @@
     "date": "2026-07-11",
     "tags": [
       "Data Engineering",
-      "Algorithms",
       "Substack"
     ],
     "readTimeMinutes": 4,
@@ -6346,7 +6748,7 @@
       "Substack"
     ],
     "readTimeMinutes": 5,
-    "wordCount": 959,
+    "wordCount": 965,
     "indexable": true,
     "headings": [
       {
@@ -6422,8 +6824,6 @@
     "date": "2026-06-30",
     "tags": [
       "Data Engineering",
-      "AI",
-      "LLMs",
       "Substack"
     ],
     "readTimeMinutes": 6,
@@ -7891,8 +8291,6 @@
     "date": "2026-06-20",
     "tags": [
       "Data Engineering",
-      "AI",
-      "LLMs",
       "Substack"
     ],
     "readTimeMinutes": 6,
@@ -9245,7 +9643,6 @@
     "tags": [
       "AI",
       "LLMs",
-      "Algorithms",
       "Leadership",
       "Substack"
     ],

@@ -639,7 +639,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       videonTagline:
         "100% free Apache-2.0 zero-cloud AI video editing & post-production studio (8 recipes, NLE, 1080p60/1440p60).",
       videonDescription:
-        "Apache-2.0 local-first post-production studio (public videon-services repo) uniting a FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager (faster-whisper large-v3-turbo, multimodal qwen3.5:9b CLIP vision, Alembic 0001–0004, real NLE EDL clip/Shorts editing, native QuickTime .MOV HDR-to-SDR, 0-VRAM libvidstab finishing, 7-platform × 8-style Social Thumbnail Studio, OpenTimelineIO .otio / FCPXML / DaVinci Resolve / Kdenlive exports) with 8 declarative Edit Recipes (Coding, Gaming, Talking, Idea, Workout, React PiP, Full-Spectrum Music, 4x Maintenance) and /videon/guide.",
+        "Apache-2.0 local-first post-production studio (public videon-services repo) uniting a functional-first FastAPI + SQLite WAL orchestrator (Alembic 0001–0008, 59 paths / 66 ops + 1 WS, 7-language Kokoro-82M/Piper TTS dubbing, hybrid qwen3.5:9b CLIP Workout Set Deck, Computer Media Explorer, deterministic natural clip ordering) with a 7-bay browser NLE (dedicated 7-language Thumbnails Studio bay, 250ms WebP preview, set-primary preservation), 8 declarative Edit Recipes, 0-VRAM libvidstab, .otio/.fcpxml/.mlt exports, and 11-chapter /videon/guide.",
       videonMeta: "Apache-2.0 Public OSS • Local GPU Studio",
       videonChips: [
         "100% Free Apache-2.0",
@@ -785,7 +785,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
-        "This external Substack article is displayed in its original English edition. All 38 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+        "This external Substack article is displayed in its original English edition. All 41 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
       tldrTitle: "Key Takeaways (TL;DR)",
       tldrBadge: "Summary",
       exploreTopicsTitle: "Explore Engineering Pillars",
@@ -923,8 +923,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           badge: "02 · GOVERNANCE & RAG",
           title: "Air-Gapped RAG & Deterministic CI",
-          desc: "Replacing opaque cloud wrappers with verifiable retrieval (<2 ms BM25 + 3-gram grounding), <20KB persistent memory governance, zero-leak security gates, and 5-pillar $0 CI/CD across every repository.",
-          tags: ["RagOn", "MemOn", "Gitleaks v8.30", "actionlint"],
+          desc: "Replacing opaque cloud wrappers with verifiable retrieval (<2 ms BM25 + 3-gram grounding), <20KB MemOn governance, functional-first <= 100 LOC AST rules (Laws 6–8), and 5-pillar $0 CI/CD across 22 repositories.",
+          tags: ["RagOn", "MemOn", "AST <= 100 LOC", "Gitleaks v8.30"],
         },
         {
           badge: "03 · DATA & LAKEHOUSES",
@@ -935,7 +935,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           badge: "04 · EDGE SSR & PRODUCTS",
           title: "Domain-Sliced Edge SSR & Delivery",
-          desc: "Unifying 10 isolated products inside a zero-backend React Router Edge SSR portal pinned to gru1 with strict gzip bundle budgets, AST-verified EN/PT-BR parity, and autonomous child backends.",
+          desc: "Unifying 10 isolated products inside a zero-backend React Router Edge SSR portal pinned to gru1 with strict gzip bundle budgets, functional-first modular code, AST-verified EN/PT-BR parity, and 6-step release delivery.",
           tags: ["React 19", "React Router 7/8", "TypeScript", "Expo SDK 58"],
         },
       ],
@@ -946,7 +946,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         badge: "UMBRELLA VENTURE STUDIO · ALDEON.APP",
         title: "Aldeon Platform",
         summary:
-          "Consolidated zero-backend React Router 7 Edge SSR gateway in gru1 uniting 10 tenant-isolated products under TypeScript 7, Biome, bun:test, AST-verified bilingual i18n, and strict route bundle budgets.",
+          "Consolidated zero-backend React Router 7 Edge SSR gateway in gru1 uniting 10 tenant-isolated products under TypeScript 7, Biome, bun:test, functional-first <= 100 LOC Laws 6–8, AST-verified bilingual i18n, and strict route bundle budgets.",
         exploreVentures: "View All Ventures",
         visitAldeon: "Visit aldeon.app",
       },
@@ -963,7 +963,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           badge: "Local Video AI",
           name: "VideOn",
           summary:
-            "Apache-2.0 AI video editor v0.2 with 8 declarative Edit Recipes (RECIPE_REGISTRY), real browser NLE EDL, .MOV HDR, multimodal qwen3.5:9b vision, 0-VRAM libvidstab & 7-platform Social Thumbnails.",
+            "Apache-2.0 AI video editor v0.2 with 7-bay browser NLE, 7-language Kokoro-82M/Piper dubbing, CLIP Workout Set Deck, Computer Media Explorer, 7-language Thumbnails Studio bay, and Alembic 0008 natural ordering.",
         },
         {
           slug: "swango",
@@ -1065,7 +1065,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "What technical blueprints and Academy courses does Célio Vieira publish?",
           answer:
-            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 106 technical articles (including 38 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, VideOn v0.2 local-first AI video editing (8 recipes, NLE EDL, .MOV HDR, 7-platform Social Thumbnail Studio), PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 7 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
+            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 111 technical articles (including 41 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, VideOn v0.2 local-first AI video editing (7 bays, 7-language Kokoro-82M/Piper dubbing, Workout Set Deck, Media Explorer, 7-language Thumbnails Studio bay, Alembic 0008 ordering), Aldeon Laws 6–8 functional-first <= 100 LOC AST governance across 22 repos, PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 7 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
       collaborateTitle: "Collaboration Focus",
@@ -1359,7 +1359,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       videonTagline:
         "Estúdio zero-cloud Apache-2.0 100% gratuito de edição e pós-produção de vídeo (8 receitas, NLE, 1080p60/1440p60).",
       videonDescription:
-        "Estúdio de pós-produção local-first Apache-2.0 (repositório público videon-services) unindo FastAPI + SQLite WAL + Stage Manager de VRAM para RTX 3070 8GB (faster-whisper large-v3-turbo, visão CLIP multimodal qwen3.5:9b, Alembic 0001–0004, edição NLE EDL real de clipes/Shorts, ingestão nativa QuickTime .MOV HDR para SDR, acabamento 0-VRAM libvidstab, Estúdio Social de Thumbnails 7 plataformas × 8 estilos e exportações .otio / FCPXML / DaVinci Resolve / Kdenlive) a 8 Receitas declarativas (Código, Gameplay, Conversa, Ideia, Treino, React PiP, Música full-spectrum e Manutenção 4x) e /videon/guide.",
+        "Estúdio de pós-produção local-first Apache-2.0 (repositório público videon-services) unindo orquestrador funcional FastAPI + SQLite WAL (Alembic 0001–0008, 59 rotas / 66 operações + 1 WS, dublagem TTS Kokoro-82M/Piper em 7 idiomas, Workout Set Deck híbrido qwen3.5:9b CLIP, Explorador de Mídia e ordenação natural determinística) a um Studio NLE web de 7 baías (baía dedicada Thumbnails Studio em 7 idiomas, preview WebP 250ms, preservação set-primary), 8 Receitas declarativas, acabamento 0-VRAM libvidstab, exports .otio/.fcpxml/.mlt e guia /videon/guide com 11 capítulos.",
       videonMeta: "Apache-2.0 OSS Público • Estúdio GPU Local",
       videonChips: [
         "100% Gratuito Apache-2.0",
@@ -1504,7 +1504,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
-        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 38 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 41 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
       tldrTitle: "Pontos-Chave (TL;DR)",
       tldrBadge: "Resumo",
       exploreTopicsTitle: "Explorar Pilares de Engenharia",
@@ -1642,8 +1642,8 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           badge: "02 · GOVERNANÇA & RAG",
           title: "RAG Air-Gapped & CI Determinístico",
-          desc: "Substituindo wrappers opacos por recuperação verificável (BM25 + 3-gramas em <2 ms), governança de memória <20KB, travas zero-leak e CI de 5 pilares a $0 em todo repositório.",
-          tags: ["RagOn", "MemOn", "Gitleaks v8.30", "actionlint"],
+          desc: "Substituindo wrappers opacos por recuperação verificável (BM25 + 3-gramas em <2 ms), governança MemOn <20KB, regras AST funcionais <= 100 LOC (Leis 6–8) e CI de 5 pilares a $0 em 22 repositórios.",
+          tags: ["RagOn", "MemOn", "AST <= 100 LOC", "Gitleaks v8.30"],
         },
         {
           badge: "03 · DADOS & LAKEHOUSES",
@@ -1654,7 +1654,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           badge: "04 · EDGE SSR & PRODUTOS",
           title: "Edge SSR Fatiado & Entrega Completa",
-          desc: "Unificando 10 produtos isolados em um portal React Router Edge SSR zero-backend em gru1 com orçamentos estritos de bundle gzip, paridade EN/PT-BR via AST e backends autônomos.",
+          desc: "Unificando 10 produtos isolados em um portal React Router Edge SSR zero-backend em gru1 com orçamentos estritos de bundle gzip, código modular funcional, paridade EN/PT-BR via AST e entrega em 6 passos.",
           tags: ["React 19", "React Router 7/8", "TypeScript", "Expo SDK 58"],
         },
       ],
@@ -1665,7 +1665,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         badge: "ESTÚDIO DE VENTURES · ALDEON.APP",
         title: "Plataforma Aldeon",
         summary:
-          "Gateway consolidado zero-backend em React Router 7 Edge SSR (gru1) unindo 10 produtos isolados com TypeScript 7, Biome, bun:test, i18n bilíngue verificado por AST e orçamento estrito de bundle.",
+          "Gateway consolidado zero-backend em React Router 7 Edge SSR (gru1) unindo 10 produtos isolados com TypeScript 7, Biome, bun:test, Leis 6–8 funcionais <= 100 LOC, i18n bilíngue verificado por AST e orçamento estrito de bundle.",
         exploreVentures: "Ver Todas as Ventures",
         visitAldeon: "Acessar aldeon.app",
       },
@@ -1682,7 +1682,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           badge: "IA de Vídeo Local",
           name: "VideOn",
           summary:
-            "Editor de vídeo IA Apache-2.0 v0.2 com 8 Receitas declarativas (RECIPE_REGISTRY), NLE EDL real no navegador, .MOV HDR, visão multimodal qwen3.5:9b, libvidstab 0-VRAM e Thumbnails para 7 plataformas.",
+            "Editor de vídeo IA Apache-2.0 v0.2 com Studio NLE de 7 baías, dublagem Kokoro-82M/Piper em 7 idiomas, Workout Set Deck CLIP, Explorador de Mídia, baía Thumbnails Studio e ordenação natural Alembic 0008.",
         },
         {
           slug: "swango",
@@ -1784,7 +1784,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
-            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 106 artigos técnicos (incluindo 38 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), edição e pós-produção local de vídeo no VideOn v0.2 (8 receitas, NLE EDL, .MOV HDR, Estúdio Social de Thumbnails para 7 plataformas), publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 7 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 111 artigos técnicos (incluindo 41 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), edição e pós-produção local de vídeo no VideOn v0.2 (7 baías, dublagem Kokoro-82M/Piper em 7 idiomas, Workout Set Deck, Explorador de Mídia, baía Thumbnails Studio em 7 idiomas, ordenação Alembic 0008), governança AST funcional <= 100 LOC das Leis 6–8 em 22 repos, publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 7 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
         },
       ],
       collaborateTitle: "Frentes de Colaboração",

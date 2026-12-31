@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-shifting-sands-of-computational"
-headings: ["Quantum Computing: When Memory Rewrites the Rules of Efficiency","The Classical Dichotomy Challenged","The Vanishing Gap: The Role of Coherent Memory","Implications for Quantum Algorithm Design","Classical Graph Theory: Refining Shortest Paths for a Connected World","The $n$-Pairs Shortest Paths Problem","Building on Benchmarks: Improved Approximations","The Enduring Importance of Refined Graph Algorithms","Symbolic Computation: Elegant Bounds for Deterministic Solutions","Factoring Powers of Sparse Multivariate Polynomials","The Power of a Precise Sparsity Bound","Mathematical Insights into Robust Algorithms","The Enduring Quest for Algorithmic Mastery","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-hype-deconstructing-the"
-headings: ["The Global AI Wave: More Than Just Interface Deep","The Brain of the Agent: Unpacking the ReAct Loop","Context Conundrums: Balancing Long vs. Short Models","The Pragmatic Path: Determinism Over Agents for Structured Tasks","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

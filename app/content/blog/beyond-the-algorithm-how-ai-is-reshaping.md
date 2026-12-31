@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-algorithm-how-ai-is-reshaping"
-headings: ["The Intelligent Core: AI's Foundational Impact on Decision-Making","The \"Knives Out\" Analogy: Bayesian Inference in Action","The Engineering Underpinnings: Refining Intelligent Systems","Optimizing Document Intelligence with Cross-Encoder Rerankers","Streamlining GraphRAG with Proxy-Pointer RAG Techniques","AI in Action: Transforming Critical Sectors Today","Revolutionizing Healthcare: The Boston Children's Success Story","Accelerating Innovation in Software Development","Fortifying Global Health Security: OpenAI's Rosalind Biodefense","The Unfolding Horizon: AI's Promise for Societal Good","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

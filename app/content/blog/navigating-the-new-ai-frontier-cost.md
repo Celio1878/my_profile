@@ -1,7 +1,7 @@
 ---
 title: "Navigating the New AI Frontier: Cost Optimization, Resilient Pipelines, and Enterprise Adoption"
 slug: "navigating-the-new-ai-frontier-cost"
-description: "From local LLMs on a Mac Mini to OpenAI's global initiatives, the landscape of AI deployment is rapidly evolving, demanding innovative solutions for scalability, reliability, and safety."
+description: "From local LLMs on a Mac Mini to OpenAI's global initiatives, the landscape of AI deployment is rapidly evolving, demanding innovative solutions for…"
 excerpt: "The exhilarating pace of AI innovation often overshadows a critical, yet less glamorous, aspect of deployment: operational costs. As developers and enterprises increasingly integrate Large Language Models (LLMs) into their products and…"
 date: "2026-06-17"
 tags: ["Data Engineering","AI","LLMs","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/navigating-the-new-ai-frontier-cost"
-headings: ["The Era of Scrutinized AI Spending: Why Operational Costs are Paramount","The Mac Mini Revolution: Local LLMs for Lean Operations","Beyond Costs: Building Resilient AI Agent Pipelines","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

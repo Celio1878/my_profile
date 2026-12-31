@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-model-precision-engineering"
-headings: ["The Unyielding Demand for Precision in AI Engineering","Mitigating the “Confidently Wrong” LLM: A Core Challenge","The Non-Negotiable Role of Prompt Guardrails","RAG's Radical Evolution: Beyond Text to Comprehensive Document Intelligence","Vision LLMs Unlock New Dimensions of Understanding","The Hidden Costs of Orchestration: Navigating Infrastructure Complexity","GPU Time-Slicing on Kubernetes: Unveiling Microarchitectural Bottlenecks","Accelerating Innovation: Optimizing the Model Development Loop","Structured Evaluation with Workbenches like olmo-eval","Deep Profiling for Significant Efficiency Gains","New Models Designed for Developers: Enhancing the Toolkit","The Path Forward: What's Your Biggest Bottleneck?","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

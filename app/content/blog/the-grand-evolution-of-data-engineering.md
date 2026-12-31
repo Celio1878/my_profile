@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-grand-evolution-of-data-engineering"
-headings: ["The New Horizon of Data Engineering","The Lakehouse Architecture: Unifying Data's Dual Nature","Real-time Streaming: From Niche to Operational Imperative","Apache Spark: The Enduring Workhorse of Data Processing","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

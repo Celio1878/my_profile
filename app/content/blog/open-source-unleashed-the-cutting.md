@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/open-source-unleashed-the-cutting"
-headings: ["The Future of AI: Smarter Agents and Robust Frameworks","DietrichGebert/ponytail: The 'Lazy Senior Dev' AI Agent","vercel/eve: Building Advanced AI Agents with Vercel's Prowess","Web Utility and Digital Preservation","tamnd/kage: Shadowing Websites for Offline Accessibility","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

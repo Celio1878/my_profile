@@ -1,7 +1,7 @@
 ---
 title: "Deep Dive: Transforming Ideas into Modular Architecture"
 slug: "deep-dive-transforming-ideas-into"
-description: "# Deep Dive: Transforming Ideas into Modular Architecture"
+description: "Welcome back to another edition of my newsletter. Today, let's explore a subject that lies at the core of all resilient software architectures: modularity…"
 excerpt: "Welcome back to another edition of my newsletter. Today, let's explore a subject that lies at the core of all resilient software architectures: modularity and complete backend-frontend boundary segregation."
 date: "2026-05-31"
 tags: ["Architecture","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/deep-dive-transforming-ideas-into"
-headings: ["The Challenge","The Solution","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

@@ -1,17 +1,16 @@
 ---
 title: "Unpacking the Latest Algorithmic Frontiers: From Fairness Paradoxes to Turbocharged Derandomization"
 slug: "unpacking-the-latest-algorithmic"
-description: "A deep dive into recent breakthroughs in complexity theory, fair division, and efficient algorithm design, revealing both fundamental limitations and powerful new capabilities."
+description: "A deep dive into recent breakthroughs in complexity theory, fair division, and efficient algorithm design, revealing both fundamental limitations and…"
 excerpt: "The world of theoretical computer science is a dynamic arena where abstract concepts meet tangible impact. From the fundamental limits of fair resource allocation to the ingenious constructions of highly efficient computational tools…"
 date: "2026-07-21"
-tags: ["AI","LLMs","Algorithms","Substack"]
+tags: ["Algorithms","Substack"]
 wordCount: 1307
 readTime: "7 min read"
 source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/unpacking-the-latest-algorithmic"
-headings: ["The Elegance and Evolution of Data Structures and Algorithms","The Elusive Ideal: Fair and Efficient Division with Submodular Valuations","Defining Fairness and Efficiency","The Challenge of Submodular Valuations","A Definitive, Negative Answer","The Complexity of Existence","Turbocharging Derandomization: Breakthroughs in Pseudorandom Generators","What are PRGs?","Advancing PRGs for Permutation Read-Once Branching Programs","Expanding the Reach of Efficient Graph Algorithms: The Dominating Set Problem","The Power of FPT Algorithms","Extending a Powerful Algorithmic Framework","The Continuous Evolution of Computer Science","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

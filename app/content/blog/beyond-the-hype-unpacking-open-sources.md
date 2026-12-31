@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Hype: Unpacking Open Source's Quiet Revolution in Dev, AI, and Web"
 slug: "beyond-the-hype-unpacking-open-sources"
-description: "From universal converters to CPU-powered AI and delightful web crafts, the open-source community is redefining what's possible, one ingenious project at a time."
+description: "From universal converters to CPU-powered AI and delightful web crafts, the open-source community is redefining what's possible, one ingenious project at a…"
 excerpt: "The relentless pace of technological advancement often leaves us breathless, but it's in the vibrant, collaborative world of open source where the true pulse of innovation beats loudest. This isn't just about incremental improvements…"
 date: "2026-08-07"
 tags: ["AI","LLMs","Open Source","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-hype-unpacking-open-sources"
-headings: ["The New Frontier of Developer Productivity – Streamlining Workflows","Universal Document Conversion: firecrawl/anydoc","AI's Lean Revolution – Accessibility, Efficiency, and Native Performance","Democratizing Trillion-Parameter AI on a Single CPU: FareedKhan-dev/kimi-k3-in-c","Beyond Raw Power – Crafting Unique AI Applications and Experiences","Refining AI-Generated Human-like Text: KKKKhazix/human-writing","Interactive 3D Anatomy with AI Insights: thebuggeddev/anatomy","The Art of Digital Craftsmanship – Unexpected Delights in Web Development","A Zero-Dependency Digital Cicada: imsai-sh/zhuzhiliao","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

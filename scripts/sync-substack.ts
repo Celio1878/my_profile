@@ -302,25 +302,44 @@ const PROTECTED_SLUGS = new Set([
   "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
   "videon-browser-nle-mov-hdr-social-thumbnail-studio",
   "videon-eight-declarative-recipes-react-music-maintenance",
+  "videon-seven-language-local-dubbing-workout-set-deck-explorer",
+  "videon-multilingual-thumbnails-studio-deterministic-ordering",
+  "aldeon-functional-first-100-loc-ast-governance-22-repos",
 ]);
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {
-  console.log("Fetching Substack posts from API (paginated)...");
+  console.log("Fetching Substack posts from API (cursor-paginated)...");
   const all: SubstackPost[] = [];
   const limit = 50;
-  for (let offset = 0; offset < 1000; offset += limit) {
-    const res = await fetch(
-      `https://celio1878.substack.com/api/v1/posts?limit=${limit}&offset=${offset}`,
-    );
+  let cursor: string | null = null;
+  for (let pageIndex = 0; pageIndex < 20; pageIndex++) {
+    const url = cursor
+      ? `https://celio1878.substack.com/api/v1/posts?limit=${limit}&cursor=${encodeURIComponent(cursor)}`
+      : `https://celio1878.substack.com/api/v1/posts?limit=${limit}`;
+    const res = await fetch(url);
     if (!res.ok) {
-      throw new Error(`Substack API returned ${res.status} at offset ${offset}`);
+      throw new Error(`Substack API returned ${res.status} on page ${pageIndex + 1}`);
     }
-    const page: unknown = await res.json();
-    if (!Array.isArray(page)) {
-      throw new Error("Unexpected Substack API response shape (expected an array)");
+    const payload: unknown = await res.json();
+    let page: SubstackPost[];
+    let nextCursor: string | null = null;
+    if (Array.isArray(payload)) {
+      page = payload as SubstackPost[];
+    } else if (
+      payload &&
+      typeof payload === "object" &&
+      Array.isArray((payload as { posts?: unknown }).posts)
+    ) {
+      const obj = payload as { posts: SubstackPost[]; nextCursor?: string | null };
+      page = obj.posts;
+      nextCursor = typeof obj.nextCursor === "string" && obj.nextCursor ? obj.nextCursor : null;
+    } else {
+      throw new Error("Unexpected Substack API response shape (expected posts array)");
     }
-    all.push(...(page as SubstackPost[]));
-    if (page.length < limit) break;
+    if (page.length === 0) break;
+    all.push(...page);
+    if (!nextCursor) break;
+    cursor = nextCursor;
   }
   console.log(`Fetched ${all.length} total posts from Substack.`);
 

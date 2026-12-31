@@ -1,7 +1,7 @@
 ---
 title: "The Evolving Engineer: Navigating AI, Specialization, and the New Leadership Mandate"
 slug: "the-evolving-engineer-navigating-03a"
-description: "AI isn't just changing tools; it's fundamentally redefining roles, demanding a potent blend of profound technical mastery and strategic influence from tomorrow's engineering leaders."
+description: "AI isn't just changing tools; it's fundamentally redefining roles, demanding a potent blend of profound technical mastery and strategic influence from…"
 excerpt: "The engineering career landscape is undergoing a seismic shift, driven by technological acceleration, market recalibration, and an unprecedented demand for robust, scalable solutions. The days of linear career paths and static skill…"
 date: "2026-06-14"
 tags: ["AI","LLMs","Leadership","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-evolving-engineer-navigating-03a"
-headings: ["AI: Busier, Not Just More Productive","The New Mandate: Deep Technical Skills & Strategic Influence","AI Labs Outcompeting Big Tech for Top Talent","Decline of Native Mobile & Traditional Frontend Roles","The Engineering Manager Position is Splitting","Architectural Robustness is Paramount","The Kelsey Hightower Archetype: Technical Mastery as Strategic Influence","Scaling Leadership: Hard Skills Meet Crucial Soft Skills","Evolving Your Engineering Career Strategy for the Future","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

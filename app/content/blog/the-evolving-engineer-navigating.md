@@ -1,7 +1,7 @@
 ---
 title: "The Evolving Engineer: Navigating AI, Leadership, and the New Architecture of Influence"
 slug: "the-evolving-engineer-navigating"
-description: "From deep code to broad impact, the engineering career path demands a powerful blend of technical mastery, strategic foresight, and nuanced leadership in an AI-driven world."
+description: "From deep code to broad impact, the engineering career path demands a powerful blend of technical mastery, strategic foresight, and nuanced leadership in an…"
 excerpt: "The landscape of engineering careers is undergoing a profound metamorphosis, far beyond incremental changes. We are witnessing a fundamental redefinition of what it means to be a successful engineer. The traditional trajectory, often…"
 date: "2026-06-13"
 tags: ["AI","LLMs","Leadership","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-evolving-engineer-navigating"
-headings: ["The Shifting Sands of Engineering Careers","AI: A Catalyst for Transformation, Not Just Automation","The Productivity Paradox: Busier, Not Better?","The New Talent Frontier: AI Labs vs. Big Tech","Reshaping Leadership: The \"Great Flattening\" and Evolving EM Roles","The Bifurcation of Engineering Management","Beyond Code: The Ascendance of Influence and Architecture","The Kelsey Hightower Blueprint: People-Centric Technology","Architectural Foresight: The Bedrock of Resilience","Navigating the AI Frontier: Model Governance and Routing","The Pillars of Enduring Impact: Adaptability, Mastery, and Leadership","Your Strategy for Future Influence","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

@@ -1,7 +1,7 @@
 ---
 title: "Navigating the New Frontier: Critical Engineering Challenges in Advanced AI Systems"
 slug: "navigating-the-new-frontier-critical"
-description: "From LLMOps to Intelligent Agents, the path to production-ready AI is paved with innovation and complex hurdles. We dissect the cutting-edge advancements and the paramount engineering challenges defining the next era of AI."
+description: "From LLMOps to Intelligent Agents, the path to production-ready AI is paved with innovation and complex hurdles. We dissect the cutting-edge advancements…"
 excerpt: "The exhilarating pace of Artificial Intelligence innovation continues unabated, but the spotlight is rapidly shifting from groundbreaking research to the intricate challenges of deploying these advanced capabilities into robust…"
 date: "2026-06-22"
 tags: ["AI","LLMs","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/navigating-the-new-frontier-critical"
-headings: ["Introduction: The Maturing Landscape of AI Engineering","The Core Pillars: LLMOps, RAG, and Agent Orchestration","Key Advancements and Their Engineering Implications","RAG Architectures: Precision, Personalization, and User Experience","Model Optimization: Beyond LoRA – The New Frontiers of Fine-Tuning","Scalable Models: Democratizing Advanced AI Capabilities","Intelligent Agent Orchestration: Self-Verifying and Robust Systems","Agent Security: Mitigating Risks in Autonomous Systems (The \"MosaicLeaks\" Scenario)","Data Engineering for AI: The Unsung Hero of Performance","The Critical Engineering Challenges Ahead","Conclusion: An Era of Responsible Innovation","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

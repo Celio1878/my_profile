@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-stack-leading-engineering"
-headings: ["The Enduring Core of Engineering Leadership","AI's Tectonic Shift: Opportunity and Obstacle","The Double-Edged Sword of AI-Accelerated Development","Strategic Leadership: Slowing Down to Speed Up","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

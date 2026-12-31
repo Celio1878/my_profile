@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-authors-new-frontier-navigating"
-headings: ["The Unstoppable Rise of the Creator Economy for Authors","Reclaiming the Narrative: Direct-to-Reader Platforms","Navigating the Modern Publishing Labyrinth","The Non-Negotiable Imperative: Clarity on Your Target Readership","The Evolving Ecosystem of Author Tools: Innovation at Your Fingertips","🔹 BookFunnel's WooCommerce Plugin: Streamlining Direct Sales","🚀 The Book Carbon Calculator: Aligning with Reader Values","💡 Kindle's \"Story So Far\" Feature (AI-Powered): A Glimpse into the Future of Reading","Building Your Author Brand and Deepening Reader Connections in the New Era","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

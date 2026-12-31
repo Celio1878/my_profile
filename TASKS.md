@@ -257,6 +257,12 @@
 - [x] Wired favicon & icon links across `app/root.tsx`, `public/manifest.json`, `app/routes/feed-json.tsx`, and `vercel.json` cache headers (leaving `nav.tsx` untouched and keeping `/me.jpeg` strictly for portraits & OG cards).
 - [x] Redesigned `/about` & `/pt/about` (`app/routes/about.tsx` + `app/lib/profile-translations.ts`) with role badge + terminal handles, 3-paragraph 2026 bio (replacing legacy `ComfyUI`), dynamic 4-card Impact Snapshot, 4-pillar Local-First Architecture Thesis, Aldeon umbrella lead card + 10 individual product cards in a 5×2 grid (splitting Pack & TATU Design), and Collaboration Focus tracks above official channels.
 
+### Phase 30: Late-Dec Aldeon Sync, Laws 6–8 Structure Gate, Cursor Substack Sync & 3 Bilingual Blueprints (2026-12-31)
+- [x] Validated & aligned `aldeon/speakon/services` workflows (`branches: [develop, main]`, 2-space YAML, `actionlint`, `gitleaks`, 48 CPU tests); synced `aldeon/videon/services` (`ARCHITECTURE.md`, `README.md`), `aldeon/docs` (`API.md` 59 paths / 66 ops, `ARCHITECTURE.md` Alembic `0008` + functional VRAM handle, `USER_GUIDE.md` 7 bays, `ECOSYSTEM_MEMORY.md`), and `aldeon/app` (`/videon/guide` functional VRAM reference).
+- [x] Adopted Aldeon Engineering Laws 6–8 in `RULES.md` & `AGENTS.md`, added `scripts/validate-structure.ts` (`<= 100` LOC, functional-first) + `scripts/structure-legacy-caps.json` ratchet, and wired `bun run audit:structure` into `.github/workflows/ci.yml`.
+- [x] Migrated `scripts/sync-substack.ts` from deprecated `offset` pagination to `cursor` pagination (`70` Substack dispatches synced, `0` pruned).
+- [x] Authored 3 new bilingual Engineering Blueprints (`videon-seven-language-local-dubbing-workout-set-deck-explorer`, `videon-multilingual-thumbnails-studio-deterministic-ordering`, `aldeon-functional-first-100-loc-ast-governance-22-repos`) -> `111` total articles (`41` native EN/pt-BR + `70` Substack), updated `ventures.ts`, `profile-translations.ts`, `topics.ts`, `academy.ts`, `tags.ts`, `smoke-ssr.ts`, OG cards, and root docs.
+
 ---
 
 ## Future Roadmap & Backlog

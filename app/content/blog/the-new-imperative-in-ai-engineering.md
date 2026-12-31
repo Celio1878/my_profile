@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-new-imperative-in-ai-engineering"
-headings: ["The Paradigm Shift: From Model Prowess to Production-Ready AI","Engineering Agentic Systems: Mastering \"Tail Control\" and Predictability","Strategic Model Selection: Small Specialists vs. Frontier Giants","Optimizing the LLM Production Pipeline: Tools and Techniques","High-Throughput, Low-Latency Inference","Accelerating Transformer Fine-Tuning","Hybrid Models and Domain-Specific Optimization","The Future of AI Engineering: Balancing Innovation with Reliability","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

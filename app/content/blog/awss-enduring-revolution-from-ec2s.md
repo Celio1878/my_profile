@@ -1,7 +1,7 @@
 ---
 title: "AWS's Enduring Revolution: From EC2's Genesis to Glue 6.0's FinOps Future"
 slug: "awss-enduring-revolution-from-ec2s"
-description: "Celebrating two decades of EC2, AWS continues to redefine cloud computing with custom silicon, evolving deployment models, and groundbreaking releases like AWS Glue 6.0, all while fostering the next generation of cloud innovators."
+description: "Celebrating two decades of EC2, AWS continues to redefine cloud computing with custom silicon, evolving deployment models, and groundbreaking releases like…"
 excerpt: "It's hard to believe it's been two decades since Amazon EC2 first landed, igniting a revolution that fundamentally reshaped how businesses consume and deploy technology. What began as a simple service offering virtual servers on demand…"
 date: "2026-08-27"
 tags: ["AWS","Cloud","Data Engineering","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/awss-enduring-revolution-from-ec2s"
-headings: ["Two Decades of Disruption: The Enduring Legacy of EC2 and AWS Innovation","From Virtual Servers to Custom Silicon: The Hardware Edge","EC2's Evolution: Beyond the Instance","Driving Efficiency and Performance: A Deep Dive into AWS Glue 6.0","Modernizing the Data Lake: Key Features of Glue 6.0","The FinOps Imperative: 30% Cost Savings Explained","The Human Element: Investing in the Next Generation of Cloud Innovators","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

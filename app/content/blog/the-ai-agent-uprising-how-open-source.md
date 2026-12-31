@@ -1,7 +1,7 @@
 ---
 title: "The AI Agent Uprising: How Open Source is Catalyzing a New Era of Development and Discovery"
 slug: "the-ai-agent-uprising-how-open-source"
-description: "From foundational frameworks to specialized research tools, a new wave of GitHub projects is demonstrating the transformative power of AI agents, fundamentally altering how we build, automate, and innovate."
+description: "From foundational frameworks to specialized research tools, a new wave of GitHub projects is demonstrating the transformative power of AI agents…"
 excerpt: "The technological landscape is in constant flux, but few shifts have felt as profound and rapid as the rise of AI agents. These autonomous entities, capable of understanding, reasoning, planning, and acting, are no longer confined to…"
 date: "2026-06-22"
 tags: ["AI","LLMs","Open Source","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-ai-agent-uprising-how-open-source"
-headings: ["Introduction: The Agent-Driven Revolution in Open Source","Pioneering the Agent Framework: Vercel's eve","A Structured Approach to Agent Development","Local Intelligence: Empowering Developers with rebel0789/codexpro","Transforming Developer Workflows","The Apprenticeship Model: Iterative Learning with Forsy-AI/agent-apprenticeship","Building a Collective AI Intelligence","Specialized Insight: The Precision of lyra81604/zhengxi-views","Verifiable Research in the Age of AI","Beyond the Code: The Broader Implications of Agent-Driven Open Source","A Paradigm Shift in Development and Research","Challenges and The Road Ahead","Engage with the Future","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

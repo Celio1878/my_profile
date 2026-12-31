@@ -1,7 +1,7 @@
 ---
 title: "The AI Tsunami: Navigating Breakthroughs in Healthcare, Enterprise, and Core Infrastructure"
 slug: "the-ai-tsunami-navigating-breakthroughs"
-description: "From life-saving diagnostics to foundational compiler upgrades and critical data pipelines, the latest wave of AI innovation demands strategic foresight and robust engineering."
+description: "From life-saving diagnostics to foundational compiler upgrades and critical data pipelines, the latest wave of AI innovation demands strategic foresight and…"
 excerpt: "Artificial Intelligence continues its relentless march forward, transcending mere technological advancement to fundamentally reshape industries, solve complex challenges, and redefine what's possible. The past few weeks alone have…"
 date: "2026-06-20"
 tags: ["Data Engineering","AI","LLMs","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-ai-tsunami-navigating-breakthroughs"
-headings: ["The Unstoppable Momentum of Artificial Intelligence","AI's Transformative Impact in Healthcare: A New Era of Diagnosis and Intelligence","GPT-5.5 Instant: Elevating Clinical Intelligence","OpenAI's Breakthrough in Rare Genetic Diseases","Enterprise AI: Scaling Adoption with Strategic Controls","ChatGPT Enterprise: Empowering IT and Finance","The Engine Beneath the Hood: Foundational AI Technology Advancements","Python 3.14 and the JIT Compiler Revolution","Real-Time AI: Custom GStreamer Plugins for NVIDIA DeepStream","The Unsung Heroes: Data Engineering and Architectural Foresight","Tackling Core Data Engineering Challenges","The Portability Problem in ETL Pipelines","Beyond Execution: The Imperative of Careful Architectural Planning","The Road Ahead: Strategic Choices for the AI Future","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

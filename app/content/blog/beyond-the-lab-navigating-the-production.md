@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-lab-navigating-the-production"
-headings: ["The Pillars of Production AI: Reliability and Control","The Power of Structured Outputs: JSON Mode","Dynamic Interaction: The Rise of Function Calling","Building Truly Agentic Systems: Evaluation is Everything","The Challenge of Agentic Evaluation","Benchmarking Open Models in the Real World","The Imperative of Security and Privacy","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

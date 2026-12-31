@@ -105,6 +105,10 @@ export const TOPICS: TopicHub[] = [
       "nle",
       "opentimelineio",
       "rtx 3070",
+      "dubbing",
+      "multilingual",
+      "thumbnails",
+      "ordering",
     ],
     aboutEntities: [
       { name: "Artificial Intelligence", sameAs: "https://www.wikidata.org/wiki/Q11660" },
@@ -245,6 +249,9 @@ export const TOPICS: TopicHub[] = [
       "quantum",
       "typescript",
       "system",
+      "functional",
+      "governance",
+      "code quality",
     ],
     aboutEntities: [
       { name: "Amazon Web Services", sameAs: "https://www.wikidata.org/wiki/Q456157" },

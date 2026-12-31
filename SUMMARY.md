@@ -387,3 +387,12 @@
 
 - [x] **Homepage, `/ventures` & Footer/About (`ventures.tsx`, `ventures-index.tsx`, `footer.tsx`, `about.tsx`):** Fixed broken 404 `express-app-builder` GitHub link → `https://github.com/Celio1878/nodejs_appbuilder`; added `Mobile Repo` / `Services Repo` buttons on SwanGo & PostHub cards, PostHub `Credentials Manual` button, SwanGo v2 Deep-Dive link, and `https://aldeon.app/open-source` CTAs; added 9-repo **Open-Source Repositories & Clone Quickstarts** grid with 1-click `git clone` copy on `/ventures`, plus subtle `my_profile` (MIT) links in `footer.tsx` and `about.tsx`.
 - [x] **SEO, GEO & Smoke Parity (`app/lib/seo.ts`, `llms.tsx`, `llms-full.tsx`, `tests/seo.test.ts`, `scripts/smoke-ssr.ts`):** Updated `ALDEON_SAME_AS`, `codeRepository`, `12`-item `buildVenturesItemListNode`, `llms.txt`, `llms-full.txt`, EN/PT-BR dictionaries, and SSR smoke assertions; all format, lint, typecheck, test, content audit, build, SEO audit, and smoke gates pass.
+
+---
+
+### Session 33 (Current) — Phase 30: Late-Dec Aldeon Sync, Laws 6–8 Structure Validator, Cursor Substack Sync & 3 Bilingual Blueprints
+
+- [x] **Cross-Repo Aldeon Sync:** Aligned `aldeon/speakon/services` workflows (`f7b58b3`), updated `aldeon/videon/services` `ARCHITECTURE.md` & `README.md` (`3691efd`), reconciled `aldeon/docs/videon/{API,ARCHITECTURE,USER_GUIDE}.md` & `ECOSYSTEM_MEMORY.md` (`19bd344`), and updated `aldeon/app` `/videon/guide` to functional `create_vram_stage_manager` (`7babb94`).
+- [x] **Aldeon Laws 6–8 & CI Structure Gate:** Added Laws 6–8 to `RULES.md` & `AGENTS.md`, created `scripts/validate-structure.ts` (`<= 100` LOC, functional-first) + `scripts/structure-legacy-caps.json` legacy ratchet, added `"audit:structure"` to `package.json`, and wired it into `.github/workflows/ci.yml`.
+- [x] **Substack Cursor Pagination & 3 New Bilingual Blueprints:** Fixed `scripts/sync-substack.ts` for Substack's cursor API (`70` dispatches synced); published EN + `pt-BR` blueprints for VideOn 7-language dubbing/Workout Set Deck/Media Explorer, VideOn 7-language Thumbnails Studio bay & Alembic `0008` ordering, and Aldeon Laws 6–8 AST governance (`111` total articles / `41` bilingual blueprints).
+- [x] **Portfolio, Topics, Academy, OG Assets & Root Docs:** Synced `ventures.ts`, `profile-translations.ts`, `topics.ts`, `academy.ts`, `tags.ts`, `smoke-ssr.ts`, `CONTEXT.md`, `MEMORY.md` (`< 20 KB`), `README.md`, and `TASKS.md`, regenerated compiled blog JSONs and OG cards, and passed the full 10-gate + security CI suite.

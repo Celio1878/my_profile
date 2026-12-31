@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-ai-revolution-accelerates-from"
-headings: ["Introduction: AI's Unstoppable Momentum","Transforming Software Development with AI-Native Tools","AI with Direct Project Access: A Developer's Game Changer","Automating Prompt Engineering with DSPy","Enhancing User Experience: The Dawn of Personalized AI","ChatGPT's Memory: A Step Towards Contextual Intelligence","Enterprise AI: Redefining Software Delivery and Culture","Endava's Blueprint for an AI-Native Enterprise","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

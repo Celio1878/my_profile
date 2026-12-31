@@ -1,7 +1,7 @@
 ---
 title: "AWS Unveils Next-Gen Compute and AI: A Paradigm Shift for Cloud Architecture and FinOps"
 slug: "aws-unveils-next-gen-compute-and"
-description: "From Lambda MicroVMs redefining serverless to Blackwell-powered EC2 G7 instances and an AI-first future, AWS's latest innovations demand a strategic re-evaluation of your cloud strategy."
+description: "From Lambda MicroVMs redefining serverless to Blackwell-powered EC2 G7 instances and an AI-first future, AWS's latest innovations demand a strategic…"
 excerpt: "The cloud computing landscape is in a perpetual state of evolution, and AWS continues to set the pace. Recent announcements, particularly from the AWS Summit New York City, signal a significant leap forward, introducing primitives that…"
 date: "2026-06-23"
 tags: ["AWS","Cloud","Data Engineering","AI","LLMs","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/aws-unveils-next-gen-compute-and"
-headings: ["The Serverless Revolution: AWS Lambda MicroVMs and the New Era of Isolation","Unleashing Peak Performance: EC2 G7 Instances with NVIDIA Blackwell GPUs","AWS Summit NYC: A Glimpse into the Future Ecosystem","AI at the Forefront: Dr. Swami Sivasubramanian's Vision","Global Reach and Local Presence: Expanding the AWS Footprint","Optimizing Value: A Commitment to Cost Reductions","The Strategic Impact: Reshaping Your Cloud Blueprint and FinOps Strategies","Conclusion: Innovate, Optimize, Secure","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

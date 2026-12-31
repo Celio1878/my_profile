@@ -163,6 +163,8 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     tags: ["Ollama", "OpenCode", "Qwen 3.5", "Qwen3-Coder", "Hardware"],
     relatedBlogSlugs: [
       "local-ai-coding-stack-ollama-opencode-qwen3",
+      "videon-seven-language-local-dubbing-workout-set-deck-explorer",
+      "videon-multilingual-thumbnails-studio-deterministic-ordering",
       "speakon-mobile-standalone-on-device-ai-neural-tts",
       "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
       "aldeon-local-first-ai-playbook-desktop-web-mobile",
@@ -212,6 +214,7 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
     tags: ["RagOn", "MemOn", "BM25", "Security", "Agents"],
     relatedBlogSlugs: [
       "ragon-air-gapped-zero-leak-rag-studio",
+      "aldeon-functional-first-100-loc-ast-governance-22-repos",
       "on-memory-deterministic-ai-engineering-governance",
       "on-device-content-intelligence-rag-critic-mobile-vlm",
       "mastering-gemini-models-in-antigravity-agy",
@@ -406,6 +409,8 @@ export const ACADEMY_LESSONS: AcademyLesson[] = [
       "aldeon-local-first-ai-playbook-desktop-web-mobile",
       "videon-eight-declarative-recipes-react-music-maintenance",
       "videon-browser-nle-mov-hdr-social-thumbnail-studio",
+      "videon-multilingual-thumbnails-studio-deterministic-ordering",
+      "aldeon-functional-first-100-loc-ast-governance-22-repos",
     ],
   },
   {

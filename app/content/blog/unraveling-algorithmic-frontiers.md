@@ -1,7 +1,7 @@
 ---
 title: "Unraveling Algorithmic Frontiers: From Online Games to NP-Hard Graph Problems"
 slug: "unraveling-algorithmic-frontiers"
-description: "New research illuminates optimal strategies for sequential decisions, pushes boundaries on complex network challenges, and tightens bounds on fundamental graph structures, all while hinting at the very limits of computation."
+description: "New research illuminates optimal strategies for sequential decisions, pushes boundaries on complex network challenges, and tightens bounds on fundamental…"
 excerpt: "The world of algorithms and data structures is a perpetual playground for the sharpest minds in computer science and mathematics. Each year brings a fresh wave of discoveries, refining our understanding of what’s computable, how…"
 date: "2026-07-01"
 tags: ["Algorithms","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/unraveling-algorithmic-frontiers"
-headings: ["The Elegance of Sequential Decisions: Online Monotone Array Completion","Optimal Strategy Unveiled","Broader Implications","Navigating Constrained Networks: The Bounded-Degree Traveling Salesman Problem","Feasibility: A Harder Hurdle Than Optimality","New Algorithms and Approximations","Unpacking Graph Structures: Tight Bounds for d-Clique Packing","The Power of Parameterized Complexity","A Provably Tight Algorithmic Bound","Bridging Theory and Limits","The Enduring Quest for Algorithmic Insight","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

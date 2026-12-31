@@ -237,6 +237,47 @@ const checks: Check[] = [
     includes: ['<html lang="pt-BR"', "RECIPE_REGISTRY", "build_atempo_filter", "stage_warm"],
   },
   {
+    name: "VideOn 7-language dubbing & Workout Set Deck blueprint renders cleanly",
+    path: "/blog/videon-seven-language-local-dubbing-workout-set-deck-explorer",
+    status: 200,
+    includes: ["Kokoro-82M", "SavedFolder", "NotoSansCJK", "0007_saved_folders"],
+  },
+  {
+    name: "Portuguese VideOn 7-language dubbing & Workout Set Deck blueprint renders cleanly",
+    path: "/pt/blog/videon-seven-language-local-dubbing-workout-set-deck-explorer",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "Kokoro-82M", "SavedFolder", "NotoSansCJK"],
+  },
+  {
+    name: "VideOn Thumbnails Studio bay & deterministic ordering blueprint renders cleanly",
+    path: "/blog/videon-multilingual-thumbnails-studio-deterministic-ordering",
+    status: 200,
+    includes: ["0008_media_and_clip_ordering", "clip_id_map", "ClipOrderToolbar", "set-primary"],
+  },
+  {
+    name: "Portuguese VideOn Thumbnails Studio bay & ordering blueprint renders cleanly",
+    path: "/pt/blog/videon-multilingual-thumbnails-studio-deterministic-ordering",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "0008_media_and_clip_ordering", "clip_id_map", "set-primary"],
+  },
+  {
+    name: "Aldeon Laws 6-8 functional-first <=100 LOC AST governance blueprint renders cleanly",
+    path: "/blog/aldeon-functional-first-100-loc-ast-governance-22-repos",
+    status: 200,
+    includes: ["validate_structure.py", "validate-structure.ts", "create_vram_stage_manager"],
+  },
+  {
+    name: "Portuguese Aldeon Laws 6-8 governance blueprint renders cleanly",
+    path: "/pt/blog/aldeon-functional-first-100-loc-ast-governance-22-repos",
+    status: 200,
+    includes: [
+      '<html lang="pt-BR"',
+      "validate_structure.py",
+      "validate-structure.ts",
+      "create_vram_stage_manager",
+    ],
+  },
+  {
     name: "PostHub v2 zero-cloud desktop orchestrator blueprint renders in EN and PT-BR",
     path: "/blog/posthub-v2-zero-cloud-local-first-desktop-orchestrator",
     status: 200,

@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-dual-mandate-of-modern-engineering"
-headings: ["The Non-Negotiable Technical Edge: Why Leaders Must Stay Deeply Technical","Mastering the Modern Software Delivery Landscape","Navigating the AI Frontier in Software Development","Architecting for Resilience in an Unpredictable World","The Scaling Power of High-Impact Soft Skills: Cultivating Human Potential","Building Resilient and Empowered Teams","Driving a Culture of Continuous Improvement and Innovation","Navigating the Nuances of AI's Human Impact","Leading Through Organizational Change and Alignment","The Balancing Act: Synthesizing Technical Depth with Human Acumen","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

@@ -214,6 +214,7 @@ export const VENTURES: VentureSpec[] = [
       ],
     },
     relatedBlueprintSlugs: [
+      "aldeon-functional-first-100-loc-ast-governance-22-repos",
       "ragon-air-gapped-zero-leak-rag-studio",
       "on-memory-deterministic-ai-engineering-governance",
       "enterprise-rag-with-local-llms",
@@ -259,6 +260,7 @@ export const VENTURES: VentureSpec[] = [
       ],
     },
     relatedBlueprintSlugs: [
+      "aldeon-functional-first-100-loc-ast-governance-22-repos",
       "on-memory-deterministic-ai-engineering-governance",
       "mastering-gemini-models-in-antigravity-agy",
       "antigravity-agy-commands-complete-guide",
@@ -593,23 +595,25 @@ export const VENTURES: VentureSpec[] = [
       },
     ],
     problemSolved: {
-      en: "Creator video editors force a bad tradeoff: either hand raw screen recordings, voiceovers, camera .MOV clips, and gym footage to expensive cloud SaaS tools with subscription lock-in, or manually scrub hours of timeline silence and render by hand. VideOn v0.2 keeps 100% of transcription, multimodal AI planning, real NLE clip editing, 1080p60/1440p60 FFmpeg Deliver, and 7-platform Social Thumbnail generation running locally on an 8 GB consumer GPU under Apache-2.0.",
+      en: "Creator video editors force a bad tradeoff: either hand raw screen recordings, voiceovers, camera .MOV clips, and gym footage to expensive cloud SaaS tools with subscription lock-in, or manually scrub hours of timeline silence and render by hand. VideOn v0.2 keeps 100% of transcription, 7-language local dubbing, multimodal AI planning, real NLE clip editing, 1080p60/1440p60 FFmpeg Deliver, and 7-language Thumbnails Studio running locally on an 8 GB consumer GPU under Apache-2.0.",
       "pt-BR":
-        "Editores de vídeo tradicionais impõem um dilema ruim: enviar gravações de tela, voz, arquivos .MOV e treinos para SaaS caros na nuvem com lock-in de assinatura, ou decupar horas de silêncio manualmente. O VideOn v0.2 executa 100% da transcrição, planejamento multimodal com IA, edição NLE real, entrega FFmpeg 1080p60/1440p60 e geração de thumbnails para 7 plataformas localmente em uma GPU de 8 GB sob licença Apache-2.0.",
+        "Editores de vídeo tradicionais impõem um dilema ruim: enviar gravações de tela, voz, arquivos .MOV e treinos para SaaS caros na nuvem com lock-in de assinatura, ou decupar horas de silêncio manualmente. O VideOn v0.2 executa 100% da transcrição, dublagem local em 7 idiomas, planejamento multimodal com IA, edição NLE real, entrega FFmpeg 1080p60/1440p60 e Thumbnails Studio em 7 idiomas localmente em uma GPU de 8 GB sob licença Apache-2.0.",
     },
     architectureHighlights: {
       en: [
-        "Loopback FastAPI + SQLite WAL orchestrator (Alembic 0001–0004) with RTX 3070 8 GB sequential VRAM Stage Manager (faster-whisper large-v3-turbo, multimodal qwen3.5:9b CLIP vision, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
-        "8 declarative Edit Recipes via RECIPE_REGISTRY (Coding, Gaming, Talking, Idea, Workout, React PiP, Full-Spectrum Music with 30 Hz HPF & zero afftdn, and Maintenance with 2x–4x chained-atempo timelapses) plus 8 .cube LUTs and native QuickTime .MOV HDR-to-SDR ingestion.",
-        "Real browser NLE EDL engine (split, trim, reorder, speed, transitions, overlays, Shorts CRUD), 0-VRAM finishing (afftdn/adeclick, 2-pass libvidstab), 7-platform × 8-style Social Thumbnail Studio with Smart Keyframe Picker, and OpenTimelineIO (.otio), FCPXML, & Kdenlive (.mlt) exports (64 pytest cases).",
+        "Functional-first FastAPI + SQLite WAL orchestrator (Alembic 0001–0008, 59 REST paths / 66 ops + 1 WS, AST-verified via scripts/validate_structure.py) with create_vram_stage_manager sequential RTX 3070 8 GB stages (faster-whisper large-v3-turbo, Kokoro-82M + MIT Piper 7-language TTS dubbing, multimodal qwen3.5:9b CLIP vision, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
+        "8 declarative Edit Recipes via RECIPE_REGISTRY, 8 .cube LUTs, QuickTime .MOV HDR-to-SDR ingestion, 6-phase hybrid CLIP Workout Set Deck with bounded 1-decoder inline review, Computer Media Explorer (SavedFolder, bounded deep search, shell=False native pickers, --lan 403 lockdown), and deterministic Alembic 0008 natural ordering (PATCH /assets/reorder, clip_id_map, ClipOrderToolbar).",
+        "7-bay browser NLE Studio (including dedicated 7-language Thumbnails Studio bay with 250ms WebP preview, English-leak auto-repair, reusable anti-text AI backdrops, and set-primary export preservation), 0-VRAM finishing (afftdn/adeclick, 2-pass libvidstab), 11-chapter /videon/guide, and ordered .otio/.fcpxml/.mlt exports (99/99 pytest cases).",
       ],
       "pt-BR": [
-        "Orquestrador local FastAPI + SQLite WAL via loopback (Alembic 0001–0004) com Stage Manager sequencial de VRAM para RTX 3070 8 GB (faster-whisper large-v3-turbo, visão CLIP multimodal qwen3.5:9b, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
-        "8 Receitas declarativas via RECIPE_REGISTRY (Código, Gameplay, Conversa, Ideia, Treino, React PiP, Música full-spectrum com HPF 30 Hz e zero afftdn, e Manutenção com timelapses atempo 2x–4x), 8 LUTs .cube e ingestão nativa QuickTime .MOV HDR para SDR.",
-        "Motor NLE EDL real no navegador (split, trim, reordenação, velocidade, transições, overlays e CRUD de Shorts), acabamento 0-VRAM (afftdn/adeclick, libvidstab 2-pass), Estúdio Social de Thumbnails (7 plataformas × 8 estilos) com Smart Keyframe Picker e exports .otio, FCPXML e .mlt (64 testes pytest).",
+        "Orquestrador local funcional FastAPI + SQLite WAL (Alembic 0001–0008, 59 rotas REST / 66 operações + 1 WS, validado por AST em scripts/validate_structure.py) com create_vram_stage_manager sequencial para RTX 3070 8 GB (faster-whisper large-v3-turbo, dublagem TTS Kokoro-82M + MIT Piper em 7 idiomas, visão CLIP qwen3.5:9b, Sana Sprint 0.6B / FLUX.1-schnell NF4).",
+        "8 Receitas declarativas via RECIPE_REGISTRY, 8 LUTs .cube, ingestão QuickTime .MOV HDR para SDR, Workout Set Deck híbrido CLIP em 6 fases com revisão inline de 1 decoder, Explorador de Mídia (SavedFolder, busca profunda limitada, seletor nativo shell=False, bloqueio --lan 403) e ordenação natural Alembic 0008 (PATCH /assets/reorder, clip_id_map, ClipOrderToolbar).",
+        "Studio NLE web de 7 baías (incluindo baía dedicada Thumbnails Studio em 7 idiomas com preview WebP 250ms, reparo de vazamento em inglês, fundos IA anti-texto e preservação set-primary), acabamento 0-VRAM (afftdn/adeclick, libvidstab 2-pass), guia /videon/guide com 11 capítulos e exports .otio/.fcpxml/.mlt ordenados (99/99 testes pytest).",
       ],
     },
     relatedBlueprintSlugs: [
+      "videon-multilingual-thumbnails-studio-deterministic-ordering",
+      "videon-seven-language-local-dubbing-workout-set-deck-explorer",
       "videon-eight-declarative-recipes-react-music-maintenance",
       "videon-browser-nle-mov-hdr-social-thumbnail-studio",
       "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",

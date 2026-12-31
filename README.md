@@ -7,7 +7,7 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 ## 🚀 Vision & Objectives
 
 - **The Aldeon Ecosystem:** Showcase **Aldeon** (`aldeon.app`) as the umbrella venture studio alongside 10 active child products:
-  - **VideOn:** 100% free Apache-2.0 local-first AI video editing & post-production studio (`aldeon.app/videon`) — 8 declarative Edit Recipes, NLE EDL clip/Shorts editor, `.MOV` HDR ingestion, multimodal `qwen3.5:9b` vision, 7-platform Social Thumbnail Studio, `1080p60`/`1440p60`, `.otio`/`.fcpxml`/`.mlt`.
+  - **VideOn:** 100% free Apache-2.0 local-first AI video editing & post-production studio (`aldeon.app/videon`) — 7-bay browser NLE (dedicated 7-language Thumbnails Studio bay), 7-language Kokoro-82M/Piper TTS dubbing, 8 declarative Edit Recipes, hybrid CLIP Workout Set Deck, Computer Media Explorer, Alembic `0001–0008` deterministic ordering, `1080p60`/`1440p60`, `.otio`/`.fcpxml`/`.mlt`, and 11-chapter `/videon/guide`.
   - **SpeakOn:** 100% free open-source private English fluency tutor (`aldeon.app/speakon`) + standalone on-device Expo SDK 58 mobile app.
   - **SwanGo:** B3-first financial control & market intelligence ([aldeon.app/swango](https://aldeon.app/swango)) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
   - **RagOn:** 100% free air-gapped zero-leak RAG studio ([aldeon.app/rag-on](https://aldeon.app/rag-on)).
@@ -29,7 +29,7 @@ A modern, high-performance web platform showcasing Célio Vieira's commercial ve
 - `/` & `/pt` — **Flagship Showcase:** Value proposition hero, Aldeon Ecosystem vector cards, core capabilities, and latest insights preview.
 - `/ventures` & `/ventures/:slug` (+ `/pt/*`) — **Aldeon Venture Case Studies:** Bilingual production architecture pages for all 10 Aldeon products.
 - `/topics` & `/topics/:slug` (+ `/pt/*`) — **Topic Pillar Hubs:** Curated hubs for Applied AI & RAG, Data Lakehouses, Distributed Cloud, and Cross-Platform Engineering.
-- `/blog` & `/blog/:slug` (+ `/pt/*`) — **Knowledge Hub & Article Reader:** 106 compiled articles (38 bilingual EN/pt-BR native blueprints + 68 Substack dispatches) with Shiki syntax highlighting, `#tldr`, JSON-LD, and real 404s.
+- `/blog` & `/blog/:slug` (+ `/pt/*`) — **Knowledge Hub & Article Reader:** 111 compiled articles (41 bilingual EN/pt-BR native blueprints + 70 Substack dispatches) with Shiki syntax highlighting, `#tldr`, JSON-LD, and real 404s.
 - `/academy` & `/academy/:slug` (+ `/pt/*`) — **YouTube Video Academy:** 4 curriculum tracks and 8 bilingual lessons with click-to-play privacy-first facade.
 - `/about` & `/pt/about` — **Founder Manifesto & Architecture Hub:** Terminal identity & live impact snapshot, 4-pillar Local-First Architecture Thesis, Aldeon lead card + 10 individual product cards (5×2 grid), operating principles, FAQPage quick answers, collaboration focus, and direct contact channels.
 - `/sitemap.xml`, `/rss.xml` (`/pt/rss.xml`), `/feed.json` (`/pt/feed.json`), `/llms.txt` (`/.well-known/llms.txt`), `/llms-full.txt` — Bilingual SEO & GEO discovery endpoints.
@@ -78,6 +78,7 @@ bun run content:build
 bun run lint          # ESLint, zero warnings
 bun run typecheck     # React Router typegen + tsc
 bun run format:check  # Prettier
+bun run audit:structure # Laws 7-8 functional-first + <=100 LOC check
 bun run test          # Vitest suite (47 tests)
 bun run audit:content # Corpus + compiled index integrity
 bun run build         # Production client + SSR bundles

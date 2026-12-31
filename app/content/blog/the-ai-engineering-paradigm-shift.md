@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/the-ai-engineering-paradigm-shift"
-headings: ["The New Frontier of AI Engineering: From Lab to Lived Reality","Pillars of Modern LLMOps and RAG Architectures: Addressing the Operational Imperative","Resource Optimization: The Scarcity and Strategy of Compute","Agent Orchestration: Beyond Code Generation","Planetary-Scale Pipelines: AI at Unprecedented Scope","The Imperative of Operational Excellence and Seamless Integration","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

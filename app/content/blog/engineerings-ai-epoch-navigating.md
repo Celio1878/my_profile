@@ -1,7 +1,7 @@
 ---
 title: "Engineering's AI Epoch: Navigating Trust, Expertise, and the New Leadership Imperative"
 slug: "engineerings-ai-epoch-navigating"
-description: "The rapid ascent of AI is reshaping software engineering, demanding a pivot from raw output to building trust, honing deep technical skills, and fostering nuanced leadership to unlock the future of innovation."
+description: "The rapid ascent of AI is reshaping software engineering, demanding a pivot from raw output to building trust, honing deep technical skills, and fostering…"
 excerpt: "We stand at the precipice of a transformative era in software engineering. The seismic shifts brought about by artificial intelligence are not merely optimizing existing workflows; they are fundamentally redefining the very essence of…"
 date: "2026-07-02"
 tags: ["AI","LLMs","Leadership","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/engineerings-ai-epoch-navigating"
-headings: ["A Pivotal Moment for the Modern Engineer","Trust: The New Engineering Currency","The Irreplaceable Core: Deep Technical Expertise","Emerging Disciplines and Critical Challenges in the AI-Powered World","Token Hygiene: The New Frontier of Efficiency","The Confidence Gap: Shipping AI-Generated Code to Production","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

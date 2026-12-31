@@ -1,7 +1,7 @@
 ---
 title: "Beyond the Prompt: Steering LLMs with Latent Control and Mechanistic Interpretability"
 slug: "beyond-the-prompt-steering-llms-with"
-description: "The evolution of AI interaction is accelerating, moving from surface-level prompt engineering to direct, deep control over neural networks, unlocking a new era of intelligent agents."
+description: "The evolution of AI interaction is accelerating, moving from surface-level prompt engineering to direct, deep control over neural networks, unlocking a new…"
 excerpt: "For the past few years, the narrative around large language models (LLMs) has been dominated by the art and science of prompt engineering. It’s been a fascinating, often surprising journey, as researchers and practitioners alike…"
 date: "2026-06-30"
 tags: ["AI","LLMs","Substack"]
@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-prompt-steering-llms-with"
-headings: ["The Shifting Sands of LLM Control: From Instructions to Intervention","Prompt Engineering: The Foundational Layer","Advanced Prompting Strategies","Beyond Prompts: Unveiling Mechanistic Interpretability","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  

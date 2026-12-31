@@ -11,7 +11,6 @@ source: "substack"
 lang: "en"
 author: "Célio Vieira"
 canonicalUrl: "https://celio1878.substack.com/p/beyond-the-hype-the-unseen-depths"
-headings: ["The Invisible Foundations: Mathematics in AI's Core","Unveiling Spectral Bias in Neural Networks","The Power of Fundamental Mathematical Corrections","The Rise of Agentic AI and Multi-Model Orchestration","Agentic Reinforcement Learning and Open Source Momentum","Emergent Control in Complex AI Economies","Ethics, Safety, and the Enterprise Imperative","The Escalating Stakes of AI Safety and Ethical Deployment","Crafting Robust Enterprise AI: Content Safety and LLMOps","The Balancing Act","Continue Reading on Substack"]
 ---
 
 > **Originally published on Substack Publication.**  
