@@ -13,6 +13,7 @@
     "content:build": "bun run scripts/build-blog.ts",
     "assets:build": "bun run scripts/build-assets.ts",
     "audit:content": "bun run scripts/audit-content.ts",
+    "audit:structure": "bun run scripts/validate-structure.ts",
     "audit:seo": "bun run scripts/audit-seo.ts",
     "perf:budget": "bun run scripts/perf-budget.ts",
     "smoke": "bun run scripts/smoke-ssr.ts",
