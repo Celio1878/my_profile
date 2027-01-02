@@ -7,9 +7,9 @@
 - **Primary Focus:** Applied AI & Data/Lakehouses, backed by Distributed Architecture and Full-Stack Product Engineering.
 - **Umbrella Venture:** **Aldeon** (`aldeon.app`), an autonomous venture studio and multi-product technology ecosystem.
 - **Ventures & Products (10 Live):**
-  - **VideOn:** 100% free Apache-2.0 local-first AI video editing & post-production studio (`127.0.0.1:8030`, 8 declarative recipes via `RECIPE_REGISTRY`, real browser NLE EDL engine, `.MOV` HDR→SDR, multimodal `qwen3.5:9b`, `faster-whisper large-v3-turbo`, 0-VRAM `libvidstab`, 7-platform Social Thumbnail Studio, `64` pytest cases) on [aldeon.app/videon](https://aldeon.app/videon).
-  - **SpeakOn:** 100% free open-source (Apache-2.0) private English fluency tutor (`aldeon.app/speakon`) + standalone on-device Expo SDK 58 mobile app (`llama.rn`, `whisper.rn`, `react-native-sherpa-onnx` 8 neural voice packs, adaptive Silero VAD).
-  - **SwanGo v2:** 100% free Apache-2.0 zero-cloud local-first financial control & market intelligence (`dbt-duckdb` 20-model warehouse, `49/49` dbt tests, SQLite WAL, Ollama) on [aldeon.app/swango](https://aldeon.app/swango) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
+  - **VideOn:** 100% free Apache-2.0 local-first AI video editing & post-production studio (`127.0.0.1:8030`, 7 studio bays, 7-language dubbing/thumbnails, 8 declarative recipes via `RECIPE_REGISTRY`, browser NLE EDL engine, `.MOV` HDR→SDR, `qwen3.5:9b`, `faster-whisper large-v3-turbo`, 0-VRAM `libvidstab`, Alembic `0001–0008`, `60` paths / `67` ops, `105` pytest) on [aldeon.app/videon](https://aldeon.app/videon).
+  - **SpeakOn:** 100% free open-source (Apache-2.0) private English fluency tutor (`aldeon.app/speakon`, Studio Bento UI, 14-voice Kokoro TTS, `reply_length` & Story Engine, `audio_retention_days` hygiene, Alembic `0001–0006`, `60` paths / `63` ops, `78` pytest) + standalone on-device Expo SDK 58 mobile app (`llama.rn`, `whisper.rn`, `react-native-sherpa-onnx` 8 neural voice packs, adaptive Silero VAD).
+  - **SwanGo v2.1/v2.2:** 100% free Apache-2.0 zero-cloud local-first financial control, Brazilian Tax Reform CBS v2 sync & market intelligence (`dbt-duckdb` 49 build nodes, SQLite WAL, AES-256-GCM backups, `53` paths / `57` ops, `43` pytest, Ollama) on [aldeon.app/swango](https://aldeon.app/swango) + **SwanGo Mobile** (Expo SDK 58 + GPU Skia + Dual Local AI).
   - **RagOn:** 100% free air-gapped zero-leak RAG studio (`<2ms` BM25 + 3-gram X-Ray, corpus auditor, 7-file CLI) on [aldeon.app/rag-on](https://aldeon.app/rag-on).
   - **MemOn (formerly OnMemory):** AI engineering memory governance protocol (`<20KB`, `init-mem-on.mjs`) on [aldeon.app/mem-on](https://aldeon.app/mem-on).
   - **HandSpeak:** 3D Libras translation, A–Z & 0–10 WebGL tutor, Gemini 3.8 Flash & P2P video on [aldeon.app/handspeak](https://aldeon.app/handspeak).
@@ -34,7 +34,7 @@
 - **Interactive Background:** HTML5 Canvas dot-matrix vector grid with mouse flashlight effect.
 - **Brand Imagery:** Pure vector icons with `/me.jpeg` as brand logo, favicon, and author avatar. Zero external screenshot image dependencies.
 - **Framework:** React Router 8 multi-page architecture with React 19 and Tailwind CSS v4.
-- **Blog Engine:** Build-time pipeline (`scripts/build-blog.ts` + `scripts/lib/markdown.ts`): `marked` v18 + Shiki (dual themes) + `sanitize-html` → `app/content/generated/index.json` + lazy per-slug HTML JSONs (`106` posts: `38` native bilingual + `68` Substack).
+- **Blog Engine:** Build-time pipeline (`scripts/build-blog.ts` + `scripts/lib/markdown.ts`): `marked` v18 + Shiki (dual themes) + `sanitize-html` → `app/content/generated/index.json` + lazy per-slug HTML JSONs (`113` posts: `43` native bilingual + `70` Substack).
 - **Internationalization:** Strictly English (`en`) and Brazilian Portuguese (`pt-BR`) with binary toggle.
 - **Package Manager:** **Bun** only.
 
@@ -396,3 +396,11 @@
 - [x] **Aldeon Laws 6–8 & CI Structure Gate:** Added Laws 6–8 to `RULES.md` & `AGENTS.md`, created `scripts/validate-structure.ts` (`<= 100` LOC, functional-first) + `scripts/structure-legacy-caps.json` legacy ratchet, added `"audit:structure"` to `package.json`, and wired it into `.github/workflows/ci.yml`.
 - [x] **Substack Cursor Pagination & 3 New Bilingual Blueprints:** Fixed `scripts/sync-substack.ts` for Substack's cursor API (`70` dispatches synced); published EN + `pt-BR` blueprints for VideOn 7-language dubbing/Workout Set Deck/Media Explorer, VideOn 7-language Thumbnails Studio bay & Alembic `0008` ordering, and Aldeon Laws 6–8 AST governance (`111` total articles / `41` bilingual blueprints).
 - [x] **Portfolio, Topics, Academy, OG Assets & Root Docs:** Synced `ventures.ts`, `profile-translations.ts`, `topics.ts`, `academy.ts`, `tags.ts`, `smoke-ssr.ts`, `CONTEXT.md`, `MEMORY.md` (`< 20 KB`), `README.md`, and `TASKS.md`, regenerated compiled blog JSONs and OG cards, and passed the full 10-gate + security CI suite.
+
+---
+
+### Session 34 (Current) — Phase 31: Ecosystem-Wide Ground-Truth Sync & 2 New Bilingual Blueprints (2027-01-02)
+
+- [x] **2 New Bilingual Blueprints (`113` total / `43` native EN+`pt-BR`):** Authored `swango-v2-1-brazilian-tax-reform-cbs-sync-aes-gcm-vault` (CBS v2 `apuracao-cbs`, `swango.backup.v2`, `NT 2025.002-RTC`) and `speakon-studio-bento-adaptive-story-engine-storage-hygiene` (`X-SpeakOn-Fallback`, `audio_retention_days`, `alembic_helpers.py`).
+- [x] **Helper Extraction for Law 8 Zero-Growth Ratchet:** Extracted `scripts/lib/protected-slugs.ts` (`43` native slugs) and `scripts/lib/smoke-blueprint-checks.ts` (`<= 100` LOC each) to keep `sync-substack.ts` and `smoke-ssr.ts` under legacy caps.
+- [x] **Full Portfolio & Cross-Ecosystem Sync:** Updated `seo.ts` (`8`→`10` products), `ventures.ts`, `ventures.tsx`, `ventures-index.tsx`, `profile-translations.ts`, `topics.ts`, `tags.ts`, `README.md`, `CONTEXT.md`, `MEMORY.md`, `SUMMARY.md`, and `TASKS.md` alongside central `aldeon/docs/`, `aldeon/app/`, and 10 child subrepo `README.md` files.

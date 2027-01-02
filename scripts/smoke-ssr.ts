@@ -1,12 +1,7 @@
-/**
- * SSR smoke test — boots the production server and verifies critical
- * rendering, SEO and routing behavior. Run after `bun run build`:
- *
- *   bun run smoke
- *
- * Exits non-zero on any failed assertion.
- */
+/** SSR smoke test — boots the production server and verifies critical rendering, SEO & routing.
+ *  Run after `bun run build`: `bun run smoke`. Exits non-zero on any failed assertion. */
 import { spawn } from "node:child_process";
+import { LATEST_BLUEPRINT_SMOKE_CHECKS } from "./lib/smoke-blueprint-checks";
 
 const PORT = Number(process.env.SMOKE_PORT || 3100);
 const BASE = `http://localhost:${PORT}`;
@@ -22,6 +17,7 @@ interface Check {
 }
 
 const checks: Check[] = [
+  ...LATEST_BLUEPRINT_SMOKE_CHECKS,
   {
     name: "home renders with a single title and an h1",
     path: "/",

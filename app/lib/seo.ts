@@ -854,8 +854,8 @@ export function buildVenturesIndexGraph(locale: SupportedLocale) {
           ? "Estudos de Caso Aldeon — Célio Vieira"
           : "Aldeon Venture Case Studies — Célio Vieira",
         description: isPt
-          ? "Arquitetura de produção dos 8 produtos Aldeon desenvolvidos por Célio Vieira."
-          : "Production architecture case studies across all 8 Aldeon products engineered by Célio Vieira.",
+          ? "Arquitetura de produção dos 10 produtos Aldeon desenvolvidos por Célio Vieira."
+          : "Production architecture case studies across all 10 Aldeon products engineered by Célio Vieira.",
         author: { "@id": PERSON_ID },
         about: { "@id": ALDEON_ID },
         isPartOf: { "@id": WEBSITE_ID },

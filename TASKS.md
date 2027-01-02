@@ -263,6 +263,11 @@
 - [x] Migrated `scripts/sync-substack.ts` from deprecated `offset` pagination to `cursor` pagination (`70` Substack dispatches synced, `0` pruned).
 - [x] Authored 3 new bilingual Engineering Blueprints (`videon-seven-language-local-dubbing-workout-set-deck-explorer`, `videon-multilingual-thumbnails-studio-deterministic-ordering`, `aldeon-functional-first-100-loc-ast-governance-22-repos`) -> `111` total articles (`41` native EN/pt-BR + `70` Substack), updated `ventures.ts`, `profile-translations.ts`, `topics.ts`, `academy.ts`, `tags.ts`, `smoke-ssr.ts`, OG cards, and root docs.
 
+### Phase 31: Ecosystem-Wide Ground-Truth Sync & 2 New Bilingual Blueprints (2027-01-02)
+- [x] Authored 2 new bilingual Engineering Blueprints (`swango-v2-1-brazilian-tax-reform-cbs-sync-aes-gcm-vault`, `speakon-studio-bento-adaptive-story-engine-storage-hygiene`) -> `113` total articles (`43` native EN/pt-BR + `70` Substack).
+- [x] Extracted `scripts/lib/protected-slugs.ts` and `scripts/lib/smoke-blueprint-checks.ts` (`<= 100` LOC each) to satisfy Law 8 legacy caps on `sync-substack.ts` and `smoke-ssr.ts`.
+- [x] Synced `seo.ts` (`8`→`10` products), `ventures.ts`, `ventures.tsx`, `ventures-index.tsx`, `profile-translations.ts`, `topics.ts`, `tags.ts`, and root docs (`README.md`, `CONTEXT.md`, `MEMORY.md`, `SUMMARY.md`, `TASKS.md`).
+
 ---
 
 ## Future Roadmap & Backlog

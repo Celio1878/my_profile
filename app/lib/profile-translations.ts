@@ -500,16 +500,16 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       cloudInfraBadge: "Cloud Infrastructure",
       speakonTitle: "SpeakOn",
       speakonTagline:
-        "100% free open-source local-first Voice AI language tutor & Mandarin Studio across Web, Desktop & Mobile.",
+        "100% free open-source Studio Bento Voice AI tutor, adaptive Story mode & Mandarin Studio across Web, Desktop & Mobile.",
       speakonDescription:
-        "Apache-2.0 open-source voice AI tutor pairing a zero-backend React Router 7 web studio + desktop FastAPI GPU orchestrator (faster-whisper, Ollama, Kokoro-82M, Piper, Silero VAD) with a 100% standalone on-device Expo SDK 58 mobile app (llama.rn, whisper.rn, Sherpa-ONNX neural voice packs, adaptive VAD) and offline Mandarin Studio (stroke-order canvas, DTW lookup, graded readers, FSRS).",
-      speakonMeta: "Apache-2.0 OSS • Desktop + Mobile",
+        "Apache-2.0 voice AI tutor pairing a Studio Bento web console + desktop FastAPI GPU orchestrator (14-voice Kokoro-82M, Piper anti-poisoning, adaptive Reply Length/Story mode, 14-turn memory, Listening Blind Mode, /api/storage 150 MB LRU hygiene, Alembic 0001–0006) with standalone Expo SDK 58 mobile (llama.rn, whisper.rn, 8 neural voice packs) and Mandarin Studio.",
+      speakonMeta: "Apache-2.0 OSS • Studio Bento + Mobile",
       speakonChips: [
-        "llama.rn + whisper.rn",
-        "Kokoro-82M & Piper Neural TTS",
-        "Adaptive Silero VAD",
+        "Studio Bento + Debrief",
+        "14-Voice Kokoro + Piper",
+        "Story & Blind Mode",
+        "/api/storage (150 MB LRU)",
         "Mandarin Studio + FSRS",
-        "Expo SDK 58 + SQLite WAL",
         "$0 / 100% Local AI",
       ],
       desktopSetupApp: "Desktop Setup",
@@ -518,16 +518,16 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       githubServicesRepo: "Services Repo",
       swangoTitle: "SwanGo",
       swangoTagline:
-        "Zero-cloud Apache-2.0 dbt-duckdb Medallion warehouse, Ollama/WebGPU AI & local ML Workbench.",
+        "Zero-cloud Apache-2.0 dbt-duckdb finance, Brazilian Tax Reform (CBS v2 sync), AES-256-GCM vault & local ML.",
       swangoDescription:
-        '100% free zero-cloud financial data engineering, interactive dashboards, local AI & ML workbench across Web, Desktop Loopback (127.0.0.1:8020), and Expo SDK 58 Mobile 1.0.0 (public Apache-2.0 swango-services & swango-mobile repos with gitleaks & zero-PII CI): embedded 20-model dbt-duckdb warehouse (49/49 tests) + read-only SQL Workbench, Ollama (100/100 Numeric & CVM Res. 20 Critic) & WebGPU copilots, scikit-learn & Browser-TS ML Lab, "Can I Buy?" CDI NPV, DARF 6015, and stateless #v1= share links.',
-      swangoMeta: "Apache-2.0 Public OSS • dbt-duckdb + ML",
+        "100% free zero-cloud financial intelligence across Web, Desktop (127.0.0.1:8020, 53 OpenAPI paths), and Expo SDK 58 Mobile 1.0.0 (swango-services & swango-mobile): dbt-duckdb (49 build nodes), Brazilian Tax Reform hub (/swango/tax-reform & guide, EC 132/2023 & LC 214/2025, Receita Federal apuracao-cbs v2 sync, NT 2025.002-RTC NF-e XML check), R$ 20k DARF rebalancing, AES-256-GCM .swango.enc vault, RAG X-Ray, ML Lab, and #v1= share links.",
+      swangoMeta: "Apache-2.0 OSS • dbt-duckdb + Tax Reform",
       swangoChips: [
-        "100% Free Apache-2.0",
-        "dbt-duckdb (49/49 Tests)",
-        "scikit-learn + Browser ML",
-        "Ollama & WebGPU (100/100 Critic)",
-        "Zero-Leak Public Repos",
+        "Tax Reform & CBS v2 Sync",
+        "dbt-duckdb (49 Build Nodes)",
+        "AES-256-GCM .swango.enc",
+        "R$ 20k DARF Rebalance",
+        "RAG X-Ray + Local ML",
         "#v1= Stateless Share Links",
       ],
       ragonTitle: "RagOn (rag-on)",
@@ -785,7 +785,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Canonical English Dispatch (Substack)",
       englishOnlyNoticeText:
-        "This external Substack article is displayed in its original English edition. All 41 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
+        "This external Substack article is displayed in its original English edition. All 43 native Engineering Blueprints are fully available in English and Brazilian Portuguese.",
       tldrTitle: "Key Takeaways (TL;DR)",
       tldrBadge: "Summary",
       exploreTopicsTitle: "Explore Engineering Pillars",
@@ -970,7 +970,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           badge: "Zero-Cloud FinTech",
           name: "SwanGo",
           summary:
-            "Local-first B3/Crypto/US intelligence across dbt-duckdb (20 Medallion models, 49 tests), SQLite WAL, VRAM-aware Ollama, WebGPU ML Lab, #v1= share links, and Expo SDK 58 mobile.",
+            "Local-first B3/Crypto/US intelligence with dbt-duckdb (49 build nodes), Brazilian Tax Reform (LC 214/2025, Receita Federal CBS v2 sync, NF-e XML), R$ 20k DARF rebalancing, AES-256-GCM .swango.enc vault, and Expo SDK 58 mobile.",
         },
         {
           slug: "posthub",
@@ -1065,7 +1065,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "What technical blueprints and Academy courses does Célio Vieira publish?",
           answer:
-            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 111 technical articles (including 41 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn on-device/desktop voice AI, VideOn v0.2 local-first AI video editing (7 bays, 7-language Kokoro-82M/Piper dubbing, Workout Set Deck, Media Explorer, 7-language Thumbnails Studio bay, Alembic 0008 ordering), Aldeon Laws 6–8 functional-first <= 100 LOC AST governance across 22 repos, PostHub v2 zero-cloud publishing & Expo SDK 58 hardening, SwanGo dbt-duckdb Medallion + local ML workbench, zero-leak open-source security across 7 Apache-2.0 repos, Ollama + OpenCode local AI stacks, Antigravity (agy), RagOn, MemOn, Apache Spark & Iceberg lakehouses, and AWS/GCP architectures.",
+            "On celiovieira.com/blog and celiovieira.com/academy, Célio Vieira publishes 113 technical articles (including 43 bilingual English and Portuguese Engineering Blueprints) and 4 structured video tracks covering SpeakOn Studio Bento/Story/Blind Mode/Storage & mobile voice AI, SwanGo v2.1/v2.2 Brazilian Tax Reform (EC 132/2023, LC 214/2025, apuracao-cbs v2 sync, AES-256-GCM vault, dbt-duckdb), VideOn v0.2 local-first AI video editing (7 bays, 7-language dubbing, Workout Set Deck, Media Explorer, Thumbnails Studio, Alembic 0008), Aldeon Laws 6–8 AST governance across 22 repos, PostHub v2 zero-cloud publishing, RagOn, MemOn, Spark/Iceberg lakehouses, and AWS/GCP architectures.",
         },
       ],
       collaborateTitle: "Collaboration Focus",
@@ -1219,16 +1219,16 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       cloudInfraBadge: "Infraestrutura em Nuvem",
       speakonTitle: "SpeakOn",
       speakonTagline:
-        "Tutor de idiomas por voz com IA local e Estúdio de Mandarim 100% gratuito e open-source na Web, Desktop e Mobile.",
+        "Tutor de voz IA Studio Bento, modo História adaptativo e Estúdio de Mandarim Apache-2.0 na Web, Desktop e Mobile.",
       speakonDescription:
-        "Tutor de voz Apache-2.0 combinando estúdio web React Router 7 zero-backend + orquestrador desktop FastAPI (faster-whisper, Ollama, Kokoro-82M, Piper, Silero VAD) com app mobile 100% autônomo em Expo SDK 58 (llama.rn, whisper.rn, vozes neurais Sherpa-ONNX, VAD adaptativo) e Estúdio de Mandarim offline (canvas de traços, busca DTW, leitores graduados e FSRS).",
-      speakonMeta: "Apache-2.0 OSS • Desktop + Mobile",
+        "Tutor de voz Apache-2.0 unindo console Studio Bento + orquestrador desktop FastAPI (Kokoro-82M 14 vozes, guarda Piper, Tamanho de Resposta/Histórias, memória de 14 turnos, Modo Cego, gestão /api/storage LRU 150 MB e Alembic 0001–0006) ao mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, 8 vozes neurais) e Estúdio de Mandarim.",
+      speakonMeta: "Apache-2.0 OSS • Studio Bento + Mobile",
       speakonChips: [
-        "llama.rn + whisper.rn",
-        "Kokoro-82M & Piper TTS Neural",
-        "Silero VAD Adaptativo",
+        "Studio Bento + Debrief",
+        "Kokoro 14 Vozes + Piper",
+        "História & Modo Cego",
+        "/api/storage (LRU 150 MB)",
         "Estúdio de Mandarim + FSRS",
-        "Expo SDK 58 + SQLite WAL",
         "R$ 0 / IA 100% Local",
       ],
       desktopSetupApp: "Guia Desktop",
@@ -1237,16 +1237,16 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       githubServicesRepo: "Repo Serviços",
       swangoTitle: "SwanGo",
       swangoTagline:
-        "Warehouse Medallion dbt-duckdb Apache-2.0 zero-cloud, IA Ollama/WebGPU & Bancada de ML Local.",
+        "Finanças dbt-duckdb Apache-2.0 zero-cloud, Reforma Tributária (sync CBS v2), cofre AES-256-GCM e ML local.",
       swangoDescription:
-        'Engenharia de dados financeiros zero-cloud 100% gratuita, dashboards interativos, IA & ML local na Web, Desktop Loopback (127.0.0.1:8020) e Mobile Expo SDK 58 1.0.0 (repositórios públicos Apache-2.0 swango-services e swango-mobile com CI gitleaks e zero-PII): warehouse dbt-duckdb de 20 modelos (49/49 testes) + SQL Workbench read-only, Ollama (Crítico CVM Res. 20 nota 100/100) & WebGPU, Lab ML em scikit-learn e TypeScript puro, "Posso Comprar?" no CDI, DARF 6015 e links #v1= sem servidor.',
-      swangoMeta: "Apache-2.0 OSS Público • dbt-duckdb + ML",
+        "Inteligência financeira zero-cloud 100% gratuita na Web, Desktop (127.0.0.1:8020, 53 rotas OpenAPI) e Mobile Expo SDK 58 1.0.0 (swango-services e swango-mobile): dbt-duckdb (49 nós), hub Reforma Tributária (/swango/tax-reform e guia, EC 132/2023 e LC 214/2025, sync apuracao-cbs v2 da Receita Federal, XML NF-e NT 2025.002-RTC), rebalanceamento fiscal (R$ 20k DARF), cofre AES-256-GCM .swango.enc, RAG X-Ray, Lab ML e links #v1=.",
+      swangoMeta: "Apache-2.0 OSS • dbt-duckdb + Reforma",
       swangoChips: [
-        "100% Gratuito Apache-2.0",
-        "dbt-duckdb (49/49 Testes)",
-        "scikit-learn + ML Browser",
-        "Ollama & WebGPU (100/100 Crítico)",
-        "Repos Públicos Zero-Leak",
+        "Reforma & Sync CBS v2",
+        "dbt-duckdb (49 Nós)",
+        "AES-256-GCM .swango.enc",
+        "Rebalanceamento DARF 20k",
+        "RAG X-Ray + ML Local",
         "Links #v1= Sem Servidor",
       ],
       ragonTitle: "RagOn (rag-on)",
@@ -1504,7 +1504,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
       englishOnlyBadge: "EN",
       englishOnlyNoticeTitle: "Artigo originalmente publicado em inglês no Substack",
       englishOnlyNoticeText:
-        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 41 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
+        "Este dispatch externo do Substack é exibido em sua edição canônica em inglês. Todos os 43 Blueprints de Engenharia nativos estão disponíveis integralmente em português e inglês.",
       tldrTitle: "Pontos-Chave (TL;DR)",
       tldrBadge: "Resumo",
       exploreTopicsTitle: "Explorar Pilares de Engenharia",
@@ -1675,7 +1675,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           badge: "IA de Voz Local",
           name: "SpeakOn",
           summary:
-            "Tutor de voz e Estúdio de Mandarim Apache-2.0 100% gratuito no desktop GPU (faster-whisper, Ollama, Kokoro-82M) e mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, Sherpa-ONNX).",
+            "Tutor de voz Studio Bento e Estúdio de Mandarim Apache-2.0 no desktop (Kokoro-82M 14 vozes, Histórias, Modo Cego, /api/storage) e mobile autônomo Expo SDK 58 (llama.rn, whisper.rn, Sherpa-ONNX).",
         },
         {
           slug: "videon",
@@ -1689,7 +1689,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
           badge: "FinTech Zero-Cloud",
           name: "SwanGo",
           summary:
-            "Inteligência local-first B3/Cripto/EUA com dbt-duckdb (20 modelos Medallion, 49 testes), SQLite WAL, Ollama ciente de VRAM, Lab ML WebGPU, links #v1= e app Expo SDK 58.",
+            "Inteligência local-first B3/Cripto/EUA com dbt-duckdb (49 nós), Reforma Tributária (LC 214/2025, sync CBS v2 da Receita Federal, XML NF-e), rebalanceamento DARF R$ 20k, cofre AES-256-GCM .swango.enc e app Expo SDK 58.",
         },
         {
           slug: "posthub",
@@ -1784,7 +1784,7 @@ export const dictionaries: Record<SupportedLocale, Dictionary> = {
         {
           question: "Quais blueprints técnicos e cursos da Academy Célio Vieira publica?",
           answer:
-            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 111 artigos técnicos (incluindo 41 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo no YouTube cobrindo IA de voz on-device/desktop (SpeakOn), edição e pós-produção local de vídeo no VideOn v0.2 (7 baías, dublagem Kokoro-82M/Piper em 7 idiomas, Workout Set Deck, Explorador de Mídia, baía Thumbnails Studio em 7 idiomas, ordenação Alembic 0008), governança AST funcional <= 100 LOC das Leis 6–8 em 22 repos, publicação zero-cloud PostHub v2 & endurecimento Expo SDK 58, SwanGo com dbt-duckdb Medallion + bancada de ML local, segurança open-source zero-leak em 7 repositórios Apache-2.0, stacks Ollama + OpenCode, Antigravity (agy), RagOn, MemOn, lakehouses Apache Spark & Iceberg e nuvem AWS/GCP.",
+            "Em celiovieira.com/pt/blog e celiovieira.com/pt/academy, Célio Vieira reúne 113 artigos técnicos (incluindo 43 Blueprints de Engenharia bilíngues em português e inglês) e 4 trilhas de vídeo cobrindo SpeakOn Studio Bento/Histórias/Modo Cego/Storage, SwanGo v2.1/v2.2 Reforma Tributária (EC 132/2023, LC 214/2025, sync apuracao-cbs v2, cofre AES-256-GCM, dbt-duckdb), VideOn v0.2 (7 baías, dublagem em 7 idiomas, Workout Set Deck, Explorador de Mídia, Thumbnails Studio, Alembic 0008), governança AST funcional <= 100 LOC das Leis 6–8 em 22 repos, PostHub v2 zero-cloud, RagOn, MemOn, lakehouses Spark/Iceberg e nuvem AWS/GCP.",
         },
       ],
       collaborateTitle: "Frentes de Colaboração",

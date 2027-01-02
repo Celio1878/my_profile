@@ -263,49 +263,7 @@ export function deriveTags(title: string, description: string): string[] {
   return Array.from(tags);
 }
 
-const PROTECTED_SLUGS = new Set([
-  "building-be-your-stories",
-  "enterprise-rag-with-local-llms",
-  "scaling-lakehouses-spark-iceberg",
-  "engineering-handspeak-3d-libras-ai",
-  "aldeon-unified-edge-ssr-multi-cloud-ecosystem",
-  "architecting-pack-multimodal-ocr-logistics",
-  "building-tatu-design-ai-stencil-ar-studio",
-  "autonomous-publishing-posthub-step-functions",
-  "architecting-swango-dbt-bigquery-medallion-b3-finance",
-  "on-memory-deterministic-ai-engineering-governance",
-  "local-ai-coding-stack-ollama-opencode-qwen3",
-  "ragon-air-gapped-zero-leak-rag-studio",
-  "mastering-gemini-models-in-antigravity-agy",
-  "antigravity-agy-commands-complete-guide",
-  "speakon-phase-0-local-first-foundation-security-bootstrap",
-  "speakon-phase-1-modular-local-ai-pipeline",
-  "speakon-phase-2-desktop-orchestrator-sqlite-wal-auth",
-  "speakon-phase-3-zero-backend-web-ui-audioworklet",
-  "speakon-phase-4-expo-cng-mobile-sqlite-offline-voice",
-  "speakon-phase-5-mandarin-studio-backend-fsrs-offline-packs",
-  "speakon-phase-6-mandarin-studio-web-mobile-offline-sqlite",
-  "speakon-phase-7-reliability-drills-security-hardening-aldeon-gates",
-  "speakon-mobile-standalone-on-device-ai-neural-tts",
-  "swango-mobile-expo-skia-sqlite-finance-cockpit",
-  "swango-mobile-local-ai-llama-skia-data-science",
-  "posthub-v2-zero-cloud-local-first-desktop-orchestrator",
-  "on-device-content-intelligence-rag-critic-mobile-vlm",
-  "zero-cloud-secret-isolation-five-channel-publishing-hardening",
-  "aldeon-local-first-ai-playbook-desktop-web-mobile",
-  "swango-v2-zero-cloud-duckdb-ollama-local-finance",
-  "swango-local-ml-workbench-loopback-pna-zero-mock",
-  "aldeon-zero-cloud-trio-speakon-posthub-swango-lessons",
-  "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
-  "hardening-expo-sdk-58-skia-keyboard-controller-byo-oauth-posthub",
-  "videon-local-first-ai-video-editing-rtx3070-studio",
-  "hardening-local-ffmpeg-deliver-pipelines-open-nle-ai-thumbnails",
-  "videon-browser-nle-mov-hdr-social-thumbnail-studio",
-  "videon-eight-declarative-recipes-react-music-maintenance",
-  "videon-seven-language-local-dubbing-workout-set-deck-explorer",
-  "videon-multilingual-thumbnails-studio-deterministic-ordering",
-  "aldeon-functional-first-100-loc-ast-governance-22-repos",
-]);
+import { PROTECTED_SLUGS } from "./lib/protected-slugs";
 
 async function fetchAllSubstackPosts(): Promise<SubstackPost[]> {
   console.log("Fetching Substack posts from API (cursor-paginated)...");

@@ -143,19 +143,19 @@ export const TOPICS: TopicHub[] = [
         "Topologias em petabytes com Apache Spark + Iceberg, pipelines Medallion em BigQuery e otimização FinOps.",
     },
     description: {
-      en: "Production blueprints covering ACID open table formats (Apache Iceberg), Spark partition & compaction tuning on S3, and SwanGo's zero-cloud 20-model dbt-duckdb + BigQuery Medallion warehouse indexing Brazilian B3, CVM, BCB, Crypto, and SEC EDGAR instruments with zero mocks.",
+      en: "Production blueprints covering ACID open table formats (Apache Iceberg), Spark partition & compaction tuning on S3, and SwanGo v2.1/v2.2's zero-cloud dbt-duckdb + BigQuery Medallion warehouse (49 dbt build nodes, Tax Reform CBS v2 sync, AES-256-GCM vaults) with zero mocks.",
       "pt-BR":
-        "Blueprints de produção cobrindo tabelas ACID (Apache Iceberg), compactação e particionamento Spark no S3 e o Medallion warehouse de 20 modelos do SwanGo em dbt-duckdb embarcado + BigQuery indexando ativos B3, CVM, BCB, Cripto e SEC EDGAR sem dados fictícios.",
+        "Blueprints de produção cobrindo tabelas ACID (Apache Iceberg), compactação Spark no S3 e o warehouse Medallion dbt-duckdb do SwanGo v2.1/v2.2 (49 nós dbt, sync CBS v2 da Reforma Tributária, cofres AES-256-GCM) sem dados fictícios.",
     },
     tldr: {
       en: [
         "Hidden partitioning and scheduled compaction in Apache Iceberg eliminate Hive small-file bottlenecks and S3 listing overhead.",
-        "SwanGo runs a 20-model Bronze-Silver-Gold dbt-duckdb embedded warehouse (49/49 tests passing) with a publish-gated SQLite WAL hot cache.",
+        "SwanGo v2.1/v2.2 runs a zero-cloud dbt-duckdb Medallion warehouse (49 dbt build nodes: 9 Bronze, 11 SQL models, 38 tests) with SQLite WAL, Tax Reform CBS v2 sync, and AES-256-GCM backups.",
         "Curated Gold tables feed deterministic quantitative engines and scikit-learn / pure-TS walk-forward ML pipelines with zero mocked prices.",
       ],
       "pt-BR": [
         "Particionamento oculto e compactação programada no Apache Iceberg eliminam o gargalo de small files e chamadas caras ao S3.",
-        "O SwanGo opera um Medallion warehouse de 20 modelos em dbt-duckdb embarcado (49/49 testes) com cache quente SQLite WAL protegido por publish-gate.",
+        "O SwanGo v2.1/v2.2 roda um warehouse dbt-duckdb zero-cloud (49 nós dbt: 9 Bronze, 11 modelos SQL, 38 testes) com SQLite WAL, sync CBS v2 da Reforma Tributária e backups AES-256-GCM.",
         "Tabelas Gold alimentam motores quantitativos determinísticos e pipelines ML walk-forward em scikit-learn / TS puro sem cotações fictícias.",
       ],
     },

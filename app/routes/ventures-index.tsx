@@ -98,9 +98,9 @@ const PUBLIC_REPOS: OpenSourceRepoItem[] = [
     url: "https://github.com/Celio1878/speakon-services",
     cloneCmd: "git clone https://github.com/Celio1878/speakon-services.git",
     summary: {
-      en: "FastAPI + SQLite WAL desktop orchestrator (faster-whisper, Ollama, Kokoro-82M, Piper, Silero VAD, Mandarin Studio).",
+      en: "FastAPI + SQLite WAL (Alembic 0001–0006, 60 paths): 14-voice Kokoro-82M, Piper anti-poisoning, adaptive Story mode, /api/storage (150 MB LRU), Mandarin Studio.",
       "pt-BR":
-        "Orquestrador desktop FastAPI + SQLite WAL (faster-whisper, Ollama, Kokoro-82M, Piper, Silero VAD, Estúdio de Mandarim).",
+        "FastAPI + SQLite WAL (Alembic 0001–0006, 60 rotas): Kokoro-82M (14 vozes), guarda Piper, modo História, /api/storage (LRU 150 MB) e Mandarim.",
     },
   },
   {
@@ -146,9 +146,9 @@ const PUBLIC_REPOS: OpenSourceRepoItem[] = [
     url: "https://github.com/Celio1878/swango-services",
     cloneCmd: "git clone https://github.com/Celio1878/swango-services.git",
     summary: {
-      en: "Zero-cloud FastAPI + 20-model dbt-duckdb finance warehouse (B3/CVM/BCB ETL, Ollama, scikit-learn ML, Numeric Critic).",
+      en: "Zero-cloud FastAPI + dbt-duckdb (49 build nodes, 53 paths), Tax Reform apuracao-cbs v2 sync, R$ 20k DARF rebalancing, AES-256-GCM .swango.enc vault, RAG X-Ray & ML.",
       "pt-BR":
-        "Orquestrador financeiro FastAPI + warehouse dbt-duckdb em 20 modelos (ETL B3/CVM/BCB, Ollama, scikit-learn, Crítico Numérico).",
+        "FastAPI zero-cloud + dbt-duckdb (49 nós, 53 rotas), sync apuracao-cbs v2 da Reforma Tributária, rebalanceamento DARF 20k, cofre AES-256-GCM e ML.",
     },
   },
   {
@@ -170,9 +170,9 @@ const PUBLIC_REPOS: OpenSourceRepoItem[] = [
     url: "https://github.com/Celio1878/videon-services",
     cloneCmd: "git clone https://github.com/Celio1878/videon-services.git",
     summary: {
-      en: "FastAPI + SQLite WAL + RTX 3070 8GB VRAM Stage Manager video editor (8 recipes, NLE EDL, .MOV HDR, faster-whisper, qwen3.5:9b vision, 7-platform Social Thumbnails, OpenTimelineIO).",
+      en: "FastAPI + SQLite WAL (Alembic 0001–0008, 60 paths, 105 pytest): 7-bay NLE, 7-lang dubbing, Workout Set Deck, Media Explorer, Thumbnails Studio & Cut Out Middle EDL.",
       "pt-BR":
-        "Editor de vídeo FastAPI + SQLite WAL + Stage Manager de VRAM RTX 3070 8GB (8 receitas, NLE EDL, .MOV HDR, faster-whisper, visão qwen3.5:9b, Thumbnails para 7 plataformas, OpenTimelineIO).",
+        "FastAPI + SQLite WAL (Alembic 0001–0008, 60 rotas, 105 pytest): NLE 7 abas, dublagem 7 idiomas, Workout Set Deck, Explorer, Thumbnails e Cut Out Middle EDL.",
     },
   },
   {

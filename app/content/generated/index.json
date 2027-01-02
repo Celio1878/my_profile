@@ -1,5 +1,229 @@
 [
   {
+    "slug": "speakon-studio-bento-adaptive-story-engine-storage-hygiene",
+    "title": "SpeakOn Studio Bento: Adaptive Story Engine, TTS Fallback Diagnostics & Storage Hygiene",
+    "description": "How SpeakOn upgraded local voice tutoring with Studio Bento, adaptive reply lengths, X-SpeakOn-Fallback TTS headers, /api/storage hygiene, and Alembic…",
+    "excerpt": "Running a fast STT -> LLM -> TTS loop locally is only half the engineering problem. Daily language practice breaks down when a tutor cuts stories short, silently caches low-quality fallback audio under a studio voice key, or lets session WAVs grow unbound…",
+    "tldr": [
+      "Launched Studio Bento UI, Coaching Dashboard (/speakon/stats), Post-Session Debrief Modal, Listening Blind Mode, and interactive /speakon/guide.",
+      "Added adaptive replylength budgets (numctx=8192), multilingual story intent detection, 14-turn memory, and Jaccard >= 0.72 repetition guarding.",
+      "Eliminated Piper fallback cache poisoning via X-SpeakOn-Fallback headers, shipped /api/storage/* (150 MB LRU cap), and made Alembic 0001-0006 idempotent."
+    ],
+    "date": "2027-01-02",
+    "tags": [
+      "Local AI",
+      "Voice AI",
+      "UI/UX",
+      "Open Source",
+      "Python"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 504,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "turning-a-local-voice-pipeline-into-a-daily-fluency-studio",
+        "text": "Turning a Local Voice Pipeline Into a Daily Fluency Studio",
+        "level": 2
+      },
+      {
+        "id": "1-adaptive-reply-length-story-intent-14-turn-memory",
+        "text": "1. Adaptive Reply Length, Story Intent & 14-Turn Memory",
+        "level": 2
+      },
+      {
+        "id": "2-fixing-piper-fallback-cache-poisoning-exposing-tts-diagnostics",
+        "text": "2. Fixing Piper Fallback Cache Poisoning & Exposing TTS Diagnostics",
+        "level": 2
+      },
+      {
+        "id": "3-automated-wav-hygiene-apistorage",
+        "text": "3. Automated WAV Hygiene & /api/storage/*",
+        "level": 2
+      },
+      {
+        "id": "4-idempotent-alembic-00010006-uv-run---no-sync",
+        "text": "4. Idempotent Alembic 0001–0006 & uv run --no-sync",
+        "level": 2
+      },
+      {
+        "id": "5-studio-bento-ux-listening-blind-mode",
+        "text": "5. Studio Bento UX & Listening Blind Mode",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SpeakOn Studio Bento: Motor Adaptativo de Histórias, Diagnóstico TTS e Higiene de Armazenamento",
+        "description": "Como o SpeakOn evoluiu com Studio Bento, respostas adaptativas, headers X-SpeakOn-Fallback, gestão /api/storage e migrações Alembic 0001-0006 idempotentes.",
+        "excerpt": "Executar STT -> LLM -> TTS localmente em baixa latência é só metade do desafio. A prática diária sofre quando o tutor corta histórias no meio, grava áudio de fallback dentro da chave de uma voz de estúdio ou acumula WAVs antigos sem limite. A atualização…",
+        "tldr": [
+          "Novo layout Studio Bento, Painel de Coaching (/speakon/stats), Debrief Pós-Sessão, Modo Cego de Escuta e guia interativo /speakon/guide.",
+          "Orçamentos adaptativos de replylength (numctx=8192), detecção multilíngue de histórias, memória de 14 turnos e guarda Jaccard >= 0,72.",
+          "Fim do envenenamento de cache Piper com headers X-SpeakOn-Fallback, gestão /api/storage/* (LRU 150 MB) e Alembic 0001-0006 idempotente."
+        ],
+        "headings": [
+          {
+            "id": "transformando-um-pipeline-local-de-voz-em-um-estudio-diario-de-fluencia",
+            "text": "Transformando um Pipeline Local de Voz em um Estúdio Diário de Fluência",
+            "level": 2
+          },
+          {
+            "id": "1-tamanho-de-resposta-adaptativo-historias-e-memoria-de-14-turnos",
+            "text": "1. Tamanho de Resposta Adaptativo, Histórias e Memória de 14 Turnos",
+            "level": 2
+          },
+          {
+            "id": "2-correcao-de-envenenamento-do-cache-piper-e-diagnostico-tts",
+            "text": "2. Correção de Envenenamento do Cache Piper e Diagnóstico TTS",
+            "level": 2
+          },
+          {
+            "id": "3-higiene-automatica-de-wavs-e-apistorage",
+            "text": "3. Higiene Automática de WAVs e /api/storage/*",
+            "level": 2
+          },
+          {
+            "id": "4-alembic-00010006-idempotente-e-uv-run---no-sync",
+            "text": "4. Alembic 0001–0006 Idempotente e uv run --no-sync",
+            "level": 2
+          },
+          {
+            "id": "5-ux-studio-bento-e-modo-cego-de-escuta",
+            "text": "5. UX Studio Bento e Modo Cego de Escuta",
+            "level": 2
+          }
+        ],
+        "wordCount": 521,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
+    "slug": "swango-v2-1-brazilian-tax-reform-cbs-sync-aes-gcm-vault",
+    "title": "SwanGo v2.1 & Brazilian Tax Reform: apuracao-cbs v2 Sync, AES-256-GCM Vault & Tax-Aware Rebalancing",
+    "description": "Inside SwanGo v2.1/v2.2: Receita Federal apuracao-cbs v2 async OAuth2 sync, NT 2025.002-RTC XML checks, AES-256-GCM backups, and R$ 20k DARF rebalancing.",
+    "excerpt": "Brazil's EC 132/2023 and LC 214/2025 introduce the IVA Dual transition (CBS + IBS + IS) spanning 2026–2033 alongside automated Split Payment, household CadÚnico Cashback, and NF-e XML schema updates under NT 2025.002-RTC. Instead of pushing sensitive fisc…",
+    "tldr": [
+      "Integrated EC 132/2023 & LC 214/2025 Tax Reform hub (/swango/tax-reform) and orientation guide (/swango/tax-reform/guide) directly inside SwanGo Web.",
+      "Added /v1/tax-reform/* in swango/services for automated 4-step async Receita Federal apuracao-cbs v2 sync with encrypted .cbs_oauth.enc vaulting.",
+      "Upgraded .swango.enc backups to cross-compatible PBKDF2-SHA256 + AES-256-GCM (swango.backup.v2) and shipped deterministic R$ 20k DARF rebalancing."
+    ],
+    "date": "2027-01-02",
+    "tags": [
+      "Local AI",
+      "Data Engineering",
+      "FinTech",
+      "Tax Reform",
+      "Security"
+    ],
+    "readTimeMinutes": 3,
+    "wordCount": 505,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-tax-reform-belongs-inside-a-zero-cloud-personal-finance-engine",
+        "text": "Why Tax Reform Belongs Inside a Zero-Cloud Personal Finance Engine",
+        "level": 2
+      },
+      {
+        "id": "architecture-overview",
+        "text": "Architecture Overview",
+        "level": 2
+      },
+      {
+        "id": "1-automated-receita-federal-apuracao-cbs-v2-sync-v1tax-reform",
+        "text": "1. Automated Receita Federal apuracao-cbs v2 Sync (/v1/tax-reform/*)",
+        "level": 3
+      },
+      {
+        "id": "2-client-side-nt-2025002-rtc-nf-e-xml-checker-orientation-guide",
+        "text": "2. Client-Side NT 2025.002-RTC NF-e XML Checker & Orientation Guide",
+        "level": 3
+      },
+      {
+        "id": "3-cross-compatible-aes-256-gcm-swangoenc-vault-swangobackupv2",
+        "text": "3. Cross-Compatible AES-256-GCM .swango.enc Vault (swango.backup.v2)",
+        "level": 3
+      },
+      {
+        "id": "4-deterministic-tax-aware-rebalancing-post-v1financesrebalance",
+        "text": "4. Deterministic Tax-Aware Rebalancing (POST /v1/finances/rebalance)",
+        "level": 3
+      },
+      {
+        "id": "operational-upgrades-in-swango-v21",
+        "text": "Operational Upgrades in SwanGo v2.1",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "SwanGo v2.1 e Reforma Tributária: Sync apuracao-cbs v2, Cofre AES-256-GCM e Rebalanceamento Fiscal",
+        "description": "Por dentro do SwanGo v2.1/v2.2: sync assíncrono apuracao-cbs v2 da Receita Federal, validador NF-e NT 2025.002-RTC, backups AES-256-GCM e guarda DARF R$ 20k.",
+        "excerpt": "A EC 132/2023 e a LC 214/2025 inauguram a transição para o IVA Dual (CBS + IBS + IS) entre 2026 e 2033, com Split Payment, Cashback do CadÚnico e novos campos XML de NF-e sob a NT 2025.002-RTC. Em vez de enviar documentos fiscais sensíveis para serviços S…",
+        "tldr": [
+          "Hub completo da Reforma Tributária EC 132/2023 e LC 214/2025 (/swango/tax-reform) e guia de orientação (/swango/tax-reform/guide) direto no SwanGo Web.",
+          "Novas rotas /v1/tax-reform/* no swango/services com fluxo assíncrono de 4 etapas para apuracao-cbs v2 e cofre local .cbs_oauth.enc.",
+          "Backups .swango.enc atualizados para PBKDF2-SHA256 + AES-256-GCM (swango.backup.v2) e rebalanceamento fiscal com guarda DARF de R$ 20 mil."
+        ],
+        "headings": [
+          {
+            "id": "por-que-a-reforma-tributaria-precisa-de-uma-arquitetura-zero-cloud",
+            "text": "Por Que a Reforma Tributária Precisa de Uma Arquitetura Zero-Cloud",
+            "level": 2
+          },
+          {
+            "id": "visao-geral-da-arquitetura",
+            "text": "Visão Geral da Arquitetura",
+            "level": 2
+          },
+          {
+            "id": "1-sincronizacao-apuracao-cbs-v2-da-receita-federal-v1tax-reform",
+            "text": "1. Sincronização apuracao-cbs v2 da Receita Federal (/v1/tax-reform/*)",
+            "level": 3
+          },
+          {
+            "id": "2-conferencia-local-nf-e-xml-nt-2025002-rtc-e-guia-de-orientacao",
+            "text": "2. Conferência Local NF-e XML (NT 2025.002-RTC) e Guia de Orientação",
+            "level": 3
+          },
+          {
+            "id": "3-cofre-swangoenc-aes-256-gcm-intercambiavel-swangobackupv2",
+            "text": "3. Cofre .swango.enc AES-256-GCM Intercambiável (swango.backup.v2)",
+            "level": 3
+          },
+          {
+            "id": "4-rebalanceamento-fiscal-deterministico-post-v1financesrebalance",
+            "text": "4. Rebalanceamento Fiscal Determinístico (POST /v1/finances/rebalance)",
+            "level": 3
+          },
+          {
+            "id": "evolucoes-operacionais-do-swango-v21",
+            "text": "Evoluções Operacionais do SwanGo v2.1",
+            "level": 2
+          }
+        ],
+        "wordCount": 508,
+        "readTimeMinutes": 3
+      }
+    }
+  },
+  {
     "slug": "videon-multilingual-thumbnails-studio-deterministic-ordering",
     "title": "VideOn v0.2: Dedicated 7-Language Thumbnails Studio Bay & Deterministic Multi-Video Ordering",
     "description": "Inside VideOn's 7th Studio bay for multilingual thumbnails (250ms WebP preview, English-leak repair) and Alembic 0008 natural clip ordering.",

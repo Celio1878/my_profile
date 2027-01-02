@@ -22,12 +22,12 @@ import { Badge } from "~/components/ui/badge";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "~/components/ui/card";
 import { useI18n, useLocalizedPath } from "~/i18n";
 import { trackOutbound } from "~/lib/analytics";
+import { BLUEPRINT_LINKS } from "~/lib/blueprint-links";
 
 export function Ventures() {
   const { dict } = useI18n();
   const localizedPath = useLocalizedPath();
 
-  // Delegated outbound-click analytics for every external venture link.
   const handleOutboundClick = (event: MouseEvent<HTMLElement>) => {
     const anchor = (event.target as HTMLElement).closest("a[target='_blank']");
     if (!anchor) return;
@@ -43,7 +43,6 @@ export function Ventures() {
     >
       <div id="projects" className="scroll-mt-24" />
 
-      {/* Section Header */}
       <Reveal>
         <div className="text-center max-w-2xl mx-auto mb-14">
           <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">
@@ -226,7 +225,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to={localizedPath("/blog/speakon-mobile-standalone-on-device-ai-neural-tts")}
+                  to={localizedPath(BLUEPRINT_LINKS.speakon)}
                   className="text-xs font-mono text-teal-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
                 >
                   <span>{dict.ecosystem.deepDive}</span>
@@ -414,7 +413,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to={localizedPath("/blog/swango-v2-zero-cloud-duckdb-ollama-local-finance")}
+                  to={localizedPath(BLUEPRINT_LINKS.swango)}
                   className="text-xs font-mono text-emerald-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
                 >
                   <span>{dict.ecosystem.deepDive}</span>

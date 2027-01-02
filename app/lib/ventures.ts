@@ -67,7 +67,7 @@ export const VENTURES: VentureSpec[] = [
       },
       {
         label: { en: EN_ECO.desktopSetupApp, "pt-BR": PT_ECO.desktopSetupApp },
-        url: "https://aldeon.app/speakon/setup",
+        url: "https://aldeon.app/speakon/guide",
       },
       {
         label: { en: EN_ECO.githubMobileRepo, "pt-BR": PT_ECO.githubMobileRepo },
@@ -79,29 +79,29 @@ export const VENTURES: VentureSpec[] = [
       },
     ],
     problemSolved: {
-      en: "Eliminates cloud AI subscriptions and language-learning privacy leaks by running a 100% free, Apache-2.0 voice tutor and Mandarin Studio locally on desktop GPUs or standalone on-device on mobile.",
+      en: "Eliminates cloud AI subscriptions and privacy leaks with a 100% free Apache-2.0 Studio Bento voice tutor (14-voice Kokoro-82M, Story mode, Blind Mode, /api/storage hygiene) and standalone Expo SDK 58 mobile Mandarin Studio.",
       "pt-BR":
-        "Elimina assinaturas de IA na nuvem e exposição de áudio ao rodar um tutor de voz e Estúdio de Mandarim Apache-2.0 100% gratuito localmente em GPU desktop ou de forma autônoma no celular.",
+        "Elimina assinaturas de IA na nuvem e exposição de áudio com um tutor de voz Studio Bento Apache-2.0 100% gratuito (14 vozes Kokoro-82M, Histórias, Modo Cego, /api/storage) e app mobile Expo SDK 58 com Estúdio de Mandarim.",
     },
     architectureHighlights: {
       en: [
-        "100% standalone Expo SDK 58 mobile app (llama.rn, whisper.rn, react-native-sherpa-onnx with 8 SHA-256-pinned Kokoro-82M & Piper neural voice packs, adaptive Silero VAD, and 44 unit tests).",
-        "Desktop FastAPI + SQLite WAL orchestrator pairing faster-whisper STT, Ollama local LLMs, Kokoro-82M & Piper TTS, and Silero VAD with a zero-backend React Router 7 web UI over loopback.",
-        "Offline Mandarin Studio powered by Make Me a Hanzi, CC-CEDICT, OpenCC, DTW freehand lookup, and FSRS spaced repetition inside expo-sqlite.",
+        "100% standalone Expo SDK 58 mobile app (llama.rn, whisper.rn, react-native-sherpa-onnx with 8 SHA-256-pinned neural voice packs, adaptive Silero VAD, and 44+ unit tests).",
+        "Desktop FastAPI + SQLite WAL (idempotent Alembic 0001–0006, 60 paths / 63 ops, 69 CPU + 9 GPU pytest) pairing 14-voice Kokoro-82M, Piper anti-poisoning (X-SpeakOn-Fallback), num_ctx=8192 Story mode, and 150 MB LRU /api/storage hygiene.",
+        "Studio Bento Web UI with Coaching Dashboard (/speakon/stats), Post-Session Debrief, Drill Bank, Listening Blind Mode, /speakon/guide, and offline Mandarin Studio (FSRS, DTW, Hanzi).",
       ],
       "pt-BR": [
-        "App mobile autônomo em Expo SDK 58 (llama.rn, whisper.rn, react-native-sherpa-onnx com 8 pacotes de voz neurais Kokoro-82M e Piper verificados por SHA-256, Silero VAD adaptativo e 44 testes).",
-        "Orquestrador desktop FastAPI + SQLite WAL unindo faster-whisper STT, LLMs locais no Ollama, Kokoro-82M e Piper TTS a uma web UI zero-backend via loopback.",
-        "Estúdio de Mandarim offline com Make Me a Hanzi, CC-CEDICT, OpenCC, reconhecimento DTW de traços e repetição espaçada FSRS em expo-sqlite.",
+        "App mobile autônomo em Expo SDK 58 (llama.rn, whisper.rn, react-native-sherpa-onnx com 8 pacotes neurais SHA-256, Silero VAD adaptativo e 44+ testes).",
+        "Orquestrador desktop FastAPI + SQLite WAL (Alembic 0001–0006 idempotente, 60 rotas / 63 ops, 69 CPU + 9 GPU pytest) com Kokoro-82M (14 vozes), guarda Piper (X-SpeakOn-Fallback), num_ctx=8192 e /api/storage (LRU 150 MB).",
+        "UI Studio Bento com Painel de Coaching (/speakon/stats), Debrief Pós-Sessão, Banco de Exercícios, Modo Cego, /speakon/guide e Estúdio de Mandarim offline (FSRS, DTW, Hanzi).",
       ],
     },
     relatedBlueprintSlugs: [
+      "speakon-studio-bento-adaptive-story-engine-storage-hygiene",
       "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
       "speakon-mobile-standalone-on-device-ai-neural-tts",
       "aldeon-local-first-ai-playbook-desktop-web-mobile",
       "speakon-phase-1-modular-local-ai-pipeline",
       "speakon-phase-5-mandarin-studio-backend-fsrs-offline-packs",
-      "speakon-phase-7-reliability-drills-security-hardening-aldeon-gates",
     ],
     relatedTopicSlugs: ["applied-ai-rag", "mobile-cross-platform"],
     relatedTrackIds: ["local-ai", "fullstack-ventures"],
@@ -131,11 +131,11 @@ export const VENTURES: VentureSpec[] = [
       },
       {
         label: { en: EN_ECO.simulatorApp, "pt-BR": PT_ECO.simulatorApp },
-        url: "https://aldeon.app/swango/simulator",
+        url: "https://aldeon.app/swango/tax-reform",
       },
       {
         label: { en: EN_ECO.academyApp, "pt-BR": PT_ECO.academyApp },
-        url: "https://aldeon.app/swango/learn",
+        url: "https://aldeon.app/swango/guide",
       },
       {
         label: { en: EN_ECO.githubMobileRepo, "pt-BR": PT_ECO.githubMobileRepo },
@@ -147,23 +147,24 @@ export const VENTURES: VentureSpec[] = [
       },
     ],
     problemSolved: {
-      en: "Eliminates cloud databases, paid LLM subscriptions, and mocked market numbers for Brazilian equity, FII, crypto, and global asset investors through embedded dbt-duckdb pipelines, local Ollama/WebGPU + scikit-learn ML, and zero-server SHA-256 verification.",
+      en: "Eliminates cloud databases, paid LLM subscriptions, and mocked market numbers for Brazilian investors with dbt-duckdb pipelines, EC 132/2023 & LC 214/2025 Tax Reform modeling, Receita Federal apuracao-cbs v2 sync, and AES-256-GCM .swango.enc backups.",
       "pt-BR":
-        "Elimina bancos em nuvem, assinaturas de IA pagas e cotações fictícias para investidores de B3, FIIs, cripto e ativos globais com pipelines dbt-duckdb embarcados, Ollama/WebGPU + scikit-learn locais e verificação SHA-256 sem servidor.",
+        "Elimina bancos em nuvem, IA paga e dados fictícios para investidores brasileiros com pipelines dbt-duckdb, Reforma Tributária EC 132/2023 e LC 214/2025, sync apuracao-cbs v2 da Receita Federal e backups AES-256-GCM .swango.enc.",
     },
     architectureHighlights: {
       en: [
-        "Embedded 20-model Bronze → Silver → Gold dbt-duckdb warehouse (swango.duckdb, 49/49 dbt assertions) + read-only SQL Workbench and two-tier manual B3/CVM/BCB/Crypto/SEC EDGAR ETL reload (127.0.0.1:8020).",
-        "Dual-runtime Local AI & ML Workbench pairing VRAM-aware Ollama (100/100 Numeric & CVM Res. 20 Critic + CLIP Vision OCR) + lazy WebGPU with scikit-learn and pure-TS walk-forward forecasting, K-Means+PCA clustering, IsolationForest anomalies, and factor attribution.",
-        "Zero-cloud React Router 7 Web Console + Expo SDK 58 Mobile 1.0.0 (GPU Skia, SQLite WAL, fflate binary parsers, 4-tier GGUF/SmolVLM2) published as public Apache-2.0 zero-leak repos (36/36 services + 41/41 mobile tests + SHA-256 gitleaks CI).",
+        "Embedded dbt-duckdb warehouse (swango.duckdb, 49/49 dbt build nodes: 9 Bronze, 11 SQL models, 38 tests) + Nightly ETL Scheduler, RAG X-Ray, and 53 OpenAPI paths (57 ops, 43 pytest).",
+        "Brazilian Tax Reform hub (/swango/tax-reform & /guide): 2026–2033 IVA Dual, CadÚnico Cashback, PJ Split Payment, browser-local NT 2025.002-RTC NF-e XML check, and /v1/tax-reform/* Receita Federal apuracao-cbs v2 sync.",
+        "Tax-aware rebalancing (POST /v1/finances/rebalance, R$ 20k DARF guard), cross-compatible PBKDF2-SHA256 + AES-256-GCM .swango.enc backups (swango.backup.v2), and Expo SDK 58 Mobile 1.0.0 (41+ tests, gitleaks CI).",
       ],
       "pt-BR": [
-        "Warehouse Medallion dbt-duckdb embarcado em 20 modelos (swango.duckdb, 49/49 testes dbt) + SQL Workbench read-only e reload manual em 2 níveis (Quick Sync e SSE dbt) para B3, CVM, BCB, Cripto e SEC EDGAR (127.0.0.1:8020).",
-        "Bancada dupla de IA & ML local unindo Ollama ciente de VRAM (Crítico Numérico CVM Res. 20 nota 100/100 + CLIP Vision OCR) e WebGPU com scikit-learn e TypeScript puro (previsão walk-forward, K-Means+PCA, IsolationForest e atribuição de fatores).",
-        "Console Web zero-cloud em React Router 7 + app Mobile 1.0.0 em Expo SDK 58 (GPU Skia, SQLite WAL, parsers fflate, 4 tiers GGUF/SmolVLM2) publicados em repositórios Apache-2.0 zero-leak (36/36 serviços + 41/41 mobile + gitleaks SHA-256).",
+        "Warehouse dbt-duckdb embarcado (swango.duckdb, 49/49 nós dbt: 9 Bronze, 11 modelos SQL, 38 testes) + Agendador ETL Noturno, RAG X-Ray e 53 rotas OpenAPI (57 ops, 43 pytest).",
+        "Hub Reforma Tributária (/swango/tax-reform e /guide): IVA Dual 2026–2033, Cashback CadÚnico, Split Payment PJ, validador local NF-e XML NT 2025.002-RTC e sync apuracao-cbs v2 da Receita Federal.",
+        "Rebalanceamento fiscal (POST /v1/finances/rebalance, trava DARF R$ 20k), backups PBKDF2-SHA256 + AES-256-GCM .swango.enc (swango.backup.v2) e Mobile 1.0.0 Expo SDK 58 (41+ testes, CI gitleaks).",
       ],
     },
     relatedBlueprintSlugs: [
+      "swango-v2-1-brazilian-tax-reform-cbs-sync-aes-gcm-vault",
       "open-sourcing-six-local-ai-repos-zero-leak-security-audit",
       "swango-v2-zero-cloud-duckdb-ollama-local-finance",
       "swango-local-ml-workbench-loopback-pna-zero-mock",
@@ -171,7 +172,6 @@ export const VENTURES: VentureSpec[] = [
       "swango-mobile-local-ai-llama-skia-data-science",
       "swango-mobile-expo-skia-sqlite-finance-cockpit",
       "architecting-swango-dbt-bigquery-medallion-b3-finance",
-      "aldeon-local-first-ai-playbook-desktop-web-mobile",
     ],
     relatedTopicSlugs: ["applied-ai-rag", "data-lakehouses", "mobile-cross-platform"],
     relatedTrackIds: ["local-ai", "data-lakehouses", "fullstack-ventures"],
