@@ -224,6 +224,104 @@
     }
   },
   {
+    "slug": "ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite",
+    "title": "RagOn v2: Dynamic Air-Gapped RAG Workbench, 12-Probe Eval Suite & Zero-Dependency ZIP Kit",
+    "description": "How we upgraded Aldeon's $0 air-gapped RAG stack with a lazy-loaded 4-tab Workbench, true-TF BM25 calibration, 12-probe red-team evaluation, Privacy Veil…",
+    "excerpt": "Static keyword-matched RAG demos drift quickly as a multi-product ecosystem grows. Across Aldeon's 10 live products, our first-generation portal chatbot and /rag-on studio had three structural gaps:",
+    "tldr": [
+      "RagStudioWorkbench unifies X-Ray & Diff, Chunking Lab, 12-probe Eval & Red-Team Suite, and Auditor + FNV-1a over a single shared live corpus buffer.",
+      "Dynamic Web RAG v2 separates lexicalScore from scopePrior with true term-frequency BM25, typo tolerance, multi-turn history, and cross-product comparison synthesis.",
+      "The fixed 5-stack Starter Kit ships real Hono routes, en-only purity, Local Ollama hybrid support, and a pure-TypeScript CRC32 createZipBlob downloader."
+    ],
+    "date": "2027-01-02",
+    "tags": [
+      "AI",
+      "RAG",
+      "RagOn",
+      "Security",
+      "Architecture",
+      "TypeScript"
+    ],
+    "readTimeMinutes": 4,
+    "wordCount": 763,
+    "indexable": true,
+    "headings": [
+      {
+        "id": "why-air-gapped-rag-needed-a-v2-upgrade",
+        "text": "Why Air-Gapped RAG Needed a v2 Upgrade",
+        "level": 2
+      },
+      {
+        "id": "unified-4-tab-ragstudioworkbench",
+        "text": "Unified 4-Tab RagStudioWorkbench",
+        "level": 2
+      },
+      {
+        "id": "dynamic-web-rag-v2-engine-portal-assistant",
+        "text": "Dynamic Web RAG v2 Engine (Portal Assistant)",
+        "level": 2
+      },
+      {
+        "id": "fixed-5-stack-starter-kit-zero-dependency-createzipblob",
+        "text": "Fixed 5-Stack Starter Kit & Zero-Dependency createZipBlob",
+        "level": 2
+      },
+      {
+        "id": "real-world-anti-patterns-added-ap-rag-09-ap-rag-10",
+        "text": "Real-World Anti-Patterns Added (AP-RAG-09 & AP-RAG-10)",
+        "level": 2
+      }
+    ],
+    "source": "native",
+    "lang": "en",
+    "author": "Célio Vieira",
+    "availableLocales": [
+      "en",
+      "pt-BR"
+    ],
+    "translations": {
+      "pt-BR": {
+        "title": "RagOn v2: Bancada RAG Air-Gapped Dinâmica, Suíte Eval de 12 Sondas e Kit ZIP Zero-Dependência",
+        "description": "Como evoluímos a stack RAG air-gapped de custo $0 da Aldeon com uma Bancada em 4 abas lazy-loaded, calibração BM25 por TF real, suíte red-team de 12 sondas…",
+        "excerpt": "Demos estáticas de RAG baseadas em palavras-chave ficam defasadas rapidamente quando um ecossistema cresce. Nos 10 produtos ativos da Aldeon, a primeira geração do chatbot do portal e do estúdio /rag-on tinha três lacunas estruturais:",
+        "tldr": [
+          "RagStudioWorkbench unifica Raio-X & Diff, Lab de Chunking, Suíte Eval & Red-Team de 12 sondas e Auditor + FNV-1a sobre um único corpus ativo compartilhado.",
+          "O Web RAG v2 dinâmico separa lexicalScore de scopePrior com BM25 de frequência real, tolerância a erros de digitação, histórico multi-turno e comparações estruturadas.",
+          "O Starter Kit corrigido em 5 stacks entrega rotas Hono reais, modo en-only puro, adaptador híbrido Local Ollama e gerador createZipBlob CRC32 em TypeScript puro."
+        ],
+        "headings": [
+          {
+            "id": "por-que-o-rag-air-gapped-precisava-da-versao-v2",
+            "text": "Por Que o RAG Air-Gapped Precisava da Versão v2",
+            "level": 2
+          },
+          {
+            "id": "bancada-unificada-em-4-abas-ragstudioworkbench",
+            "text": "Bancada Unificada em 4 Abas (RagStudioWorkbench)",
+            "level": 2
+          },
+          {
+            "id": "motor-web-rag-v2-dinamico-assistente-do-portal",
+            "text": "Motor Web RAG v2 Dinâmico (Assistente do Portal)",
+            "level": 2
+          },
+          {
+            "id": "starter-kit-corrigido-em-5-stacks-createzipblob",
+            "text": "Starter Kit Corrigido em 5 Stacks & createZipBlob",
+            "level": 2
+          },
+          {
+            "id": "novos-anti-padroes-de-producao-ap-rag-09-ap-rag-10",
+            "text": "Novos Anti-Padrões de Produção (AP-RAG-09 & AP-RAG-10)",
+            "level": 2
+          }
+        ],
+        "wordCount": 719,
+        "readTimeMinutes": 4
+      }
+    }
+  },
+  {
     "slug": "videon-multilingual-thumbnails-studio-deterministic-ordering",
     "title": "VideOn v0.2: Dedicated 7-Language Thumbnails Studio Bay & Deterministic Multi-Video Ordering",
     "description": "Inside VideOn's 7th Studio bay for multilingual thumbnails (250ms WebP preview, English-leak repair) and Alembic 0008 natural clip ordering.",
@@ -3444,7 +3542,7 @@
       "TypeScript"
     ],
     "readTimeMinutes": 6,
-    "wordCount": 1103,
+    "wordCount": 1137,
     "indexable": true,
     "headings": [
       {
@@ -3587,8 +3685,8 @@
             "level": 2
           }
         ],
-        "wordCount": 1367,
-        "readTimeMinutes": 7
+        "wordCount": 1407,
+        "readTimeMinutes": 8
       }
     }
   },

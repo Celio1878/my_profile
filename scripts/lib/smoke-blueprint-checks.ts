@@ -35,4 +35,16 @@ export const LATEST_BLUEPRINT_SMOKE_CHECKS: BlueprintSmokeCheck[] = [
       "alembic_helpers.py",
     ],
   },
+  {
+    name: "RagOn v2 dynamic workbench & eval suite blueprint renders cleanly",
+    path: "/blog/ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite",
+    status: 200,
+    includes: ["RagStudioWorkbench", "runRagEvalSuite", "createZipBlob"],
+  },
+  {
+    name: "Portuguese RagOn v2 dynamic workbench blueprint renders cleanly",
+    path: "/pt/blog/ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite",
+    status: 200,
+    includes: ['<html lang="pt-BR"', "RagStudioWorkbench", "runRagEvalSuite", "createZipBlob"],
+  },
 ];

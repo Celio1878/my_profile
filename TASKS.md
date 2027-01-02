@@ -268,6 +268,9 @@
 - [x] Extracted `scripts/lib/protected-slugs.ts` and `scripts/lib/smoke-blueprint-checks.ts` (`<= 100` LOC each) to satisfy Law 8 legacy caps on `sync-substack.ts` and `smoke-ssr.ts`.
 - [x] Synced `seo.ts` (`8`→`10` products), `ventures.ts`, `ventures.tsx`, `ventures-index.tsx`, `profile-translations.ts`, `topics.ts`, `tags.ts`, and root docs (`README.md`, `CONTEXT.md`, `MEMORY.md`, `SUMMARY.md`, `TASKS.md`).
 
+### Phase 32: RagOn v2 Workbench & Dynamic Web RAG Blueprint (2027-01-02)
+- [x] Authored bilingual blueprint `ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite` -> `114` total articles (`44` native EN/pt-BR + `70` Substack), updated `ragon-air-gapped-zero-leak-rag-studio` (RR7→RR8 + v2 cross-link), and wired `BLUEPRINT_LINKS.ragon`, `protected-slugs.ts`, and `smoke-blueprint-checks.ts`.
+
 ---
 
 ## Future Roadmap & Backlog

@@ -42,4 +42,5 @@ export const PROTECTED_SLUGS = new Set([
   "aldeon-functional-first-100-loc-ast-governance-22-repos",
   "swango-v2-1-brazilian-tax-reform-cbs-sync-aes-gcm-vault",
   "speakon-studio-bento-adaptive-story-engine-storage-hygiene",
+  "ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite",
 ]);

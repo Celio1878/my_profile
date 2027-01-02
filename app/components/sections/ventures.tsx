@@ -478,7 +478,7 @@ export function Ventures() {
                   <SquareArrowOutUpRight size={11} aria-hidden="true" />
                 </a>
                 <Link
-                  to={localizedPath("/blog/ragon-air-gapped-zero-leak-rag-studio")}
+                  to={localizedPath(BLUEPRINT_LINKS.ragon)}
                   className="text-xs font-mono text-cyan-500 hover:underline inline-flex items-center gap-1 ml-auto font-semibold"
                 >
                   <span>{dict.ecosystem.deepDive}</span>

@@ -110,7 +110,9 @@ Em [`aldeon.app/rag-on`](https://aldeon.app/rag-on), engenheiros também podem c
 
 O RagOn empacota toda a sua arquitetura em um **kit inicial portátil de 7 arquivos** gerado interativamente no navegador ou estruturado via `init-rag-on.mjs` em cinco runtimes:
 
-- **React 19 + React Router 7 Edge SSR** (`TypeScript · Edge Action + Lazy Drawer`)
+- **React 19 + React Router 8 Edge SSR** (`TypeScript · Edge Action + Lazy Drawer`)
+
+> **Atualizado na v2 (2027-01-02):** Veja [RagOn v2: Bancada RAG Air-Gapped Dinâmica, Suíte Eval de 12 Sondas e Kit ZIP Zero-Dependência](/pt/blog/ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite) para a Bancada em 4 abas, Starter Kit corrigido em 5 stacks e o motor Web RAG v2 calibrado.
 - **Next.js App Router** (`TypeScript · app/api/chat/route.ts + Client Drawer`)
 - **Node / Bun / Cloudflare Worker (Hono)** (`TypeScript · Stateless JSON Microservice`)
 - **Python 3.12 FastAPI + Pydantic v2** (`Matemática Pura em Stdlib + Router FastAPI`)

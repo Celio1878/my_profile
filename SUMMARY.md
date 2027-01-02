@@ -34,7 +34,7 @@
 - **Interactive Background:** HTML5 Canvas dot-matrix vector grid with mouse flashlight effect.
 - **Brand Imagery:** Pure vector icons with `/me.jpeg` as brand logo, favicon, and author avatar. Zero external screenshot image dependencies.
 - **Framework:** React Router 8 multi-page architecture with React 19 and Tailwind CSS v4.
-- **Blog Engine:** Build-time pipeline (`scripts/build-blog.ts` + `scripts/lib/markdown.ts`): `marked` v18 + Shiki (dual themes) + `sanitize-html` → `app/content/generated/index.json` + lazy per-slug HTML JSONs (`113` posts: `43` native bilingual + `70` Substack).
+- **Blog Engine:** Build-time pipeline (`scripts/build-blog.ts` + `scripts/lib/markdown.ts`): `marked` v18 + Shiki (dual themes) + `sanitize-html` → `app/content/generated/index.json` + lazy per-slug HTML JSONs (`114` posts: `44` native bilingual + `70` Substack).
 - **Internationalization:** Strictly English (`en`) and Brazilian Portuguese (`pt-BR`) with binary toggle.
 - **Package Manager:** **Bun** only.
 
@@ -404,3 +404,10 @@
 - [x] **2 New Bilingual Blueprints (`113` total / `43` native EN+`pt-BR`):** Authored `swango-v2-1-brazilian-tax-reform-cbs-sync-aes-gcm-vault` (CBS v2 `apuracao-cbs`, `swango.backup.v2`, `NT 2025.002-RTC`) and `speakon-studio-bento-adaptive-story-engine-storage-hygiene` (`X-SpeakOn-Fallback`, `audio_retention_days`, `alembic_helpers.py`).
 - [x] **Helper Extraction for Law 8 Zero-Growth Ratchet:** Extracted `scripts/lib/protected-slugs.ts` (`43` native slugs) and `scripts/lib/smoke-blueprint-checks.ts` (`<= 100` LOC each) to keep `sync-substack.ts` and `smoke-ssr.ts` under legacy caps.
 - [x] **Full Portfolio & Cross-Ecosystem Sync:** Updated `seo.ts` (`8`→`10` products), `ventures.ts`, `ventures.tsx`, `ventures-index.tsx`, `profile-translations.ts`, `topics.ts`, `tags.ts`, `README.md`, `CONTEXT.md`, `MEMORY.md`, `SUMMARY.md`, and `TASKS.md` alongside central `aldeon/docs/`, `aldeon/app/`, and 10 child subrepo `README.md` files.
+
+---
+
+### Session 35 (Current) — Phase 32: RagOn v2 Workbench & Dynamic Web RAG Blueprint (2027-01-02)
+
+- [x] **New Bilingual Blueprint (`114` total / `44` native EN+`pt-BR`):** Authored `ragon-v2-dynamic-air-gapped-rag-workbench-eval-suite` (`RagStudioWorkbench`, `runRagEvalSuite`, `createZipBlob`) and updated `ragon-air-gapped-zero-leak-rag-studio` (React Router 7→8 + v2 cross-link).
+- [x] **Portfolio & Smoke Wiring:** Added `BLUEPRINT_LINKS.ragon`, updated `ventures.tsx` (`<= 1090` LOC), `protected-slugs.ts`, `smoke-blueprint-checks.ts`, `MEMORY.md`, `SUMMARY.md`, and `TASKS.md`.
